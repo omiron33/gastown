@@ -1,38 +1,47 @@
 # Security Policy
 
-## Reporting a Vulnerability
-
-If you discover a security vulnerability in Gas Town, please report it responsibly:
-
-1. **Do not** open a public issue for security vulnerabilities
-2. Email the maintainers directly with details
-3. Include steps to reproduce the vulnerability
-4. Allow reasonable time for a fix before public disclosure
-
-## Scope
-
-Gas Town is experimental software focused on multi-agent coordination. Security considerations include:
-
-- **Agent isolation**: Workers run in separate tmux sessions but share filesystem access
-- **Git operations**: Workers can push to configured remotes
-- **Shell execution**: Agents execute shell commands as the running user
-- **Beads data**: Work tracking data is stored in `.beads/` directories
-
-## Best Practices
-
-When using Gas Town:
-
-- Run in isolated environments for untrusted code
-- Review agent output before pushing to production branches
-- Use appropriate git remote permissions
-- Monitor agent activity via `gt peek` and logs
-
 ## Supported Versions
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 0.1.x   | :white_check_mark: |
+| latest  | :white_check_mark: |
 
-## Updates
+## Reporting a Vulnerability
 
-Security updates will be released as patch versions when applicable.
+If you discover a security vulnerability in Gas Town, please report it responsibly:
+
+1. **Do not** open a public issue
+2. Email security concerns to: omiron@omiron.dev
+3. Include:
+   - Description of the vulnerability
+   - Steps to reproduce
+   - Potential impact
+   - Any suggested fixes
+
+## Response Timeline
+
+- **Initial response**: Within 48 hours
+- **Status update**: Within 7 days
+- **Fix timeline**: Depends on severity
+
+## Security Considerations
+
+### For Users Running Gas Town
+
+- **API Keys**: Gas Town reads API keys from environment variables (e.g., `OPENAI_API_KEY`). Never commit API keys to version control.
+- **Database**: Local SQLite database stores issue tracking data. No sensitive credentials are stored.
+- **Worktrees**: Git worktrees are created locally and contain your code. Ensure proper file permissions.
+- **Agent Communication**: Inter-agent mail is stored locally in JSONL files.
+
+### Data Privacy
+
+- No telemetry or data collection
+- All data stays on your local machine
+- No network requests except those you explicitly configure (git remotes, API calls)
+
+## Security Best Practices
+
+1. Keep your system and dependencies updated
+2. Review worktree contents before committing
+3. Use `.gitignore` patterns to exclude sensitive files
+4. Set appropriate file permissions on configuration files
