@@ -23,7 +23,7 @@ Witnesses detect it and escalate to the Mayor.
 The Deacon's agent bead last_activity timestamp is updated during each patrol
 cycle. Witnesses check this timestamp to verify health."""
 formula = "mol-deacon-patrol"
-version = 8
+version = 9
 
 [[steps]]
 id = "inbox-check"
@@ -632,9 +632,53 @@ Skip dispatch - nothing to do.
 **Exit criteria:** Orphan scan dispatched to dog (if needed)."""
 
 [[steps]]
+id = "stale-hooks-cleanup"
+title = "Clear stale hooked beads"
+needs = ["orphan-check"]
+description = """
+Clear beads stuck in 'hooked' status when their assignee is gone.
+
+Beads can get stuck in 'hooked' status when agents die, crash, or abandon work
+without properly releasing. This blocks the work from being picked up by other
+agents. The Deacon runs periodic cleanup to unhook these stale beads.
+
+**Step 1: Check for stale hooks**
+```bash
+gt deacon stale-hooks --dry-run
+```
+
+This finds hooked beads older than 1 hour where the assignee session is dead.
+
+**Step 2: If stale hooks found, clear them**
+```bash
+gt deacon stale-hooks
+```
+
+This automatically:
+- Finds hooked beads with dead assignees
+- Unhooks them (resets status to 'open')
+- Logs which beads were unhooked
+
+**Step 3: If stale hooks are cleared, notify**
+If any beads were unhooked, send a summary to the Mayor for visibility:
+```bash
+# Only if beads were actually unhooked
+gt mail send mayor/ -s "Stale hooks cleared" \
+  -m "Cleared N stale hooked beads. Work is now available for pickup."
+```
+
+**Why this matters:**
+Without this cleanup, stuck agents cause cascading stalls:
+- Mayor hooks a bead, then crashes → bead stays hooked forever
+- No other agent can pick up the work
+- Convoys stall waiting for the stuck work
+
+**Exit criteria:** All stale hooks cleared, work available for pickup."""
+
+[[steps]]
 id = "session-gc"
 title = "Detect cleanup needs"
-needs = ["orphan-check"]
+needs = ["stale-hooks-cleanup"]
 description = """
 **DETECT ONLY** - Check if cleanup is needed and dispatch to dog.
 
