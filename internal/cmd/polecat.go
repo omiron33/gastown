@@ -250,6 +250,7 @@ var (
 	polecatStaleJSON      bool
 	polecatStaleThreshold int
 	polecatStaleCleanup   bool
+	polecatStaleForce     bool
 )
 
 var polecatStaleCmd = &cobra.Command{
@@ -265,6 +266,7 @@ A polecat is considered stale if:
 The default threshold is 20 commits behind main.
 
 Use --cleanup to automatically nuke stale polecats that are safe to remove.
+Use --force with --cleanup to also nuke zombies (uncommitted but way behind main).
 Use --dry-run with --cleanup to see what would be cleaned.
 
 Examples:
@@ -272,6 +274,7 @@ Examples:
   gt polecat stale greenplace --threshold 50
   gt polecat stale greenplace --json
   gt polecat stale greenplace --cleanup
+  gt polecat stale greenplace --cleanup --force
   gt polecat stale greenplace --cleanup --dry-run`,
 	Args: cobra.ExactArgs(1),
 	RunE: runPolecatStale,
@@ -311,6 +314,7 @@ func init() {
 	polecatStaleCmd.Flags().BoolVar(&polecatStaleJSON, "json", false, "Output as JSON")
 	polecatStaleCmd.Flags().IntVar(&polecatStaleThreshold, "threshold", 20, "Commits behind main to consider stale")
 	polecatStaleCmd.Flags().BoolVar(&polecatStaleCleanup, "cleanup", false, "Automatically nuke stale polecats")
+	polecatStaleCmd.Flags().BoolVarP(&polecatStaleForce, "force", "f", false, "Also nuke zombies with uncommitted work if way behind main")
 
 	// Add subcommands
 	polecatCmd.AddCommand(polecatListCmd)
@@ -1393,37 +1397,84 @@ func runPolecatStale(cmd *cobra.Command, args []string) error {
 		fmt.Println()
 	}
 
+	// Count zombies (uncommitted but way behind, no session)
+	var zombieCount int
+	for _, info := range staleInfos {
+		if isZombie(info, polecatStaleThreshold) {
+			zombieCount++
+		}
+	}
+
 	// Summary
-	fmt.Printf("Summary: %d stale, %d active\n", staleCount, safeCount)
+	fmt.Printf("Summary: %d stale, %d active", staleCount, safeCount)
+	if zombieCount > 0 {
+		fmt.Printf(" (%d zombies with uncommitted work)", zombieCount)
+	}
+	fmt.Println()
+
+	// Determine what to clean
+	cleanupTargets := func(info *polecat.StalenessInfo) bool {
+		if info.IsStale {
+			return true
+		}
+		// With --force, also nuke zombies
+		if polecatStaleForce && isZombie(info, polecatStaleThreshold) {
+			return true
+		}
+		return false
+	}
+
+	// Count cleanup targets
+	var targetCount int
+	for _, info := range staleInfos {
+		if cleanupTargets(info) {
+			targetCount++
+		}
+	}
 
 	// Cleanup if requested
-	if polecatStaleCleanup && staleCount > 0 {
+	if polecatStaleCleanup && targetCount > 0 {
 		fmt.Println()
 		if polecatNukeDryRun {
-			fmt.Printf("Would clean up %d stale polecat(s):\n", staleCount)
+			fmt.Printf("Would clean up %d polecat(s):\n", targetCount)
 			for _, info := range staleInfos {
-				if info.IsStale {
-					fmt.Printf("  - %s: %s\n", info.Name, info.Reason)
+				if cleanupTargets(info) {
+					reason := info.Reason
+					if !info.IsStale && isZombie(info, polecatStaleThreshold) {
+						reason = fmt.Sprintf("zombie: %d commits behind, uncommitted work", info.CommitsBehind)
+					}
+					fmt.Printf("  - %s: %s\n", info.Name, reason)
 				}
 			}
 		} else {
-			fmt.Printf("Cleaning up %d stale polecat(s)...\n", staleCount)
+			fmt.Printf("Cleaning up %d polecat(s)...\n", targetCount)
 			nuked := 0
 			for _, info := range staleInfos {
-				if !info.IsStale {
+				if !cleanupTargets(info) {
 					continue
 				}
 				fmt.Printf("  Nuking %s...", info.Name)
-				if err := mgr.RemoveWithOptions(info.Name, true, false); err != nil {
+				// Use force=true for zombies to bypass uncommitted check
+				forceNuke := !info.IsStale && isZombie(info, polecatStaleThreshold)
+				if err := mgr.RemoveWithOptions(info.Name, true, forceNuke); err != nil {
 					fmt.Printf(" %s (%v)\n", style.Error.Render("failed"), err)
 				} else {
 					fmt.Printf(" %s\n", style.Success.Render("done"))
 					nuked++
 				}
 			}
-			fmt.Printf("\n%s Nuked %d stale polecat(s).\n", style.SuccessPrefix, nuked)
+			fmt.Printf("\n%s Nuked %d polecat(s).\n", style.SuccessPrefix, nuked)
 		}
+	} else if polecatStaleCleanup && staleCount == 0 && zombieCount > 0 && !polecatStaleForce {
+		fmt.Printf("\nNo stale polecats to clean. Use --force to also nuke %d zombie(s) with uncommitted work.\n", zombieCount)
 	}
 
 	return nil
+}
+
+// isZombie returns true if a polecat is a zombie: uncommitted work, no session, way behind main.
+func isZombie(info *polecat.StalenessInfo, threshold int) bool {
+	return info.HasUncommittedWork &&
+		!info.HasActiveSession &&
+		info.CommitsBehind >= threshold
 }
