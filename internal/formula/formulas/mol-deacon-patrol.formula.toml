@@ -23,7 +23,7 @@ Witnesses detect it and escalate to the Mayor.
 The Deacon's agent bead last_activity timestamp is updated during each patrol
 cycle. Witnesses check this timestamp to verify health."""
 formula = "mol-deacon-patrol"
-version = 9
+version = 10
 
 [[steps]]
 id = "inbox-check"
@@ -262,9 +262,59 @@ bd close <convoy-id> --reason "All tracked issues completed"
 **Note**: Convoys support cross-prefix tracking (e.g., hq-* convoy can track gt-*, bd-* issues). Use full IDs when checking."""
 
 [[steps]]
+id = "feed-stranded-convoys"
+title = "Feed stranded convoys"
+needs = ["check-convoy-completion"]
+description = """
+Find convoys with ready work but no workers and feed them.
+
+A convoy is "stranded" when it has open issues that are:
+- Status = open (not in_progress)
+- Not blocked (all dependencies met)
+- No assignee OR assignee session is dead
+
+This is the AUTONOMOUS WORK SPAWNING mechanism. Without this step, convoys
+with ready work will sit idle until someone manually slings the work.
+
+**Step 1: Check for stranded convoys**
+```bash
+gt convoy stranded --json
+```
+
+If no stranded convoys, skip to exit. Town is either at capacity or all work assigned.
+
+**Step 2: Check capacity**
+```bash
+# Count active polecats
+gt polecat list --json | jq 'length'
+```
+
+If at max capacity (default: 3 active polecats), skip feeding.
+Let current work complete before spawning more.
+
+**Step 3: Feed stranded convoys (one at a time)**
+For each stranded convoy (up to capacity):
+```bash
+# Dispatch convoy-feed to a dog
+gt sling mol-convoy-feed deacon/dogs --var convoy=<convoy-id>
+```
+
+The mol-convoy-feed formula handles:
+- Picking the next ready issue from the convoy
+- Spawning a polecat to work on it
+- Updating issue assignment
+
+**Rate limiting:**
+- Feed at most 1 convoy per patrol cycle to avoid overwhelming the system
+- If multiple convoys are stranded, they'll be fed in subsequent cycles
+- This keeps the patrol loop responsive
+
+**Exit criteria:** One stranded convoy fed (if any), or skip if at capacity."""
+
+[[steps]]
 id = "resolve-external-deps"
 title = "Resolve external dependencies"
-needs = ["check-convoy-completion"]
+needs = ["feed-stranded-convoys"]
 description = """
 Resolve external dependencies across rigs.
 
