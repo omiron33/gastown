@@ -524,9 +524,56 @@ No action needed - Witness is doing its job.
 investigate why the Witness isn't cleaning up properly."""
 
 [[steps]]
+id = "polecat-nudge"
+title = "Nudge idle polecats waiting at prompts"
+needs = ["zombie-scan"]
+description = """
+**WATCHDOG** - Detect and nudge polecats stuck waiting for user input.
+
+Claude Code sometimes pauses after completing actions, waiting for Enter to send
+the next command. This leaves polecats idle when they should be working.
+
+**Detection:**
+A polecat is "stuck waiting" if:
+- Session is running (tmux session alive)
+- Has hooked work (not idle)
+- No recent output (last activity > 2 minutes ago)
+- Prompt shows waiting input (the ❯ line has content but not sent)
+
+**Step 1: List active polecats**
+```bash
+gt polecat list cipherphall --json | jq '.[] | select(.state != "done")'
+```
+
+**Step 2: For each active polecat, check if stuck**
+```bash
+# Check last activity
+tmux capture-pane -t gt-cipherphall-<name> -p | tail -5
+# Look for: ❯ <some text>                                    ↵ send
+# This indicates Claude typed something but is waiting for Enter
+```
+
+**Step 3: Nudge stuck polecats**
+If you see a polecat waiting at a prompt with unsent text:
+```bash
+tmux send-keys -t gt-cipherphall-<name> Enter
+```
+
+**Step 4: Log nudges**
+```bash
+gt mail send overseer/ -s "Nudged polecat" -m "Sent Enter to <name> - was stuck waiting at prompt"
+```
+
+**Rate limiting:**
+- Only nudge each polecat once per patrol cycle
+- If same polecat is stuck multiple cycles, escalate to Mayor
+
+**Exit criteria:** All stuck polecats nudged (or none found)."""
+
+[[steps]]
 id = "plugin-run"
 title = "Execute registered plugins"
-needs = ["zombie-scan"]
+needs = ["polecat-nudge"]
 description = """
 Execute registered plugins.
 
