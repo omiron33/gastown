@@ -1,0 +1,123 @@
+description = """
+Standee Edge Cosmetics & Unlock System - Auto-generated from /Users/shanefisher/Code/cipherphall/plans/standee-edge-cosmetics-plan.md
+"""
+formula = "standee-edge-cosmetics"
+type = "workflow"
+version = 1
+source_plan = "/Users/shanefisher/Code/cipherphall/plans/standee-edge-cosmetics-plan.md"
+[convoy]
+name = "Standee Edge Cosmetics"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Blender Material Library"
+description = """
+Execute all tasks in Phase 1: Blender Material Library:
+- [ ] Create `scripts/blender_edge_materials.py` with 4 material functions
+- [ ] Refactor `create_edge_material()` to accept edge type parameter
+- [ ] Test each material in Blender standalone
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Database Schema"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Database Schema:
+- [ ] Add migration for `standee_edge_unlocks` table
+- [ ] Add `edge_type` column to `standee_cutout_queue`
+- [ ] Create unlock tracking functions
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: Frontend Edge Definitions"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: Frontend Edge Definitions:
+- [ ] Create `src/app/standees/edgeMaterials.ts` with edge definitions
+- [ ] Create `src/app/standees/useStandeeUnlocks.ts` hook
+- [ ] Add unlock check utilities
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-3"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "phase-4"
+title = "Phase 4: Unlock Integration"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 4: Unlock Integration:
+- [ ] Add unlock triggers to mission completion
+- [ ] Add unlock triggers to tier progression
+- [ ] Add unlock triggers to achievement system
+- [ ] Create unlock notification toast
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-5"
+title = "Phase 5: UI Integration"
+needs = ["phase-4"]
+description = """
+Execute all tasks in Phase 5: UI Integration:
+- [ ] Add edge selector dropdown to AssetImageGenScreen
+- [ ] Show lock icons for unavailable edges
+- [ ] Display unlock requirements on hover
+- [ ] Add edge preview thumbnails
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-6"
+title = "Phase 6: Blender Pipeline Integration"
+needs = ["phase-5"]
+description = """
+Execute all tasks in Phase 6: Blender Pipeline Integration:
+- [ ] Update `blender_standee_headless.py` to accept `--edge` parameter
+- [ ] Pass edge type through cutout queue
+- [ ] Verify materials render correctly in output
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-6"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["gate-build"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

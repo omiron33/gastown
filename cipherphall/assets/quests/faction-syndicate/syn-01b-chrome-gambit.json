@@ -1,0 +1,121 @@
+{
+  "id": "660e8400-e29b-41d4-a716-446655440104",
+  "slug": "syn-01b-chrome-gambit",
+  "title": "Chrome's Gambit",
+  "category": "side",
+  "archetype": "escort",
+  "description": "Jax Chrome isn't done with you. He has intel on the Syndicate's next operation - and he wants help extracting his sister from corporate indenture.",
+  "narrative_beats": [
+    "Uneasy alliance",
+    "Sister's choice",
+    "Intel decision"
+  ],
+  "npc_giver_id": "npc_jax_chrome",
+  "location_tags": ["NeutralGround", "CorporateFacility", "Rustbelt"],
+  "risk_tiers_allowed": ["medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_chrome_meet",
+      "type": "reach",
+      "diegetic_text": "Meet Jax at a neutral location. He's paranoid, rightfully so.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "zone_enter", "value": "neutral_meeting_point" }
+    },
+    {
+      "id": "obj_chrome_evaluate_intel",
+      "type": "talk",
+      "diegetic_text": "Evaluate his intel. It's real - a Syndicate operation happening in 48 hours.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "npc_interact", "value": "npc_jax_chrome" }
+    },
+    {
+      "id": "obj_chrome_infiltrate",
+      "type": "reach",
+      "diegetic_text": "Infiltrate the corporate facility where Vera is held.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "zone_enter", "value": "vera_facility" }
+    },
+    {
+      "id": "obj_chrome_convince_vera",
+      "type": "talk",
+      "diegetic_text": "Vera doesn't want to leave. She believes in the system. Convince her or extract her by force.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "npc_interact", "value": "npc_vera_ivers" },
+      "class_variants": {
+        "decker": { "description": "Show her the data on her indenture contract - the hidden clauses" },
+        "fixer": { "description": "Appeal to family loyalty - Jax needs her" },
+        "architect": { "description": "Demonstrate the facility's control systems - she's a prisoner, not an employee" }
+      }
+    },
+    {
+      "id": "obj_chrome_extract",
+      "type": "escort",
+      "diegetic_text": "Get Vera out. Willing or not.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "escort_complete", "value": "vera_extraction" }
+    },
+    {
+      "id": "obj_chrome_intel_choice",
+      "type": "choose",
+      "diegetic_text": "What do you do with the Syndicate operation intel?",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "choice_made", "value": "intel_disposition" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 120,
+    "base_creds": 400,
+    "items": [{ "id": "jax_contact_token", "count": 1 }],
+    "rep_delta": { "syndicate": 10, "street": 20 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.2, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "syn-01-due-diligence", "value": true },
+    { "type": "flag", "key": "jax_respected", "value": true }
+  ],
+  "unlocks_on_complete": [],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "jax_hostile"
+  },
+  "world_modifiers_on_success": ["vera_status_set", "jax_relationship_evolved"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_jax_chrome",
+        "lines": [
+          "I know we didn't start clean. But I've got something you want.",
+          "Intel on the Syndicate's next move. Real intel.",
+          "In exchange, help me get my sister out. Vera. She's trapped in corporate.",
+          "She doesn't know she's trapped. That's the problem."
+        ]
+      }
+    ],
+    "player_choices": [
+      { "id": "accept", "text": "Show me the intel first.", "action": "view_intel" },
+      { "id": "negotiate", "text": "What's in it for you after?", "action": "discuss_terms" },
+      { "id": "decline", "text": "I don't work with rivals.", "action": "decline" }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_jax_chrome",
+        "lines": [
+          "She's out. That's what matters.",
+          "We're not friends. But we're not enemies either.",
+          "I won't forget this."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Uneasy Alliance",
+    "mission_board_text": "Jax Chrome offers a trade: intel for help extracting his sister."
+  }
+}

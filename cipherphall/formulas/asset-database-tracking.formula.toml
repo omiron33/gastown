@@ -1,0 +1,100 @@
+description = """
+Asset Database Tracking System (Generated Assets) - Auto-generated from /Users/shanefisher/Code/cipherphall/plans/asset-database-tracking-plan.md
+"""
+formula = "asset-database-tracking"
+type = "workflow"
+version = 1
+source_plan = "/Users/shanefisher/Code/cipherphall/plans/asset-database-tracking-plan.md"
+[convoy]
+name = "Asset Database Tracking"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Schema Design"
+description = """
+Execute all tasks in Phase 1: Schema Design:
+- [ ] Design `assets` table:
+- [ ] Design `asset_variants` table:
+- [ ] Design `asset_generations` table:
+- [ ] Design `asset_tags` table:
+- [ ] Design `asset_lineage` table:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Database Implementation"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Database Implementation:
+- [ ] Create Rust migrations in `src-tauri/migrations/`
+- [ ] Add sqlx queries for:
+- [ ] Create migration script for existing manifest:
+- [ ] Add Tauri commands:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: UI Integration"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: UI Integration:
+- [ ] Update Asset Pipeline screen to query DB instead of manifest
+- [ ] Add search/filter UI:
+- [ ] Add pagination for large lists
+- [ ] Add batch operations:
+- [ ] Show generation history per asset
+- [ ] Show variant files per asset
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-4"
+title = "Phase 4: Pipeline Integration"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 4: Pipeline Integration:
+- [ ] Update Asset Image Gen to:
+- [ ] Update Blender cutout pipeline to:
+- [ ] Track token costs per generation
+- [ ] Add lineage tracking:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-5"
+title = "Phase 5: Default Selection & Non-Destructive Upgrades"
+needs = ["phase-4"]
+description = """
+Execute all tasks in Phase 5: Default Selection & Non-Destructive Upgrades:
+- [ ] Add `is_active` flag to variants (which sticker/image is currently used)
+- [ ] Add `default_sticker_id` FK to character records
+- [ ] Implement non-destructive upgrade flow:
+- [ ] UI: Show upgraded version when exists
+- [ ] UI: "Degrade" action to switch back to original low-res
+- [ ] UI: Set default sticker per character (like setting default image)
+- [ ] Query: Get active variant for asset (respects upgrade chain)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-5"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

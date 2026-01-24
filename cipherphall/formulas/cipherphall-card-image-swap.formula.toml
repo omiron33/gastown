@@ -1,0 +1,120 @@
+description = """
+Swap the chibi card image on the Card Hunter mesh using Blender MCP.
+
+This is the asset-factory step that applies a new card face image to the
+existing cardboard mesh without changing geometry.
+
+Usage:
+```bash
+bd mol wisp create cipherphall-card-image-swap \
+  --var image_path="/ABS/PATH/TO/IMAGE.png" \
+  --var blend_path="/ABS/PATH/TO/factory_node_01_image_applied.blend"
+```
+"""
+formula = "cipherphall-card-image-swap"
+type = "workflow"
+version = 1
+
+[vars.image_path]
+description = "Absolute path to the PNG/JPG card image to apply"
+required = true
+
+[vars.blend_path]
+description = "Absolute path to the Blender file containing the card mesh"
+required = false
+
+[vars.scene_name]
+description = "Scene name containing the card mesh (default: Creation_Room)"
+required = false
+
+[vars.plane_name]
+description = "Image plane object name (default: Chibi_Image_Plane)"
+required = false
+
+[vars.material_name]
+description = "Material name for the image plane (default: Chibi_Image_Mat)"
+required = false
+
+[[steps]]
+id = "prep-inputs"
+title = "Prep inputs and open the blend"
+description = """
+Confirm the image path is absolute and exists. Open the blend file in Blender.
+
+Defaults:
+- blend_path: ./factory_node_01_image_applied.blend (repo root)
+- scene_name: Creation_Room
+- plane_name: Chibi_Image_Plane
+- material_name: Chibi_Image_Mat
+"""
+
+[[steps]]
+id = "swap-image"
+title = "Swap the image using Blender MCP"
+needs = ["prep-inputs"]
+description = """
+Use Blender MCP to swap the card face texture while preserving transforms.
+See docs/blender-mcp-card-image-workflow.md for the full workflow.
+
+Prompt template:
+```
+Use Blender MCP to swap the image shown on the card front:
+- Scene: {{scene_name}}
+- Target plane: {{plane_name}}
+- Image path: {{image_path}}
+- Keep plane position/rotation, only update the texture
+- Ensure the image fills the plane (cover) without stretching
+- Store the path in custom property `card_image`
+```
+
+Optional MCP Python snippet:
+```python
+import bpy
+from pathlib import Path
+
+scene = bpy.data.scenes.get('{{scene_name}}') or bpy.context.scene
+plane = scene.objects.get('{{plane_name}}')
+if plane is None:
+    raise RuntimeError('Target plane not found')
+
+img_path = Path('{{image_path}}')
+if not img_path.exists():
+    raise FileNotFoundError(img_path)
+
+img = bpy.data.images.load(str(img_path), check_existing=True)
+
+mat = plane.data.materials[0] if plane.data.materials else None
+if mat is None:
+    mat = bpy.data.materials.get('{{material_name}}')
+    if mat is None:
+        mat = bpy.data.materials.new('{{material_name}}')
+        mat.use_nodes = True
+    plane.data.materials.append(mat)
+
+mat.use_nodes = True
+nt = mat.node_tree
+
+tex = nt.nodes.get('Card_Image')
+if tex is None:
+    # If the graph is missing, follow docs/blender-mcp-card-image-workflow.md
+    # to rebuild a minimal node graph with Mapping for cover-fit.
+    tex = nt.nodes.new('ShaderNodeTexImage')
+    tex.name = 'Card_Image'
+
+tex.image = img
+plane['card_image'] = str(img_path)
+```
+"""
+
+[[steps]]
+id = "save-verify"
+title = "Save and verify"
+needs = ["swap-image"]
+description = """
+Save the blend file and verify the card face is updated.
+
+Checklist:
+- Rendered viewport shows the new image
+- `card_image` property matches the image path
+- No geometry changes to the card mesh
+"""

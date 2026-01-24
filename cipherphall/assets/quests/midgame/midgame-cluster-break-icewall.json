@@ -1,0 +1,58 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440016",
+  "slug": "midgame-cluster-break-icewall",
+  "title": "Cluster: Break the ICE Wall",
+  "category": "midgame",
+  "archetype": "hack",
+  "description": "The ICE Wall decides who gets to exist where. Learn to breach it.",
+  "narrative_beats": [
+    "Decode the wall",
+    "Sabotage the anchor",
+    "Execute the breach"
+  ],
+  "npc_giver_id": null,
+  "location_tags": ["IceWall", "Ether"],
+  "risk_tiers_allowed": ["low", "medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_cluster_icewall_decode",
+      "type": "verify",
+      "diegetic_text": "Complete: Decode the Wall Map Shard",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "quest_complete", "value": "mid-break-icewall-001-wallmap-decode" }
+    },
+    {
+      "id": "obj_cluster_icewall_sabotage",
+      "type": "verify",
+      "diegetic_text": "Complete: Sabotage the Relay Weakpoint",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "quest_complete", "value": "mid-break-icewall-002-power-relay-weakpoint" }
+    },
+    {
+      "id": "obj_cluster_icewall_breach",
+      "type": "verify",
+      "diegetic_text": "Complete: Execute Decoy and Spike",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "quest_complete", "value": "mid-break-icewall-003-decoy-trace-and-spike" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 0,
+    "base_creds": 0,
+    "quest_evidence": ["icewall_cluster_complete"],
+    "risk_multipliers": { "low": 1.0, "medium": 1.0, "high": 1.0 }
+  },
+  "unlock_gates": [
+    { "type": "item", "key": "containment_shard_01", "value": true }
+  ],
+  "unlocks_on_complete": [],
+  "world_modifiers_on_success": ["icewall_cluster_complete"],
+  "repeatable": false,
+  "presentation": {
+    "ui_tagline": "ICE Wall Cluster",
+    "mission_board_text": "Break the ICE Wall: 3 quests to breach containment."
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "id": "660e8400-e29b-41d4-a716-446655440110",
+  "slug": "syn-03-witness-protocol",
+  "title": "The Witness Protocol",
+  "category": "faction",
+  "archetype": "decode",
+  "description": "Someone is leaking Syndicate operations. Two consecutive runs have been compromised. Find the source with Silas Grey's help.",
+  "narrative_beats": [
+    "The leak",
+    "Three suspects",
+    "The real mole",
+    "Justice or mercy"
+  ],
+  "npc_giver_id": "npc_kira_tanaka",
+  "location_tags": ["SyndicateHQ", "SyndicateArchive", "OperationalSites"],
+  "risk_tiers_allowed": ["medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_witness_briefing",
+      "type": "talk",
+      "diegetic_text": "Kira briefs you on the situation. Two operations compromised. She suspects a mole.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_kira_tanaka" }
+    },
+    {
+      "id": "obj_witness_silas_meet",
+      "type": "talk",
+      "diegetic_text": "Work with Silas to review operation logs. He's been watching you too.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "npc_interact", "value": "npc_silas_grey" }
+    },
+    {
+      "id": "obj_witness_trace_anomalies",
+      "type": "hack",
+      "diegetic_text": "Trace anomalies in the operation data. Ether run required.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "ether_run_complete", "value": "operation_log_analysis" }
+    },
+    {
+      "id": "obj_witness_suspects",
+      "type": "scout",
+      "diegetic_text": "Identify three suspects based on access patterns.",
+      "target_count": 3,
+      "ordered_index": 3,
+      "success_criteria": { "type": "suspects_identified", "value": 3 }
+    },
+    {
+      "id": "obj_witness_investigate",
+      "type": "scout",
+      "diegetic_text": "Run counter-intelligence against each suspect.",
+      "target_count": 3,
+      "ordered_index": 4,
+      "success_criteria": { "type": "investigation_complete", "value": 3 }
+    },
+    {
+      "id": "obj_witness_find_mole",
+      "type": "scout",
+      "diegetic_text": "Identify the real mole - Junior Polecat 'Spark.' Being blackmailed by a former employer.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "mole_identified", "value": "spark" }
+    },
+    {
+      "id": "obj_witness_confront",
+      "type": "talk",
+      "diegetic_text": "Confront the mole. Choose their fate.",
+      "target_count": 1,
+      "ordered_index": 6,
+      "success_criteria": { "type": "npc_interact", "value": "npc_spark" }
+    },
+    {
+      "id": "obj_witness_resolution",
+      "type": "choose",
+      "diegetic_text": "Decide Spark's fate: eliminate, turn, exile, or expose the blackmailer instead.",
+      "target_count": 1,
+      "ordered_index": 7,
+      "success_criteria": { "type": "choice_made", "value": "mole_fate" },
+      "class_variants": {
+        "decker": { "description": "Trace and eliminate the blackmailer - remove the leverage" },
+        "fixer": { "description": "Turn Spark into a double-agent - use the connection" },
+        "architect": { "description": "Exile with a tracker - let them lead you to bigger fish" }
+      }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 200,
+    "base_creds": 500,
+    "items": [{ "id": "witness_certification", "count": 1 }],
+    "rep_delta": { "syndicate": 60 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.25, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "syn-03-silas-shadows", "value": true }
+  ],
+  "unlocks_on_complete": ["syn-03a-what-silas-sees", "syn-04-know-your-target"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "alternate_lead": "syn-03-witness-protocol-retry",
+    "modifier_on_failure": "leak_continues"
+  },
+  "world_modifiers_on_success": ["silas_formalized_witness", "witness_role_filled", "mole_resolved"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_kira_tanaka",
+        "lines": [
+          "Two operations compromised in two weeks.",
+          "Someone is feeding information out. I need to know who.",
+          "Work with Silas. Find the leak. Handle it.",
+          "I trust your judgment on resolution. Don't make me regret that."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_silas_grey",
+        "lines": [
+          "You found the pattern I was looking for.",
+          "Spark was desperate, not disloyal. But the effect was the same.",
+          "How you handled it... I've noted that.",
+          "You have the instincts for this work. That's rare.",
+          "Welcome to the Witness protocol. I'll be watching. But now, so will you."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Finding the Leak",
+    "ambient_cues": ["data_streams", "whispered_meetings"],
+    "mission_board_text": "Operations are compromised. Find the mole with Silas Grey's guidance."
+  }
+}

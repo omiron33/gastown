@@ -1,0 +1,9 @@
+{
+  "characterId": "junkyard-prophet",
+  "generatedAt": "2026-01-20T07:46:34.414620+00:00",
+  "promptLength": 4116,
+  "method": "openai-api",
+  "model": "gpt-image-1.5",
+  "size": "1024x1536",
+  "revisedPrompt": null
+}

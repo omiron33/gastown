@@ -1,0 +1,76 @@
+description = """
+Questlines & Walkthrough Tutorials Plan - Auto-generated from plans/questlines-and-walkthrough-tutorials-plan.md
+"""
+formula = "questlines-and-walkthrough-tutorials"
+type = "workflow"
+version = 1
+source_plan = "plans/questlines-and-walkthrough-tutorials-plan.md"
+[convoy]
+name = "Questlines & Walkthroughs"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: — Discovery"
+description = """
+Execute all tasks in Phase 1: — Discovery:
+- [ ] Inventory existing onboarding/quest docs and unify naming for the onboarding chain.
+- [ ] Confirm which POIs, terminals, and NPCs exist in the current hub and interiors.
+- [ ] Establish a standard quest-script template section order.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: — Quest Script Authoring"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: — Quest Script Authoring:
+- [ ] Q001: `onboard-clear-daemon` quest script drafted (complete).
+- [ ] Q002: `onboard-collect-caches` quest script drafted (complete).
+- [ ] Q003: `onboard-retrieve-token` quest script drafted (complete).
+- [ ] Cross-quest "handoff" continuity pass (dialogue + flags + rewards).
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: — Walkthrough Tutorials"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: — Walkthrough Tutorials:
+- [ ] Controls tutorial script: movement + camera + interaction.
+- [ ] "First contact" walkthrough: Rook → first job acceptance → first completion → return.
+- [ ] "Streetdeck purchase" walkthrough (Lira Voss, 500 creds gate).
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-4"
+title = "Phase 4: — Agent Handoff & Validation"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 4: — Agent Handoff & Validation:
+- [ ] Add a per-quest implementation checklist ("what to build") for agents.
+- [ ] Add a "playthrough transcript" for the onboarding chain (ideal run).
+- [ ] Ensure all IDs are stable and non-conflicting with existing docs.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-4"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

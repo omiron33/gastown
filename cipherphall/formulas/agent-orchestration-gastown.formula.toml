@@ -1,0 +1,267 @@
+description = """
+Agent Orchestration Enhancement (Gastown-Inspired) - Auto-generated from plans/agent-orchestration-gastown-plan.md
+"""
+formula = "agent-orchestration-gastown"
+type = "workflow"
+version = 1
+source_plan = "plans/agent-orchestration-gastown-plan.md"
+[convoy]
+name = "Agent Orchestration"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: — Provider Abstraction"
+description = """
+Execute all tasks in Phase 1: — Provider Abstraction:
+- [ ] Create `AgentProvider` enum (ClaudeCode, CodexCli)
+- [ ] Create `ProviderConfig` struct with command, args, auth
+- [ ] Implement provider detection (check for `claude`/`codex` binaries)
+- [ ] Read `AGENT_PROVIDER` from env, fallback to detected provider
+- [ ] Support `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` if CLI auth unavailable
+- [ ] Modify existing runner to use provider abstraction
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: — Work Ledger Foundation"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: — Work Ledger Foundation:
+- [ ] Create `.grid/` directory structure on first agent run
+- [ ] Implement `WorkUnit` struct with serialization (includes provider field)
+- [ ] Implement ledger append (JSONL write)
+- [ ] Implement ledger read (get incomplete work)
+- [ ] Git commit on ledger changes (optional, can be batched)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: — Checkpoint System"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: — Checkpoint System:
+- [ ] Define checkpoint event type
+- [ ] Modify agent runner to emit checkpoints (provider-agnostic)
+- [ ] Store checkpoints in work unit
+- [ ] Implement checkpoint serialization
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-4"
+title = "Phase 4: — Recovery on Startup"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 4: — Recovery on Startup:
+- [ ] Add orchestration health check to app startup
+- [ ] Detect incomplete work units
+- [ ] Resume from last checkpoint (with correct provider)
+- [ ] Mark abandoned work (no checkpoint, too old)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-5"
+title = "Phase 5: — Work Queue"
+needs = ["phase-4"]
+description = """
+Execute all tasks in Phase 5: — Work Queue:
+- [ ] Implement work queue (multiple pending units)
+- [ ] Sequential dispatch (one at a time initially)
+- [ ] Queue status reporting
+- [ ] Integration with `agent_ops` terminal
+- [ ] Provider selection per work unit (can mix Claude/Codex)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-6"
+title = "Phase 6: — Parallel Execution (Swarm)"
+needs = ["phase-5"]
+description = """
+Execute all tasks in Phase 6: — Parallel Execution (Swarm):
+- [ ] Support multiple concurrent agent runs
+- [ ] Configurable concurrency limit
+- [ ] Work stealing / load balancing (simple)
+- [ ] Aggregate progress reporting
+- [ ] Mixed provider swarms (e.g., 2 Claude + 1 Codex)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Verification (Provider Abstraction)"
+needs = ["phase-6"]
+description = """
+Execute all tasks in Phase 1: Verification (Provider Abstraction):
+
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: 3 Verification (Ledger + Checkpoints)"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: 3 Verification (Ledger + Checkpoints):
+
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-4"
+title = "Phase 4: Verification (Recovery)"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 4: Verification (Recovery):
+
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-5"
+title = "Phase 5: 6 Verification (Queue + Swarm)"
+needs = ["phase-4"]
+description = """
+Execute all tasks in Phase 5: 6 Verification (Queue + Swarm):
+
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-1"
+title = "Phase 1: — Provider Abstraction  when:"
+needs = ["phase-5"]
+description = """
+Execute all tasks in Phase 1: — Provider Abstraction  when::
+- [ ] `AGENT_PROVIDER=claude` spawns Claude Code CLI successfully
+- [ ] `AGENT_PROVIDER=codex` spawns Codex CLI successfully
+- [ ] Missing CLI binary detected with helpful error message
+- [ ] API key fallback works when CLI auth unavailable
+- [ ] Existing agent runner tests pass with provider abstraction
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: — Work Ledger Foundation  when:"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: — Work Ledger Foundation  when::
+- [ ] `.grid/ledger.jsonl` created on first agent run
+- [ ] Work units persist across app restarts
+- [ ] `mode` field correctly distinguishes game vs vibe_coding work
+- [ ] Ledger can be read and incomplete work identified
+- [ ] No data loss on normal or abrupt shutdown
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: — Checkpoint System  when:"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: — Checkpoint System  when::
+- [ ] Checkpoints written every 30 seconds during agent run
+- [ ] Checkpoints include step number and progress percentage
+- [ ] Checkpoints are provider-agnostic (same format for Claude/Codex)
+- [ ] Checkpoint file survives app crash
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-4"
+title = "Phase 4: — Recovery on Startup  when:"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 4: — Recovery on Startup  when::
+- [ ] App detects incomplete work on startup
+- [ ] "Running" work units resume from last checkpoint
+- [ ] Resume uses correct provider from work unit
+- [ ] Stale work (>24h, no checkpoint) marked as abandoned
+- [ ] Recovery doesn't duplicate work
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-5"
+title = "Phase 5: — Work Queue  when:"
+needs = ["phase-4"]
+description = """
+Execute all tasks in Phase 5: — Work Queue  when::
+- [ ] Multiple work units can be queued
+- [ ] Sequential dispatch works (one at a time)
+- [ ] `agent_ops> queue` shows pending/running work
+- [ ] Mixed providers in queue work correctly
+- [ ] Queue survives app restart
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-6"
+title = "Phase 6: — Parallel Execution (Swarm)  when:"
+needs = ["phase-5"]
+description = """
+Execute all tasks in Phase 6: — Parallel Execution (Swarm)  when::
+- [ ] 3 concurrent agents run without interference
+- [ ] Concurrency limit is configurable (default: 3)
+- [ ] Aggregate progress shown for swarm tasks
+- [ ] Mixed provider swarm (2 Claude + 1 Codex) works
+- [ ] Swarm checkpointing doesn't corrupt ledger
+- [ ] `agent_ops> vibe "prompt"` starts direct AI session
+- [ ] Raw AI output streams to terminal in real-time
+- [ ] `mode vibe` / `mode game` toggles work correctly
+- [ ] Vibe work units tracked in ledger with `mode: "vibe_coding"`
+- [ ] Game systems can be completely bypassed
+- [ ] Game Mode: Quest completion triggers from checkpointed agent work
+- [ ] Vibe Coding Mode: Full terminal interaction without game wrapper
+- [ ] Both modes use same underlying orchestration infrastructure
+- [ ] All existing agent_ops tests pass
+- [ ] Documentation updated in CLAUDE.md
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-6"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

@@ -1,0 +1,122 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440310",
+  "slug": "circ-07-trace-scouts",
+  "title": "Trace Network",
+  "category": "faction",
+  "archetype": "scout",
+  "description": "The Circuit needs scouts - people who can navigate both physical and digital terrain. Trace leads a network of such operatives. Convince her to join.",
+  "narrative_beats": [
+    "The scout network",
+    "Finding Trace",
+    "Proving worth",
+    "The Dogs assembled"
+  ],
+  "npc_giver_id": "npc_vesper",
+  "location_tags": ["CircuitSanctuary", "ScoutPost", "TraceDomain"],
+  "risk_tiers_allowed": ["medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_trace_need",
+      "type": "talk",
+      "diegetic_text": "Vesper explains: the Circuit needs eyes and ears. Scouts who can move through both worlds.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_vesper" }
+    },
+    {
+      "id": "obj_trace_intel",
+      "type": "scout",
+      "diegetic_text": "Research Trace - real name unknown. Leads a network of hybrid scouts. Physical infiltration, digital support.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "intel_gathered", "value": "trace_network" }
+    },
+    {
+      "id": "obj_trace_contact",
+      "type": "hack",
+      "diegetic_text": "Contact Trace through her network. Leave a signal she can't ignore.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "signal_sent", "value": "trace_contact" }
+    },
+    {
+      "id": "obj_trace_meet",
+      "type": "reach",
+      "diegetic_text": "Trace agrees to meet. Her territory - a scout post between worlds.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "zone_enter", "value": "scout_post" }
+    },
+    {
+      "id": "obj_trace_test",
+      "type": "scout",
+      "diegetic_text": "Trace's test: infiltrate a corporate facility and retrieve data. Prove you understand hybrid operations.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "infiltration_complete", "value": "trace_test" }
+    },
+    {
+      "id": "obj_trace_network_prove",
+      "type": "defend",
+      "diegetic_text": "Trace's scouts are under attack. Corporate cleanup operation. Defend them to prove you protect your people.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "defense_complete", "value": "scout_defense" }
+    },
+    {
+      "id": "obj_trace_recruit",
+      "type": "talk",
+      "diegetic_text": "Trace is convinced. Her network joins the Circuit as the Dogs - scouts who move between worlds.",
+      "target_count": 1,
+      "ordered_index": 6,
+      "success_criteria": { "type": "npc_interact", "value": "npc_trace" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 275,
+    "base_creds": 550,
+    "items": [{ "id": "trace_network_access", "count": 1 }],
+    "rep_delta": { "circuit": 80 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.3, "high": 1.6 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "circ-06-weave-cipher-crew", "value": true }
+  ],
+  "unlocks_on_complete": ["circ-08-transcendence"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "trace_hostile"
+  },
+  "world_modifiers_on_success": ["trace_recruited", "dogs_role_filled", "scout_network_operational"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_vesper",
+        "lines": [
+          "We see the net. But we're blind in the physical world.",
+          "We need scouts. Hybrid operatives. Both worlds.",
+          "Trace leads such a network. Independent. Effective.",
+          "Convince her. Prove the Circuit is worth joining."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_trace",
+        "lines": [
+          "You passed the test. You defended my people.",
+          "That matters more than words.",
+          "My network is yours. We move between worlds.",
+          "Physical. Digital. The barriers are illusions.",
+          "The Circuit understands that. So we belong here."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Build the Scout Network",
+    "ambient_cues": ["footsteps_silent", "data_ping"],
+    "mission_board_text": "Recruit Trace's network as the Circuit's Dogs."
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440004",
+  "slug": "vibework-onboarding-chain",
+  "title": "Work Ledger: Onboarding",
+  "category": "vibework",
+  "archetype": "contract",
+  "description": "The city rewards motion, but it also rewards builders. Contracts pay for artifacts.",
+  "narrative_beats": [
+    "First paid build",
+    "Work creds posting",
+    "Artifact verification",
+    "Ledger balance"
+  ],
+  "npc_giver_id": null,
+  "location_tags": ["MissionBoard", "Ops"],
+  "risk_tiers_allowed": ["low"],
+  "objectives": [
+    {
+      "id": "obj_work_project_create",
+      "type": "verify",
+      "diegetic_text": "Create a workspace. Name it. Keep it clean.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "directory_exists", "value": true }
+    },
+    {
+      "id": "obj_work_git_init",
+      "type": "verify",
+      "diegetic_text": "If it can't be reverted, it can't be trusted.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "git_repo_exists", "value": true }
+    },
+    {
+      "id": "obj_work_create_plan",
+      "type": "verify",
+      "diegetic_text": "A plan is a weapon. Use it.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "plan_file_exists", "value": true }
+    },
+    {
+      "id": "obj_work_first_task",
+      "type": "verify",
+      "diegetic_text": "Don't plan forever. Execute.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "task_completed", "value": true }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 0,
+    "base_creds": 0,
+    "quest_evidence": ["work_pu_25"],
+    "risk_multipliers": { "low": 1.0, "medium": 1.0, "high": 1.0 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "onboard-retrieve-token", "value": true }
+  ],
+  "unlocks_on_complete": ["vibework-client-contract-001"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "system",
+        "lines": [
+          "WORK LEDGER ACTIVE",
+          "Complete work orders to post Work Credits.",
+          "Provider choice: Codex / Claude"
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "system",
+        "lines": [
+          "WORK CREDIT POSTED",
+          "LEDGER BALANCED",
+          "Gate A requirement satisfied."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Work Credits",
+    "mission_board_text": "Work Ledger: Complete work orders to satisfy the 25% Work requirement."
+  }
+}

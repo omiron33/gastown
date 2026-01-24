@@ -1,0 +1,13 @@
+{
+  "characterId": "corpo-assassin",
+  "generatedAt": "2026-01-21T09:19:11.002112+00:00",
+  "promptLength": 2812,
+  "method": "openai-api",
+  "model": "gpt-image-1.5",
+  "quality": "low",
+  "size": "1024x1024",
+  "revisedPrompt": null,
+  "sourceImagePath": "/Users/shanefisher/Code/cipherphall/assets/standees/corpo-assassin/albedo_20260121_091709.png",
+  "variantTag": "basemknt8yvc-3",
+  "tier": "mini"
+}

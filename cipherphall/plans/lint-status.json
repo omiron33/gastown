@@ -1,0 +1,15 @@
+{
+  "issues" : [
+    {
+      "message" : "No plan files found under plans\/.",
+      "severity" : "warning"
+    }
+  ],
+  "summary" : {
+    "errors" : 0,
+    "info" : 0,
+    "warnings" : 1
+  },
+  "updated_at" : "2026-01-20T11:07:34Z",
+  "version" : "1.0"
+}

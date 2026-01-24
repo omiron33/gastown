@@ -1,0 +1,88 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440015",
+  "slug": "mid-backdoor-002-confirm-and-exfil",
+  "title": "Confirm: Door Under Fire",
+  "category": "midgame",
+  "archetype": "retrieve",
+  "description": "Use the door. Take proof. Survive the correction.",
+  "narrative_beats": [
+    "Backdoor entry",
+    "Proof payload",
+    "Multi-sentry exfil"
+  ],
+  "npc_giver_id": null,
+  "location_tags": ["Ether", "Backdoor", "Exfil"],
+  "risk_tiers_allowed": ["low", "medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_confirm_enter_backdoor",
+      "type": "hack",
+      "diegetic_text": "Enter via the backdoor lane.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "backdoor_enter", "value": true }
+    },
+    {
+      "id": "obj_confirm_take_proof",
+      "type": "retrieve",
+      "diegetic_text": "Take the proof payload.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "item_obtained", "value": "proof_payload_backdoor_01" }
+    },
+    {
+      "id": "obj_confirm_exfil_wave",
+      "type": "defend",
+      "diegetic_text": "Exfil while the sentries converge.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "exfil_complete", "value": true }
+    },
+    {
+      "id": "obj_confirm_post_receipt",
+      "type": "return",
+      "diegetic_text": "Post the receipt.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "receipt_posted", "value": true }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 200,
+    "base_creds": 400,
+    "quest_evidence": ["proof_payload_backdoor_01"],
+    "risk_multipliers": { "low": 1.0, "medium": 1.2, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "flag", "key": "backdoor_seed_stable", "value": true }
+  ],
+  "unlocks_on_complete": [],
+  "world_modifiers_on_success": ["backdoor_confirmed_01"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "system",
+        "lines": [
+          "BACKDOOR: STABLE",
+          "TARGET: PROOF PAYLOAD",
+          "WARNING: COORDINATED SENTRY RESPONSE EXPECTED"
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "system",
+        "lines": [
+          "PAYLOAD SECURED",
+          "BACKDOOR CONFIRMED",
+          "CONTRACT CLOSED"
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Backdoor Confirmation",
+    "mission_board_text": "Use the backdoor under fire. Survive the sentry wave. Bring proof."
+  }
+}

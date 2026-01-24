@@ -1,0 +1,10 @@
+{
+  "characterId": "ghost-decker",
+  "generatedAt": "2026-01-23T03:43:54.520422+00:00",
+  "promptLength": 4167,
+  "method": "comfyui",
+  "model": "flux1-schnell",
+  "tier": "local",
+  "size": "1024x1536",
+  "requestId": "7ffdc2b4-a541-41cd-bf4e-e47e44428cfb"
+}

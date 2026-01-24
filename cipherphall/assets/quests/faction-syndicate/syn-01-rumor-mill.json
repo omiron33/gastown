@@ -1,0 +1,100 @@
+{
+  "id": "660e8400-e29b-41d4-a716-446655440101",
+  "slug": "syn-01-rumor-mill",
+  "title": "The Rumor Mill",
+  "category": "faction",
+  "archetype": "collect",
+  "description": "Before you can find Kira Tanaka, you need to know she exists. Work the street. Follow the whispers.",
+  "narrative_beats": [
+    "Information gathering",
+    "Street credibility",
+    "First breadcrumbs"
+  ],
+  "npc_giver_id": null,
+  "location_tags": ["Rustbelt", "OverflowBar", "SatoShop"],
+  "risk_tiers_allowed": ["low", "medium"],
+  "objectives": [
+    {
+      "id": "obj_rumor_bartender",
+      "type": "talk",
+      "diegetic_text": "Mika at the Overflow Bar trades info for favors. Clear her back room problem first.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_mika_bartender" }
+    },
+    {
+      "id": "obj_rumor_clear_squatters",
+      "type": "clear",
+      "diegetic_text": "Handle the squatters in Mika's back room.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "combat_complete", "value": "mika_backroom_squatters" },
+      "class_variants": {
+        "decker": { "description": "Lock them out by hacking the door systems" },
+        "fixer": { "description": "Pay them to relocate - less mess" },
+        "architect": { "description": "Intimidate them with structural knowledge - this building is unstable" }
+      }
+    },
+    {
+      "id": "obj_rumor_fence",
+      "type": "scout",
+      "diegetic_text": "Old Sato moves goods for someone. Follow a shipment to its destination.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "location_discovered", "value": "syndicate_dead_drop" }
+    },
+    {
+      "id": "obj_rumor_rival",
+      "type": "talk",
+      "diegetic_text": "Jax Chrome was rejected by the Syndicate. Twice. Survive his warning.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "npc_interact", "value": "npc_jax_chrome" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 80,
+    "base_creds": 200,
+    "items": [{ "id": "intel_kira_alias", "count": 1 }, { "id": "intel_dead_drop_location", "count": 1 }],
+    "rep_delta": { "syndicate": 25, "street": 15 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.2, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "syn-00-faction-choice", "value": true }
+  ],
+  "unlocks_on_complete": ["syn-01-due-diligence"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "alternate_lead": "syn-01-due-diligence",
+    "modifier_on_failure": "syndicate_suspicious"
+  },
+  "world_modifiers_on_success": ["mika_allied", "sato_aware"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_mika_bartender",
+        "lines": [
+          "Looking for ghosts? Plenty of those around here.",
+          "But information costs. I've got squatters in my back room.",
+          "Handle them, and we'll talk about who's recruiting."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_mika_bartender",
+        "lines": [
+          "Clean work. I appreciate that.",
+          "The ghost corp you're looking for? Look for 'Architect Zero.'",
+          "That's her street name. The dead drops are how she screens people."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Street Intel",
+    "ambient_cues": ["bar_ambience", "street_whispers"],
+    "mission_board_text": "Follow rumors of a 'ghost corporation' recruiting talent."
+  }
+}

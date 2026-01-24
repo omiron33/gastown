@@ -1,0 +1,10 @@
+{
+  "characterId": "chrome-fixer",
+  "generatedAt": "2026-01-22T09:19:24.673248+00:00",
+  "promptLength": 3978,
+  "method": "comfyui",
+  "model": "flux1-schnell",
+  "tier": "local",
+  "size": "1024x1536",
+  "requestId": "8f2c67a0-c9c5-43e9-848d-251c4c7849e9"
+}

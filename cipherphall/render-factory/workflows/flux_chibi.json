@@ -1,0 +1,92 @@
+{
+  "last_node_id": 9,
+  "last_link_id": 9,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [50, 100],
+      "size": [250, 60],
+      "properties": {},
+      "widgets_values": ["flux1-schnell.safetensors", "fp8_e4m3fn"]
+    },
+    {
+      "id": 2,
+      "type": "DualCLIPLoader",
+      "pos": [50, 220],
+      "size": [250, 110],
+      "properties": {},
+      "widgets_values": ["t5xxl_fp16.safetensors", "clip_l.safetensors", "flux"]
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [50, 400],
+      "size": [250, 60],
+      "properties": {},
+      "widgets_values": ["flux_ae.safetensors"]
+    },
+    {
+      "id": 4,
+      "type": "CLIPTextEncode",
+      "pos": [350, 80],
+      "size": [360, 120],
+      "properties": {},
+      "widgets_values": ["chibi character, big head, tiny body, cute proportions, clean lineart, cel shading, vibrant pastel palette, full body, standing pose, simple white background, high detail"]
+    },
+    {
+      "id": 9,
+      "type": "CLIPTextEncode",
+      "pos": [350, 230],
+      "size": [360, 140],
+      "properties": {},
+      "widgets_values": ["photorealistic, realistic proportions, nsfw, nude, lowres, blurry, text, watermark, logo, extra limbs, malformed hands, bad anatomy"]
+    },
+    {
+      "id": 5,
+      "type": "EmptyLatentImage",
+      "pos": [350, 420],
+      "size": [250, 110],
+      "properties": {},
+      "widgets_values": [1024, 1024, 1]
+    },
+    {
+      "id": 6,
+      "type": "KSampler",
+      "pos": [760, 120],
+      "size": [300, 300],
+      "properties": {},
+      "widgets_values": [42, "randomize", 4, 1.0, "euler", "simple", 1.0]
+    },
+    {
+      "id": 7,
+      "type": "VAEDecode",
+      "pos": [1120, 140],
+      "size": [200, 50],
+      "properties": {}
+    },
+    {
+      "id": 8,
+      "type": "SaveImage",
+      "pos": [1120, 240],
+      "size": [300, 300],
+      "properties": {},
+      "widgets_values": ["flux_chibi"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 6, 0, "MODEL"],
+    [2, 2, 0, 4, 0, "CLIP"],
+    [3, 2, 0, 9, 0, "CLIP"],
+    [4, 4, 0, 6, 1, "CONDITIONING"],
+    [5, 9, 0, 6, 2, "CONDITIONING"],
+    [6, 5, 0, 6, 3, "LATENT"],
+    [7, 6, 0, 7, 0, "LATENT"],
+    [8, 3, 0, 7, 1, "VAE"],
+    [9, 7, 0, 8, 0, "IMAGE"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

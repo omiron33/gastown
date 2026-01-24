@@ -1,0 +1,13 @@
+{
+  "characterId": "neon-medic",
+  "generatedAt": "2026-01-21T10:02:47.179214+00:00",
+  "promptLength": 3009,
+  "method": "openai-api",
+  "model": "gpt-image-1.5",
+  "quality": "low",
+  "size": "1024x1024",
+  "revisedPrompt": null,
+  "sourceImagePath": "/Users/shanefisher/Code/cipherphall/assets/standees/neon-medic/albedo_20260121_100057.png",
+  "variantTag": "basemknute35-2",
+  "tier": "mini"
+}

@@ -1,0 +1,66 @@
+description = """
+Standee Asset Catalog Expansion Spec - Auto-generated from /Users/shanefisher/Code/cipherphall/plans/standee-asset-catalog-expansion-plan.md
+"""
+formula = "standee-asset-catalog-expansion"
+type = "workflow"
+version = 1
+source_plan = "/Users/shanefisher/Code/cipherphall/plans/standee-asset-catalog-expansion-plan.md"
+[convoy]
+name = "Standee Asset Catalog Expansion"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Taxonomy + Sizing Spec"
+description = """
+Execute all tasks in Phase 1: Taxonomy + Sizing Spec:
+- [ ] Confirm asset taxonomy coverage against standee-asset-catalog.json summary
+- [ ] Define size-class world scale and base footprint rules (XS–XXL)
+- [ ] Specify base platforms per category (token, footprint slab, terrain tile, facade plate)
+- [ ] Document placeholder rule for missing assets (ast_placeholder_token_a)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Data + Folder Schema (Partial)"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Data + Folder Schema (Partial):
+- [ ] Extend asset metadata schema (size class, base type, anchor point, footprint dims)
+- [ ] Map category → source + export folders (blender + glb)
+- [ ] Define mesh index + default mesh rules for non-standees
+- [ ] Specify manifest updates for runtime lookup (category, size, collider, snap rules)
+- [ ] Add asset_type to standee characters (character vs building) with DB + UI filters
+- [ ] Document building standee prompt template + 2048x2048 size guidance
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: Pipeline Blueprint"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: Pipeline Blueprint:
+- [ ] Define shared pipeline steps (import, normalize scale, anchor, base attach, export)
+- [ ] Specify per-category script entry points (standee, building, vehicle, prop, terrain)
+- [ ] Add validation checklist (scale, origin, collider, bounds, naming)
+- [ ] List integration touchpoints (Tauri UI, asset pipeline screens, mesh viewer)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-3"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

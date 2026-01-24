@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+TOWN_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+GRID_DIR="${GT_GRID_DIR:-${TOWN_ROOT}/.grid}"
+
+export GT_TOWN_ROOT="${TOWN_ROOT}"
+export CIPHERPHALL_GASTOWN_TOWN_ROOT="${TOWN_ROOT}"
+
+REPO_ROOT="${CIPHERPHALL_REPO:-}"
+if [ -z "${REPO_ROOT}" ] && [ -f "${TOWN_ROOT}/mayor/rigs.json" ]; then
+  REPO_ROOT="$(python3 - <<PY
+import json
+from pathlib import Path
+
+path = Path("${TOWN_ROOT}") / "mayor" / "rigs.json"
+data = json.loads(path.read_text())
+print(data.get("rigs", {}).get("cipherphall", {}).get("git_url", ""))
+PY
+)"
+fi
+
+if [ -z "${REPO_ROOT}" ]; then
+  echo "Unable to locate cipherphall repo. Set CIPHERPHALL_REPO to the repo root." >&2
+  exit 1
+fi
+
+ENGINE_ROOT="${CIPHERPHALL_ENGINE_ROOT:-${REPO_ROOT}/cipherphall-engine}"
+MANIFEST_PATH="${ENGINE_ROOT}/Cargo.toml"
+
+if [ ! -f "${MANIFEST_PATH}" ]; then
+  echo "Cipherphall engine not found at ${MANIFEST_PATH}." >&2
+  echo "Set CIPHERPHALL_ENGINE_ROOT to the cipherphall-engine directory." >&2
+  exit 1
+fi
+
+ensure_grid() {
+  if [ ! -d "${GRID_DIR}" ]; then
+    cargo run --manifest-path "${MANIFEST_PATH}" --bin ch -- --grid-dir "${GRID_DIR}" init
+  fi
+}
+
+cmd="${1:-run}"
+if [ "${cmd}" != "run" ]; then
+  shift || true
+fi
+
+case "${cmd}" in
+  run|tui)
+    ensure_grid
+    exec cargo run --manifest-path "${MANIFEST_PATH}" --bin cipherphall -- --grid-dir "${GRID_DIR}" "$@"
+    ;;
+  init)
+    exec cargo run --manifest-path "${MANIFEST_PATH}" --bin ch -- --grid-dir "${GRID_DIR}" init
+    ;;
+  ch)
+    exec cargo run --manifest-path "${MANIFEST_PATH}" --bin ch -- --grid-dir "${GRID_DIR}" "$@"
+    ;;
+  *)
+    echo "Usage: ./gt [run|tui|init|ch]" >&2
+    exit 1
+    ;;
+esac

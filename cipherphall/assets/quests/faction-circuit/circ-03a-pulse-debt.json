@@ -1,0 +1,125 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440306",
+  "slug": "circ-03a-pulse-debt",
+  "title": "Pulse's Debt",
+  "category": "side",
+  "archetype": "favor",
+  "description": "Pulse has a secret. The research he stole wasn't random - it contains data about his sister. She was a test subject. She might still be alive.",
+  "narrative_beats": [
+    "The real reason",
+    "Sister's fate",
+    "Corporate facility",
+    "Reunion or closure"
+  ],
+  "npc_giver_id": "npc_pulse",
+  "location_tags": ["CircuitSanctuary", "CorporateFacility", "TestingWing"],
+  "risk_tiers_allowed": ["high"],
+  "objectives": [
+    {
+      "id": "obj_debt_truth",
+      "type": "talk",
+      "diegetic_text": "Pulse reveals the real reason he stole the data. His sister - Lily - was a test subject.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_pulse" }
+    },
+    {
+      "id": "obj_debt_analysis",
+      "type": "decode",
+      "diegetic_text": "Analyze the stolen research. Find any mention of Lily Webb. Subject 47.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "data_decoded", "value": "lily_records" }
+    },
+    {
+      "id": "obj_debt_locate",
+      "type": "hack",
+      "diegetic_text": "The records show she survived. Current location: corporate research facility. Deep black site.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "location_hacked", "value": "black_site" }
+    },
+    {
+      "id": "obj_debt_infiltrate",
+      "type": "hack",
+      "diegetic_text": "Infiltrate the facility. Navigate security, find the testing wing.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "zone_accessed", "value": "testing_wing" }
+    },
+    {
+      "id": "obj_debt_find",
+      "type": "scout",
+      "diegetic_text": "Find Lily. She's alive - but changed. Consciousness partially uploaded. Not entirely human anymore.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "intel_gathered", "value": "lily_status" }
+    },
+    {
+      "id": "obj_debt_extract",
+      "type": "escort",
+      "diegetic_text": "Extract Lily. She can't fully leave the system - but you can bring what's left of her out.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "npc_extracted", "value": "lily_webb" }
+    },
+    {
+      "id": "obj_debt_reunion",
+      "type": "talk",
+      "diegetic_text": "Reunite Pulse with his sister. What's left of her. Help him accept what she's become.",
+      "target_count": 1,
+      "ordered_index": 6,
+      "success_criteria": { "type": "npc_interact", "value": "npc_pulse" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 200,
+    "base_creds": 400,
+    "items": [{ "id": "pulse_loyalty", "count": 1 }, { "id": "lily_data_fragment", "count": 1 }],
+    "rep_delta": { "circuit": 50 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.25, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "circ-03-pulse-recruitment", "value": true }
+  ],
+  "unlocks_on_complete": [],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "lily_lost"
+  },
+  "world_modifiers_on_success": ["lily_rescued", "pulse_closure", "transcendence_data_gained"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_pulse",
+        "lines": [
+          "I lied. About why I stole the data.",
+          "It wasn't about selling secrets. Or revenge.",
+          "My sister. Lily. She was a test subject.",
+          "Project THRESHOLD. Consciousness upload experiments.",
+          "The data says she survived. Changed, but survived.",
+          "I need to find her. Please."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_pulse",
+        "lines": [
+          "Lily... you're... you're not...",
+          "I know. She's not the same. Part human, part data.",
+          "But she remembers. She remembers me.",
+          "That's enough. That's more than I hoped.",
+          "Thank you. For giving me my sister back.",
+          "Whatever she is now... she's still family."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Brother's Burden",
+    "ambient_cues": ["facility_hum", "digital_voice"],
+    "mission_board_text": "Help Pulse find his sister in a corporate black site."
+  }
+}

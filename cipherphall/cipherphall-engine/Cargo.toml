@@ -1,0 +1,66 @@
+[package]
+name = "cipherphall-engine"
+description = "Standalone agent orchestration engine with TUI for AI coding agents"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "cipherphall"
+path = "src/bin/cipherphall.rs"
+
+[[bin]]
+name = "ch"
+path = "src/bin/ch.rs"
+
+[dependencies]
+# Core
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+
+# TUI
+ratatui = "0.29"
+crossterm = "0.28"
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# IPC
+tokio-util = { version = "0.7", features = ["codec"] }
+
+# Plan parsing
+pulldown-cmark = "0.12"
+regex = "1"
+
+# Async
+futures = "0.3"
+async-trait = "0.1"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Database (optional, for persistent telemetry)
+postgres = { version = "0.19", features = ["with-serde_json-1"] }
+
+# Environment variables
+dotenvy = "0.15"
+
+# Tauri integration
+parking_lot = "0.12"
+tauri = { version = "1", optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+
+[features]
+default = []
+tauri = ["dep:tauri"]

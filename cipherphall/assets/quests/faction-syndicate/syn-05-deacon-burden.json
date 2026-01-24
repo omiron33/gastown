@@ -1,0 +1,120 @@
+{
+  "id": "660e8400-e29b-41d4-a716-446655440116",
+  "slug": "syn-05-deacon-burden",
+  "title": "The Deacon's Burden",
+  "category": "faction",
+  "archetype": "favor",
+  "description": "Mira Solace carries guilt like armor. Before she can be the Syndicate's Deacon, she needs to lay her ghosts to rest - or learn to work alongside them.",
+  "narrative_beats": [
+    "The approach",
+    "Her story",
+    "Choosing the path",
+    "The supply run",
+    "Resolution"
+  ],
+  "npc_giver_id": null,
+  "location_tags": ["TeamDeathSite", "Rustbelt", "SupplyRoute"],
+  "risk_tiers_allowed": ["medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_deacon_approach",
+      "type": "talk",
+      "diegetic_text": "Approach Mira at the site. She knows you're there. She's waiting.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_mira_solace" }
+    },
+    {
+      "id": "obj_deacon_listen",
+      "type": "talk",
+      "diegetic_text": "Listen to her story. The mission. The abort signal. The team that didn't follow.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "dialogue_complete", "value": "mira_story" }
+    },
+    {
+      "id": "obj_deacon_pitch",
+      "type": "choose",
+      "diegetic_text": "Make your pitch. Duty? Closure? Redemption? Each approach shapes who she becomes.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "choice_made", "value": "recruitment_approach" },
+      "class_variants": {
+        "decker": { "description": "Closure - help her find Director Vance's files, finish her investigation" },
+        "fixer": { "description": "Duty - the Syndicate needs her, and she needs purpose" },
+        "architect": { "description": "Redemption - as Deacon, she controls information flow, prevents future failures" }
+      }
+    },
+    {
+      "id": "obj_deacon_supply_run",
+      "type": "escort",
+      "diegetic_text": "Complete a supply run with Mira. Test the old skills. Multiple failure points require real-time problem-solving.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "escort_complete", "value": "supply_run_test" }
+    },
+    {
+      "id": "obj_deacon_crisis",
+      "type": "defend",
+      "diegetic_text": "Crisis: One crew member is injured. Mira's medical training saves them. She remembers why she was good at this.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "event_complete", "value": "medical_crisis" }
+    },
+    {
+      "id": "obj_deacon_formalize",
+      "type": "return",
+      "diegetic_text": "Return to Syndicate HQ. Mira formally accepts the Deacon role.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "zone_enter", "value": "syndicate_hq" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 200,
+    "base_creds": 500,
+    "items": [{ "id": "deacon_command_access", "count": 1 }],
+    "rep_delta": { "syndicate": 75 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.25, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "syn-05-finding-mira", "value": true }
+  ],
+  "unlocks_on_complete": ["syn-05a-vance-files", "syn-05b-survivor-network", "syn-06-the-rogue"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "mira_declined"
+  },
+  "world_modifiers_on_success": ["mira_recruited", "deacon_role_filled", "logistics_operational"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_mira_solace",
+        "lines": [
+          "You found me. I knew someone would eventually.",
+          "Let me guess. The Syndicate needs logistics. Kira remembered my name.",
+          "I'm not that person anymore.",
+          "But... tell me what you came to say."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_mira_solace",
+        "lines": [
+          "That run. The crisis. The crew member who would have died.",
+          "I forgot how it felt. To be useful. To save someone.",
+          "I'm not over what happened. I don't know if I ever will be.",
+          "But I can work. I can make sure it doesn't happen to someone else.",
+          "Tell Kira I accept. The Syndicate has a Deacon."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Carrying Weight",
+    "ambient_cues": ["collapsed_building_wind", "distant_memory"],
+    "mission_board_text": "Recruit Mira Solace as the Syndicate's Deacon. Help her carry her burden."
+  }
+}

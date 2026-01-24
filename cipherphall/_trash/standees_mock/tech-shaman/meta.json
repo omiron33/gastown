@@ -1,0 +1,9 @@
+{
+  "characterId": "tech-shaman",
+  "generatedAt": "2026-01-20T08:09:44.780581+00:00",
+  "promptLength": 3624,
+  "method": "openai-api",
+  "model": "gpt-image-1.5",
+  "size": "1024x1536",
+  "revisedPrompt": null
+}

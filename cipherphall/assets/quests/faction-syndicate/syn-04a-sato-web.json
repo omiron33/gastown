@@ -1,0 +1,96 @@
+{
+  "id": "660e8400-e29b-41d4-a716-446655440114",
+  "slug": "syn-04a-sato-web",
+  "title": "The Sato Web",
+  "category": "side",
+  "archetype": "decode",
+  "description": "The name Sato keeps appearing. Torch. Old Sato the fence. Soren Vance. Rook Vance. They're all connected - and nobody told you.",
+  "narrative_beats": [
+    "Pattern recognition",
+    "Family tree",
+    "Hidden connections"
+  ],
+  "npc_giver_id": null,
+  "location_tags": ["SatoShop", "SorenResidence", "RookTerritory"],
+  "risk_tiers_allowed": ["low", "medium"],
+  "objectives": [
+    {
+      "id": "obj_sato_realize",
+      "type": "scout",
+      "diegetic_text": "Connect the dots. Torch is Evan Sato. Old Sato is his father. The Vances are related too.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "intel_gathered", "value": "sato_family_tree" }
+    },
+    {
+      "id": "obj_sato_old_sato",
+      "type": "talk",
+      "diegetic_text": "[Optional] Tell Old Sato his son leads Burnwire. He's been fencing their goods unknowingly.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "npc_interact", "value": "npc_old_sato" }
+    },
+    {
+      "id": "obj_sato_soren",
+      "type": "talk",
+      "diegetic_text": "[Optional] Reconnect Torch and Soren. Cousins who haven't spoken since Soren left for academia.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "npc_interact", "value": "npc_soren_vance" }
+    },
+    {
+      "id": "obj_sato_rook",
+      "type": "talk",
+      "diegetic_text": "[Optional] Inform Rook about his family's entanglement with the Syndicate's business.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "npc_interact", "value": "npc_rook_vance" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 100,
+    "base_creds": 200,
+    "items": [{ "id": "sato_family_intel", "count": 1 }],
+    "rep_delta": { "syndicate": 10, "street": 20 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.2, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "syn-04-know-your-target", "value": true }
+  ],
+  "unlocks_on_complete": [],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "family_secrets_hidden"
+  },
+  "world_modifiers_on_success": ["sato_web_revealed", "rook_trust_modifier"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "system",
+        "lines": [
+          "The pattern is clear now.",
+          "Torch - Evan Sato. Old Sato - his father. Soren Vance - cousin.",
+          "Rook Vance - Soren's brother. Your first contact in the city.",
+          "This family is woven through everything you've touched.",
+          "What do you do with that knowledge?"
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_rook_vance",
+        "lines": [
+          "So my cousin's the one running Burnwire.",
+          "And you're the one who just... handled that.",
+          "I don't know if I should thank you or be worried.",
+          "But you told me. That means something."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Family Matters",
+    "mission_board_text": "The Sato-Vance family tree runs deeper than expected. Untangle it."
+  }
+}

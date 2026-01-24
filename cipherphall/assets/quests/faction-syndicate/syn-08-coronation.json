@@ -1,0 +1,163 @@
+{
+  "id": "660e8400-e29b-41d4-a716-446655440122",
+  "slug": "syn-08-coronation",
+  "title": "Coronation",
+  "category": "faction",
+  "archetype": "stabilize",
+  "description": "The hierarchy is complete. Now make it official. A synchronized operation against the ICE Wall will prove the system works - and cement your authority as Overseer.",
+  "narrative_beats": [
+    "The ceremony",
+    "Your speech",
+    "Operation Fracture",
+    "Kira steps aside"
+  ],
+  "npc_giver_id": "npc_kira_tanaka",
+  "location_tags": ["SyndicateAuditorium", "ICEWallPerimeter", "SyndicateHQ"],
+  "risk_tiers_allowed": ["high"],
+  "objectives": [
+    {
+      "id": "obj_coronation_assembly",
+      "type": "reach",
+      "diegetic_text": "The full Syndicate assembles. Dogs, Polecats, Deacon, Witness, Refinery, Boot, Crew. All present.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "zone_enter", "value": "syndicate_auditorium" }
+    },
+    {
+      "id": "obj_coronation_kira_speech",
+      "type": "talk",
+      "diegetic_text": "Kira addresses the assembly. Her vision. Her choice of successor.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "event_complete", "value": "kira_address" }
+    },
+    {
+      "id": "obj_coronation_your_speech",
+      "type": "choose",
+      "diegetic_text": "Address the assembly. Define your leadership. Continuity? Change? Unity? Purpose?",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "choice_made", "value": "overseer_speech_theme" }
+    },
+    {
+      "id": "obj_coronation_op_plan",
+      "type": "choose",
+      "diegetic_text": "Plan Operation Fracture - a multi-vector strike against the ICE Wall. Assign roles.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "operation_planned", "value": "fracture" }
+    },
+    {
+      "id": "obj_coronation_phase1",
+      "type": "clear",
+      "diegetic_text": "Phase 1 - Polecats create diversions across the Wall perimeter.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "phase_complete", "value": "fracture_phase_1" }
+    },
+    {
+      "id": "obj_coronation_phase2",
+      "type": "reach",
+      "diegetic_text": "Phase 2 - Dogs establish forward positions in support.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "phase_complete", "value": "fracture_phase_2" }
+    },
+    {
+      "id": "obj_coronation_phase3",
+      "type": "hack",
+      "diegetic_text": "Phase 3 - Crew infiltrates the weak point while Deacon maintains background operations.",
+      "target_count": 1,
+      "ordered_index": 6,
+      "success_criteria": { "type": "phase_complete", "value": "fracture_phase_3" }
+    },
+    {
+      "id": "obj_coronation_phase4",
+      "type": "hack",
+      "diegetic_text": "Phase 4 - Refinery integrates extracted data while Witness logs evidence.",
+      "target_count": 1,
+      "ordered_index": 7,
+      "success_criteria": { "type": "phase_complete", "value": "fracture_phase_4" }
+    },
+    {
+      "id": "obj_coronation_phase5",
+      "type": "escort",
+      "diegetic_text": "Phase 5 - Boot extracts the team when detection triggers.",
+      "target_count": 1,
+      "ordered_index": 8,
+      "success_criteria": { "type": "phase_complete", "value": "fracture_phase_5" }
+    },
+    {
+      "id": "obj_coronation_success",
+      "type": "return",
+      "diegetic_text": "Return to the auditorium. The operation succeeded. The ICE Wall has its first real crack.",
+      "target_count": 1,
+      "ordered_index": 9,
+      "success_criteria": { "type": "zone_enter", "value": "syndicate_auditorium" }
+    },
+    {
+      "id": "obj_coronation_transfer",
+      "type": "talk",
+      "diegetic_text": "Kira formally cedes executive authority. You are the Overseer. She is your Mayor.",
+      "target_count": 1,
+      "ordered_index": 10,
+      "success_criteria": { "type": "event_complete", "value": "authority_transfer" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 500,
+    "base_creds": 2000,
+    "items": [{ "id": "overseer_authority", "count": 1 }, { "id": "icewall_fracture_data", "count": 1 }],
+    "programs": [{ "id": "program_hierarchy_sync", "count": 1 }],
+    "rep_delta": { "syndicate": 200 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.4, "high": 1.8 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "syn-08-the-council", "value": true }
+  ],
+  "unlocks_on_complete": ["act2-faction-syndicate-intro"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "coronation_incomplete"
+  },
+  "world_modifiers_on_success": ["syndicate_hierarchy_complete", "overseer_authority_granted", "kira_is_mayor", "icewall_cracked", "act2_unlocked"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_kira_tanaka",
+        "lines": [
+          "This is it.",
+          "The hierarchy is complete. Every role filled. Every position secured.",
+          "Now we prove the system works.",
+          "Operation Fracture. A synchronized strike against the ICE Wall.",
+          "Every role plays their part. Every piece moves in concert.",
+          "If it works, you're Overseer. I'm your Mayor.",
+          "And the Syndicate becomes something no corporation ever was.",
+          "Something that actually works."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_kira_tanaka",
+        "lines": [
+          "The operation succeeded. The ICE Wall is cracked.",
+          "Every role performed. Every system functioned.",
+          "This is what I built the Syndicate for.",
+          "And now... it's yours.",
+          "I step back. You step forward.",
+          "I am Kira Tanaka. Your Mayor. Your chief-of-staff.",
+          "And you... you are the Overseer.",
+          "The Syndicate answers to you now.",
+          "Don't make me regret choosing you."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Ascension",
+    "ambient_cues": ["ceremony_drums", "operation_comms", "victory_silence"],
+    "mission_board_text": "Complete the coronation. Prove the hierarchy. Become Overseer."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "characterId": "eldermae-whiskerton",
+  "generatedAt": "2026-01-20T14:36:05.283462+00:00",
+  "promptLength": 3477,
+  "method": "openai-api",
+  "model": "gpt-image-1.5",
+  "size": "1024x1536",
+  "revisedPrompt": null
+}

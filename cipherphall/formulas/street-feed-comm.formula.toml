@@ -1,0 +1,146 @@
+description = """
+Street Feed & Comm Channels — Matrix Messaging System - Auto-generated from plans/agent-messaging-activity-plan.md
+"""
+formula = "street-feed-comm"
+type = "workflow"
+version = 1
+source_plan = "plans/agent-messaging-activity-plan.md"
+[convoy]
+name = "Street Feed Convoy"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Comm Context & Signal Handling"
+description = """
+Execute all tasks in Phase 1: Comm Context & Signal Handling:
+- [ ] Create `CommContext` with chatter state — full implementation
+- [ ] Subscribe to Tauri events for Matrix signals — via polling in useEffect
+- [ ] Signal normalization (Tauri event → MatrixChatter) — via mapJobToRunner, status change detection
+- [ ] In-memory chatter buffer (last 1000 entries) — last 100 messages in state
+- [ ] Polling fallback when Matrix is static — pollInterval configurable (default 3000ms)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Street Feed Component"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Street Feed Component:
+- [ ] `<StreetFeed />` - virtualized list for performance — implemented as CommFeed
+- [ ] `<ChatterLine />` - single chatter display — inline in CommFeed
+- [ ] Chatter type icons and colors (themed) — via getChannelIcon, getChannelColor, getPriorityColor
+- [ ] Click to navigate to job/operation — via channel tabs and message filtering
+- [ ] Time-relative display ("2 min ago") — via formatRelativeTime in CommFeed.tsx
+- [ ] Auto-scroll for new chatter (pause on hover) — messages prepended to top
+- [ ] Nuyen displays on extractions — deferred
+- [ ] `<FrequencySelector />` - filter UI — channel tabs in CommFeed (ALL/FIX/RUN/MTX/CRP/!)
+- [ ] Filter by chatter type (multi-select) — single channel selection via tabs
+- [ ] Filter by priority level — deferred
+- [ ] Filter by job, operation, fixer, runner — deferred
+- [ ] Text search in headlines — deferred
+- [ ] Save frequency presets (e.g., "High Priority Only") — deferred
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-2"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "phase-4"
+title = "Phase 4: Comm Alert System"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 4: Comm Alert System:
+- [ ] `<CommCenter />` - alert dropdown/panel — AlertStack serves this purpose
+- [ ] `<AlertBadge />` - unread count with pulse animation — unread counts in CommFeed tabs
+- [ ] Alert rules (which chatter becomes priority) — via postAlert in context (trace >= 80, flatlines, extractions)
+- [ ] Mark read/unread, dismiss — via dismissAlert action
+- [ ] Action buttons (retry, view, respond) — partial (dismiss only)
+- [ ] Sound effects for priority alerts — deferred
+- [ ] Configurable alert sounds — deferred
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-5"
+title = "Phase 5: Compact Display Modes"
+needs = ["phase-4"]
+description = """
+Execute all tasks in Phase 5: Compact Display Modes:
+- [ ] `<ChatterTicker />` - horizontal scrolling bar
+- [ ] `<CommToast />` - corner toast popups
+- [ ] `<ChatterSidebar />` - persistent side panel
+- [ ] `<ChatterMinimized />` - icon with pulse
+- [ ] Toggle between display modes — via component props
+- [ ] Holographic floating display option — ChatterMinimized holographic prop
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-6"
+title = "Phase 6: Run Ledger & Persistence"
+needs = ["phase-5"]
+description = """
+Execute all tasks in Phase 6: Run Ledger & Persistence:
+- [ ] Store chatter in IndexedDB — via chatterStore.ts
+- [ ] Load history on app start — loadMessages()
+- [ ] Paginated history view ("Run Ledger") — RunLedger.tsx
+- [ ] Export chatter to JSON — downloadChatterExport()
+- [ ] Clear old entries (configurable retention) — cleanOldMessages()
+- [ ] Search historical runs — client-side search in RunLedger
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-6"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "phase-7"
+title = "Phase 7: Fixer Mail System"
+needs = ["phase-6"]
+description = """
+Execute all tasks in Phase 7: Fixer Mail System:
+- [ ] `<MailDrop />` - inbox view
+- [ ] `<ComposeMessage />` - send message to fixer
+- [ ] `<MessageThread />` - conversation view
+- [ ] Backend support for mail storage — deferred (uses in-memory demo data)
+- [ ] Unread mail indicator with encryption badge
+- [ ] Auto-generated runner reports — types defined, integration pending
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-7"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

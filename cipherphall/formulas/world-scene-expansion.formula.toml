@@ -1,0 +1,65 @@
+description = """
+Questline Scene Expansion Plan - Auto-generated from /Users/shanefisher/Code/cipherphall/plans/world-scene-expansion-plan.md
+"""
+formula = "world-scene-expansion"
+type = "workflow"
+version = 1
+source_plan = "/Users/shanefisher/Code/cipherphall/plans/world-scene-expansion-plan.md"
+[convoy]
+name = "Scene Expansion"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Manual Critical Scene Assets + Discovery"
+description = """
+Execute all tasks in Phase 1: Manual Critical Scene Assets + Discovery:
+- [ ] Manually author/curate critical questline scene GLBs for MVP locations.
+- [ ] Audit questline location tags and objective targets to derive required scenes.
+- [ ] Review existing scenes (hub/clinic/vendor/ops) to identify gaps.
+- [ ] Produce a scene inventory with IDs, types, and size targets.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Design/Architecture"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Design/Architecture:
+- [ ] Define scene templates (exterior, interior, ether) with standard dimensions.
+- [ ] Define portal graph + spawn/exit conventions for all scenes.
+- [ ] Define asset export paths and naming conventions for GLBs.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: Implementation"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: Implementation:
+- [ ] Build missing Blender scenes using the templates and inventory.
+- [ ] Export GLBs for each scene into the asset pipeline.
+- [ ] Wire SceneIds, bounds, GLB mapping, and portals in the game runtime.
+- [ ] Validate scene load/exit loops for each new scene.
+- [ ] Validate scale/placement of NPCs and key props (Lira, counters, terminals).
+- [ ] Validate performance assumptions (fallbacks, bounds, portal density).
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-3"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

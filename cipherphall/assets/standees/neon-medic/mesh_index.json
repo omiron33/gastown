@@ -1,0 +1,13 @@
+{
+  "characterId": "neon-medic",
+  "defaultMeshId": "mesh-1768991131955",
+  "entries": [
+    {
+      "id": "mesh-1768991131955",
+      "imagePath": "/Users/shanefisher/Code/cipherphall/assets/standees/neon-medic/albedo_20260121_100057.png",
+      "meshPath": "/Users/shanefisher/Code/cipherphall/assets/exported/glb/standees/neon-medic/albedo_20260121_100057.glb",
+      "createdAt": "2026-01-22T09:14:27.136731+00:00",
+      "isDefault": true
+    }
+  ]
+}

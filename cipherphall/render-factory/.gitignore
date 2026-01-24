@@ -1,0 +1,30 @@
+# Render Factory .gitignore
+
+# Local config (contains credentials/hostnames)
+config.env
+
+# Job queue directories (these are ephemeral)
+jobs/pending/*
+jobs/running/*
+jobs/done/*
+jobs/failed/*
+
+# Keep the directories
+!jobs/pending/.gitkeep
+!jobs/running/.gitkeep
+!jobs/done/.gitkeep
+!jobs/failed/.gitkeep
+
+# Logs
+logs/*.log
+
+# Project outputs (large files, synced separately)
+projects/*/output/
+projects/*/*.blend1
+projects/*/*.blend2
+
+# Temp files
+*.tmp
+*.bak
+__pycache__/
+*.pyc

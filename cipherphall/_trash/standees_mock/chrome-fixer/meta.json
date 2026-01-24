@@ -1,0 +1,9 @@
+{
+  "characterId": "chrome-fixer",
+  "generatedAt": "2026-01-19T19:51:20.140734+00:00",
+  "promptLength": 3672,
+  "method": "openai-api",
+  "model": "gpt-image-1.5",
+  "size": "1024x1536",
+  "revisedPrompt": null
+}

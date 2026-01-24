@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "counters": {
+    "convoys_spawned": 2,
+    "convoys_completed": 0,
+    "plans_executed": 0,
+    "phases_completed": 0,
+    "jobs_completed": 0,
+    "jobs_failed": 0,
+    "mails_sent": 3,
+    "mails_received": 3,
+    "mails_read": 0,
+    "commands_executed": 0,
+    "polecats_spawned": 0,
+    "gates_resolved": 0,
+    "manual_refreshes": 11,
+    "sessions_started": 5
+  },
+  "timestamps": {
+    "last_convoy_spawned": 1769231597,
+    "last_convoy_completed": null,
+    "last_job_completed": null,
+    "last_mail_sent": 1769232250,
+    "last_mail_received": 1769238822,
+    "last_refresh": 1769236137,
+    "last_saved": 1769245102,
+    "created_at": 1769213106,
+    "last_reset": null
+  },
+  "session": {
+    "started_at": 1769238583,
+    "session_commands": 0,
+    "session_refreshes": 0,
+    "session_jobs_completed": 0,
+    "session_mails_sent": 0
+  }
+}

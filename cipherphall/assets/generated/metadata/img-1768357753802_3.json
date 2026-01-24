@@ -1,0 +1,15 @@
+{
+  "id": "img-1768357753802",
+  "index": 3,
+  "prompt": "Create a stylized, low-poly 3D game asset in the cyberpunk style of Quaternius game kits.\n\nRequirements:\n- Low-poly with slightly more detail than Kenney style\n- Cyberpunk aesthetic: neon accents, tech panels, holographic elements\n- Color palette with cyan, magenta, purple accents on dark bases\n- Angular, tech-influenced geometric shapes\n- Clean surfaces with glowing trim/edge lighting effects\n- Plain neutral background (solid dark gray)\n- Studio lighting with subtle rim highlights\n\nStyle constraints:\n- Cyberpunk industrial aesthetic\n- Neon glow effects on edges/trim\n- Tech panel details and circuit patterns\n- No photorealism, no anime style\n\n\n\nFraming (for buildings):\n- Full structure visible\n- Isometric or 3/4 view angle (from above)\n- Show front facade and one side\n- Ground plane visible at base\n- Centered in frame\n- Show architectural details clearly\n\n\nDistrict aesthetic: Neutral zone aesthetic. Mix of clean and worn surfaces. Central landmark architecture.\n\n\nAsset Details:\nAsset: Hub Central Spire\nRole: This is a building in a cyberpunk city district. serving as a major landmark visible from across the area\nDescription: A tall, angular cyberpunk spire building. Central hub landmark with communication arrays on top. Multiple levels with external walkways. Neon trim on edges.",
+  "model": "gpt-image-1.5",
+  "size": "1024x1024",
+  "quality": "auto",
+  "background": "opaque",
+  "output_format": "png",
+  "output_compression": null,
+  "request_id": "req_a588e858410a4738b7e627508ecc343b",
+  "revised_prompt": null,
+  "created_at": "2026-01-14T02:29:13.802313+00:00",
+  "image_count": 4
+}

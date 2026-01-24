@@ -1,0 +1,86 @@
+description = """
+Cipherphall plan creation workflow.
+
+Creates a new plan file and wires it into the master planner.
+
+Usage:
+```bash
+bd mol wisp create cipherphall-plan --var plan_slug=vibe-terminal-ui --var plan_title="Vibe Terminal UI" --var owner="Shane Fisher"
+```
+"""
+formula = "cipherphall-plan"
+type = "workflow"
+version = 1
+
+[vars.plan_slug]
+description = "Kebab-case plan slug (used for filename)"
+required = true
+
+[vars.plan_title]
+description = "Human-readable plan title"
+required = true
+
+[vars.owner]
+description = "Plan owner"
+required = false
+
+[[steps]]
+id = "scaffold-plan"
+title = "Scaffold plan file"
+description = """
+Create a new plan file in plans/ using the repo template structure.
+
+Filename:
+- plans/{{plan_slug}}-plan.md
+
+Template:
+```markdown
+# Plan: {{plan_title}}
+> Status: Planned
+> Owner: {{owner}}
+> Last Updated: YYYY-MM-DD
+
+## Goals
+- 
+
+## Non-Goals
+- 
+
+## Dependencies
+- 
+
+## Phase 1: Discovery
+- [ ] 
+
+## Phase 2: Implementation
+- [ ] 
+
+## Phase 3: Validation
+- [ ] 
+
+## Deliverables
+- 
+```
+"""
+
+[[steps]]
+id = "link-master-plan"
+title = "Add plan to master planner"
+needs = ["scaffold-plan"]
+description = """
+Update plans/master-plan-planner.md to include the new plan under the correct
+section, and set its initial status to Planned.
+"""
+
+[[steps]]
+id = "define-checklists"
+title = "Fill phases, tasks, and deliverables"
+needs = ["link-master-plan"]
+description = """
+Populate the plan with detailed phases, checklists, and deliverables.
+
+Rules:
+- Use explicit file paths for deliverables.
+- Mark checkboxes when tasks complete.
+- Update the status line and phase markers as progress changes.
+"""

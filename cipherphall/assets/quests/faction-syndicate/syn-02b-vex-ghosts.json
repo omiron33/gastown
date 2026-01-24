@@ -1,0 +1,123 @@
+{
+  "id": "660e8400-e29b-41d4-a716-446655440108",
+  "slug": "syn-02b-vex-ghosts",
+  "title": "Vex's Ghosts",
+  "category": "side",
+  "archetype": "collect",
+  "description": "Vex is functional but haunted. They keep mentioning names - colleagues from Militech. Before they can work for you, they need closure.",
+  "narrative_beats": [
+    "Processing trauma",
+    "Three colleagues",
+    "The truth emerges",
+    "Reunion or closure"
+  ],
+  "npc_giver_id": "npc_vex_lumen",
+  "location_tags": ["SyndicateArchive", "Rustbelt", "CorporatePsychFacility"],
+  "risk_tiers_allowed": ["medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_ghosts_haruto",
+      "type": "scout",
+      "diegetic_text": "Investigate Haruto - dead. Suicide, officially. Vex suspects murder.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "intel_gathered", "value": "haruto_death_truth" }
+    },
+    {
+      "id": "obj_ghosts_diana",
+      "type": "scout",
+      "diegetic_text": "Investigate Diana - alive. In a corporate psychiatric facility, 'voluntarily.'",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "intel_gathered", "value": "diana_status" }
+    },
+    {
+      "id": "obj_ghosts_chen",
+      "type": "reach",
+      "diegetic_text": "Find Chen - missing. Last seen heading toward the Rustbelt.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "zone_enter", "value": "chen_hideout" }
+    },
+    {
+      "id": "obj_ghosts_chen_talk",
+      "type": "talk",
+      "diegetic_text": "Chen knows what really happened. The four of them discovered something. Three paid the price.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "npc_interact", "value": "npc_chen" }
+    },
+    {
+      "id": "obj_ghosts_diana_extract",
+      "type": "escort",
+      "diegetic_text": "[Optional] Extract Diana from the psychiatric facility.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "escort_complete", "value": "diana_extraction" }
+    },
+    {
+      "id": "obj_ghosts_reunion",
+      "type": "talk",
+      "diegetic_text": "Reunite Vex with the survivors.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "event_complete", "value": "vex_reunion" }
+    },
+    {
+      "id": "obj_ghosts_resolution",
+      "type": "choose",
+      "diegetic_text": "Help Vex process what they've learned. Revenge? Justice? Moving on?",
+      "target_count": 1,
+      "ordered_index": 6,
+      "success_criteria": { "type": "choice_made", "value": "vex_resolution" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 175,
+    "base_creds": 400,
+    "items": [{ "id": "militech_exec_evidence", "count": 1 }],
+    "rep_delta": { "syndicate": 30 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.25, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "syn-02-acquisition-target", "value": true }
+  ],
+  "unlocks_on_complete": [],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "vex_unresolved_trauma"
+  },
+  "world_modifiers_on_success": ["vex_loyalty_maximized", "militech_secret_exposed"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_vex_lumen",
+        "lines": [
+          "I keep seeing their faces.",
+          "Haruto. Diana. Chen. We worked together for years.",
+          "Then I got 'retained' and they... I don't know what happened to them.",
+          "I need to know. I can't work like this. I can't think."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_vex_lumen",
+        "lines": [
+          "Neural copying. They were copying executives into younger bodies.",
+          "Haruto found out and tried to expose it. They killed him.",
+          "Diana went to HR. They locked her away.",
+          "Chen ran. Smart.",
+          "And I... I just kept working. I didn't know. But I should have.",
+          "Now I do. And I'll decide what to do with that."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Confronting the Past",
+    "ambient_cues": ["memory_static", "quiet_grief"],
+    "mission_board_text": "Vex needs closure. Three colleagues. Three fates. One truth."
+  }
+}

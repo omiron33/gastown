@@ -1,0 +1,80 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440010",
+  "slug": "mid-crew-003-recruit-first-ally",
+  "title": "Recruit: First Ally",
+  "category": "midgame",
+  "archetype": "favor",
+  "description": "Pick who walks with you. Then prove you can keep them alive.",
+  "narrative_beats": [
+    "First ally",
+    "Choice matters",
+    "Trial by fire"
+  ],
+  "npc_giver_id": "npc_yarrow",
+  "location_tags": ["District", "Safehouse", "Ether"],
+  "risk_tiers_allowed": ["low", "medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_recruit_choose_candidate",
+      "type": "choose",
+      "diegetic_text": "Choose your first ally.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "candidate_selected", "value": true },
+      "class_variants": {
+        "decker": { "description": "Runner - mobility / scouting perks" },
+        "fixer": { "description": "Breaker - sabotage / extraction perks" },
+        "architect": { "description": "Warder - defensive / trace smoothing perks" }
+      }
+    },
+    {
+      "id": "obj_recruit_trial",
+      "type": "defend",
+      "diegetic_text": "Run the trial. Keep your ally standing.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "trial_complete", "value": true }
+    },
+    {
+      "id": "obj_recruit_confirm",
+      "type": "verify",
+      "diegetic_text": "Confirm the recruit.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "flag_set", "value": "crew_member_01" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 180,
+    "base_creds": 300,
+    "risk_multipliers": { "low": 1.0, "medium": 1.2, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "flag", "key": "route_yarrow_access", "value": true }
+  ],
+  "unlocks_on_complete": [],
+  "world_modifiers_on_success": ["crew_member_01"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_yarrow",
+        "lines": [
+          "Three options. Pick one. Then prove you can keep them alive."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_yarrow",
+        "lines": [
+          "They'll walk with you now. Don't waste it."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Crew Recruit",
+    "mission_board_text": "Choose an ally. Prove you can keep them alive."
+  }
+}

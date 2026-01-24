@@ -1,0 +1,148 @@
+.hud {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(280px, 1.2fr) minmax(260px, 1fr) minmax(220px, 0.7fr);
+  padding: 1.25rem 2rem 0.5rem;
+}
+
+.hud--reduced {
+  grid-template-columns: minmax(220px, 1fr) minmax(220px, 1fr);
+}
+
+.hud--reduced .hud__quest {
+  display: none;
+}
+
+.hud__progress {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.hud__agent,
+.hud__world,
+.hud__danger {
+  display: grid;
+}
+
+.hud-card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(30, 31, 33, 0.12);
+  border-radius: 18px;
+  padding: 0.9rem 1.1rem;
+  box-shadow: 0 12px 30px rgba(22, 20, 18, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.hud-card--compact {
+  padding: 0.75rem 1rem;
+}
+
+.hud-card--muted {
+  color: rgba(36, 36, 36, 0.6);
+}
+
+.hud-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.hud-title {
+  font-weight: 600;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.hud-subtitle {
+  margin: 0.2rem 0 0.35rem;
+  color: rgba(24, 24, 24, 0.65);
+  font-size: 0.85rem;
+}
+
+.hud-body {
+  margin: 0.2rem 0 0.7rem;
+  font-size: 0.95rem;
+}
+
+.hud-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: rgba(24, 24, 24, 0.65);
+}
+
+.hud-chip {
+  background: rgba(38, 61, 70, 0.12);
+  color: #233036;
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.hud-chip--warning {
+  background: rgba(218, 123, 60, 0.18);
+  color: #7b3d16;
+}
+
+.hud-chip--high,
+.hud-chip--cap {
+  background: rgba(177, 58, 44, 0.2);
+  color: #7a221c;
+}
+
+.hud-muted {
+  margin: 0.35rem 0 0;
+  color: rgba(28, 28, 28, 0.5);
+  font-size: 0.8rem;
+}
+
+.hud-metric {
+  margin: 0.3rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.trace-meter {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(33, 34, 36, 0.1);
+  overflow: hidden;
+  margin: 0.6rem 0 0.3rem;
+}
+
+.trace-meter__fill {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #2a7b7c, #d9a25f, #e06c4f);
+}
+
+.trace-meter--xp .trace-meter__fill {
+  background: linear-gradient(90deg, #3a7d6e, #2f4f64);
+}
+
+.trace-warning {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  color: #6c3b2a;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.hud-xp .hud-title-row {
+  align-items: center;
+}
+
+@media (max-width: 960px) {
+  .hud {
+    grid-template-columns: 1fr;
+    padding: 1rem 1.5rem 0.25rem;
+  }
+
+  .hud--reduced .hud__quest {
+    display: block;
+  }
+}

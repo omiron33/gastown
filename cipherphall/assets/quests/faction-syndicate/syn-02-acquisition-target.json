@@ -1,0 +1,119 @@
+{
+  "id": "660e8400-e29b-41d4-a716-446655440106",
+  "slug": "syn-02-acquisition-target",
+  "title": "Acquisition Target",
+  "category": "faction",
+  "archetype": "escort",
+  "description": "Your first real job for the Syndicate: corporate extraction. Vex Lumen has been 'retained' in a Militech code review facility for three years. Get them out.",
+  "narrative_beats": [
+    "Infiltration",
+    "The pitch",
+    "Extraction under fire"
+  ],
+  "npc_giver_id": "npc_kira_tanaka",
+  "location_tags": ["MilitechFacility", "WingA", "WingB", "WingC"],
+  "risk_tiers_allowed": ["medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_acq_infiltrate",
+      "type": "reach",
+      "diegetic_text": "Infiltrate the Militech Code Review Facility. Use Yuki's codes or find another way.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "zone_enter", "value": "militech_facility_interior" }
+    },
+    {
+      "id": "obj_acq_optional_wingc",
+      "type": "scout",
+      "diegetic_text": "[Optional] Investigate Wing C - Executive level. What is Militech really building?",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "intel_gathered", "value": "militech_true_purpose" }
+    },
+    {
+      "id": "obj_acq_locate_vex",
+      "type": "reach",
+      "diegetic_text": "Locate Vex in Wing B - Archive level.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "zone_enter", "value": "wing_b_archive" }
+    },
+    {
+      "id": "obj_acq_convince",
+      "type": "talk",
+      "diegetic_text": "Vex doesn't want to leave. They're close to finishing. Convince them.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "npc_interact", "value": "npc_vex_lumen" },
+      "class_variants": {
+        "decker": { "description": "Show them the Wing C data - they're copying Vex's brain" },
+        "fixer": { "description": "Promise Syndicate resources for their research - ethics included" },
+        "architect": { "description": "Deliver Yuki's message - 'The proof is in the Coda'" }
+      }
+    },
+    {
+      "id": "obj_acq_extract",
+      "type": "escort",
+      "diegetic_text": "Extract Vex from the facility. Security is responding.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "escort_complete", "value": "vex_extraction" }
+    },
+    {
+      "id": "obj_acq_deliver",
+      "type": "return",
+      "diegetic_text": "Deliver Vex to Syndicate safehouse.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "zone_enter", "value": "syndicate_safehouse" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 200,
+    "base_creds": 600,
+    "items": [{ "id": "militech_intel_cache", "count": 1 }],
+    "programs": [{ "id": "program_vex_merge_assist", "count": 1 }],
+    "rep_delta": { "syndicate": 75 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.25, "high": 1.6 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "syn-02-vex-files", "value": true }
+  ],
+  "unlocks_on_complete": ["syn-02a-yuki-protocol", "syn-02b-vex-ghosts", "syn-03-silas-shadows"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "alternate_lead": "syn-02-acquisition-target-retry",
+    "modifier_on_failure": "vex_hostile_extraction"
+  },
+  "world_modifiers_on_success": ["vex_recruited", "refinery_role_filled"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_kira_tanaka",
+        "lines": [
+          "Intel confirms Vex is in Wing B. Archive level.",
+          "They've been 'retained' for three years. Working on a project they think matters.",
+          "Get them out. Willing is preferable. But out is mandatory.",
+          "Your codes from Yuki should get you past the perimeter. After that, improvise."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_vex_lumen",
+        "lines": [
+          "I didn't... I didn't know what they were doing.",
+          "Yuki. God. Yuki tried to tell me.",
+          "I'll work with you. I'll work with the Syndicate.",
+          "Just... give me something real to build."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Corporate Extraction",
+    "ambient_cues": ["facility_hum", "security_alert"],
+    "mission_board_text": "Extract Vex Lumen from Militech Code Review. Convince them to come willingly if possible."
+  }
+}

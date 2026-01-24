@@ -1,0 +1,97 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440210",
+  "slug": "iron-05-supply-chain",
+  "title": "Supply Chain",
+  "category": "faction",
+  "archetype": "scout",
+  "description": "Iron Hand controls territory but can't hold it without supplies. There's a convoy leader who keeps the wasteland routes open. But he's not taking new clients.",
+  "narrative_beats": [
+    "Logistics crisis",
+    "The convoy legend",
+    "Finding Convoy"
+  ],
+  "npc_giver_id": "npc_ironjaw",
+  "location_tags": ["IronHandCompound", "TradeRoute", "WastelandOutpost"],
+  "risk_tiers_allowed": ["low", "medium"],
+  "objectives": [
+    {
+      "id": "obj_supply_crisis",
+      "type": "talk",
+      "diegetic_text": "Iron Hand's supply lines are stretched thin. Corporate interdiction. Raider harassment.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_ironjaw" }
+    },
+    {
+      "id": "obj_supply_legend",
+      "type": "talk",
+      "diegetic_text": "Convoy - Marcus Chen. Runs the wasteland routes. Never lost a shipment. But he's particular about who he works with.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "npc_interact", "value": "npc_slate" }
+    },
+    {
+      "id": "obj_supply_search",
+      "type": "scout",
+      "diegetic_text": "Find Convoy's current location. He moves constantly. Check waypoints, traders, trusted contacts.",
+      "target_count": 3,
+      "ordered_index": 2,
+      "success_criteria": { "type": "locations_searched", "value": 3 }
+    },
+    {
+      "id": "obj_supply_locate",
+      "type": "reach",
+      "diegetic_text": "Convoy's at a wasteland outpost. Repairing vehicles, planning routes. Approach carefully.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "zone_enter", "value": "wasteland_outpost" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 80,
+    "base_creds": 200,
+    "items": [{ "id": "convoy_location", "count": 1 }],
+    "rep_delta": { "ironhand": 20 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.2, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "iron-04-forge-master", "value": true }
+  ],
+  "unlocks_on_complete": ["iron-05-backbone"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "alternate_lead": "iron-05-backbone"
+  },
+  "world_modifiers_on_success": ["convoy_located"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_ironjaw",
+        "lines": [
+          "We hold territory. But territory means nothing without supplies.",
+          "Corporate interdiction. Raiders. Our people are going hungry.",
+          "There's a man - Marcus Chen. They call him Convoy.",
+          "He runs the wasteland routes. Never lost a shipment.",
+          "Find him. Convince him Iron Hand is worth working with."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "system",
+        "lines": [
+          "The wasteland outpost. Armored vehicles. Armed guards.",
+          "Marcus Chen - Convoy - works on an engine, oil-stained hands.",
+          "He sees you approach. Doesn't reach for a weapon.",
+          "That's either confidence or curiosity.",
+          "Time to find out which."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Find the Road Boss",
+    "mission_board_text": "Track down legendary convoy leader Marcus Chen."
+  }
+}

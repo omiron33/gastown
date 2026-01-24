@@ -1,0 +1,107 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440020",
+  "slug": "act2-002-extract-containment-shard",
+  "title": "Extract: Containment Shard",
+  "category": "act2",
+  "archetype": "retrieve",
+  "description": "Pull the shard before you're named. Leave minimal echo.",
+  "narrative_beats": [
+    "District gate travel",
+    "Evidence extraction",
+    "ICE Wall breadcrumb"
+  ],
+  "npc_giver_id": null,
+  "location_tags": ["DistrictGate", "Hub", "Ops", "Ether", "CorpTelemetry"],
+  "risk_tiers_allowed": ["low", "medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_act2_002_accept_and_route",
+      "type": "talk",
+      "diegetic_text": "Accept contract. Choose risk. Route to the buffer.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "contract_accepted", "value": true }
+    },
+    {
+      "id": "obj_act2_002_travel_to_district_gate",
+      "type": "reach",
+      "diegetic_text": "Use the district gate. Find the relay shed.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "zone_enter", "value": "district_relay_shed" }
+    },
+    {
+      "id": "obj_act2_002_physical_recon",
+      "type": "scout",
+      "diegetic_text": "Confirm the buffer source. Mark its seam.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "seam_marked", "value": true }
+    },
+    {
+      "id": "obj_act2_002_enter_ops_and_jack_in",
+      "type": "hack",
+      "diegetic_text": "Return to Ops. Jack in.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "ether_enter", "value": true }
+    },
+    {
+      "id": "obj_act2_002_ether_pull_shard",
+      "type": "retrieve",
+      "diegetic_text": "Pull the shard before you're named.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "item_obtained", "value": "containment_shard_01" }
+    },
+    {
+      "id": "obj_act2_002_turn_in",
+      "type": "return",
+      "diegetic_text": "Return to the Mission Board for payment.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "receipt_posted", "value": true }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 160,
+    "base_creds": 450,
+    "quest_evidence": ["containment_shard_01"],
+    "risk_multipliers": { "low": 1.0, "medium": 1.2, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "act2-001-sabotage-telemetry-ward", "value": true }
+  ],
+  "unlocks_on_complete": ["act2-003-recover-backdoor-seed", "mid-break-icewall-001-wallmap-decode"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "system",
+        "lines": [
+          "CONTRACT: EXTRACTION / CONTAINMENT SHARD",
+          "TARGET: Buffer Segment (Containment Shard)",
+          "SOURCE: Telemetry overflow spool",
+          "REQUIREMENT: Extract and return. Leave minimal echo.",
+          "NOTICE: Correction will occur if signature persists.",
+          "PAYMENT: premium (plus map value)"
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "system",
+        "lines": [
+          "CONTRACT COMPLETED",
+          "SHARD EXTRACTED",
+          "EVIDENCE LOGGED: CONTAINMENT SHARD 01",
+          "PAYMENT RELEASED"
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Act 2 Contract 002",
+    "mission_board_text": "Extract a containment shard from the telemetry buffer. Map evidence."
+  }
+}

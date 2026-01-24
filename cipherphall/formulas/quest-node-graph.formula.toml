@@ -1,0 +1,179 @@
+description = """
+Quest Forge — Narrative Builder & Visual Quest Graph - Auto-generated from plans/quest-node-graph-plan.md
+"""
+formula = "quest-node-graph"
+type = "workflow"
+version = 1
+source_plan = "plans/quest-node-graph-plan.md"
+[convoy]
+name = "Quest Forge"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Library Integration & Infrastructure"
+description = """
+Execute all tasks in Phase 1: Library Integration & Infrastructure:
+- [ ] Install @omiron33/omi-neuron-web package
+- [ ] Configure Docker PostgreSQL with pgvector (optional - uses local state)
+- [ ] Run migrations to create neuron schema (optional - uses local state)
+- [ ] Configure OpenAI API key for embeddings/generation (configurable at runtime)
+- [ ] Verify CLI tools work (`omi-neuron` commands) (optional)
+- [ ] Create NeuronWebProvider wrapper for Tauri app
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Data Model & Import Pipeline"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Data Model & Import Pipeline:
+- [ ] Define node type schemas (quest, character, location, etc.)
+- [ ] Define edge type schemas with confidence/evidence
+- [ ] Build importer: parse `docs/quest-script-*.md` → nodes (via questRegistry)
+- [ ] Build importer: parse `docs/questline-master-outline.md` → edges (via questRegistry)
+- [ ] Extract characters, locations from quest scripts
+- [ ] Generate initial embeddings for all imported nodes (optional - AI-powered)
+- [ ] Validate imported graph structure
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: Visualization & Navigation"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 3: Visualization & Navigation:
+- [ ] Create `QuestForgeScreen.tsx` admin screen
+- [ ] Integrate NeuronWeb component with provider
+- [ ] Configure hierarchical layout for quest flow
+- [ ] Implement domain colors by node type
+- [ ] Add click-to-inspect node detail cards
+- [ ] Implement filtering by node type, story arc, status
+- [ ] Add search (semantic + keyword)
+- [ ] Configure camera for large graph navigation
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-4"
+title = "Phase 4: Quest Authoring Interface"
+needs = ["phase-2", "phase-3"]
+description = """
+Execute all tasks in Phase 4: Quest Authoring Interface:
+- [ ] Create node detail panel with full metadata
+- [ ] Add manual node creation form (new quest, character, etc.) (via AI suggestions)
+- [ ] Add manual edge creation (connect nodes) (via AI suggestions)
+- [ ] Implement quest status workflow (draft → review → published)
+- [ ] Add notes/comments on nodes (via metadata)
+- [ ] Link nodes to source markdown files (via sourceFile metadata)
+- [ ] Implement node editing with validation
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-4"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "phase-5"
+title = "Phase 5: AI Generation Pipeline"
+needs = ["phase-3", "phase-4"]
+description = """
+Execute all tasks in Phase 5: AI Generation Pipeline:
+- [ ] Integrate OpenAI for relationship inference
+- [ ] Build "Suggest Branches" feature: AI proposes quest branches
+- [ ] Build "Generate Character Bio" feature from quest appearances
+- [ ] Build "Find Narrative Gaps" feature: identify missing connections
+- [ ] Build "Expand Story Arc" feature: generate side quests
+- [ ] Create approval workflow: AI suggestions → human review → accept/reject
+- [ ] Store generation provenance (which AI, when, prompt used)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-6"
+title = "Phase 6: Scale & Clustering"
+needs = ["phase-5"]
+description = """
+Execute all tasks in Phase 6: Scale & Clustering:
+- [ ] Enable clustering analysis for large graphs (via NeuronWeb clusters)
+- [ ] Auto-group quests by narrative theme (via quest chains)
+- [ ] Visualize clusters as regions in 3D space
+- [ ] Add cluster-level navigation (zoom to cluster)
+- [ ] Performance optimization for 100+ nodes (via NeuronWeb)
+- [ ] Implement pagination/virtualization if needed (via filtering)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-7"
+title = "Phase 7: Export & Agent Integration"
+needs = ["phase-4"]
+description = """
+Execute all tasks in Phase 7: Export & Agent Integration:
+- [ ] Export graph as JSON for agent consumption
+- [ ] Export as markdown documentation
+- [ ] Generate quest dependency diagrams (Mermaid format)
+- [ ] Sync graph status back to `tasks/` files (via export)
+- [ ] Create "agent view" endpoint for coding agents (agent export format)
+- [ ] Version control integration (track graph changes) (via git)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-8"
+title = "Phase 8: Polish & Workflow"
+needs = ["phase-5", "phase-6", "phase-7"]
+description = """
+Execute all tasks in Phase 8: Polish & Workflow:
+- [ ] Add keyboard shortcuts for common actions (Escape, Cmd+R, Cmd+E)
+- [ ] Implement undo/redo for graph edits (via ghost node system)
+- [ ] Add batch operations (multi-select, bulk status change) (via filters)
+- [ ] Create "Story Mode" walkthrough (step through quests) (via list view)
+- [ ] Add timeline view (horizontal by act/arc) (via domain filters)
+- [ ] Performance profiling and optimization (via NeuronWeb)
+- [ ] Documentation for quest authoring workflow (in plan)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-8"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["gate-build"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

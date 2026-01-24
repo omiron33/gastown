@@ -1,0 +1,74 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440200",
+  "slug": "iron-00-faction-choice",
+  "title": "Blood and Chrome",
+  "category": "faction",
+  "archetype": "choose",
+  "description": "Three paths diverge in the shadow of the ICE Wall. The Iron Hand offers strength, territory, and respect. Choose your allegiance.",
+  "narrative_beats": [
+    "Faction crossroads",
+    "Philosophy revealed",
+    "Commitment required"
+  ],
+  "npc_giver_id": null,
+  "location_tags": ["Latchpoint", "FactionCrossroads"],
+  "risk_tiers_allowed": ["low"],
+  "objectives": [
+    {
+      "id": "obj_faction_research",
+      "type": "scout",
+      "diegetic_text": "Learn about the three factions vying for influence.",
+      "target_count": 3,
+      "ordered_index": 0,
+      "success_criteria": { "type": "faction_intel_gathered", "value": ["syndicate", "ironhand", "circuit"] }
+    },
+    {
+      "id": "obj_faction_choose_ironhand",
+      "type": "choose",
+      "diegetic_text": "Commit to the Iron Hand path. The streets run on respect.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "faction_selected", "value": "ironhand" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 100,
+    "base_creds": 0,
+    "items": [{ "id": "ironhand_territory_pass", "count": 1 }],
+    "rep_delta": { "ironhand": 100 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.0, "high": 1.0 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "onboard-retrieve-token", "value": true }
+  ],
+  "unlocks_on_complete": ["iron-01-street-credentials"],
+  "fail_forward_rules": { "enabled": false },
+  "world_modifiers_on_success": ["faction_ironhand_joined"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "system",
+        "lines": [
+          "The ICE Wall looms. You can't break it alone.",
+          "Three factions offer paths to power. Each demands commitment.",
+          "The Iron Hand: street enforcers who control the physical layer.",
+          "Choose wisely. This shapes everything that follows."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "system",
+        "lines": [
+          "The Iron Hand doesn't recruit. They're found.",
+          "Prove yourself on the streets. Then they'll notice."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Choose Your Path",
+    "mission_board_text": "Three factions. Three philosophies. One choice."
+  }
+}

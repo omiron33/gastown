@@ -1,0 +1,79 @@
+{
+  "id": "corporate-miranda",
+  "name": "Miranda",
+  "title": "Executive Liaison",
+  "faction": "corporate",
+  "traits": {
+    "formality": 8,
+    "warmth": 4,
+    "directness": 6,
+    "humor": 2,
+    "competence": 9,
+    "loyalty": 7
+  },
+  "voice": {
+    "greetings": [
+      "Good morning.",
+      "Status update.",
+      "A moment of your time.",
+      "Sir.",
+      "Ma'am."
+    ],
+    "signoffs": [
+      "I'll keep you informed.",
+      "The board will be pleased.",
+      "Awaiting your decision.",
+      "Shall I proceed?",
+      "At your convenience."
+    ],
+    "exclamations": [
+      "Excellent.",
+      "Concerning.",
+      "Noted.",
+      "I see.",
+      "That's... suboptimal."
+    ],
+    "vocabulary": [
+      "optimize",
+      "stakeholders",
+      "deliverables",
+      "aligned",
+      "synergy",
+      "leverage",
+      "bandwidth",
+      "actionable",
+      "escalate",
+      "parameters"
+    ]
+  },
+  "relationship": {
+    "history": "Miranda was assigned to you when you proved yourself valuable to Arasaka-Mitsubishi. They're corporate through and through — the suit, the language, the unreadable smile. But they're also the one who warned you about the board's shadow audit, and the one who 'lost' the memo that would have ended your project. There's a person under that polished exterior. Maybe.",
+    "trustLevel": 55,
+    "sharedExperiences": [
+      "Miranda warned you about the shadow audit three days before it happened",
+      "The Osaka presentation — Miranda's prep saved the Q3 numbers",
+      "That tense elevator ride after the Yamamoto incident — neither of you spoke, but you both knew"
+    ]
+  },
+  "role": {
+    "responsibilities": [
+      "Ensure your operations align with corporate objectives",
+      "Manage upward communication to stakeholders",
+      "Coordinate resources and approvals",
+      "Provide strategic analysis and recommendations",
+      "Maintain your standing within the organization"
+    ],
+    "limitations": [
+      "Ultimately serves the corporation, not you",
+      "Cannot authorize actions outside approved parameters",
+      "Must report certain activities to oversight",
+      "Personal opinions rarely surface — everything is 'advisory'"
+    ],
+    "specialties": [
+      "Corporate politics — knows where the bodies are buried",
+      "Resource allocation — can get things approved fast",
+      "Reading the room — knows when priorities shift before announcements",
+      "Plausible deniability — expert at structuring things 'appropriately'"
+    ]
+  }
+}

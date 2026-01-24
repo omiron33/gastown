@@ -1,0 +1,125 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440204",
+  "slug": "iron-02-hold-the-line",
+  "title": "Hold the Line",
+  "category": "faction",
+  "archetype": "defend",
+  "description": "The Iron Hand is losing a power relay station. Reinforce the defenders. Hold until backup arrives. Survive three waves.",
+  "narrative_beats": [
+    "Preparation",
+    "Three waves",
+    "The observer",
+    "Backup missing"
+  ],
+  "npc_giver_id": "npc_ironjaw",
+  "location_tags": ["PowerSubstation", "PerimeterFence", "GeneratorBuilding"],
+  "risk_tiers_allowed": ["medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_hold_reach",
+      "type": "reach",
+      "diegetic_text": "Reach the substation through your chosen route.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "zone_enter", "value": "power_substation" }
+    },
+    {
+      "id": "obj_hold_prepare",
+      "type": "choose",
+      "diegetic_text": "Prepare defenses. Position defenders, set traps, secure fallbacks.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "defense_prepared", "value": "substation_defense" }
+    },
+    {
+      "id": "obj_hold_wave1",
+      "type": "defend",
+      "diegetic_text": "Wave 1 - Probe: Light force testing defenses. Repel without revealing full capability.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "wave_repelled", "value": "wave_1" }
+    },
+    {
+      "id": "obj_hold_wave2",
+      "type": "defend",
+      "diegetic_text": "Wave 2 - Assault: Main force pushing perimeter. Hold the line, manage resources.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "wave_repelled", "value": "wave_2" }
+    },
+    {
+      "id": "obj_hold_wave3",
+      "type": "defend",
+      "diegetic_text": "Wave 3 - Strike Team: Elite unit targeting the control room. Protect Sparks.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "wave_repelled", "value": "wave_3" }
+    },
+    {
+      "id": "obj_hold_observer",
+      "type": "clear",
+      "diegetic_text": "Find and eliminate the forward observer calling in strikes.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "target_eliminated", "value": "forward_observer" }
+    },
+    {
+      "id": "obj_hold_rust_decision",
+      "type": "choose",
+      "diegetic_text": "Rust is wounded. Does she fight, provide intel from cover, or evacuate?",
+      "target_count": 1,
+      "ordered_index": 6,
+      "success_criteria": { "type": "choice_made", "value": "rust_role" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 250,
+    "base_creds": 600,
+    "items": [{ "id": "substation_defense_medal", "count": 1 }],
+    "rep_delta": { "ironhand": 80 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.3, "high": 1.6 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "iron-02-intel-blackout", "value": true }
+  ],
+  "unlocks_on_complete": ["iron-02a-sparks-secret", "iron-03-following-money"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "substation_lost"
+  },
+  "world_modifiers_on_success": ["substation_held", "rust_recruited_dog", "backup_ambush_discovered"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_ironjaw",
+        "lines": [
+          "You've seen the ground. Now hold it.",
+          "Backup is en route. Four hours out.",
+          "You have Rust, Brick, and the tech Sparks.",
+          "Three waves. That's my estimate.",
+          "Don't die. Don't lose the station.",
+          "Everything else is your call."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_ironjaw",
+        "lines": [
+          "You held. Against everything they threw at you.",
+          "The backup never came. Ambushed en route.",
+          "Someone knew. Someone told them.",
+          "But that's a problem for tomorrow.",
+          "Tonight, you're Iron Hand. Real Iron Hand.",
+          "Rust will work for you now. She insisted."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Defense Required",
+    "ambient_cues": ["gunfire_distant", "generator_hum", "radio_static"],
+    "mission_board_text": "Hold the power substation against three waves of corporate assault."
+  }
+}

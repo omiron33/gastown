@@ -1,0 +1,10 @@
+{
+  "characterId": "street-samurai",
+  "generatedAt": "2026-01-22T16:20:45.163637+00:00",
+  "promptLength": 3864,
+  "method": "comfyui",
+  "model": "flux1-schnell",
+  "tier": "local",
+  "size": "1024x1536",
+  "requestId": "2ee93c78-ffe5-4231-9a02-b23771807350"
+}

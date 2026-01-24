@@ -1,0 +1,9 @@
+{
+  "characterId": "corpo-assassin",
+  "generatedAt": "2026-01-21T09:17:56.677460+00:00",
+  "promptLength": 3604,
+  "method": "openai-api",
+  "model": "gpt-image-1.5",
+  "size": "1024x1536",
+  "revisedPrompt": null
+}

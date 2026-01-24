@@ -1,0 +1,9 @@
+{
+  "characterId": "ghost-decker",
+  "generatedAt": "2026-01-20T10:36:26.762464+00:00",
+  "promptLength": 3581,
+  "method": "openai-api",
+  "model": "gpt-image-1.5",
+  "size": "1024x1536",
+  "revisedPrompt": null
+}

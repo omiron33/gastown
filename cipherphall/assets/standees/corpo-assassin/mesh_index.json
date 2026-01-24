@@ -1,0 +1,13 @@
+{
+  "characterId": "corpo-assassin",
+  "defaultMeshId": null,
+  "entries": [
+    {
+      "id": "mesh-1768987454549",
+      "imagePath": "/Users/shanefisher/Code/cipherphall/assets/standees/corpo-assassin/albedo_20260121_091709.png",
+      "meshPath": "/Users/shanefisher/Code/cipherphall/assets/exported/glb/standees/corpo-assassin/albedo_20260121_091709.glb",
+      "createdAt": "2026-01-21T09:59:04.826097+00:00",
+      "isDefault": false
+    }
+  ]
+}

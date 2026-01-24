@@ -1,0 +1,90 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440008",
+  "slug": "mid-crew-001-ashline-favor",
+  "title": "Favor: Ashline's Quiet Request",
+  "category": "midgame",
+  "archetype": "favor",
+  "description": "A crew is a network. Pay in motion, not promises.",
+  "narrative_beats": [
+    "Social contract",
+    "First ally gate",
+    "Choose your approach"
+  ],
+  "npc_giver_id": "npc_ashline",
+  "location_tags": ["Latchpoint", "Vendor", "Clinic", "District"],
+  "risk_tiers_allowed": ["low", "medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_ashline_meet",
+      "type": "talk",
+      "diegetic_text": "Find Ashline and hear the request.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_ashline" }
+    },
+    {
+      "id": "obj_ashline_choose_approach",
+      "type": "choose",
+      "diegetic_text": "Choose your approach: quiet, trade, or force.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "approach_selected", "value": true },
+      "class_variants": {
+        "decker": { "description": "Quieting - seal, don't burn" },
+        "fixer": { "description": "Trade - pay the toll" },
+        "architect": { "description": "Force - break the lock" }
+      }
+    },
+    {
+      "id": "obj_ashline_complete_favor",
+      "type": "retrieve",
+      "diegetic_text": "Deliver the favor's outcome.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "favor_complete", "value": true }
+    },
+    {
+      "id": "obj_ashline_return",
+      "type": "return",
+      "diegetic_text": "Return to Ashline.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "npc_interact", "value": "npc_ashline" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 120,
+    "base_creds": 200,
+    "items": [{ "id": "contact_token_ashline", "count": 1 }],
+    "risk_multipliers": { "low": 1.0, "medium": 1.2, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "onboard-retrieve-token", "value": true }
+  ],
+  "unlocks_on_complete": ["mid-crew-002-yarrow-access"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_ashline",
+        "lines": [
+          "You're breathing like you think you're alone.",
+          "You want a crew? You pay the entry fee.",
+          "Pick how you pay: quiet, trade, or force. Don't lie to me with posture."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_ashline",
+        "lines": [
+          "Good. That's not a favor. That's a receipt."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Crew Entry",
+    "mission_board_text": "Ashline has a request. Pay the entry fee to access the crew network."
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "660e8400-e29b-41d4-a716-446655440113",
+  "slug": "syn-04-hostile-takeover",
+  "title": "Hostile Takeover",
+  "category": "faction",
+  "archetype": "sabotage",
+  "description": "The Syndicate is ready to absorb the Burnwire Collective. Negotiate a merger or execute a hostile takeover - but either way, their infrastructure becomes ours.",
+  "narrative_beats": [
+    "The meeting",
+    "Unacceptable terms",
+    "Torch's truth",
+    "Resolution"
+  ],
+  "npc_giver_id": "npc_kira_tanaka",
+  "location_tags": ["NeutralGround", "BurnwireTerritory", "BurnwireHQ"],
+  "risk_tiers_allowed": ["medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_takeover_briefing",
+      "type": "talk",
+      "diegetic_text": "Kira prepares you for the negotiation. 'Merger is preferable. Takeover is acceptable. Failure is not.'",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_kira_tanaka" }
+    },
+    {
+      "id": "obj_takeover_meet_torch",
+      "type": "talk",
+      "diegetic_text": "Meet Torch at neutral ground. He knows why you're here.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "npc_interact", "value": "npc_torch" }
+    },
+    {
+      "id": "obj_takeover_negotiate",
+      "type": "talk",
+      "diegetic_text": "Torch's terms are unacceptable to Kira as stated. Find middle ground or prepare for takeover.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "negotiation_complete", "value": "torch_negotiation" }
+    },
+    {
+      "id": "obj_takeover_choose",
+      "type": "choose",
+      "diegetic_text": "Choose your path: Negotiated merger, hostile takeover with absorption, exile, or elimination.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "choice_made", "value": "takeover_method" },
+      "class_variants": {
+        "decker": { "description": "Disable their systems remotely - make resistance futile" },
+        "fixer": { "description": "Find terms both can accept - Torch gets autonomy, Kira gets control" },
+        "architect": { "description": "Target their infrastructure - take what you need, leave them powerless" }
+      }
+    },
+    {
+      "id": "obj_takeover_execute",
+      "type": "clear",
+      "diegetic_text": "Execute your chosen approach.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "objective_complete", "value": "takeover_execution" }
+    },
+    {
+      "id": "obj_takeover_torch_fate",
+      "type": "choose",
+      "diegetic_text": "Decide Torch's fate.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "choice_made", "value": "torch_fate" }
+    },
+    {
+      "id": "obj_takeover_integrate",
+      "type": "return",
+      "diegetic_text": "Return to Kira with the results. Burnwire infrastructure is now Syndicate property.",
+      "target_count": 1,
+      "ordered_index": 6,
+      "success_criteria": { "type": "npc_interact", "value": "npc_kira_tanaka" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 250,
+    "base_creds": 800,
+    "items": [{ "id": "burnwire_infrastructure_access", "count": 1 }],
+    "rep_delta": { "syndicate": 80 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.3, "high": 1.6 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "syn-04-know-your-target", "value": true }
+  ],
+  "unlocks_on_complete": ["syn-04b-ash-offer", "syn-05-finding-mira"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "burnwire_hostile"
+  },
+  "world_modifiers_on_success": ["burnwire_absorbed", "dogs_acquired", "torch_fate_set"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_kira_tanaka",
+        "lines": [
+          "Burnwire's infrastructure is essential. Their routing nodes control half the district's traffic.",
+          "I'd prefer a merger. Clean. Professional. No blood.",
+          "But Torch is... stubborn. He has grievances.",
+          "If merger fails, takeover is authorized. Get it done."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_kira_tanaka",
+        "lines": [
+          "It's done. Burnwire infrastructure is ours.",
+          "As for Torch... you handled that your way.",
+          "I won't second-guess you. The result speaks for itself.",
+          "The Syndicate has Dogs now. Maintenance, cleanup, utility.",
+          "You're building something here. Don't forget that."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Acquisition Complete",
+    "ambient_cues": ["negotiation_tension", "takeover_ops"],
+    "mission_board_text": "Absorb Burnwire Collective - through diplomacy or force."
+  }
+}

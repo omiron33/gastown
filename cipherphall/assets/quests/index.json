@@ -1,0 +1,221 @@
+{
+  "version": "1.0.0",
+  "templates": [
+    { "slug": "onboard-clear-daemon", "path": "onboarding/onboard-clear-daemon.json", "category": "onboarding" },
+    { "slug": "onboard-collect-caches", "path": "onboarding/onboard-collect-caches.json", "category": "onboarding" },
+    { "slug": "onboard-retrieve-token", "path": "onboarding/onboard-retrieve-token.json", "category": "onboarding" },
+    { "slug": "vibework-onboarding-chain", "path": "vibework/vibework-onboarding-chain.json", "category": "vibework" },
+    { "slug": "vibework-client-contract-001", "path": "vibework/vibework-client-contract-001.json", "category": "vibework" },
+    { "slug": "vibework-client-contract-002", "path": "vibework/vibework-client-contract-002.json", "category": "vibework" },
+    { "slug": "vibework-client-contract-003", "path": "vibework/vibework-client-contract-003.json", "category": "vibework" },
+    { "slug": "mid-crew-001-ashline-favor", "path": "midgame/mid-crew-001-ashline-favor.json", "category": "midgame" },
+    { "slug": "mid-crew-002-yarrow-access", "path": "midgame/mid-crew-002-yarrow-access.json", "category": "midgame" },
+    { "slug": "mid-crew-003-recruit-first-ally", "path": "midgame/mid-crew-003-recruit-first-ally.json", "category": "midgame" },
+    { "slug": "mid-break-icewall-001-wallmap-decode", "path": "midgame/mid-break-icewall-001-wallmap-decode.json", "category": "midgame" },
+    { "slug": "mid-break-icewall-002-power-relay-weakpoint", "path": "midgame/mid-break-icewall-002-power-relay-weakpoint.json", "category": "midgame" },
+    { "slug": "mid-break-icewall-003-decoy-trace-and-spike", "path": "midgame/mid-break-icewall-003-decoy-trace-and-spike.json", "category": "midgame" },
+    { "slug": "mid-backdoor-001-seed-stabilize", "path": "midgame/mid-backdoor-001-seed-stabilize.json", "category": "midgame" },
+    { "slug": "mid-backdoor-002-confirm-and-exfil", "path": "midgame/mid-backdoor-002-confirm-and-exfil.json", "category": "midgame" },
+    { "slug": "midgame-cluster-break-icewall", "path": "midgame/midgame-cluster-break-icewall.json", "category": "midgame" },
+    { "slug": "midgame-cluster-raise-crew", "path": "midgame/midgame-cluster-raise-crew.json", "category": "midgame" },
+    { "slug": "midgame-cluster-plant-backdoor", "path": "midgame/midgame-cluster-plant-backdoor.json", "category": "midgame" },
+    { "slug": "act2-001-sabotage-telemetry-ward", "path": "act2/act2-001-sabotage-telemetry-ward.json", "category": "act2" },
+    { "slug": "act2-002-extract-containment-shard", "path": "act2/act2-002-extract-containment-shard.json", "category": "act2" },
+    { "slug": "act2-003-recover-backdoor-seed", "path": "act2/act2-003-recover-backdoor-seed.json", "category": "act2" },
+
+    { "slug": "syn-00-faction-choice", "path": "faction-syndicate/syn-00-faction-choice.json", "category": "faction" },
+    { "slug": "syn-01-rumor-mill", "path": "faction-syndicate/syn-01-rumor-mill.json", "category": "faction" },
+    { "slug": "syn-01-due-diligence", "path": "faction-syndicate/syn-01-due-diligence.json", "category": "faction" },
+    { "slug": "syn-01a-mika-debt", "path": "faction-syndicate/syn-01a-mika-debt.json", "category": "side" },
+    { "slug": "syn-01b-chrome-gambit", "path": "faction-syndicate/syn-01b-chrome-gambit.json", "category": "side" },
+    { "slug": "syn-02-vex-files", "path": "faction-syndicate/syn-02-vex-files.json", "category": "faction" },
+    { "slug": "syn-02-acquisition-target", "path": "faction-syndicate/syn-02-acquisition-target.json", "category": "faction" },
+    { "slug": "syn-02a-yuki-protocol", "path": "faction-syndicate/syn-02a-yuki-protocol.json", "category": "side" },
+    { "slug": "syn-02b-vex-ghosts", "path": "faction-syndicate/syn-02b-vex-ghosts.json", "category": "side" },
+    { "slug": "syn-03-silas-shadows", "path": "faction-syndicate/syn-03-silas-shadows.json", "category": "faction" },
+    { "slug": "syn-03-witness-protocol", "path": "faction-syndicate/syn-03-witness-protocol.json", "category": "faction" },
+    { "slug": "syn-03a-what-silas-sees", "path": "faction-syndicate/syn-03a-what-silas-sees.json", "category": "side" },
+    { "slug": "syn-04-know-your-target", "path": "faction-syndicate/syn-04-know-your-target.json", "category": "faction" },
+    { "slug": "syn-04-hostile-takeover", "path": "faction-syndicate/syn-04-hostile-takeover.json", "category": "faction" },
+    { "slug": "syn-04a-sato-web", "path": "faction-syndicate/syn-04a-sato-web.json", "category": "side" },
+    { "slug": "syn-05-finding-mira", "path": "faction-syndicate/syn-05-finding-mira.json", "category": "faction" },
+    { "slug": "syn-05-deacon-burden", "path": "faction-syndicate/syn-05-deacon-burden.json", "category": "faction" },
+    { "slug": "syn-06-the-rogue", "path": "faction-syndicate/syn-06-the-rogue.json", "category": "faction" },
+    { "slug": "syn-06-enforcement-protocol", "path": "faction-syndicate/syn-06-enforcement-protocol.json", "category": "faction" },
+    { "slug": "syn-07-the-legends", "path": "faction-syndicate/syn-07-the-legends.json", "category": "faction" },
+    { "slug": "syn-07-crew-assembles", "path": "faction-syndicate/syn-07-crew-assembles.json", "category": "faction" },
+    { "slug": "syn-08-the-council", "path": "faction-syndicate/syn-08-the-council.json", "category": "faction" },
+    { "slug": "syn-08-coronation", "path": "faction-syndicate/syn-08-coronation.json", "category": "faction" },
+
+    { "slug": "iron-00-faction-choice", "path": "faction-ironhand/iron-00-faction-choice.json", "category": "faction" },
+    { "slug": "iron-01-street-credentials", "path": "faction-ironhand/iron-01-street-credentials.json", "category": "faction" },
+    { "slug": "iron-01-initiation", "path": "faction-ironhand/iron-01-initiation.json", "category": "faction" },
+    { "slug": "iron-02-intel-blackout", "path": "faction-ironhand/iron-02-intel-blackout.json", "category": "faction" },
+    { "slug": "iron-02-hold-the-line", "path": "faction-ironhand/iron-02-hold-the-line.json", "category": "faction" },
+    { "slug": "iron-03-counting-house", "path": "faction-ironhand/iron-03-counting-house.json", "category": "faction" },
+    { "slug": "iron-03a-traitor-revealed", "path": "faction-ironhand/iron-03a-traitor-revealed.json", "category": "side" },
+    { "slug": "iron-04-bleeding-block", "path": "faction-ironhand/iron-04-bleeding-block.json", "category": "faction" },
+    { "slug": "iron-04-forge-master", "path": "faction-ironhand/iron-04-forge-master.json", "category": "faction" },
+    { "slug": "iron-04a-senna-ghost", "path": "faction-ironhand/iron-04a-senna-ghost.json", "category": "side" },
+    { "slug": "iron-05-supply-chain", "path": "faction-ironhand/iron-05-supply-chain.json", "category": "faction" },
+    { "slug": "iron-05-backbone", "path": "faction-ironhand/iron-05-backbone.json", "category": "faction" },
+    { "slug": "iron-06-discipline-problem", "path": "faction-ironhand/iron-06-discipline-problem.json", "category": "faction" },
+    { "slug": "iron-06-hammer-falls", "path": "faction-ironhand/iron-06-hammer-falls.json", "category": "faction" },
+    { "slug": "iron-07-right-hand", "path": "faction-ironhand/iron-07-right-hand.json", "category": "faction" },
+    { "slug": "iron-08-iron-throne", "path": "faction-ironhand/iron-08-iron-throne.json", "category": "faction" },
+
+    { "slug": "circ-00-faction-choice", "path": "faction-circuit/circ-00-faction-choice.json", "category": "faction" },
+    { "slug": "circ-01-frequency-test", "path": "faction-circuit/circ-01-frequency-test.json", "category": "faction" },
+    { "slug": "circ-01a-echo-origin", "path": "faction-circuit/circ-01a-echo-origin.json", "category": "side" },
+    { "slug": "circ-02-witness-protocol", "path": "faction-circuit/circ-02-witness-protocol.json", "category": "faction" },
+    { "slug": "circ-03-pulse-recruitment", "path": "faction-circuit/circ-03-pulse-recruitment.json", "category": "faction" },
+    { "slug": "circ-03a-pulse-debt", "path": "faction-circuit/circ-03a-pulse-debt.json", "category": "side" },
+    { "slug": "circ-04-drift-awakening", "path": "faction-circuit/circ-04-drift-awakening.json", "category": "faction" },
+    { "slug": "circ-05-static-discipline", "path": "faction-circuit/circ-05-static-discipline.json", "category": "faction" },
+    { "slug": "circ-06-weave-cipher-crew", "path": "faction-circuit/circ-06-weave-cipher-crew.json", "category": "faction" },
+    { "slug": "circ-07-trace-scouts", "path": "faction-circuit/circ-07-trace-scouts.json", "category": "faction" },
+    { "slug": "circ-08-transcendence", "path": "faction-circuit/circ-08-transcendence.json", "category": "faction" }
+  ],
+  "chains": [
+    {
+      "id": "onboarding-chain",
+      "quests": ["onboard-clear-daemon", "onboard-collect-caches", "onboard-retrieve-token"]
+    },
+    {
+      "id": "vibework-chain",
+      "quests": ["vibework-onboarding-chain", "vibework-client-contract-001", "vibework-client-contract-002", "vibework-client-contract-003"]
+    },
+    {
+      "id": "crew-cluster",
+      "quests": ["mid-crew-001-ashline-favor", "mid-crew-002-yarrow-access", "mid-crew-003-recruit-first-ally"]
+    },
+    {
+      "id": "icewall-cluster",
+      "quests": ["mid-break-icewall-001-wallmap-decode", "mid-break-icewall-002-power-relay-weakpoint", "mid-break-icewall-003-decoy-trace-and-spike"]
+    },
+    {
+      "id": "backdoor-cluster",
+      "quests": ["mid-backdoor-001-seed-stabilize", "mid-backdoor-002-confirm-and-exfil"]
+    },
+    {
+      "id": "act2-chain",
+      "quests": ["act2-001-sabotage-telemetry-ward", "act2-002-extract-containment-shard", "act2-003-recover-backdoor-seed"]
+    },
+    {
+      "id": "syndicate-chain",
+      "faction": "syndicate",
+      "description": "Corpo hackers faction path - become Overseer with Kira as Mayor",
+      "quests": [
+        "syn-00-faction-choice",
+        "syn-01-rumor-mill",
+        "syn-01-due-diligence",
+        "syn-02-vex-files",
+        "syn-02-acquisition-target",
+        "syn-03-silas-shadows",
+        "syn-03-witness-protocol",
+        "syn-04-know-your-target",
+        "syn-04-hostile-takeover",
+        "syn-05-finding-mira",
+        "syn-05-deacon-burden",
+        "syn-06-the-rogue",
+        "syn-06-enforcement-protocol",
+        "syn-07-the-legends",
+        "syn-07-crew-assembles",
+        "syn-08-the-council",
+        "syn-08-coronation"
+      ],
+      "side_quests": [
+        "syn-01a-mika-debt",
+        "syn-01b-chrome-gambit",
+        "syn-02a-yuki-protocol",
+        "syn-02b-vex-ghosts",
+        "syn-03a-what-silas-sees",
+        "syn-04a-sato-web"
+      ]
+    },
+    {
+      "id": "ironhand-chain",
+      "faction": "ironhand",
+      "description": "Renegade thugs faction path - become Overseer with Ironjaw as Mayor",
+      "quests": [
+        "iron-00-faction-choice",
+        "iron-01-street-credentials",
+        "iron-01-initiation",
+        "iron-02-intel-blackout",
+        "iron-02-hold-the-line",
+        "iron-03-counting-house",
+        "iron-04-bleeding-block",
+        "iron-04-forge-master",
+        "iron-05-supply-chain",
+        "iron-05-backbone",
+        "iron-06-discipline-problem",
+        "iron-06-hammer-falls",
+        "iron-07-right-hand",
+        "iron-08-iron-throne"
+      ],
+      "side_quests": [
+        "iron-03a-traitor-revealed",
+        "iron-04a-senna-ghost"
+      ]
+    },
+    {
+      "id": "circuit-chain",
+      "faction": "circuit",
+      "description": "Mystical netrunners faction path - achieve transcendence with Vesper as Mayor",
+      "quests": [
+        "circ-00-faction-choice",
+        "circ-01-frequency-test",
+        "circ-02-witness-protocol",
+        "circ-03-pulse-recruitment",
+        "circ-04-drift-awakening",
+        "circ-05-static-discipline",
+        "circ-06-weave-cipher-crew",
+        "circ-07-trace-scouts",
+        "circ-08-transcendence"
+      ],
+      "side_quests": [
+        "circ-01a-echo-origin",
+        "circ-03a-pulse-debt"
+      ]
+    }
+  ],
+  "gastown_role_mapping": {
+    "description": "Maps Gastown roles to faction NPCs based on chosen path",
+    "roles": ["overseer", "mayor", "refinery", "witness", "deacon", "boot", "crew", "dogs", "polecats"],
+    "faction_assignments": {
+      "syndicate": {
+        "overseer": "player",
+        "mayor": "npc_kira_tanaka",
+        "refinery": "npc_vex_lumen",
+        "witness": "npc_silas_grey",
+        "deacon": "npc_mira_solace",
+        "boot": "npc_rex_callahan",
+        "crew": ["npc_nyx", "npc_coda"],
+        "dogs": "burnwire_collective",
+        "polecats": "syndicate_operatives"
+      },
+      "ironhand": {
+        "overseer": "player",
+        "mayor": "npc_ironjaw",
+        "refinery": "npc_forge",
+        "witness": "npc_ledger",
+        "deacon": "npc_convoy",
+        "boot": "npc_hammer",
+        "crew": ["npc_blade", "npc_ghost"],
+        "dogs": "npc_rust",
+        "polecats": "iron_hand_scouts"
+      },
+      "circuit": {
+        "overseer": "player",
+        "mayor": "npc_vesper",
+        "refinery": "npc_pulse",
+        "witness": "npc_echo",
+        "deacon": "npc_drift",
+        "boot": "npc_static",
+        "crew": ["npc_weave", "npc_cipher"],
+        "dogs": "npc_trace",
+        "polecats": "trace_network"
+      }
+    }
+  }
+}

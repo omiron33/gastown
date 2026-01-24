@@ -1,0 +1,24 @@
+zsh:1: no such file or directory: /opt/homebrew/bin/gt
+zsh:1: no such file or directory: /opt/homebrew/bin/gt
+Error: cannot verify beads version: bd version check timed out
+Usage:
+  gt deacon start [flags]
+
+Aliases:
+  start, spawn
+
+Flags:
+      --agent string   Agent alias to run the Deacon with (overrides town default)
+  -h, --help           help for start
+
+Error: cannot verify beads version: bd version check timed out
+Usage:
+  gt deacon start [flags]
+
+Aliases:
+  start, spawn
+
+Flags:
+      --agent string   Agent alias to run the Deacon with (overrides town default)
+  -h, --help           help for start
+

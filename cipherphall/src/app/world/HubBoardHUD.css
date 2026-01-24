@@ -1,0 +1,117 @@
+/* HubBoardHUD.css - Minimal HUD for hub diorama view */
+
+.hub-board-hud {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Location info panel - top right corner */
+.hub-board-hud__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 16px;
+  background: rgba(0, 20, 30, 0.85);
+  border: 1px solid rgba(0, 255, 200, 0.4);
+  border-radius: 4px;
+  min-width: 160px;
+}
+
+.hub-board-hud__location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hub-board-hud__location-icon {
+  color: #00ffc8;
+  font-size: 12px;
+}
+
+.hub-board-hud__location-name {
+  color: #fff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.hub-board-hud__location-type {
+  color: rgba(0, 255, 200, 0.7);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 2px 5px;
+  background: rgba(0, 255, 200, 0.1);
+  border-radius: 2px;
+}
+
+.hub-board-hud__district {
+  color: rgba(255, 255, 255, 0.5);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.hub-board-hud__stats {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(0, 255, 200, 0.2);
+}
+
+.hub-board-hud__stat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hub-board-hud__stat-icon {
+  color: rgba(0, 255, 200, 0.7);
+  font-size: 10px;
+}
+
+.hub-board-hud__stat-value {
+  color: #fff;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hub-board-hud__stat-label {
+  color: rgba(255, 255, 255, 0.4);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.hub-board-hud__mode {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(0, 255, 200, 0.15);
+  text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .hub-board-hud {
+    top: 8px;
+    right: 8px;
+  }
+
+  .hub-board-hud__info {
+    padding: 8px 12px;
+    min-width: 140px;
+  }
+
+  .hub-board-hud__location-name {
+    font-size: 11px;
+  }
+}

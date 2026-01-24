@@ -1,0 +1,13 @@
+{
+  "characterId": "street-samurai",
+  "generatedAt": "2026-01-22T16:22:07.208269+00:00",
+  "promptLength": 3784,
+  "method": "comfyui",
+  "model": "flux1-schnell",
+  "quality": "high",
+  "size": "1024x1024",
+  "revisedPrompt": null,
+  "sourceImagePath": "/Users/shanefisher/Code/cipherphall/assets/standees/street-samurai/albedo_local_flux1_schnell_20260122_161933.png",
+  "variantTag": "basemkpnsuu6-3",
+  "tier": "local"
+}

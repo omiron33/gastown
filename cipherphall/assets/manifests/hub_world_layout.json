@@ -1,0 +1,165 @@
+{
+  "buildings": [
+    {
+      "id": "bld_hub_clinic_a",
+      "name": "Bld_Clinic",
+      "position": [
+        -25.0,
+        9.0,
+        0.0
+      ],
+      "rotation": 1.571,
+      "scale": 20.16
+    },
+    {
+      "id": "bld_hub_ops_a",
+      "name": "Bld_Ops",
+      "position": [
+        0.0,
+        11.0,
+        25.0
+      ],
+      "rotation": 3.142,
+      "scale": 27.41
+    },
+    {
+      "id": "bld_hub_spire_a",
+      "name": "Bld_Spire",
+      "position": [
+        0.0,
+        17.5,
+        0.0
+      ],
+      "rotation": 0.0,
+      "scale": 35.0
+    },
+    {
+      "id": "bld_hub_vendor_a",
+      "name": "Bld_Vendor",
+      "position": [
+        25.0,
+        8.0,
+        0.0
+      ],
+      "rotation": -1.571,
+      "scale": 17.64
+    }
+  ],
+  "terminals": [
+    {
+      "id": "term_clinic",
+      "name": "Term_Clinic",
+      "position": [
+        -23.0,
+        0.91,
+        0.0
+      ],
+      "rotation": 1.571
+    },
+    {
+      "id": "term_loadout",
+      "name": "Term_Loadout",
+      "position": [
+        8.0,
+        0.91,
+        -24.0
+      ],
+      "rotation": -0.785
+    },
+    {
+      "id": "term_mission",
+      "name": "Term_Mission",
+      "position": [
+        0.0,
+        1.01,
+        -24.0
+      ],
+      "rotation": 0.0
+    },
+    {
+      "id": "term_ops",
+      "name": "Term_Ops",
+      "position": [
+        0.0,
+        1.01,
+        24.0
+      ],
+      "rotation": 3.142
+    },
+    {
+      "id": "term_vendor",
+      "name": "Term_Vendor",
+      "position": [
+        23.0,
+        0.91,
+        0.0
+      ],
+      "rotation": -1.571
+    }
+  ],
+  "npcs": [
+    {
+      "id": "npc_lira",
+      "name": "NPC_Lira",
+      "position": [
+        -20.0,
+        0.83,
+        5.0
+      ],
+      "rotation": 1.047
+    },
+    {
+      "id": "npc_nullavatar",
+      "name": "NPC_NullAvatar",
+      "position": [
+        4.0,
+        0.91,
+        20.0
+      ],
+      "rotation": 3.491
+    },
+    {
+      "id": "npc_rook",
+      "name": "NPC_Rook",
+      "position": [
+        -4.0,
+        0.89,
+        -20.0
+      ],
+      "rotation": 0.524
+    },
+    {
+      "id": "npc_runner",
+      "name": "NPC_Runner",
+      "position": [
+        5.0,
+        0.86,
+        -15.0
+      ],
+      "rotation": 2.618
+    }
+  ],
+  "ice": [
+    {
+      "id": "ice_daemon",
+      "name": "ICE_Daemon",
+      "position": [
+        -30.0,
+        1.41,
+        -30.0
+      ],
+      "rotation": 0.785
+    },
+    {
+      "id": "ice_sentry",
+      "name": "ICE_Sentry",
+      "position": [
+        15.0,
+        1.11,
+        30.0
+      ],
+      "rotation": 3.142
+    }
+  ],
+  "lights": []
+}

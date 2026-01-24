@@ -1,0 +1,105 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440302",
+  "slug": "circ-01-frequency-test",
+  "title": "Frequency Test",
+  "category": "faction",
+  "archetype": "hack",
+  "description": "The Circuit doesn't accept outsiders easily. Vesper Thorne - their leader - has designed a test. Navigate a corrupted datascape. Prove your mind is ready.",
+  "narrative_beats": [
+    "The test begins",
+    "Three trials",
+    "Meeting Vesper"
+  ],
+  "npc_giver_id": null,
+  "location_tags": ["CircuitSanctuary", "VirtualDatascape", "VespersChamber"],
+  "risk_tiers_allowed": ["medium"],
+  "objectives": [
+    {
+      "id": "obj_freq_enter",
+      "type": "hack",
+      "diegetic_text": "Enter the test environment. A corrupted datascape - memory fragments, broken code, hostile ICE.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "hack_complete", "value": "datascape_entry" }
+    },
+    {
+      "id": "obj_freq_trial1",
+      "type": "decode",
+      "diegetic_text": "Trial 1 - Pattern Recognition: Decode the fractal message hidden in noise.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "puzzle_complete", "value": "pattern_trial" }
+    },
+    {
+      "id": "obj_freq_trial2",
+      "type": "hack",
+      "diegetic_text": "Trial 2 - Adaptive ICE: Defeat security programs that learn from your attacks.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "hack_complete", "value": "adaptive_ice" }
+    },
+    {
+      "id": "obj_freq_trial3",
+      "type": "choose",
+      "diegetic_text": "Trial 3 - The Choice: A simulated moral dilemma. Save one, lose many? Or sacrifice one for the greater good?",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "choice_made", "value": "moral_trial" }
+    },
+    {
+      "id": "obj_freq_vesper",
+      "type": "talk",
+      "diegetic_text": "You've passed. Vesper Thorne appears - not in person, but as pure data. She approves.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "npc_interact", "value": "npc_vesper" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 150,
+    "base_creds": 300,
+    "items": [{ "id": "circuit_initiate_key", "count": 1 }],
+    "rep_delta": { "circuit": 40 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.25, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "circ-00-faction-choice", "value": true }
+  ],
+  "unlocks_on_complete": ["circ-01a-echo-origin", "circ-02-witness-protocol"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "alternate_lead": "circ-01-frequency-test-retry"
+  },
+  "world_modifiers_on_success": ["circuit_initiate", "vesper_aware"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "system",
+        "lines": [
+          "The test awaits. A datascape of Vesper's design.",
+          "Three trials. Pattern recognition. Combat adaptation. Moral choice.",
+          "Your mind will be mapped. Your decisions recorded.",
+          "There is no cheating. The data doesn't lie."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_vesper",
+        "lines": [
+          "You see the patterns. You adapt. You choose.",
+          "Most fail. They think in straight lines.",
+          "You think in fractals. That's rare.",
+          "Welcome to the Circuit. We have much to show you.",
+          "The net is alive. And you're learning to speak its language."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Prove Your Mind",
+    "ambient_cues": ["data_stream", "fractal_pattern", "ice_crackle"],
+    "mission_board_text": "Complete Vesper's trials. Join the Circuit."
+  }
+}

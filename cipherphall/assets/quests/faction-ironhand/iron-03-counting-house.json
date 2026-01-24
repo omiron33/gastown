@@ -1,0 +1,127 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440205",
+  "slug": "iron-03-counting-house",
+  "title": "The Counting House",
+  "category": "faction",
+  "archetype": "retrieve",
+  "description": "The Iron Hand needs financial infrastructure. Find Ledger - numbers runner, paranoid genius. He has terms. And enemies.",
+  "narrative_beats": [
+    "Financial chaos",
+    "Finding Ledger",
+    "Mr. Grey's price",
+    "Syndicate remnant"
+  ],
+  "npc_giver_id": "npc_ironjaw",
+  "location_tags": ["IronHandCompound", "NeutralTerritory", "PawnShop", "LedgerBasement"],
+  "risk_tiers_allowed": ["medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_count_briefing",
+      "type": "talk",
+      "diegetic_text": "Ironjaw's current bookkeeper was killed. The Iron Hand's finances are chaos.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_ironjaw" }
+    },
+    {
+      "id": "obj_count_locate_ledger",
+      "type": "reach",
+      "diegetic_text": "Locate Ledger. He's hiding in a fortified basement beneath a pawn shop.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "zone_enter", "value": "pawn_shop" }
+    },
+    {
+      "id": "obj_count_mr_grey",
+      "type": "talk",
+      "diegetic_text": "The pawn shop is protected by Mr. Grey. He wants something in exchange for access.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "npc_interact", "value": "npc_mr_grey" }
+    },
+    {
+      "id": "obj_count_nia",
+      "type": "escort",
+      "diegetic_text": "[Optional] Find information about Mr. Grey's granddaughter Nia, lost in corporate labor.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "intel_gathered", "value": "nia_location" }
+    },
+    {
+      "id": "obj_count_meet_ledger",
+      "type": "talk",
+      "diegetic_text": "Meet Ledger. Negotiate his terms: protection, percentage, autonomy.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "npc_interact", "value": "npc_ledger" }
+    },
+    {
+      "id": "obj_count_threat",
+      "type": "choose",
+      "diegetic_text": "Handle the Syndicate remnant that wants Ledger dead. Eliminate, pay off, or negotiate amnesty.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "choice_made", "value": "remnant_handling" },
+      "class_variants": {
+        "decker": { "description": "Expose the real embezzler who framed Ledger - clear his name" },
+        "fixer": { "description": "Negotiate amnesty between Ironjaw and the remnant leadership" },
+        "architect": { "description": "Eliminate the remnant leadership - three targets, surgical strikes" }
+      }
+    },
+    {
+      "id": "obj_count_integrate",
+      "type": "return",
+      "diegetic_text": "Return to Iron Hand territory with Ledger. Formalize the Witness role.",
+      "target_count": 1,
+      "ordered_index": 6,
+      "success_criteria": { "type": "zone_enter", "value": "ironhand_compound" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 200,
+    "base_creds": 500,
+    "items": [{ "id": "counting_house_access", "count": 1 }],
+    "rep_delta": { "ironhand": 70 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.25, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "iron-02-hold-the-line", "value": true }
+  ],
+  "unlocks_on_complete": ["iron-03a-traitor-revealed", "iron-04-bleeding-block"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "ledger_unreachable"
+  },
+  "world_modifiers_on_success": ["ledger_recruited", "witness_role_filled", "financial_tracking_operational"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_ironjaw",
+        "lines": [
+          "My bookkeeper is dead. Ambushed. Same people who hit the backup.",
+          "Our finances are a mess. Nobody knows who owes what.",
+          "There's a numbers man - Ledger. Best I've ever seen.",
+          "Find him. Bring him in. Whatever it takes."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_ledger",
+        "lines": [
+          "Your Iron Hand... it's chaotic. Inefficient.",
+          "But honest. That's rare.",
+          "I'll track your numbers. Your debts. Your patterns.",
+          "Protection, fifteen percent, and autonomy. Those were my terms.",
+          "You met them. So I work for you now."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Financial Operations",
+    "ambient_cues": ["abacus_clicking", "paper_shuffle"],
+    "mission_board_text": "Recruit Ledger as the Iron Hand's financial tracker."
+  }
+}

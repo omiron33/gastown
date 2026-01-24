@@ -1,0 +1,69 @@
+#!/bin/bash
+#
+# Git pre-commit hook: Auto-generate formulas from Gastown-native plans
+#
+# This hook runs plan-to-formula.ts on any staged plan files that have
+# Gastown frontmatter (formula: field), then stages the generated formula.
+#
+# Installation:
+#   ln -sf ../../scripts/hooks/pre-commit .git/hooks/pre-commit
+#   chmod +x .git/hooks/pre-commit
+#
+
+set -e
+
+# Get the repo root
+REPO_ROOT=$(git rev-parse --show-toplevel)
+
+# Find staged plan files (added or modified)
+STAGED_PLANS=$(git diff --cached --name-only --diff-filter=AM | grep '^plans/.*\.md$' || true)
+
+if [ -z "$STAGED_PLANS" ]; then
+  exit 0
+fi
+
+FORMULAS_GENERATED=0
+
+for plan in $STAGED_PLANS; do
+  # Skip master plan and archived plans
+  if [[ "$plan" == "plans/master-plan-planner.md" ]]; then
+    continue
+  fi
+  if [[ "$plan" == plans/archived/* ]]; then
+    continue
+  fi
+
+  # Check if plan has Gastown frontmatter (formula: field)
+  if ! grep -q '^formula:' "$REPO_ROOT/$plan" 2>/dev/null; then
+    continue
+  fi
+
+  # Extract formula name from frontmatter
+  FORMULA_NAME=$(grep '^formula:' "$REPO_ROOT/$plan" | head -1 | sed 's/formula:[[:space:]]*["'\'']\?\([^"'\'']*\)["'\'']\?/\1/')
+
+  if [ -z "$FORMULA_NAME" ]; then
+    echo "Warning: Could not extract formula name from $plan"
+    continue
+  fi
+
+  FORMULA_FILE="formulas/${FORMULA_NAME}.formula.toml"
+
+  echo "Generating formula: $FORMULA_FILE from $plan"
+
+  # Run the generator
+  if npx ts-node "$REPO_ROOT/scripts/plan-to-formula.ts" "$REPO_ROOT/$plan" 2>/dev/null; then
+    # Stage the generated formula
+    if [ -f "$REPO_ROOT/$FORMULA_FILE" ]; then
+      git add "$REPO_ROOT/$FORMULA_FILE"
+      FORMULAS_GENERATED=$((FORMULAS_GENERATED + 1))
+    fi
+  else
+    echo "Warning: Failed to generate formula for $plan"
+  fi
+done
+
+if [ $FORMULAS_GENERATED -gt 0 ]; then
+  echo "Auto-generated $FORMULAS_GENERATED formula(s)"
+fi
+
+exit 0

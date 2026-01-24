@@ -1,0 +1,185 @@
+description = """
+Dialog System - Auto-generated from plans/dialog-system-plan.md
+"""
+formula = "dialog-system"
+type = "workflow"
+version = 1
+source_plan = "plans/dialog-system-plan.md"
+[convoy]
+name = "Dialog System"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Data Model & Types"
+description = """
+Execute all tasks in Phase 1: Data Model & Types:
+- [ ] Create `src/app/dialog/types.ts`:
+- [ ] Create `src/app/dialog/constants.ts`:
+- [ ] Design JSON schema for dialog files:
+- [ ] Create sample dialog tree (NPC: Fixer):
+- [ ] Add dialog types to Tauri IPC if needed
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Dialog Context & State"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Dialog Context & State:
+- [ ] Create `src/app/dialog/DialogContext.tsx`:
+- [ ] Implement core actions:
+- [ ] Implement condition evaluation:
+- [ ] Implement skill check resolution:
+- [ ] Implement effect application:
+- [ ] Add dialog history tracking
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: Dialog UI Components"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: Dialog UI Components:
+- [ ] Create `src/app/dialog/components/DialogOverlay.tsx`:
+- [ ] Create `src/app/dialog/components/NpcPortrait.tsx`:
+- [ ] Create `src/app/dialog/components/DialogText.tsx`:
+- [ ] Create `src/app/dialog/components/ChoiceList.tsx`:
+- [ ] Create `src/app/dialog/components/ChoiceButton.tsx`:
+- [ ] Create `src/app/dialog/components/SkillCheckResult.tsx`:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-4"
+title = "Phase 4: Styling & Polish"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 4: Styling & Polish:
+- [ ] Design dialog box styling:
+- [ ] Style choice buttons:
+- [ ] Add transition animations:
+- [ ] Style NPC portraits:
+- [ ] Add sound effect hooks:
+- [ ] Implement narrator mode styling:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-5"
+title = "Phase 5: Quest & Reputation Integration"
+needs = ["phase-4"]
+description = """
+Execute all tasks in Phase 5: Quest & Reputation Integration:
+- [ ] Integrate with quest system:
+- [ ] Integrate with reputation system:
+- [ ] Integrate with inventory:
+- [ ] Integrate with player stats:
+- [ ] Add global flag system:
+- [ ] Create dialog triggers in world:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-6"
+title = "Phase 6: Diegetic Presentation Modes"
+needs = ["phase-5"]
+description = """
+Execute all tasks in Phase 6: Diegetic Presentation Modes:
+- [ ] Create `src/app/dialog/components/DialogTerminal.tsx`:
+- [ ] Create `src/app/dialog/components/DialogBubble.tsx`:
+- [ ] Create `src/app/dialog/components/DialogHologram.tsx`:
+- [ ] Add presentation mode selection:
+- [ ] Implement camera behavior:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-7"
+title = "Phase 7: Dialog Editor (Admin)"
+needs = ["phase-6"]
+description = """
+Execute all tasks in Phase 7: Dialog Editor (Admin):
+- [ ] Create `src/app/screens/AdminDialogScreen.tsx`:
+- [ ] Create dialog node graph view:
+- [ ] Create node editor panel:
+- [ ] Create choice editor:
+- [ ] Add validation:
+- [ ] Add import/export:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-8"
+title = "Phase 8: NPC Dialog Routing"
+needs = ["phase-7"]
+description = """
+Execute all tasks in Phase 8: NPC Dialog Routing:
+- [ ] Create NPC dialog router:
+- [ ] Implement dialog conditions:
+- [ ] Create greeting system:
+- [ ] Add dialog memory:
+- [ ] Create NPC schedule integration:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-9"
+title = "Phase 9: Persistence & History"
+needs = ["phase-8"]
+description = """
+Execute all tasks in Phase 9: Persistence & History:
+- [ ] Persist dialog flags to database:
+- [ ] Create dialog log UI:
+- [ ] Implement "Last conversation" recall:
+- [ ] Add skip-seen option:
+- [ ] Create conversation summary generation:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-10"
+title = "Phase 10: Polish & Testing"
+needs = ["phase-9"]
+description = """
+Execute all tasks in Phase 10: Polish & Testing:
+- [ ] Test all dialog flows:
+- [ ] Test edge cases:
+- [ ] Performance testing:
+- [ ] Accessibility:
+- [ ] Localization preparation:
+- [ ] Documentation:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-10"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

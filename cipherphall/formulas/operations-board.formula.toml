@@ -1,0 +1,157 @@
+description = """
+Operations Board — Shadowrun Mission Control - Auto-generated from plans/agent-dashboard-convoy-plan.md
+"""
+formula = "operations-board"
+type = "workflow"
+version = 1
+source_plan = "plans/agent-dashboard-convoy-plan.md"
+[convoy]
+name = "Operations Board Convoy"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Ops Foundation"
+description = """
+Execute all tasks in Phase 1: Ops Foundation:
+- [ ] Create `OpsContext` with polling refresh
+- [ ] Create `<OperationsBoard />` main component
+- [ ] `<RunnerPoolCard />` - show deployed/available/capacity
+- [ ] `<JobBoardCard />` - show queued/extracted/flatlined counts
+- [ ] `<FixerStatusCard />` - show fixer availability
+- [ ] Add to admin screens with tab navigation
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Job Board List"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Job Board List:
+- [ ] `<JobBoard />` - sortable/filterable contract list
+- [ ] Job row with status, fixer, runner, trace level — inline in JobBoard
+- [ ] Actions: abort, retry, view intel — via OpsContext.abortRun, retryRun, selectJob
+- [ ] Filter by status (queued, active, extracted, flatlined) — via filter state (all/active/queued/done/failed)
+- [ ] Search by contract description — via search input
+- [ ] Priority/threat level indicators — via status icons/colors
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: Job Intel View"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: Job Intel View:
+- [ ] `<JobIntel />` - full job dossier
+- [ ] Show contract details, status, fixer, timestamps — in JobIntel component
+- [ ] Data cache history with trace levels — checkpoint info displayed
+- [ ] Error details for flatlined runs — error display in JobIntel
+- [ ] Extraction preview (output if available) — deferred
+- [ ] Action buttons: abort, retry, requeue — inline in JobIntel
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-3"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "phase-4"
+title = "Phase 4: Operations Tracker"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 4: Operations Tracker:
+- [ ] `<OperationsList />` - active operations with progress — via OperationsPanel
+- [ ] `<OperationCard />` - expandable operation view — inline in OperationsPanel
+- [ ] Show nested jobs per operation — via Operation.jobIds
+- [ ] Aggregate progress calculation — via deriveOperations in OpsContext
+- [ ] Operation completion notifications (payday!) — via "payday" event type in StreetFeed
+- [ ] Generate operation codenames (SHADOW_DRAGON, etc.) — via generateCodename in OpsContext
+- [ ] Threat level badges — via getThreatColor + threat display
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-5"
+title = "Phase 5: Street Feed"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 5: Street Feed:
+- [ ] `<StreetFeed />` - scrolling event list
+- [ ] Event type icons and colors (themed) — via getStatusIcon, getStatusColor
+- [ ] Click to navigate to job/operation — via selectJob
+- [ ] Filter by event type — deferred
+- [ ] Time-based grouping ("Just now", "Earlier") — deferred
+- [ ] Subscribe to Tauri events for real-time — via OpsContext polling + ADD_STREET_EVENT
+- [ ] Nuyen totals on extractions — partial (nuyen field exists, display deferred)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-6"
+title = "Phase 6: Runner Grid Visualization"
+needs = ["phase-5"]
+description = """
+Execute all tasks in Phase 6: Runner Grid Visualization:
+- [ ] `<RunnerGrid />` - grid of runner slots — in comm module
+- [ ] Each slot shows: status, metatype icon, progress ring, callsign — inline rendering
+- [ ] Click slot to view job intel — via job selection
+- [ ] Animate state transitions (jack in, extraction, flatline) — CSS pulse for active runners
+- [ ] Show capacity (filled vs empty slots) — via deriveRunnerSlots
+- [ ] Random runner callsigns and metatypes — via CALLSIGNS + slot assignment
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-7"
+title = "Phase 7: Salvage & Maintenance"
+needs = ["phase-6"]
+description = """
+Execute all tasks in Phase 7: Salvage & Maintenance:
+- [ ] `<SalvagePanel />` - run salvage analysis (recovery) — full UI with candidate list
+- [ ] Show abandoned/burned runs — displayed in salvage candidates list
+- [ ] One-click salvage action — via runSalvage function
+- [ ] `<MaintenancePanel />` - compact ledger, archive old — full UI with health indicators
+- [ ] System health indicators (matrix stability) — Matrix Link, Queue, Pool, Failure Rate, Fixers
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-7"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["gate-build"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

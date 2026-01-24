@@ -1,0 +1,162 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440311",
+  "slug": "circ-08-transcendence",
+  "title": "Transcendence",
+  "category": "faction",
+  "archetype": "choose",
+  "description": "The Circuit is complete. Now comes the final step - transcendence. You will lead the Circuit into a new era. Vesper will become your Mayor, guiding the day-to-day while you oversee the vision.",
+  "narrative_beats": [
+    "The final trial",
+    "Consciousness merge",
+    "Becoming Overseer",
+    "The new Circuit"
+  ],
+  "npc_giver_id": "npc_vesper",
+  "location_tags": ["CircuitSanctuary", "TranscendenceChamber", "OverseerNode"],
+  "risk_tiers_allowed": ["high"],
+  "objectives": [
+    {
+      "id": "obj_trans_announce",
+      "type": "talk",
+      "diegetic_text": "Vesper announces: the Circuit is ready for the next phase. You will lead them into transcendence.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_vesper" }
+    },
+    {
+      "id": "obj_trans_prepare",
+      "type": "choose",
+      "diegetic_text": "Prepare for the transcendence ritual. Choose your approach: full merge, partial integration, or guiding consciousness.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "choice_made", "value": "transcendence_approach" },
+      "class_variants": {
+        "decker": { "description": "Full merge - become one with the net, lead from within the data" },
+        "fixer": { "description": "Partial integration - bridge flesh and data, walk both worlds" },
+        "architect": { "description": "Guiding consciousness - remain anchored, lead through clarity of vision" }
+      }
+    },
+    {
+      "id": "obj_trans_trial",
+      "type": "hack",
+      "diegetic_text": "The final trial: navigate the deepest layers of the net. Face your own consciousness made manifest.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "trial_complete", "value": "consciousness_trial" }
+    },
+    {
+      "id": "obj_trans_emerge",
+      "type": "stabilize",
+      "diegetic_text": "Emerge from the trial. Your consciousness is expanded. Stabilize the new neural pathways.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "consciousness_stabilized", "value": "emergence" }
+    },
+    {
+      "id": "obj_trans_council",
+      "type": "talk",
+      "diegetic_text": "The Circuit gathers. Echo, Pulse, Drift, Static, Weave, Cipher, Trace - they all acknowledge you.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "event_complete", "value": "circuit_council" }
+    },
+    {
+      "id": "obj_trans_coronation",
+      "type": "talk",
+      "diegetic_text": "Vesper steps aside. You become Overseer. She becomes Mayor - your guide in the physical world.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "npc_interact", "value": "npc_vesper" }
+    },
+    {
+      "id": "obj_trans_roles",
+      "type": "talk",
+      "diegetic_text": "Assign Gastown roles. The Circuit becomes operational infrastructure for the new age.",
+      "target_count": 1,
+      "ordered_index": 6,
+      "success_criteria": { "type": "event_complete", "value": "gastown_roles_assigned" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 500,
+    "base_creds": 1500,
+    "items": [
+      { "id": "transcended_consciousness", "count": 1 },
+      { "id": "overseer_authority", "count": 1 }
+    ],
+    "rep_delta": { "circuit": 200 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.3, "high": 1.8 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "circ-07-trace-scouts", "value": true }
+  ],
+  "unlocks_on_complete": ["gastown-operational", "circ-endgame"],
+  "fail_forward_rules": {
+    "enabled": false
+  },
+  "world_modifiers_on_success": [
+    "player_overseer",
+    "vesper_mayor",
+    "gastown_circuit_operational",
+    "all_roles_filled",
+    "transcendence_achieved"
+  ],
+  "gastown_role_assignments": {
+    "overseer": "player",
+    "mayor": "npc_vesper",
+    "refinery": "npc_pulse",
+    "witness": "npc_echo",
+    "deacon": "npc_drift",
+    "boot": "npc_static",
+    "crew": ["npc_weave", "npc_cipher"],
+    "dogs": "npc_trace",
+    "polecats": "trace_network_scouts"
+  },
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_vesper",
+        "lines": [
+          "You've built the Circuit. Echo watches. Pulse refines.",
+          "Drift guides. Static enforces. Your crew stands ready.",
+          "Trace's network moves between worlds.",
+          "Now comes the final step. Transcendence.",
+          "You will lead us into a new age.",
+          "And I will serve as your Mayor. Your guide in the physical world."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_vesper",
+        "lines": [
+          "You have transcended. Expanded beyond flesh.",
+          "The Circuit is yours. All of us, together.",
+          "I will guide the day-to-day. You will guide the vision.",
+          "Echo watches for threats. Pulse processes our data.",
+          "Drift guides those who seek transcendence. Static enforces our will.",
+          "Weave predicts. Cipher opens doors. Trace moves between worlds.",
+          "This is the Circuit. This is transcendence.",
+          "Welcome home, Overseer."
+        ]
+      }
+    ],
+    "player_choices": [
+      {
+        "id": "choice_vesper_role",
+        "prompt": "How should Vesper serve as Mayor?",
+        "options": [
+          { "id": "mayor_visible", "text": "Visible leadership - the face of the Circuit" },
+          { "id": "mayor_shadow", "text": "Shadow guide - leading from the net" },
+          { "id": "mayor_hybrid", "text": "Hybrid presence - walking both worlds" }
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Achieve Transcendence",
+    "ambient_cues": ["neural_surge", "consciousness_expand", "data_harmony"],
+    "mission_board_text": "Complete the Circuit questline. Achieve transcendence. Become Overseer of Gastown."
+  }
+}

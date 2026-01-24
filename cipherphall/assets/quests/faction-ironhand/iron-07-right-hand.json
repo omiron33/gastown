@@ -1,0 +1,136 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440214",
+  "slug": "iron-07-right-hand",
+  "title": "Right Hand",
+  "category": "faction",
+  "archetype": "favor",
+  "description": "Iron Hand is almost complete. But you need personal crew - people who answer only to you. Blade and Ghost. Find them. Earn them.",
+  "narrative_beats": [
+    "Building the inner circle",
+    "Blade's arena",
+    "Ghost's debt",
+    "The right hand forms"
+  ],
+  "npc_giver_id": "npc_ironjaw",
+  "location_tags": ["IronHandCompound", "CombatArena", "DebtCollectorDen"],
+  "risk_tiers_allowed": ["medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_right_need",
+      "type": "talk",
+      "diegetic_text": "Ironjaw advises: every leader needs people who are personally loyal. Not to Iron Hand - to you.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_ironjaw" }
+    },
+    {
+      "id": "obj_right_blade_find",
+      "type": "reach",
+      "diegetic_text": "Katya 'Blade' Voronova. Champion of the underground arena. Undefeated. Bored.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "zone_enter", "value": "underground_arena" }
+    },
+    {
+      "id": "obj_right_blade_challenge",
+      "type": "clear",
+      "diegetic_text": "Blade only respects strength. Fight her. You don't need to win - just earn her respect.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "combat_complete", "value": "blade_bout" }
+    },
+    {
+      "id": "obj_right_blade_recruit",
+      "type": "talk",
+      "diegetic_text": "Blade offers you a choice: she'll follow you, but only if you can offer her real challenge.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "npc_interact", "value": "npc_blade" }
+    },
+    {
+      "id": "obj_right_ghost_find",
+      "type": "scout",
+      "diegetic_text": "Pavel 'Ghost' Sidorov. Former spec ops. Disappeared after his team was sold out. Find him.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "intel_gathered", "value": "ghost_location" }
+    },
+    {
+      "id": "obj_right_ghost_debt",
+      "type": "clear",
+      "diegetic_text": "Ghost is hiding from debt collectors - men who bought his team's betrayal. Eliminate them.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "targets_eliminated", "value": "debt_collectors" }
+    },
+    {
+      "id": "obj_right_ghost_recruit",
+      "type": "talk",
+      "diegetic_text": "Ghost doesn't trust easily. But you cleared his debt. Now he owes you instead.",
+      "target_count": 1,
+      "ordered_index": 6,
+      "success_criteria": { "type": "npc_interact", "value": "npc_ghost" }
+    },
+    {
+      "id": "obj_right_form",
+      "type": "talk",
+      "diegetic_text": "Present Blade and Ghost to Ironjaw. Your inner circle is complete.",
+      "target_count": 1,
+      "ordered_index": 7,
+      "success_criteria": { "type": "npc_interact", "value": "npc_ironjaw" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 300,
+    "base_creds": 600,
+    "items": [
+      { "id": "blade_loyalty", "count": 1 },
+      { "id": "ghost_loyalty", "count": 1 }
+    ],
+    "rep_delta": { "ironhand": 85 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.3, "high": 1.6 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "iron-06-hammer-falls", "value": true }
+  ],
+  "unlocks_on_complete": ["iron-08-iron-throne"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "incomplete_crew"
+  },
+  "world_modifiers_on_success": ["blade_recruited", "ghost_recruited", "crew_role_filled", "inner_circle_complete"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_ironjaw",
+        "lines": [
+          "You've built something. Forge, Convoy, Hammer - they answer to Iron Hand.",
+          "But you need people who answer to you. Personal crew.",
+          "Two names. Blade - arena champion. Ghost - spec ops washout.",
+          "Different skills. Same thing in common.",
+          "They're looking for something to believe in.",
+          "Find them. Earn them. They'll be your right hand."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_ironjaw",
+        "lines": [
+          "Blade and Ghost. Good choices.",
+          "Blade will push you to be stronger. Ghost will keep you alive.",
+          "You've got Forge making weapons. Convoy running supplies.",
+          "Ledger watching the numbers. Hammer keeping discipline.",
+          "Rust leading scouts. Your crew at your side.",
+          "Iron Hand is almost complete. One thing left."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Build Your Crew",
+    "ambient_cues": ["arena_crowd", "combat_impact"],
+    "mission_board_text": "Recruit Blade and Ghost as your personal crew."
+  }
+}

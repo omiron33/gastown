@@ -1,0 +1,137 @@
+{
+  "id": "660e8400-e29b-41d4-a716-446655440111",
+  "slug": "syn-03a-what-silas-sees",
+  "title": "What Silas Sees",
+  "category": "side",
+  "archetype": "favor",
+  "description": "You find Silas alone in the Archive, reviewing old files. Personal files. He's looking at his family. He doesn't hide it from you.",
+  "narrative_beats": [
+    "Late night discovery",
+    "The request",
+    "Yuki Ito",
+    "The confrontation",
+    "Silas's choice"
+  ],
+  "npc_giver_id": "npc_silas_grey",
+  "location_tags": ["SyndicateArchive", "CorporateDistrict", "SafeLocation"],
+  "risk_tiers_allowed": ["medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_silas_sees_find",
+      "type": "reach",
+      "diegetic_text": "You find Silas in the Archive late at night. He's reviewing something personal.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "zone_enter", "value": "archive_night" }
+    },
+    {
+      "id": "obj_silas_sees_talk",
+      "type": "talk",
+      "diegetic_text": "Silas shares his burden. His family. The operation he planned that killed them.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "npc_interact", "value": "npc_silas_grey" }
+    },
+    {
+      "id": "obj_silas_sees_request",
+      "type": "talk",
+      "diegetic_text": "He has a request. One person knows the truth about that day. The one who made the identification error.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "dialogue_complete", "value": "silas_request" }
+    },
+    {
+      "id": "obj_silas_sees_locate",
+      "type": "scout",
+      "diegetic_text": "Locate Analyst Yuki Ito in the corporate district. Still active, middle management now.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "location_discovered", "value": "yuki_ito_location" }
+    },
+    {
+      "id": "obj_silas_sees_extract",
+      "type": "escort",
+      "diegetic_text": "Extract Yuki Ito without corporate security response.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "escort_complete", "value": "yuki_ito_extraction" }
+    },
+    {
+      "id": "obj_silas_sees_deliver",
+      "type": "escort",
+      "diegetic_text": "Deliver Yuki Ito to Silas. You're present for the confrontation.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "zone_enter", "value": "silas_confrontation_site" }
+    },
+    {
+      "id": "obj_silas_sees_witness",
+      "type": "talk",
+      "diegetic_text": "Witness the confrontation. Yuki remembers. She made an error. She's lived with it.",
+      "target_count": 1,
+      "ordered_index": 6,
+      "success_criteria": { "type": "event_complete", "value": "yuki_confrontation" }
+    },
+    {
+      "id": "obj_silas_sees_counsel",
+      "type": "choose",
+      "diegetic_text": "Counsel Silas's choice. Vengeance? Acknowledgment? Forgiveness?",
+      "target_count": 1,
+      "ordered_index": 7,
+      "success_criteria": { "type": "choice_made", "value": "silas_resolution" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 175,
+    "base_creds": 300,
+    "items": [{ "id": "silas_trust_token", "count": 1 }],
+    "rep_delta": { "syndicate": 40 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.25, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "syn-03-witness-protocol", "value": true }
+  ],
+  "unlocks_on_complete": [],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "silas_burden_unchanged"
+  },
+  "world_modifiers_on_success": ["silas_relationship_deepened", "silas_character_set"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_silas_grey",
+        "lines": [
+          "You've seen it. No point hiding now.",
+          "Wife. Two children. Killed in a corporate action I planned.",
+          "The target was misidentified. My intelligence was wrong.",
+          "One person made that identification error. I've found them.",
+          "Bring them to me. I need to look them in the eyes."
+        ]
+      }
+    ],
+    "player_choices": [
+      { "id": "counsel_vengeance", "text": "Take your justice. I understand.", "action": "support_vengeance" },
+      { "id": "counsel_acknowledgment", "text": "Make her remember. That's enough.", "action": "support_acknowledgment" },
+      { "id": "counsel_forgiveness", "text": "Let it go, Silas. It won't bring them back.", "action": "support_forgiveness" }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_silas_grey",
+        "lines": [
+          "It's done.",
+          "I thought I'd feel... different.",
+          "Thank you for being there. For not looking away.",
+          "You're the first person I've trusted with this since it happened.",
+          "That means something. More than you know."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "A Personal Mission",
+    "ambient_cues": ["late_night_silence", "old_photographs"],
+    "mission_board_text": "Silas has a personal request. One that goes beyond the Syndicate's needs."
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440304",
+  "slug": "circ-02-witness-protocol",
+  "title": "Witness Protocol",
+  "category": "faction",
+  "archetype": "hack",
+  "description": "The Circuit needs a Witness - someone to monitor patterns, track changes, predict threats. Echo is the perfect candidate. But she needs training.",
+  "narrative_beats": [
+    "Echo's potential",
+    "Pattern training",
+    "The Witness mantle"
+  ],
+  "npc_giver_id": "npc_vesper",
+  "location_tags": ["CircuitSanctuary", "TrainingMatrix", "WitnessNode"],
+  "risk_tiers_allowed": ["medium"],
+  "objectives": [
+    {
+      "id": "obj_wit_potential",
+      "type": "talk",
+      "diegetic_text": "Vesper sees Echo's potential. Her pattern recognition is unmatched. But she needs focus.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_vesper" }
+    },
+    {
+      "id": "obj_wit_training",
+      "type": "escort",
+      "diegetic_text": "Guide Echo through the training matrix. Help her develop her abilities without burning out.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "training_complete", "value": "echo_training" }
+    },
+    {
+      "id": "obj_wit_test",
+      "type": "decode",
+      "diegetic_text": "Final test: Echo must predict a real threat before it happens. You provide ground support.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "threat_predicted", "value": "prediction_test" }
+    },
+    {
+      "id": "obj_wit_prevent",
+      "type": "defend",
+      "diegetic_text": "Echo's prediction: corporate strike team targeting a Circuit safehouse. Prevent it.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "attack_prevented", "value": "safehouse_defense" }
+    },
+    {
+      "id": "obj_wit_install",
+      "type": "talk",
+      "diegetic_text": "Echo is ready. Install her as the Circuit's Witness. She takes the mantle.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "npc_interact", "value": "npc_echo" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 200,
+    "base_creds": 450,
+    "items": [{ "id": "witness_access", "count": 1 }],
+    "rep_delta": { "circuit": 60 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.25, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "circ-01-frequency-test", "value": true }
+  ],
+  "unlocks_on_complete": ["circ-03-pulse-recruitment"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "echo_incomplete_training"
+  },
+  "world_modifiers_on_success": ["echo_witness", "witness_role_filled", "pattern_monitoring_active"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_vesper",
+        "lines": [
+          "Echo has potential. More than she knows.",
+          "Her pattern recognition is... remarkable.",
+          "But unfocused. Overwhelming. She needs training.",
+          "Guide her. Help her become what she's meant to be.",
+          "The Circuit needs a Witness. Echo will be that Witness."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_echo",
+        "lines": [
+          "I can see it now. The patterns. The connections.",
+          "Before, it was noise. Overwhelming. Terrifying.",
+          "Now it's... music. I can read the net like a song.",
+          "I am the Witness. I see what's coming.",
+          "And I'll keep the Circuit safe."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Train the Witness",
+    "ambient_cues": ["pattern_pulse", "data_cascade"],
+    "mission_board_text": "Help Echo become the Circuit's Witness."
+  }
+}

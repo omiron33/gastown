@@ -1,0 +1,21 @@
+add a way for enduser to send mails directly to mayor or rigs from the mail panel in the ciperphall tui in the cipherphall repo
+Thread Mayor transcript output per-job in the TUI. Currently mayor_output shows globally - associate each output line with its job_id so the transcript view can filter by selected job. Files: cipherphall-engine/src/tui/state.rs, app.rs
+  This will queue the job and you can watch it flow through:
+  1. Job created → appears in JOBS view
+  2. Mayor dispatches to polecat
+  3. Polecat works on it
+  4. MR submitted → Refinery merges
+  5. Convoy (if created) completes
+build out a plan in md files following our planning guidelines and requirements in repo docs fo how we can start rebuilding the world in our cardhunter visual style. the first step would be recreating the hub in the hexagonal movement system starting wth a simple cyberpunk style hexagonal grid floor, based on our repo thematic docs
+Implement Phase 5.1: Hexagonal Grid Floor System
+  Follow the plan at plans/cardhunter/phase-5-world-rebuild.md to build the hex floor tile system.
+  Create:
+  1. src/app/world/boards/HexFloorTile.tsx - single hex floor tile component with cyberpunk materials (dark metal base, neon cyan edge glow)
+  2. src/app/world/boards/HexFloorGenerator.tsx - procedural hex grid generator that takes bounds and produces a grid of tiles
+  3. src/app/world/boards/floorMaterials.ts - material definitions using the palette from the plan (#1a1a2e base, #00f0ff cyan edges, #ff00ff magenta accents)
+  Use existing R3F patterns from src/app/world/ - check DioramaBoard.tsx and HexGridOverlay.tsx for reference. Support tile variants (normal, blocked, hazard) and make edges glow with a subtle pulse animation.
+  Update the plan checkboxes as you complete each task.
+/mail reply hq-sj0io9 continue if you were stalled
+/mail reply hq-9ogx40 yes get things up and running. make sure you work through your unread mail
+/mail reply hq-gzr4bw do all the must haves allt he way to nice to dos.  also, scrube shanefisher from git and also, stop calling me shanefisher in local, call me omiron anywhere shanefisher is referenced, emails in tui, anywhere in repo or game or cipherphall gastown engine. report back once all that is done and verify shanefisher has been updatd to omiron in beads tracking, current workflows, etc so nothing breaks
+/mail reply hq-men5ig as long as these are commited, don't worry about github push, consider task finished and close

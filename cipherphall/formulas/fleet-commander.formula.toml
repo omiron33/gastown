@@ -1,0 +1,156 @@
+description = """
+Fleet Commander - Parallel Plan Orchestration
+
+Orchestrates execution of all cipherphall plans with configurable parallelization.
+Respects plan priorities and dependencies. Works within Gastown's convoy model.
+
+Usage:
+```bash
+# Start fleet with 3 parallel convoys (default)
+gt formula run fleet-commander
+
+# Or run the scheduler directly for more control
+npx ts-node scripts/fleet-scheduler.ts --max-parallel 3
+```
+
+The Fleet Commander:
+1. Reads master-plan-planner.md for priorities
+2. Checks plan frontmatter for dependencies
+3. Spawns convoys up to max_parallel limit
+4. Monitors completion and spawns next eligible plans
+5. Completes when all plans are archived
+"""
+formula = "fleet-commander"
+type = "orchestration"
+version = 1
+
+[fleet]
+max_parallel = 3
+strategy = "priority-first"  # priority-first | dependency-first
+poll_interval = 60           # seconds between scheduler ticks
+
+[[steps]]
+id = "preflight"
+title = "Preflight: Verify Gastown Health"
+description = """
+Confirm Gastown services are running before starting fleet execution.
+
+```bash
+gt town status
+gt rig status cipherphall
+gt mayor status || gt mayor start
+```
+
+Verify:
+- Town is up
+- Rig is registered
+- Mayor is responsive
+"""
+
+[[steps]]
+id = "load-plans"
+title = "Load and Analyze Plans"
+needs = ["preflight"]
+description = """
+Load all plans with Gastown frontmatter and build execution graph.
+
+```bash
+# List plans with frontmatter
+ls plans/*-plan.md | xargs grep -l "^formula:"
+
+# Check current status
+npx ts-node scripts/fleet-scheduler.ts --status
+```
+
+Output:
+- Plan count and status breakdown
+- Dependency graph
+- Eligible plans for immediate execution
+"""
+
+[[steps]]
+id = "start-scheduler"
+title = "Start Fleet Scheduler"
+needs = ["load-plans"]
+description = """
+Start the fleet scheduler in continuous mode.
+
+```bash
+# Start scheduler (runs until all plans complete)
+npx ts-node scripts/fleet-scheduler.ts --max-parallel 3
+
+# Or run in background
+nohup npx ts-node scripts/fleet-scheduler.ts --max-parallel 3 > fleet.log 2>&1 &
+```
+
+The scheduler will:
+1. Check active convoy count every poll_interval
+2. Spawn new convoys when slots available
+3. Respect plan dependencies
+4. Log all activity
+"""
+
+[[steps]]
+id = "monitor-fleet"
+title = "Monitor Fleet Progress"
+needs = ["start-scheduler"]
+description = """
+Monitor fleet execution progress.
+
+```bash
+# Check scheduler status
+npx ts-node scripts/fleet-scheduler.ts --status
+
+# Check active convoys
+gt convoy list --active
+
+# Check specific convoy
+gt convoy status <convoy-id>
+
+# Watch logs
+tail -f fleet.log
+```
+
+Dashboard shows:
+- Active convoy count vs max_parallel
+- Plans complete/in-progress/queued
+- Estimated completion
+"""
+
+[[steps]]
+id = "fleet-complete"
+title = "Fleet Execution Complete"
+needs = ["monitor-fleet"]
+description = """
+All plans have been executed and archived.
+
+Verification:
+```bash
+# Confirm no active convoys
+gt convoy list --active
+
+# Confirm all plans complete
+npx ts-node scripts/fleet-scheduler.ts --status
+
+# Check archived plans
+ls plans/archived/
+```
+
+Post-completion:
+- Update master-plan-planner.md
+- Generate completion report
+- Archive fleet logs
+"""
+
+[[steps]]
+id = "plan-hygiene"
+title = "Final Plan Hygiene"
+needs = ["fleet-complete"]
+description = """
+Final cleanup and documentation.
+
+- Archive this formula run
+- Update master-plan status to Complete
+- Generate summary of all executed plans
+- Note any failures or manual interventions
+"""

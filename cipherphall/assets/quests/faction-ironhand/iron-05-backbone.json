@@ -1,0 +1,120 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440211",
+  "slug": "iron-05-backbone",
+  "title": "Backbone",
+  "category": "faction",
+  "archetype": "defend",
+  "description": "Convoy will consider working with Iron Hand - if you prove you can protect a shipment. The Jackals have been hitting his convoys. Time to show them Iron Hand's strength.",
+  "narrative_beats": [
+    "Convoy's test",
+    "The route",
+    "Jackal ambush",
+    "Supply line secured"
+  ],
+  "npc_giver_id": "npc_convoy",
+  "location_tags": ["WastelandOutpost", "ConvoyRoute", "JackalAmbushSite"],
+  "risk_tiers_allowed": ["medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_back_terms",
+      "type": "talk",
+      "diegetic_text": "Convoy has one rule: never abandon a shipment. Ride with him. Prove Iron Hand keeps its word.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_convoy" }
+    },
+    {
+      "id": "obj_back_prep",
+      "type": "choose",
+      "diegetic_text": "Prepare the convoy. Choose escort positions, plan contingencies, brief the crew.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "convoy_prepared", "value": "escort_formation" }
+    },
+    {
+      "id": "obj_back_route",
+      "type": "escort",
+      "diegetic_text": "The wasteland route. Three checkpoints. Intel says Jackals are planning something.",
+      "target_count": 3,
+      "ordered_index": 2,
+      "success_criteria": { "type": "checkpoints_reached", "value": 3 }
+    },
+    {
+      "id": "obj_back_ambush",
+      "type": "defend",
+      "diegetic_text": "Jackals hit at checkpoint two. Vehicles, heavy weapons, coordinated attack.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "wave_repelled", "value": "jackal_ambush" }
+    },
+    {
+      "id": "obj_back_pursuit",
+      "type": "choose",
+      "diegetic_text": "Jackals are retreating. Convoy's wounded. Push the attack or secure the shipment?",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "choice_made", "value": "pursuit_decision" },
+      "class_variants": {
+        "decker": { "description": "Track the Jackals electronically - strike their base later" },
+        "fixer": { "description": "Secure the shipment - shipment first, revenge later" },
+        "architect": { "description": "Split forces - some pursue, some secure - risky but thorough" }
+      }
+    },
+    {
+      "id": "obj_back_deliver",
+      "type": "reach",
+      "diegetic_text": "Deliver the shipment to Iron Hand territory. Convoy rides with you.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "zone_enter", "value": "ironhand_supply_depot" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 250,
+    "base_creds": 600,
+    "items": [{ "id": "convoy_contract", "count": 1 }],
+    "rep_delta": { "ironhand": 80 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.3, "high": 1.6 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "iron-05-supply-chain", "value": true }
+  ],
+  "unlocks_on_complete": ["iron-06-discipline-problem"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "convoy_lost"
+  },
+  "world_modifiers_on_success": ["convoy_recruited", "deacon_role_filled", "supply_lines_secured", "jackal_threat_reduced"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_convoy",
+        "lines": [
+          "Iron Hand. Heard of you. Heard you're tough.",
+          "Tough doesn't matter if you run when it counts.",
+          "I've lost three drivers to the Jackals. Good people.",
+          "Ride with me. Next run. Prove Iron Hand doesn't abandon its people.",
+          "Then we'll talk about a long-term arrangement."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_convoy",
+        "lines": [
+          "You didn't run. Even when it got bad.",
+          "That's rarer than you think.",
+          "Iron Hand keeps its supply lines. I'll run them.",
+          "Full partnership. My routes, your protection.",
+          "The Jackals will learn. Everyone learns eventually."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Prove Your Worth",
+    "ambient_cues": ["engine_rumble", "gunfire_burst", "radio_chatter"],
+    "mission_board_text": "Protect Convoy's shipment. Prove Iron Hand's reliability."
+  }
+}

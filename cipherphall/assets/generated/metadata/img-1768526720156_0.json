@@ -1,0 +1,15 @@
+{
+  "id": "img-1768526720156",
+  "index": 0,
+  "prompt": "Create a stylized, low-poly 3D game asset in the cyberpunk style of Quaternius game kits.\n\nRequirements:\n- Low-poly with slightly more detail than Kenney style\n- Cyberpunk aesthetic: neon accents, tech panels, holographic elements\n- Color palette with cyan, magenta, purple accents on dark bases\n- Angular, tech-influenced geometric shapes\n- Clean surfaces with glowing trim/edge lighting effects\n- Plain neutral background (solid dark gray)\n- Studio lighting with subtle rim highlights\n\nStyle constraints:\n- Cyberpunk industrial aesthetic\n- Neon glow effects on edges/trim\n- Tech panel details and circuit patterns\n- No photorealism, no anime style\n\n\n\nFraming (for props/objects):\n- Full object visible\n- Slight angle to show depth/dimension\n- Centered in frame\n- Consistent scale (show relative size if possible)\n- Simple shadow on ground plane\n\n\nDistrict aesthetic: Neutral zone aesthetic. Mix of clean and worn surfaces. Central landmark architecture.\n\n\nAsset Details:\nAsset: Data Cache\nRole: This is an environmental prop in a cyberpunk setting\nDescription: A small data cache container. Glowing edges. Unlocking animation implied. Cyberpunk loot box aesthetic.",
+  "model": "gpt-image-1.5",
+  "size": "1024x1024",
+  "quality": "auto",
+  "background": "opaque",
+  "output_format": "png",
+  "output_compression": null,
+  "request_id": "req_858d6e31b8804bd9bd7aaec4bc861f2c",
+  "revised_prompt": null,
+  "created_at": "2026-01-16T01:25:20.156699+00:00",
+  "image_count": 4
+}

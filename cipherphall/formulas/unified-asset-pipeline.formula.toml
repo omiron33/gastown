@@ -1,0 +1,123 @@
+description = """
+Unified Asset Pipeline - Standee & Tripo Integration - Auto-generated from /Users/shanefisher/Code/cipherphall/plans/unified-asset-pipeline-plan.md
+"""
+formula = "unified-asset-pipeline"
+type = "workflow"
+version = 1
+source_plan = "/Users/shanefisher/Code/cipherphall/plans/unified-asset-pipeline-plan.md"
+[convoy]
+name = "Unified Asset Pipeline"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Database Unification"
+description = """
+Execute all tasks in Phase 1: Database Unification:
+- [ ] Extend `image_runs` table with `output_mode` column (standee | tripo | both)
+- [ ] Add `standee_cutout_status` and `blend_path` columns to `image_runs`
+- [ ] Migration 0011: Add unified output tracking fields
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Backend Commands"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Backend Commands:
+- [ ] Add `output_mode` parameter to existing image generation commands
+- [ ] Create unified `generate_asset` command that routes to appropriate backend
+- [ ] Integrate standee cutout queue from `blender-standee-cutout-integration-plan.md`
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: UI Mode Selector"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: UI Mode Selector:
+- [ ] Add output mode toggle to AssetImageGenScreen toolbar
+- [ ] Mode options: "Standee Cutout" | "3D Mesh (Tripo)" | "Both"
+- [ ] Display appropriate cost estimate based on mode
+- [ ] Show backend availability status (Blender / Tripo)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-3"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "phase-4"
+title = "Phase 4: Unified Results Grid"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 4: Unified Results Grid:
+- [ ] Modify result cards to display output type badge
+- [ ] Add filter bar: All | Standees | Meshes
+- [ ] Show appropriate preview (PNG for standee, 3D viewer for mesh)
+- [ ] Action buttons adapt to output type (Open in Blender / View GLB)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-5"
+title = "Phase 5: Cost & Status Unification"
+needs = ["phase-4"]
+description = """
+Execute all tasks in Phase 5: Cost & Status Unification:
+- [ ] Unified cost display showing both Tripo credits and estimated Blender time
+- [ ] Combined status indicators for parallel processing
+- [ ] Single progress view when "both" mode is selected
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-6"
+title = "Phase 6: Event System Integration"
+needs = ["phase-5"]
+description = """
+Execute all tasks in Phase 6: Event System Integration:
+- [ ] Unified event listeners for both backends
+- [ ] Single progress notification system
+- [ ] Combined completion notifications
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-6"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["gate-build"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

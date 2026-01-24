@@ -1,0 +1,107 @@
+{
+  "id": "660e8400-e29b-41d4-a716-446655440103",
+  "slug": "syn-01a-mika-debt",
+  "title": "Mika's Debt",
+  "category": "side",
+  "archetype": "favor",
+  "description": "The bartender who helped you has problems of her own. The Grinders are squeezing her - but they're not just street muscle. They're a corporate front.",
+  "narrative_beats": [
+    "Debt collection",
+    "Corporate connection",
+    "Resolution choice"
+  ],
+  "npc_giver_id": "npc_mika_bartender",
+  "location_tags": ["OverflowBar", "GrinderTerritory", "Rustbelt"],
+  "risk_tiers_allowed": ["low", "medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_mika_investigate",
+      "type": "scout",
+      "diegetic_text": "Investigate the Grinders. Something doesn't add up about a street gang running protection this organized.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "intel_gathered", "value": "grinder_corporate_connection" }
+    },
+    {
+      "id": "obj_mika_discover",
+      "type": "hack",
+      "diegetic_text": "The Grinders are a front for corporate intelligence gathering. Trace the money.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "data_extracted", "value": "grinder_corporate_link" }
+    },
+    {
+      "id": "obj_mika_choose_approach",
+      "type": "choose",
+      "diegetic_text": "Choose how to handle the Grinders.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "approach_selected", "value": true },
+      "class_variants": {
+        "decker": { "description": "Expose their corporate connection to rival gangs - let the street handle it" },
+        "fixer": { "description": "Acquire the Grinders as Syndicate assets - they're organized, use that" },
+        "architect": { "description": "Eliminate leadership surgically - create a power vacuum you can fill" }
+      }
+    },
+    {
+      "id": "obj_mika_resolve",
+      "type": "clear",
+      "diegetic_text": "Execute your chosen approach.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "objective_complete", "value": "grinder_resolution" }
+    },
+    {
+      "id": "obj_mika_report",
+      "type": "return",
+      "diegetic_text": "Return to Mika with the news.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "npc_interact", "value": "npc_mika_bartender" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 100,
+    "base_creds": 500,
+    "items": [{ "id": "mika_safehouse_key", "count": 1 }],
+    "rep_delta": { "syndicate": 15, "street": 25 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.2, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "syn-01-due-diligence", "value": true }
+  ],
+  "unlocks_on_complete": [],
+  "fail_forward_rules": {
+    "enabled": true,
+    "alternate_lead": null,
+    "modifier_on_failure": "grinders_hostile"
+  },
+  "world_modifiers_on_success": ["mika_safehouse_available", "corporate_noticed"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_mika_bartender",
+        "lines": [
+          "I helped you find the Syndicate. Now someone noticed.",
+          "The Grinders are squeezing me. Protection money. But they're not normal street.",
+          "Too organized. Too clean. Something's wrong."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_mika_bartender",
+        "lines": [
+          "I don't know what you did, but the pressure's gone.",
+          "You need a safe place? Back room's yours. Key's under the bar.",
+          "I won't forget this."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Repaying Favors",
+    "mission_board_text": "Mika needs help with a protection racket. But the Grinders aren't what they seem."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "characterId": "eldermae-whiskerton",
+  "defaultMeshId": null,
+  "entries": [
+    {
+      "id": "mesh-1769151827601",
+      "imagePath": "/Users/shanefisher/Code/cipherphall/assets/standees/eldermae-whiskerton/albedo_20260120_143507.png",
+      "meshPath": "/Users/shanefisher/Code/cipherphall/assets/exported/glb/standees/eldermae-whiskerton/albedo_20260120_143507.glb",
+      "createdAt": "2026-01-23T07:03:47.601822+00:00",
+      "isDefault": false
+    }
+  ]
+}

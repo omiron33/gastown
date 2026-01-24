@@ -1,0 +1,187 @@
+description = """
+Minimap & Navigation System - Auto-generated from plans/minimap-navigation-plan.md
+"""
+formula = "minimap-navigation"
+type = "workflow"
+version = 1
+source_plan = "plans/minimap-navigation-plan.md"
+[convoy]
+name = "Minimap Navigation"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Foundation & Context"
+description = """
+Execute all tasks in Phase 1: Foundation & Context:
+- [ ] Create `src/app/navigation/types.ts`:
+- [ ] Create `src/app/navigation/constants.ts`:
+- [ ] Create `src/app/navigation/NavigationContext.tsx`:
+- [ ] Implement core actions:
+- [ ] Connect to player position in WorldScene
+- [ ] Add keyboard binding (M for map)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Minimap Rendering"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Minimap Rendering:
+- [ ] Create `src/app/navigation/components/Minimap.tsx`:
+- [ ] Create `src/app/navigation/components/MinimapCanvas.tsx`:
+- [ ] Implement map layers:
+- [ ] Implement rotation modes:
+- [ ] Implement zoom:
+- [ ] Add minimap interaction:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: Full-Screen World Map"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: Full-Screen World Map:
+- [ ] Create `src/app/navigation/components/WorldMap.tsx`:
+- [ ] Implement pan and zoom:
+- [ ] Display all discovered POIs:
+- [ ] Add POI interaction:
+- [ ] Show quest objectives:
+- [ ] Add legend panel:
+- [ ] Display player position:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-4"
+title = "Phase 4: Fog of War"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 4: Fog of War:
+- [ ] Implement fog grid system:
+- [ ] Create fog rendering:
+- [ ] Implement reveal mechanics:
+- [ ] Add fog interaction:
+- [ ] Create exploration tracking:
+- [ ] Settings option:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-5"
+title = "Phase 5: Waypoint System"
+needs = ["phase-4"]
+description = """
+Execute all tasks in Phase 5: Waypoint System:
+- [ ] Create waypoint data model:
+- [ ] Create `src/app/navigation/components/WaypointBeacon.tsx`:
+- [ ] Create `src/app/navigation/components/WaypointHUD.tsx`:
+- [ ] Implement waypoint on minimap:
+- [ ] Add quest objective integration:
+- [ ] Create "reached waypoint" detection:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-6"
+title = "Phase 6: Compass Bar"
+needs = ["phase-5"]
+description = """
+Execute all tasks in Phase 6: Compass Bar:
+- [ ] Create `src/app/navigation/components/CompassBar.tsx`:
+- [ ] Add POI markers on compass:
+- [ ] Add waypoint indicator:
+- [ ] Add objective markers:
+- [ ] Styling options:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-7"
+title = "Phase 7: POI Integration"
+needs = ["phase-6"]
+description = """
+Execute all tasks in Phase 7: POI Integration:
+- [ ] Extend POI type with navigation data:
+- [ ] Create POI-to-MapPOI transformation:
+- [ ] Implement POI discovery:
+- [ ] Add POI categories for filtering:
+- [ ] Create POI tooltip on hover:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-8"
+title = "Phase 8: 3D World Markers"
+needs = ["phase-7"]
+description = """
+Execute all tasks in Phase 8: 3D World Markers:
+- [ ] Create `src/app/navigation/components/ObjectiveMarker.tsx`:
+- [ ] Create `src/app/navigation/components/DistanceLabel.tsx`:
+- [ ] Create `src/app/navigation/components/PathLine.tsx` (optional):
+- [ ] Add entrance markers:
+- [ ] Add NPC overhead indicators:
+- [ ] Implement marker culling:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-9"
+title = "Phase 9: Settings & Customization"
+needs = ["phase-8"]
+description = """
+Execute all tasks in Phase 9: Settings & Customization:
+- [ ] Create navigation settings panel:
+- [ ] Add POI filter settings:
+- [ ] Add accessibility options:
+- [ ] Persist settings:
+- [ ] Add quick toggles:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-10"
+title = "Phase 10: Polish & Testing"
+needs = ["phase-9"]
+description = """
+Execute all tasks in Phase 10: Polish & Testing:
+- [ ] Performance optimization:
+- [ ] Visual polish:
+- [ ] Test all scenarios:
+- [ ] Mobile/gamepad support:
+- [ ] Integration testing:
+- [ ] Documentation:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-10"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

@@ -1,0 +1,9 @@
+{
+  "characterId": "drone-rigger",
+  "generatedAt": "2026-01-20T09:16:55.458251+00:00",
+  "promptLength": 3588,
+  "method": "openai-api",
+  "model": "gpt-image-1.5",
+  "size": "1024x1536",
+  "revisedPrompt": null
+}

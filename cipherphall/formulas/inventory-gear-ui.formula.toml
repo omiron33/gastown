@@ -1,0 +1,211 @@
+description = """
+Inventory & Gear UI System - Auto-generated from plans/inventory-gear-ui-plan.md
+"""
+formula = "inventory-gear-ui"
+type = "workflow"
+version = 1
+source_plan = "plans/inventory-gear-ui-plan.md"
+[convoy]
+name = "Gear System"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Data Model & Schema"
+description = """
+Execute all tasks in Phase 1: Data Model & Schema:
+- [ ] Create `src/app/gear/types.ts` with all TypeScript definitions above
+- [ ] Create `src/app/gear/constants.ts` with slot configs, rarity colors
+- [ ] Add `GearSlot` and `GearRarity` enums to `src/app/tauri/types.ts`
+- [ ] Create Rust types in `src-tauri/src/db/gear.rs`:
+- [ ] Create migration `0004_gear_system` with full schema above
+- [ ] Add migration to `MIGRATIONS` array in `migrations.rs`
+- [ ] Test migration applies cleanly on fresh database
+- [ ] Seed 10 starter gear templates (see Starter Gear section)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Rust Backend Commands"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Rust Backend Commands:
+- [ ] Create `src-tauri/src/db/gear.rs`:
+- [ ] Create `src-tauri/src/commands/gear.rs`:
+- [ ] Register commands in `main.rs` invoke_handler
+- [ ] Add command result types to match frontend expectations
+- [ ] Write unit tests for gear db functions
+- [ ] Write integration tests for gear commands
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: React Context & Hooks"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 3: React Context & Hooks:
+- [ ] Create `src/app/gear/GearContext.tsx`:
+- [ ] Implement Tauri IPC integration:
+- [ ] Implement stat calculation:
+- [ ] Implement comparison logic:
+- [ ] Add event listeners for gear changes (Tauri events) - deferred
+- [ ] Write unit tests for stat calculations - deferred
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-3"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "phase-4"
+title = "Phase 4: Inventory Grid UI"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 4: Inventory Grid UI:
+- [ ] Create `src/app/gear/components/InventoryGrid.tsx`:
+- [ ] Create `src/app/gear/components/InventorySlot.tsx`:
+- [ ] Create `src/app/gear/components/ItemIcon.tsx`:
+- [ ] Implement drag-and-drop:
+- [ ] Create `src/app/gear/components/ItemTooltip.tsx`:
+- [ ] Add right-click context menu:
+- [ ] Add keyboard support:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-5"
+title = "Phase 5: Equipment Panel UI"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 5: Equipment Panel UI:
+- [ ] Create `src/app/gear/components/EquipmentPanel.tsx`:
+- [ ] Create `src/app/gear/components/EquipmentSlot.tsx`:
+- [ ] Position slots around paper doll:
+- [ ] Add equip animations: - deferred
+- [ ] Add sound effects: - deferred
+- [ ] Implement slot validation:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-6"
+title = "Phase 6: Stats Panel UI"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 6: Stats Panel UI:
+- [ ] Create `src/app/gear/components/StatsPanel.tsx`:
+- [ ] Create `src/app/gear/components/StatRow.tsx` (inline):
+- [ ] Create `src/app/gear/components/StatBreakdown.tsx`: - deferred
+- [ ] Implement stat bar visualizations:
+- [ ] Add comparison mode:
+- [ ] Style with cyberpunk theme:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-7"
+title = "Phase 7: Paper Doll Preview"
+needs = ["phase-5"]
+description = """
+Execute all tasks in Phase 7: Paper Doll Preview:
+- [ ] Create `src/app/gear/components/PaperDoll.tsx`:
+- [ ] Design base silhouette:
+- [ ] Implement gear layer system:
+- [ ] Add visual effects:
+- [ ] Add interactivity:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-8"
+title = "Phase 8: 3D Mesh Attachment System"
+needs = ["phase-7"]
+description = """
+Execute all tasks in Phase 8: 3D Mesh Attachment System:
+- [ ] Define attachment point spec for character GLB:
+- [ ] Create `src/app/gear/components/GearAttachment.tsx`:
+- [ ] Modify character model or create attachment empties:
+- [ ] Update `WorldScene.tsx` player rendering:
+- [ ] Add gear mesh assets to manifest:
+- [ ] Implement LOD/culling:
+- [ ] Handle animation compatibility:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-9"
+title = "Phase 9: Integration & Polish"
+needs = ["phase-4", "phase-5", "phase-6", "phase-7"]
+description = """
+Execute all tasks in Phase 9: Integration & Polish:
+- [ ] Create `src/app/screens/AdminGearScreen.tsx`:
+- [ ] Add to admin navigation:
+- [ ] Hook into existing systems: - deferred
+- [ ] Implement keyboard shortcuts: - deferred
+- [ ] Add sorting/filtering:
+- [ ] Add "equip best" feature: - deferred
+- [ ] Polish and bug fixes:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-9"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "phase-10"
+title = "Phase 10: Testing & Documentation"
+needs = ["phase-9"]
+description = """
+Execute all tasks in Phase 10: Testing & Documentation:
+- [ ] Write Rust unit tests:
+- [ ] Write React component tests:
+- [ ] Write integration tests:
+- [ ] Performance testing:
+- [ ] Accessibility audit:
+- [ ] Write documentation:
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-10"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

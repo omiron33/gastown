@@ -1,0 +1,114 @@
+description = """
+Create the cardboard standee cutout from the chibi PNG in Blender.
+
+This is the factory pipeline “next step” that produces the saved end-state
+example asset (`factory_node_02_cutout_complete.blend`).
+
+Usage:
+```bash
+bd mol wisp create cipherphall-standee-cutout \
+  --var blend_path="/ABS/PATH/TO/factory_node_01_image_applied.blend" \
+  --var output_path="/ABS/PATH/TO/factory_node_02_cutout_complete.blend"
+```
+"""
+formula = "cipherphall-standee-cutout"
+type = "workflow"
+version = 1
+
+[vars.blend_path]
+description = "Absolute path to the default Creation Room stage file (default: ./factory_node_01_image_applied.blend)"
+required = false
+
+[vars.output_path]
+description = "Absolute path for the saved end-state example asset"
+required = false
+
+[vars.mesh_name]
+description = "Target mesh name to cut (default: Cardboard_Corrugation)"
+required = false
+
+[vars.plane_name]
+description = "Image plane object name (default: Chibi_Image_Plane)"
+required = false
+
+[vars.script_path]
+description = "Path to scripts/blender_standee_cutter.py (default: ./scripts/blender_standee_cutter.py)"
+required = false
+
+[[steps]]
+id = "open-default"
+title = "Open default Creation Room scene"
+description = """
+Open the default scene that shows the chibi image on the front plane.
+
+Defaults:
+- blend_path: ./factory_node_01_image_applied.blend
+- mesh_name: Cardboard_Corrugation
+- plane_name: Chibi_Image_Plane
+- script_path: ./scripts/blender_standee_cutter.py
+"""
+
+[[steps]]
+id = "run-cutout"
+title = "Run standee cutout script"
+needs = ["open-default"]
+description = """
+Use Blender MCP to run the cutter on the cardboard mesh.
+
+Key behavior:
+- Extract silhouette from the chibi PNG alpha
+- Apply 2mm white bleed
+- Preserve thickness
+- Transfer UVs from Chibi_Image_Plane so the image fills the cutout
+
+Prompt template:
+```
+Use Blender MCP to run the cutout script on the cardboard mesh:
+- Target mesh: {{mesh_name}}
+- Script: {{script_path}}
+- Use UV transfer from {{plane_name}}
+```
+
+Optional MCP Python snippet:
+```python
+import bpy, runpy
+
+obj = bpy.data.objects.get('{{mesh_name}}')
+if obj is None:
+    raise RuntimeError('Target mesh not found')
+
+bpy.context.view_layer.objects.active = obj
+obj.select_set(True)
+
+ns = runpy.run_path('{{script_path}}', run_name='__standee__')
+img = None
+plane = bpy.data.objects.get('{{plane_name}}')
+if plane and plane.data.materials:
+    mat = plane.data.materials[0]
+    if mat and mat.node_tree:
+        for node in mat.node_tree.nodes:
+            if node.type == 'TEX_IMAGE' and node.image:
+                img = node.image
+                break
+
+ns['create_standee_cutout'](obj, alpha_image=img, preserve_thickness=True)
+```
+"""
+
+[[steps]]
+id = "inspect-save"
+title = "Inspect and save end-state example asset"
+needs = ["run-cutout"]
+description = """
+Hide the extra planes to inspect the cutout, then save the result as the
+pipeline snapshot.
+
+Defaults:
+- output_path: ./factory_node_02_cutout_complete.blend
+
+Checklist:
+- Cutout matches chibi silhouette with small white bleed.
+- Image fills the cutout (no undersized image).
+- Cardboard edge material still visible.
+- Saved to output_path.
+"""

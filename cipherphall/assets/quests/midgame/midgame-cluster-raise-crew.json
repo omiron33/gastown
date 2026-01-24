@@ -1,0 +1,58 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440017",
+  "slug": "midgame-cluster-raise-crew",
+  "title": "Cluster: Raise a Crew",
+  "category": "midgame",
+  "archetype": "favor",
+  "description": "Solo runs hit a ceiling. A crew is leverage.",
+  "narrative_beats": [
+    "Pay the entry fee",
+    "Unlock the route",
+    "Recruit your ally"
+  ],
+  "npc_giver_id": null,
+  "location_tags": ["Latchpoint", "District"],
+  "risk_tiers_allowed": ["low", "medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_cluster_crew_favor",
+      "type": "verify",
+      "diegetic_text": "Complete: Ashline's Favor",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "quest_complete", "value": "mid-crew-001-ashline-favor" }
+    },
+    {
+      "id": "obj_cluster_crew_access",
+      "type": "verify",
+      "diegetic_text": "Complete: Yarrow's Permit",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "quest_complete", "value": "mid-crew-002-yarrow-access" }
+    },
+    {
+      "id": "obj_cluster_crew_recruit",
+      "type": "verify",
+      "diegetic_text": "Complete: First Ally Recruitment",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "quest_complete", "value": "mid-crew-003-recruit-first-ally" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 0,
+    "base_creds": 0,
+    "quest_evidence": ["crew_cluster_complete"],
+    "risk_multipliers": { "low": 1.0, "medium": 1.0, "high": 1.0 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "onboard-retrieve-token", "value": true }
+  ],
+  "unlocks_on_complete": [],
+  "world_modifiers_on_success": ["crew_cluster_complete"],
+  "repeatable": false,
+  "presentation": {
+    "ui_tagline": "Crew Cluster",
+    "mission_board_text": "Raise a Crew: 3 quests to build your network."
+  }
+}

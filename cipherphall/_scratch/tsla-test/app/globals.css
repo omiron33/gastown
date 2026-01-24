@@ -1,0 +1,143 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Mono", monospace;
+  background: #0a0a0f;
+  color: #e0e0e0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+main {
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+}
+
+.dashboard {
+  background: linear-gradient(145deg, #12121a 0%, #0a0a0f 100%);
+  border: 1px solid #1a1a2e;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 0 40px rgba(0, 255, 136, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #1a1a2e;
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #00ff88;
+  text-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+  letter-spacing: 2px;
+}
+
+.market-state {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #1a1a2e;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 40px 0;
+  color: #666;
+}
+
+.error {
+  color: #ff4466;
+}
+
+.price-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.price {
+  font-size: 48px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+}
+
+.change {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.change.up {
+  color: #00ff88;
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+}
+
+.change.down {
+  color: #ff4466;
+  text-shadow: 0 0 10px rgba(255, 68, 102, 0.3);
+}
+
+.sparkline-container {
+  background: #0d0d14;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  border: 1px solid #1a1a2e;
+}
+
+.sparkline {
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+.ranges {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.range-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.range-row .label {
+  font-size: 13px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.range-row .value {
+  font-size: 14px;
+  color: #aaa;
+}
+
+.footer {
+  text-align: center;
+  font-size: 11px;
+  color: #444;
+  padding-top: 12px;
+  border-top: 1px solid #1a1a2e;
+}

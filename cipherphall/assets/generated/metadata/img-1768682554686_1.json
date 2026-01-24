@@ -1,0 +1,15 @@
+{
+  "id": "img-1768682554686",
+  "index": 1,
+  "prompt": "Create a CHIBI CYBERTECH NEON CYBERPUNK UI FRAME/BEZEL design for a hacking terminal overlay.\n\nART STYLE:\n- Chibi-inspired proportions: cute, chunky, exaggerated features\n- Neon cyberpunk aesthetic with vibrant glowing accents\n- Stylized and slightly cartoonish, not photorealistic\n- Think \"adorable hacker gear\" meets \"neon-soaked night city\"\n- Soft rounded edges mixed with sharp cyber details\n- Saturated neon colors against dark backgrounds\n\nCRITICAL REQUIREMENTS:\n- This is a FRAME/BEZEL that surrounds a terminal screen, NOT a full device\n- The CENTER must be a SOLID BLACK RECTANGLE (this is where the terminal UI will be inserted)\n- The black center rectangle should take up approximately 70-80% of the image area\n- The frame/bezel surrounds this black center on all sides\n- Widescreen 16:9 aspect ratio composition\n- The frame should look like the physical edge/housing of a cute high-tech cyberdeck\n\nFRAME DESIGN:\n- Chunky, rounded bezel with chibi-style proportions\n- Bright neon accent lighting (cyan, magenta, electric blue, hot pink, lime green)\n- Cute LED indicators, tiny status lights, small antenna nubs\n- Stylized vents, ports, and decorative elements\n- The frame should feel like a beloved piece of hacker gear\n- Mix of dark materials with VIBRANT neon glow effects\n- No text or readable labels - pure visual design\n- The glow and effects should emanate from the FRAME, not the black center\n\nCOMPOSITION:\n- Black rectangle in center (terminal screen area)\n- Decorative cyberdeck bezel/frame around all edges\n- Corner details with extra chibi charm, edge lighting, status indicators\n\n\nDeck Type: Shadow Deck (Tier 1 Streetdeck / decker class)\n\nA cute stealth hacking terminal frame designed for covert operations.\n\nCHIBI FRAME STYLE:\n- Chunky matte black frame with adorable minimal design\n- Rounded, slightly pudgy bezel with sleek silhouette\n- Subtle cyan neon edge glow peeking through gaps\n- Tiny cute status LEDs along bottom edge (softly glowing)\n- Wispy smoke/shadow effects emanating from chibi frame corners\n- Stealth aesthetic but still visibly cute and chunky\n- Small hidden sensor bumps along top edge\n- Ghost-like, ethereal cyan glow around the frame edges\n\nColor Palette for frame accents: neon cyan, matte black, dark charcoal, electric blue glow\nKey visual elements on frame: shadow wisps, cute ghost icons, tiny LEDs, rounded vents\n\nREMEMBER: The center of the image must be a SOLID BLACK RECTANGLE (no details, no glow, just black) - this is where the terminal UI will be composited. All the decorative elements go on the FRAME/BEZEL surrounding this black center.",
+  "model": "gpt-image-1.5",
+  "size": "1024x1024",
+  "quality": "high",
+  "background": "opaque",
+  "output_format": "png",
+  "output_compression": null,
+  "request_id": "req_65dc1f905ed74e2d9d3a76faad56aef4",
+  "revised_prompt": null,
+  "created_at": "2026-01-17T20:42:34.686816+00:00",
+  "image_count": 4
+}

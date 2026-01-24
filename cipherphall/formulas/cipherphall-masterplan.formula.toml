@@ -1,0 +1,112 @@
+description = """
+Cipherphall master plan execution workflow.
+
+This formula is for running the repo's master plan end-to-end with Gastown.
+It assumes the operator wants autonomous execution with plan hygiene.
+
+Usage:
+```bash
+bd mol wisp create cipherphall-masterplan
+```
+"""
+formula = "cipherphall-masterplan"
+type = "workflow"
+version = 1
+
+[[steps]]
+id = "preflight-town"
+title = "Preflight: Town + rig health"
+description = """
+Confirm the town root, rig, and core agents are running.
+
+```bash
+export GT_TOWN_ROOT=${GT_TOWN_ROOT:-$HOME/Code/gt}
+export CIPHERPHALL_GASTOWN_TOWN_ROOT=${CIPHERPHALL_GASTOWN_TOWN_ROOT:-$HOME/Code/gt}
+
+gt town status
+
+gt rig status cipherphall
+
+gt mayor status || gt mayor start
+```
+"""
+
+[[steps]]
+id = "sync-plans"
+title = "Sync master plan state"
+needs = ["preflight-town"]
+description = """
+Load the master plan context and check active convoys.
+
+Files:
+- plans/master-plan-planner.md
+
+Commands:
+- `gt convoy list` - check active work
+- `gt convoy status <id>` - check specific convoy progress
+
+Rules:
+- Update master-plan-planner.md when plan status changes.
+- Track active work via Gastown convoys.
+"""
+
+[[steps]]
+id = "prime-mayor"
+title = "Prime Mayor context"
+needs = ["sync-plans"]
+description = """
+Prime the mayor so it has full repo context before execution.
+
+```bash
+gt prime
+gt mail check --inject
+```
+"""
+
+[[steps]]
+id = "execute-next-step"
+title = "Execute next plan step"
+needs = ["prime-mayor"]
+description = """
+Ask the mayor to execute the next step of the plan. Ensure the definition
+of done is \"all plans complete\" and that the repo instructions are followed.
+
+If using the TUI:
+- `/masterplan` to kick off
+- Use Ops view to track convoy progress
+- Use Chatter/Transcripts to review output
+"""
+
+[[steps]]
+id = "plan-hygiene"
+title = "Update plan files"
+needs = ["execute-next-step"]
+description = """
+For any completed work:
+- Mark checkboxes complete
+- Add phase status markers
+- Update the status line
+- Mark deliverables
+- Note divergences
+
+Required files:
+- plans/master-plan-planner.md
+- Any plan file touched
+"""
+
+[[steps]]
+id = "validate-and-commit"
+title = "Validate and commit"
+needs = ["plan-hygiene"]
+description = """
+Run validations, then commit changes if they are ready.
+
+```bash
+./scripts/validate_all.sh
+pnpm build
+cargo check -p cipherphall-engine
+
+git add -A
+git commit -m "chore(plan): update master plan progress"
+```
+"""

@@ -1,0 +1,4742 @@
+{
+  "items": [
+    {
+      "id": "item-001",
+      "name": "Quiet Relay",
+      "category": "console",
+      "rarity": "rare",
+      "tier": 2,
+      "effects": {
+        "stat": "control",
+        "magnitude": 6,
+        "tag": "resilience"
+      },
+      "loops": [
+        "quest-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Module impact that nudges you toward smaller commits and cleaner diffs in vibe coding with fewer late-night regressions. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "spawn_bias": "hub",
+        "poi": "Latchpoint Yard"
+      },
+      "cost": {
+        "creds": 215
+      }
+    },
+    {
+      "id": "item-002",
+      "name": "Circuit Patch",
+      "category": "implant",
+      "rarity": "common",
+      "tier": 2,
+      "effects": {
+        "stat": "module_slots",
+        "magnitude": 4,
+        "tag": "speed"
+      },
+      "loops": [
+        "vendor-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Module impact that translates chaos into a readable backlog before you ship with fewer late-night regressions. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "spawn_bias": "hub",
+        "poi": "Trace Alley"
+      },
+      "cost": {
+        "creds": 834
+      }
+    },
+    {
+      "id": "item-003",
+      "name": "Cascade Crown",
+      "category": "cyberware",
+      "rarity": "uncommon",
+      "tier": 2,
+      "effects": {
+        "stat": "program_slots",
+        "magnitude": 1,
+        "tag": "focus"
+      },
+      "loops": [
+        "terminal-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Module impact that nudges you toward smaller commits and cleaner diffs in vibe coding while keeping the room engaged. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "spawn_bias": "core",
+        "poi": "Signal Chapel"
+      },
+      "cost": {
+        "creds": 164
+      }
+    },
+    {
+      "id": "item-004",
+      "name": "Rift Array",
+      "category": "module",
+      "rarity": "legendary",
+      "tier": 1,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 3,
+        "tag": "resilience"
+      },
+      "loops": [
+        "terminal-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Module impact that reinforces test-first loops while you vibe code in public and keeps the narrative calm for the stream. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "spawn_bias": "hub",
+        "poi": "Circuit Docks"
+      },
+      "cost": {
+        "creds": 911
+      }
+    },
+    {
+      "id": "item-005",
+      "name": "Anchor Injector",
+      "category": "program",
+      "rarity": "common",
+      "tier": 4,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 2,
+        "tag": "stability"
+      },
+      "loops": [
+        "ether-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that adds a soft landing after a failed build so you can reset without breaking the teal-grid rhythm. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "residential",
+        "poi": "Data Bazaar"
+      },
+      "cost": {
+        "creds": 743
+      }
+    },
+    {
+      "id": "item-006",
+      "name": "Neon Array",
+      "category": "console",
+      "rarity": "uncommon",
+      "tier": 2,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 6,
+        "tag": "resilience"
+      },
+      "loops": [
+        "ether-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that reinforces test-first loops while you vibe code in public and keeps the narrative calm for the stream. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "spawn_bias": "hub",
+        "poi": "Circuit Docks"
+      },
+      "cost": {
+        "creds": 152
+      }
+    },
+    {
+      "id": "item-007",
+      "name": "Pulse Fuse",
+      "category": "cyberware",
+      "rarity": "common",
+      "tier": 2,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 2,
+        "tag": "focus"
+      },
+      "loops": [
+        "vendor-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that keeps the vibe meter high when you context-switch and keeps the narrative calm for the stream. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "spawn_bias": "market",
+        "poi": "Signal Chapel"
+      },
+      "cost": {
+        "creds": 262
+      }
+    },
+    {
+      "id": "item-008",
+      "name": "Lattice Array",
+      "category": "implant",
+      "rarity": "rare",
+      "tier": 4,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 2,
+        "tag": "speed"
+      },
+      "loops": [
+        "ether-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that translates chaos into a readable backlog before you ship so collaborators trust the pace you set. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "spawn_bias": "hub",
+        "poi": "Trace Alley"
+      },
+      "cost": {
+        "creds": 762
+      }
+    },
+    {
+      "id": "item-009",
+      "name": "Neon Beacon",
+      "category": "implant",
+      "rarity": "common",
+      "tier": 4,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 5,
+        "tag": "stability"
+      },
+      "loops": [
+        "world-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Module impact that stabilizes flow state during long vibe-coding sessions and keeps the narrative calm for the stream. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "hub",
+        "poi": "Quiet Mesh Plaza"
+      },
+      "cost": {
+        "creds": 888
+      }
+    },
+    {
+      "id": "item-010",
+      "name": "Prism Crown",
+      "category": "module",
+      "rarity": "rare",
+      "tier": 4,
+      "effects": {
+        "stat": "control",
+        "magnitude": 6,
+        "tag": "stability"
+      },
+      "loops": [
+        "ether-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Module impact that keeps pair-programming cadence calm when trace pressure spikes with fewer late-night regressions. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "spawn_bias": "residential",
+        "poi": "Quiet Mesh Plaza"
+      },
+      "cost": {
+        "creds": 743
+      }
+    },
+    {
+      "id": "item-011",
+      "name": "Circuit Spool",
+      "category": "cyberware",
+      "rarity": "uncommon",
+      "tier": 1,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 1,
+        "tag": "stealth"
+      },
+      "loops": [
+        "terminal-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Module impact that adds a soft landing after a failed build so you can reset while keeping the room engaged. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "spawn_bias": "hub",
+        "poi": "Circuit Docks"
+      },
+      "cost": {
+        "creds": 700
+      }
+    },
+    {
+      "id": "item-012",
+      "name": "Flux Injector",
+      "category": "console",
+      "rarity": "legendary",
+      "tier": 1,
+      "effects": {
+        "stat": "program_slots",
+        "magnitude": 2,
+        "tag": "focus"
+      },
+      "loops": [
+        "world-loop",
+        "quest-loop"
+      ],
+      "vibe_implication": "Module impact that keeps pair-programming cadence calm when trace pressure spikes while keeping the room engaged. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "spawn_bias": "core",
+        "poi": "Teal Market"
+      },
+      "cost": {
+        "creds": 336
+      }
+    },
+    {
+      "id": "item-013",
+      "name": "Vector Lens",
+      "category": "console",
+      "rarity": "rare",
+      "tier": 4,
+      "effects": {
+        "stat": "module_slots",
+        "magnitude": 4,
+        "tag": "resilience"
+      },
+      "loops": [
+        "vendor-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that translates chaos into a readable backlog before you ship so collaborators trust the pace you set. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "spawn_bias": "market",
+        "poi": "Data Bazaar"
+      },
+      "cost": {
+        "creds": 466
+      }
+    },
+    {
+      "id": "item-014",
+      "name": "Teal Gate",
+      "category": "implant",
+      "rarity": "uncommon",
+      "tier": 2,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 2,
+        "tag": "stealth"
+      },
+      "loops": [
+        "combat-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Module impact that stabilizes flow state during long vibe-coding sessions while keeping the room engaged. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "spawn_bias": "core",
+        "poi": "Circuit Docks"
+      },
+      "cost": {
+        "creds": 405
+      }
+    },
+    {
+      "id": "item-015",
+      "name": "Echo Lens",
+      "category": "implant",
+      "rarity": "uncommon",
+      "tier": 4,
+      "effects": {
+        "stat": "control",
+        "magnitude": 2,
+        "tag": "stealth"
+      },
+      "loops": [
+        "ether-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Module impact that nudges you toward smaller commits and cleaner diffs in vibe coding and keeps the narrative calm for the stream. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "spawn_bias": "residential",
+        "poi": "Teal Market"
+      },
+      "cost": {
+        "creds": 540
+      }
+    },
+    {
+      "id": "item-016",
+      "name": "Rift Buffer",
+      "category": "console",
+      "rarity": "common",
+      "tier": 1,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 1,
+        "tag": "speed"
+      },
+      "loops": [
+        "vendor-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that reinforces test-first loops while you vibe code in public without breaking the teal-grid rhythm. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "spawn_bias": "decay",
+        "poi": "Trace Alley"
+      },
+      "cost": {
+        "creds": 552
+      }
+    },
+    {
+      "id": "item-017",
+      "name": "Neon Antenna",
+      "category": "rig",
+      "rarity": "uncommon",
+      "tier": 1,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 1,
+        "tag": "resilience"
+      },
+      "loops": [
+        "world-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Module impact that stabilizes flow state during long vibe-coding sessions so collaborators trust the pace you set. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "spawn_bias": "market",
+        "poi": "Teal Market"
+      },
+      "cost": {
+        "creds": 617
+      }
+    },
+    {
+      "id": "item-018",
+      "name": "Echo Lens",
+      "category": "rig",
+      "rarity": "common",
+      "tier": 2,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 3,
+        "tag": "focus"
+      },
+      "loops": [
+        "combat-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Module impact that tunes your attention for deliberate refactor passes and keeps the review queue respectful. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "core",
+        "poi": "Ferry Node 7"
+      },
+      "cost": {
+        "creds": 278
+      }
+    },
+    {
+      "id": "item-019",
+      "name": "Circuit Spine",
+      "category": "program",
+      "rarity": "common",
+      "tier": 1,
+      "effects": {
+        "stat": "module_slots",
+        "magnitude": 1,
+        "tag": "resilience"
+      },
+      "loops": [
+        "terminal-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Module impact that translates chaos into a readable backlog before you ship with fewer late-night regressions. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "spawn_bias": "market",
+        "poi": "Latchpoint Yard"
+      },
+      "cost": {
+        "creds": 640
+      }
+    },
+    {
+      "id": "item-020",
+      "name": "Flux Coil",
+      "category": "module",
+      "rarity": "common",
+      "tier": 2,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 2,
+        "tag": "resilience"
+      },
+      "loops": [
+        "combat-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Module impact that stabilizes flow state during long vibe-coding sessions with fewer late-night regressions. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "spawn_bias": "decay",
+        "poi": "Gridfall Atrium"
+      },
+      "cost": {
+        "creds": 698
+      }
+    },
+    {
+      "id": "item-021",
+      "name": "Shard Crown",
+      "category": "cyberware",
+      "rarity": "uncommon",
+      "tier": 3,
+      "effects": {
+        "stat": "control",
+        "magnitude": 2,
+        "tag": "stability"
+      },
+      "loops": [
+        "terminal-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Module impact that translates chaos into a readable backlog before you ship while keeping the room engaged. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "spawn_bias": "hub",
+        "poi": "Ferry Node 7"
+      },
+      "cost": {
+        "creds": 756
+      }
+    },
+    {
+      "id": "item-022",
+      "name": "Harbor Mirror",
+      "category": "module",
+      "rarity": "uncommon",
+      "tier": 3,
+      "effects": {
+        "stat": "control",
+        "magnitude": 2,
+        "tag": "stability"
+      },
+      "loops": [
+        "terminal-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Module impact that tunes your attention for deliberate refactor passes without breaking the teal-grid rhythm. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "spawn_bias": "core",
+        "poi": "Signal Chapel"
+      },
+      "cost": {
+        "creds": 746
+      }
+    },
+    {
+      "id": "item-023",
+      "name": "Shard Relay",
+      "category": "console",
+      "rarity": "rare",
+      "tier": 1,
+      "effects": {
+        "stat": "control",
+        "magnitude": 1,
+        "tag": "resilience"
+      },
+      "loops": [
+        "terminal-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Module impact that keeps pair-programming cadence calm when trace pressure spikes while keeping the room engaged. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "spawn_bias": "core",
+        "poi": "Circuit Docks"
+      },
+      "cost": {
+        "creds": 854
+      }
+    },
+    {
+      "id": "item-024",
+      "name": "Pulse Lens",
+      "category": "console",
+      "rarity": "rare",
+      "tier": 4,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 6,
+        "tag": "focus"
+      },
+      "loops": [
+        "combat-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Module impact that tunes your attention for deliberate refactor passes so collaborators trust the pace you set. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "spawn_bias": "residential",
+        "poi": "Trace Alley"
+      },
+      "cost": {
+        "creds": 772
+      }
+    },
+    {
+      "id": "item-025",
+      "name": "Prism Coil",
+      "category": "console",
+      "rarity": "legendary",
+      "tier": 4,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 1,
+        "tag": "speed"
+      },
+      "loops": [
+        "combat-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Module impact that stabilizes flow state during long vibe-coding sessions while keeping the room engaged. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "spawn_bias": "core",
+        "poi": "Trace Alley"
+      },
+      "cost": {
+        "creds": 560
+      }
+    },
+    {
+      "id": "item-026",
+      "name": "Ghost Buffer",
+      "category": "cyberware",
+      "rarity": "rare",
+      "tier": 1,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 6,
+        "tag": "stealth"
+      },
+      "loops": [
+        "quest-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Module impact that adds a soft landing after a failed build so you can reset with fewer late-night regressions. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "spawn_bias": "core",
+        "poi": "Trace Alley"
+      },
+      "cost": {
+        "creds": 362
+      }
+    },
+    {
+      "id": "item-027",
+      "name": "Neon Coil",
+      "category": "rig",
+      "rarity": "common",
+      "tier": 2,
+      "effects": {
+        "stat": "module_slots",
+        "magnitude": 6,
+        "tag": "speed"
+      },
+      "loops": [
+        "terminal-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Module impact that tunes your attention for deliberate refactor passes without breaking the teal-grid rhythm. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "hub",
+        "poi": "Teal Market"
+      },
+      "cost": {
+        "creds": 159
+      }
+    },
+    {
+      "id": "item-028",
+      "name": "Echo Patch",
+      "category": "program",
+      "rarity": "legendary",
+      "tier": 3,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 1,
+        "tag": "speed"
+      },
+      "loops": [
+        "quest-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Module impact that keeps the vibe meter high when you context-switch while keeping the room engaged. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "spawn_bias": "hub",
+        "poi": "Signal Chapel"
+      },
+      "cost": {
+        "creds": 479
+      }
+    },
+    {
+      "id": "item-029",
+      "name": "Shard Fuse",
+      "category": "console",
+      "rarity": "rare",
+      "tier": 1,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 5,
+        "tag": "stability"
+      },
+      "loops": [
+        "terminal-loop",
+        "quest-loop"
+      ],
+      "vibe_implication": "Module impact that stabilizes flow state during long vibe-coding sessions so collaborators trust the pace you set. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "spawn_bias": "decay",
+        "poi": "Lagoon Switchyard"
+      },
+      "cost": {
+        "creds": 866
+      }
+    },
+    {
+      "id": "item-030",
+      "name": "Pulse Beacon",
+      "category": "implant",
+      "rarity": "common",
+      "tier": 4,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 1,
+        "tag": "focus"
+      },
+      "loops": [
+        "quest-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that stabilizes flow state during long vibe-coding sessions with fewer late-night regressions. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "spawn_bias": "market",
+        "poi": "Lagoon Switchyard"
+      },
+      "cost": {
+        "creds": 561
+      }
+    },
+    {
+      "id": "item-031",
+      "name": "Flux Crown",
+      "category": "implant",
+      "rarity": "rare",
+      "tier": 1,
+      "effects": {
+        "stat": "module_slots",
+        "magnitude": 3,
+        "tag": "focus"
+      },
+      "loops": [
+        "terminal-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Module impact that adds a soft landing after a failed build so you can reset and keeps the review queue respectful. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "residential",
+        "poi": "Quiet Mesh Plaza"
+      },
+      "cost": {
+        "creds": 250
+      }
+    },
+    {
+      "id": "item-032",
+      "name": "Circuit Beacon",
+      "category": "console",
+      "rarity": "legendary",
+      "tier": 2,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 4,
+        "tag": "resilience"
+      },
+      "loops": [
+        "world-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that stabilizes flow state during long vibe-coding sessions while keeping the room engaged. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "spawn_bias": "market",
+        "poi": "Teal Market"
+      },
+      "cost": {
+        "creds": 713
+      }
+    },
+    {
+      "id": "item-033",
+      "name": "Glyph Crown",
+      "category": "rig",
+      "rarity": "legendary",
+      "tier": 4,
+      "effects": {
+        "stat": "module_slots",
+        "magnitude": 4,
+        "tag": "speed"
+      },
+      "loops": [
+        "quest-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Module impact that nudges you toward smaller commits and cleaner diffs in vibe coding while keeping the room engaged. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "spawn_bias": "core",
+        "poi": "Lagoon Switchyard"
+      },
+      "cost": {
+        "creds": 215
+      }
+    },
+    {
+      "id": "item-034",
+      "name": "Lattice Spine",
+      "category": "program",
+      "rarity": "uncommon",
+      "tier": 2,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 4,
+        "tag": "resilience"
+      },
+      "loops": [
+        "combat-loop",
+        "quest-loop"
+      ],
+      "vibe_implication": "Module impact that nudges you toward smaller commits and cleaner diffs in vibe coding and keeps the review queue respectful. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "spawn_bias": "core",
+        "poi": "Circuit Docks"
+      },
+      "cost": {
+        "creds": 855
+      }
+    },
+    {
+      "id": "item-035",
+      "name": "Moss Module",
+      "category": "rig",
+      "rarity": "uncommon",
+      "tier": 2,
+      "effects": {
+        "stat": "module_slots",
+        "magnitude": 1,
+        "tag": "focus"
+      },
+      "loops": [
+        "vendor-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Module impact that reinforces test-first loops while you vibe code in public without breaking the teal-grid rhythm. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "core",
+        "poi": "Ferry Node 7"
+      },
+      "cost": {
+        "creds": 171
+      }
+    },
+    {
+      "id": "item-036",
+      "name": "Vector Patch",
+      "category": "module",
+      "rarity": "legendary",
+      "tier": 2,
+      "effects": {
+        "stat": "program_slots",
+        "magnitude": 5,
+        "tag": "resilience"
+      },
+      "loops": [
+        "ether-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Module impact that adds a soft landing after a failed build so you can reset and keeps the review queue respectful. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "spawn_bias": "core",
+        "poi": "Teal Market"
+      },
+      "cost": {
+        "creds": 681
+      }
+    },
+    {
+      "id": "item-037",
+      "name": "Rift Coil",
+      "category": "console",
+      "rarity": "legendary",
+      "tier": 4,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 5,
+        "tag": "focus"
+      },
+      "loops": [
+        "quest-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that reinforces test-first loops while you vibe code in public while keeping the room engaged. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "spawn_bias": "hub",
+        "poi": "Signal Chapel"
+      },
+      "cost": {
+        "creds": 360
+      }
+    },
+    {
+      "id": "item-038",
+      "name": "Prism Crown",
+      "category": "cyberware",
+      "rarity": "common",
+      "tier": 2,
+      "effects": {
+        "stat": "control",
+        "magnitude": 6,
+        "tag": "speed"
+      },
+      "loops": [
+        "quest-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Module impact that reinforces test-first loops while you vibe code in public so collaborators trust the pace you set. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "spawn_bias": "decay",
+        "poi": "Lagoon Switchyard"
+      },
+      "cost": {
+        "creds": 675
+      }
+    },
+    {
+      "id": "item-039",
+      "name": "Rift Beacon",
+      "category": "module",
+      "rarity": "uncommon",
+      "tier": 4,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 5,
+        "tag": "focus"
+      },
+      "loops": [
+        "world-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Module impact that translates chaos into a readable backlog before you ship so collaborators trust the pace you set. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "spawn_bias": "residential",
+        "poi": "Teal Market"
+      },
+      "cost": {
+        "creds": 549
+      }
+    },
+    {
+      "id": "item-040",
+      "name": "Vector Array",
+      "category": "implant",
+      "rarity": "uncommon",
+      "tier": 4,
+      "effects": {
+        "stat": "control",
+        "magnitude": 4,
+        "tag": "stealth"
+      },
+      "loops": [
+        "terminal-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Module impact that keeps the vibe meter high when you context-switch while keeping the room engaged. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "decay",
+        "poi": "Trace Alley"
+      },
+      "cost": {
+        "creds": 598
+      }
+    },
+    {
+      "id": "item-041",
+      "name": "Ghost Spur",
+      "category": "implant",
+      "rarity": "common",
+      "tier": 4,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 1,
+        "tag": "focus"
+      },
+      "loops": [
+        "world-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Module impact that keeps pair-programming cadence calm when trace pressure spikes and keeps the review queue respectful. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "spawn_bias": "hub",
+        "poi": "Signal Chapel"
+      },
+      "cost": {
+        "creds": 508
+      }
+    },
+    {
+      "id": "item-042",
+      "name": "Pulse Lens",
+      "category": "rig",
+      "rarity": "rare",
+      "tier": 3,
+      "effects": {
+        "stat": "program_slots",
+        "magnitude": 4,
+        "tag": "stability"
+      },
+      "loops": [
+        "ether-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that nudges you toward smaller commits and cleaner diffs in vibe coding and keeps the review queue respectful. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "spawn_bias": "core",
+        "poi": "Latchpoint Yard"
+      },
+      "cost": {
+        "creds": 478
+      }
+    },
+    {
+      "id": "item-043",
+      "name": "Lattice Injector",
+      "category": "console",
+      "rarity": "common",
+      "tier": 1,
+      "effects": {
+        "stat": "control",
+        "magnitude": 5,
+        "tag": "speed"
+      },
+      "loops": [
+        "quest-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Module impact that reinforces test-first loops while you vibe code in public without breaking the teal-grid rhythm. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "spawn_bias": "hub",
+        "poi": "Gridfall Atrium"
+      },
+      "cost": {
+        "creds": 343
+      }
+    },
+    {
+      "id": "item-044",
+      "name": "Rift Antenna",
+      "category": "cyberware",
+      "rarity": "uncommon",
+      "tier": 1,
+      "effects": {
+        "stat": "program_slots",
+        "magnitude": 1,
+        "tag": "resilience"
+      },
+      "loops": [
+        "quest-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that stabilizes flow state during long vibe-coding sessions while keeping the room engaged. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "spawn_bias": "decay",
+        "poi": "Teal Market"
+      },
+      "cost": {
+        "creds": 852
+      }
+    },
+    {
+      "id": "item-045",
+      "name": "Circuit Injector",
+      "category": "implant",
+      "rarity": "uncommon",
+      "tier": 1,
+      "effects": {
+        "stat": "module_slots",
+        "magnitude": 1,
+        "tag": "resilience"
+      },
+      "loops": [
+        "terminal-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Module impact that stabilizes flow state during long vibe-coding sessions while keeping the room engaged. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "spawn_bias": "decay",
+        "poi": "Lagoon Switchyard"
+      },
+      "cost": {
+        "creds": 190
+      }
+    },
+    {
+      "id": "item-046",
+      "name": "Shard Crown",
+      "category": "module",
+      "rarity": "legendary",
+      "tier": 4,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 6,
+        "tag": "focus"
+      },
+      "loops": [
+        "ether-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that keeps pair-programming cadence calm when trace pressure spikes and keeps the review queue respectful. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "spawn_bias": "core",
+        "poi": "Signal Chapel"
+      },
+      "cost": {
+        "creds": 750
+      }
+    },
+    {
+      "id": "item-047",
+      "name": "Vector Module",
+      "category": "rig",
+      "rarity": "legendary",
+      "tier": 3,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 3,
+        "tag": "focus"
+      },
+      "loops": [
+        "quest-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Module impact that reinforces test-first loops while you vibe code in public and keeps the review queue respectful. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "spawn_bias": "core",
+        "poi": "Teal Market"
+      },
+      "cost": {
+        "creds": 464
+      }
+    },
+    {
+      "id": "item-048",
+      "name": "Teal Module",
+      "category": "cyberware",
+      "rarity": "uncommon",
+      "tier": 4,
+      "effects": {
+        "stat": "control",
+        "magnitude": 3,
+        "tag": "stability"
+      },
+      "loops": [
+        "terminal-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Module impact that tunes your attention for deliberate refactor passes with fewer late-night regressions. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "spawn_bias": "core",
+        "poi": "Circuit Docks"
+      },
+      "cost": {
+        "creds": 207
+      }
+    },
+    {
+      "id": "item-049",
+      "name": "Lattice Beacon",
+      "category": "rig",
+      "rarity": "uncommon",
+      "tier": 4,
+      "effects": {
+        "stat": "module_slots",
+        "magnitude": 4,
+        "tag": "stealth"
+      },
+      "loops": [
+        "vendor-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Module impact that nudges you toward smaller commits and cleaner diffs in vibe coding while keeping the room engaged. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "spawn_bias": "decay",
+        "poi": "Circuit Docks"
+      },
+      "cost": {
+        "creds": 433
+      }
+    },
+    {
+      "id": "item-050",
+      "name": "Harbor Keystone",
+      "category": "rig",
+      "rarity": "rare",
+      "tier": 4,
+      "effects": {
+        "stat": "module_slots",
+        "magnitude": 3,
+        "tag": "focus"
+      },
+      "loops": [
+        "world-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that tunes your attention for deliberate refactor passes while keeping the room engaged. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "spawn_bias": "market",
+        "poi": "Data Bazaar"
+      },
+      "cost": {
+        "creds": 858
+      }
+    },
+    {
+      "id": "item-051",
+      "name": "Circuit Crown",
+      "category": "module",
+      "rarity": "uncommon",
+      "tier": 2,
+      "effects": {
+        "stat": "control",
+        "magnitude": 3,
+        "tag": "resilience"
+      },
+      "loops": [
+        "vendor-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Module impact that tunes your attention for deliberate refactor passes so collaborators trust the pace you set. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "spawn_bias": "residential",
+        "poi": "Circuit Docks"
+      },
+      "cost": {
+        "creds": 489
+      }
+    },
+    {
+      "id": "item-052",
+      "name": "Neon Spine",
+      "category": "module",
+      "rarity": "uncommon",
+      "tier": 3,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 3,
+        "tag": "speed"
+      },
+      "loops": [
+        "combat-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Module impact that translates chaos into a readable backlog before you ship so collaborators trust the pace you set. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "spawn_bias": "core",
+        "poi": "Signal Chapel"
+      },
+      "cost": {
+        "creds": 600
+      }
+    },
+    {
+      "id": "item-053",
+      "name": "Echo Harness",
+      "category": "cyberware",
+      "rarity": "uncommon",
+      "tier": 1,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 1,
+        "tag": "focus"
+      },
+      "loops": [
+        "ether-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Module impact that translates chaos into a readable backlog before you ship so collaborators trust the pace you set. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "spawn_bias": "hub",
+        "poi": "Trace Alley"
+      },
+      "cost": {
+        "creds": 272
+      }
+    },
+    {
+      "id": "item-054",
+      "name": "Harbor Spine",
+      "category": "module",
+      "rarity": "uncommon",
+      "tier": 1,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 5,
+        "tag": "resilience"
+      },
+      "loops": [
+        "ether-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Module impact that reinforces test-first loops while you vibe code in public with fewer late-night regressions. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "spawn_bias": "decay",
+        "poi": "Ferry Node 7"
+      },
+      "cost": {
+        "creds": 424
+      }
+    },
+    {
+      "id": "item-055",
+      "name": "Harbor Beacon",
+      "category": "cyberware",
+      "rarity": "common",
+      "tier": 1,
+      "effects": {
+        "stat": "program_slots",
+        "magnitude": 3,
+        "tag": "stealth"
+      },
+      "loops": [
+        "quest-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Module impact that keeps pair-programming cadence calm when trace pressure spikes without breaking the teal-grid rhythm. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "spawn_bias": "core",
+        "poi": "Data Bazaar"
+      },
+      "cost": {
+        "creds": 280
+      }
+    },
+    {
+      "id": "item-056",
+      "name": "Teal Beacon",
+      "category": "rig",
+      "rarity": "legendary",
+      "tier": 3,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 6,
+        "tag": "stability"
+      },
+      "loops": [
+        "quest-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that translates chaos into a readable backlog before you ship so collaborators trust the pace you set. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "market",
+        "poi": "Signal Chapel"
+      },
+      "cost": {
+        "creds": 760
+      }
+    },
+    {
+      "id": "item-057",
+      "name": "Harbor Lens",
+      "category": "rig",
+      "rarity": "common",
+      "tier": 2,
+      "effects": {
+        "stat": "module_slots",
+        "magnitude": 2,
+        "tag": "stealth"
+      },
+      "loops": [
+        "quest-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that stabilizes flow state during long vibe-coding sessions without breaking the teal-grid rhythm. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "spawn_bias": "core",
+        "poi": "Gridfall Atrium"
+      },
+      "cost": {
+        "creds": 415
+      }
+    },
+    {
+      "id": "item-058",
+      "name": "Rift Mirror",
+      "category": "rig",
+      "rarity": "rare",
+      "tier": 4,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 4,
+        "tag": "focus"
+      },
+      "loops": [
+        "world-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Module impact that nudges you toward smaller commits and cleaner diffs in vibe coding with fewer late-night regressions. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "spawn_bias": "decay",
+        "poi": "Lagoon Switchyard"
+      },
+      "cost": {
+        "creds": 738
+      }
+    },
+    {
+      "id": "item-059",
+      "name": "Prism Relay",
+      "category": "module",
+      "rarity": "uncommon",
+      "tier": 1,
+      "effects": {
+        "stat": "program_slots",
+        "magnitude": 5,
+        "tag": "stealth"
+      },
+      "loops": [
+        "vendor-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that keeps pair-programming cadence calm when trace pressure spikes and keeps the review queue respectful. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "spawn_bias": "decay",
+        "poi": "Signal Chapel"
+      },
+      "cost": {
+        "creds": 305
+      }
+    },
+    {
+      "id": "item-060",
+      "name": "Harbor Beacon",
+      "category": "console",
+      "rarity": "legendary",
+      "tier": 1,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 3,
+        "tag": "stability"
+      },
+      "loops": [
+        "terminal-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Module impact that nudges you toward smaller commits and cleaner diffs in vibe coding without breaking the teal-grid rhythm. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "spawn_bias": "decay",
+        "poi": "Ferry Node 7"
+      },
+      "cost": {
+        "creds": 415
+      }
+    },
+    {
+      "id": "item-061",
+      "name": "Moss Array",
+      "category": "module",
+      "rarity": "legendary",
+      "tier": 1,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 1,
+        "tag": "focus"
+      },
+      "loops": [
+        "terminal-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Module impact that stabilizes flow state during long vibe-coding sessions and keeps the narrative calm for the stream. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "spawn_bias": "decay",
+        "poi": "Teal Market"
+      },
+      "cost": {
+        "creds": 175
+      }
+    },
+    {
+      "id": "item-062",
+      "name": "Circuit Shell",
+      "category": "cyberware",
+      "rarity": "legendary",
+      "tier": 4,
+      "effects": {
+        "stat": "program_slots",
+        "magnitude": 3,
+        "tag": "resilience"
+      },
+      "loops": [
+        "combat-loop",
+        "quest-loop"
+      ],
+      "vibe_implication": "Module impact that keeps pair-programming cadence calm when trace pressure spikes while keeping the room engaged. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "spawn_bias": "decay",
+        "poi": "Data Bazaar"
+      },
+      "cost": {
+        "creds": 149
+      }
+    },
+    {
+      "id": "item-063",
+      "name": "Glyph Patch",
+      "category": "console",
+      "rarity": "uncommon",
+      "tier": 3,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 4,
+        "tag": "stealth"
+      },
+      "loops": [
+        "combat-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Module impact that reinforces test-first loops while you vibe code in public so collaborators trust the pace you set. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "spawn_bias": "hub",
+        "poi": "Trace Alley"
+      },
+      "cost": {
+        "creds": 630
+      }
+    },
+    {
+      "id": "item-064",
+      "name": "Anchor Shell",
+      "category": "console",
+      "rarity": "rare",
+      "tier": 4,
+      "effects": {
+        "stat": "program_slots",
+        "magnitude": 2,
+        "tag": "focus"
+      },
+      "loops": [
+        "ether-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Module impact that keeps pair-programming cadence calm when trace pressure spikes and keeps the review queue respectful. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "spawn_bias": "core",
+        "poi": "Quiet Mesh Plaza"
+      },
+      "cost": {
+        "creds": 884
+      }
+    },
+    {
+      "id": "item-065",
+      "name": "Ghost Injector",
+      "category": "cyberware",
+      "rarity": "legendary",
+      "tier": 3,
+      "effects": {
+        "stat": "program_slots",
+        "magnitude": 1,
+        "tag": "stability"
+      },
+      "loops": [
+        "world-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that tunes your attention for deliberate refactor passes with fewer late-night regressions. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "spawn_bias": "decay",
+        "poi": "Trace Alley"
+      },
+      "cost": {
+        "creds": 577
+      }
+    },
+    {
+      "id": "item-066",
+      "name": "Vector Module",
+      "category": "cyberware",
+      "rarity": "rare",
+      "tier": 4,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 6,
+        "tag": "speed"
+      },
+      "loops": [
+        "terminal-loop",
+        "quest-loop"
+      ],
+      "vibe_implication": "Module impact that keeps the vibe meter high when you context-switch without breaking the teal-grid rhythm. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "spawn_bias": "hub",
+        "poi": "Lagoon Switchyard"
+      },
+      "cost": {
+        "creds": 882
+      }
+    },
+    {
+      "id": "item-067",
+      "name": "Echo Fuse",
+      "category": "rig",
+      "rarity": "uncommon",
+      "tier": 4,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 5,
+        "tag": "stability"
+      },
+      "loops": [
+        "quest-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Module impact that nudges you toward smaller commits and cleaner diffs in vibe coding and keeps the review queue respectful. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "spawn_bias": "core",
+        "poi": "Ferry Node 7"
+      },
+      "cost": {
+        "creds": 135
+      }
+    },
+    {
+      "id": "item-068",
+      "name": "Ghost Beacon",
+      "category": "console",
+      "rarity": "uncommon",
+      "tier": 1,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 5,
+        "tag": "focus"
+      },
+      "loops": [
+        "terminal-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Module impact that nudges you toward smaller commits and cleaner diffs in vibe coding while keeping the room engaged. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "core",
+        "poi": "Teal Market"
+      },
+      "cost": {
+        "creds": 444
+      }
+    },
+    {
+      "id": "item-069",
+      "name": "Echo Array",
+      "category": "module",
+      "rarity": "common",
+      "tier": 2,
+      "effects": {
+        "stat": "module_slots",
+        "magnitude": 2,
+        "tag": "stealth"
+      },
+      "loops": [
+        "vendor-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that keeps the vibe meter high when you context-switch so collaborators trust the pace you set. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "hub",
+        "poi": "Ferry Node 7"
+      },
+      "cost": {
+        "creds": 290
+      }
+    },
+    {
+      "id": "item-070",
+      "name": "Anchor Relay",
+      "category": "module",
+      "rarity": "rare",
+      "tier": 1,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 4,
+        "tag": "speed"
+      },
+      "loops": [
+        "terminal-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Module impact that reinforces test-first loops while you vibe code in public with fewer late-night regressions. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "spawn_bias": "core",
+        "poi": "Trace Alley"
+      },
+      "cost": {
+        "creds": 294
+      }
+    },
+    {
+      "id": "item-071",
+      "name": "Neon Injector",
+      "category": "implant",
+      "rarity": "legendary",
+      "tier": 2,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 2,
+        "tag": "focus"
+      },
+      "loops": [
+        "world-loop",
+        "quest-loop"
+      ],
+      "vibe_implication": "Module impact that tunes your attention for deliberate refactor passes and keeps the review queue respectful. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "spawn_bias": "hub",
+        "poi": "Ferry Node 7"
+      },
+      "cost": {
+        "creds": 414
+      }
+    },
+    {
+      "id": "item-072",
+      "name": "Vector Coil",
+      "category": "module",
+      "rarity": "legendary",
+      "tier": 3,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 6,
+        "tag": "stability"
+      },
+      "loops": [
+        "terminal-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Module impact that translates chaos into a readable backlog before you ship while keeping the room engaged. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "spawn_bias": "decay",
+        "poi": "Ferry Node 7"
+      },
+      "cost": {
+        "creds": 229
+      }
+    },
+    {
+      "id": "item-073",
+      "name": "Lattice Fuse",
+      "category": "implant",
+      "rarity": "rare",
+      "tier": 3,
+      "effects": {
+        "stat": "module_slots",
+        "magnitude": 6,
+        "tag": "focus"
+      },
+      "loops": [
+        "terminal-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Module impact that tunes your attention for deliberate refactor passes so collaborators trust the pace you set. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "spawn_bias": "hub",
+        "poi": "Gridfall Atrium"
+      },
+      "cost": {
+        "creds": 883
+      }
+    },
+    {
+      "id": "item-074",
+      "name": "Echo Spine",
+      "category": "program",
+      "rarity": "rare",
+      "tier": 2,
+      "effects": {
+        "stat": "module_slots",
+        "magnitude": 3,
+        "tag": "speed"
+      },
+      "loops": [
+        "quest-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Module impact that nudges you toward smaller commits and cleaner diffs in vibe coding and keeps the narrative calm for the stream. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "hub",
+        "poi": "Signal Chapel"
+      },
+      "cost": {
+        "creds": 571
+      }
+    },
+    {
+      "id": "item-075",
+      "name": "Signal Gate",
+      "category": "cyberware",
+      "rarity": "uncommon",
+      "tier": 1,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 2,
+        "tag": "speed"
+      },
+      "loops": [
+        "terminal-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Module impact that keeps pair-programming cadence calm when trace pressure spikes with fewer late-night regressions. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "spawn_bias": "core",
+        "poi": "Quiet Mesh Plaza"
+      },
+      "cost": {
+        "creds": 399
+      }
+    },
+    {
+      "id": "item-076",
+      "name": "Neon Antenna",
+      "category": "rig",
+      "rarity": "rare",
+      "tier": 3,
+      "effects": {
+        "stat": "program_slots",
+        "magnitude": 1,
+        "tag": "speed"
+      },
+      "loops": [
+        "combat-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Module impact that reinforces test-first loops while you vibe code in public and keeps the narrative calm for the stream. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "decay",
+        "poi": "Quiet Mesh Plaza"
+      },
+      "cost": {
+        "creds": 494
+      }
+    },
+    {
+      "id": "item-077",
+      "name": "Flux Fuse",
+      "category": "module",
+      "rarity": "rare",
+      "tier": 1,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 5,
+        "tag": "focus"
+      },
+      "loops": [
+        "terminal-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Module impact that adds a soft landing after a failed build so you can reset so collaborators trust the pace you set. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "market",
+        "poi": "Ferry Node 7"
+      },
+      "cost": {
+        "creds": 145
+      }
+    },
+    {
+      "id": "item-078",
+      "name": "Glyph Array",
+      "category": "cyberware",
+      "rarity": "uncommon",
+      "tier": 1,
+      "effects": {
+        "stat": "module_slots",
+        "magnitude": 6,
+        "tag": "focus"
+      },
+      "loops": [
+        "ether-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that nudges you toward smaller commits and cleaner diffs in vibe coding without breaking the teal-grid rhythm. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "spawn_bias": "hub",
+        "poi": "Signal Chapel"
+      },
+      "cost": {
+        "creds": 624
+      }
+    },
+    {
+      "id": "item-079",
+      "name": "Quiet Mirror",
+      "category": "program",
+      "rarity": "uncommon",
+      "tier": 4,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 4,
+        "tag": "resilience"
+      },
+      "loops": [
+        "terminal-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Module impact that keeps pair-programming cadence calm when trace pressure spikes and keeps the review queue respectful. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "hub",
+        "poi": "Ferry Node 7"
+      },
+      "cost": {
+        "creds": 750
+      }
+    },
+    {
+      "id": "item-080",
+      "name": "Cascade Antenna",
+      "category": "module",
+      "rarity": "rare",
+      "tier": 2,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 3,
+        "tag": "stealth"
+      },
+      "loops": [
+        "ether-loop",
+        "quest-loop"
+      ],
+      "vibe_implication": "Module impact that adds a soft landing after a failed build so you can reset with fewer late-night regressions. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "residential",
+        "poi": "Latchpoint Yard"
+      },
+      "cost": {
+        "creds": 527
+      }
+    },
+    {
+      "id": "item-081",
+      "name": "Prism Lens",
+      "category": "module",
+      "rarity": "legendary",
+      "tier": 1,
+      "effects": {
+        "stat": "module_slots",
+        "magnitude": 1,
+        "tag": "stealth"
+      },
+      "loops": [
+        "quest-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Module impact that adds a soft landing after a failed build so you can reset without breaking the teal-grid rhythm. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "spawn_bias": "core",
+        "poi": "Circuit Docks"
+      },
+      "cost": {
+        "creds": 190
+      }
+    },
+    {
+      "id": "item-082",
+      "name": "Vector Lens",
+      "category": "implant",
+      "rarity": "uncommon",
+      "tier": 2,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 1,
+        "tag": "stability"
+      },
+      "loops": [
+        "quest-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Module impact that keeps pair-programming cadence calm when trace pressure spikes without breaking the teal-grid rhythm. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "spawn_bias": "residential",
+        "poi": "Trace Alley"
+      },
+      "cost": {
+        "creds": 232
+      }
+    },
+    {
+      "id": "item-083",
+      "name": "Teal Spool",
+      "category": "module",
+      "rarity": "rare",
+      "tier": 2,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 2,
+        "tag": "stability"
+      },
+      "loops": [
+        "terminal-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Module impact that stabilizes flow state during long vibe-coding sessions without breaking the teal-grid rhythm. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "decay",
+        "poi": "Quiet Mesh Plaza"
+      },
+      "cost": {
+        "creds": 236
+      }
+    },
+    {
+      "id": "item-084",
+      "name": "Flux Module",
+      "category": "rig",
+      "rarity": "rare",
+      "tier": 1,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 5,
+        "tag": "stealth"
+      },
+      "loops": [
+        "world-loop",
+        "quest-loop"
+      ],
+      "vibe_implication": "Module impact that tunes your attention for deliberate refactor passes and keeps the review queue respectful. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "hub",
+        "poi": "Latchpoint Yard"
+      },
+      "cost": {
+        "creds": 610
+      }
+    },
+    {
+      "id": "item-085",
+      "name": "Moss Beacon",
+      "category": "console",
+      "rarity": "common",
+      "tier": 4,
+      "effects": {
+        "stat": "module_slots",
+        "magnitude": 1,
+        "tag": "stability"
+      },
+      "loops": [
+        "ether-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Module impact that keeps pair-programming cadence calm when trace pressure spikes so collaborators trust the pace you set. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "spawn_bias": "residential",
+        "poi": "Gridfall Atrium"
+      },
+      "cost": {
+        "creds": 768
+      }
+    },
+    {
+      "id": "item-086",
+      "name": "Harbor Array",
+      "category": "console",
+      "rarity": "rare",
+      "tier": 4,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 4,
+        "tag": "resilience"
+      },
+      "loops": [
+        "world-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that keeps the vibe meter high when you context-switch so collaborators trust the pace you set. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "hub",
+        "poi": "Quiet Mesh Plaza"
+      },
+      "cost": {
+        "creds": 858
+      }
+    },
+    {
+      "id": "item-087",
+      "name": "Circuit Beacon",
+      "category": "rig",
+      "rarity": "uncommon",
+      "tier": 4,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 4,
+        "tag": "stealth"
+      },
+      "loops": [
+        "ether-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Module impact that adds a soft landing after a failed build so you can reset and keeps the review queue respectful. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "spawn_bias": "residential",
+        "poi": "Lagoon Switchyard"
+      },
+      "cost": {
+        "creds": 276
+      }
+    },
+    {
+      "id": "item-088",
+      "name": "Echo Injector",
+      "category": "module",
+      "rarity": "common",
+      "tier": 1,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 2,
+        "tag": "resilience"
+      },
+      "loops": [
+        "combat-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that stabilizes flow state during long vibe-coding sessions with fewer late-night regressions. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "spawn_bias": "core",
+        "poi": "Lagoon Switchyard"
+      },
+      "cost": {
+        "creds": 806
+      }
+    },
+    {
+      "id": "item-089",
+      "name": "Quiet Beacon",
+      "category": "cyberware",
+      "rarity": "legendary",
+      "tier": 1,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 3,
+        "tag": "stealth"
+      },
+      "loops": [
+        "world-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that reinforces test-first loops while you vibe code in public without breaking the teal-grid rhythm. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "decay",
+        "poi": "Circuit Docks"
+      },
+      "cost": {
+        "creds": 230
+      }
+    },
+    {
+      "id": "item-090",
+      "name": "Vertex Array",
+      "category": "cyberware",
+      "rarity": "common",
+      "tier": 3,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 5,
+        "tag": "resilience"
+      },
+      "loops": [
+        "quest-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Module impact that stabilizes flow state during long vibe-coding sessions with fewer late-night regressions. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "residential",
+        "poi": "Latchpoint Yard"
+      },
+      "cost": {
+        "creds": 304
+      }
+    },
+    {
+      "id": "item-091",
+      "name": "Prism Spine",
+      "category": "cyberware",
+      "rarity": "rare",
+      "tier": 1,
+      "effects": {
+        "stat": "control",
+        "magnitude": 6,
+        "tag": "focus"
+      },
+      "loops": [
+        "quest-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Module impact that nudges you toward smaller commits and cleaner diffs in vibe coding without breaking the teal-grid rhythm. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "hub",
+        "poi": "Data Bazaar"
+      },
+      "cost": {
+        "creds": 884
+      }
+    },
+    {
+      "id": "item-092",
+      "name": "Shard Lens",
+      "category": "rig",
+      "rarity": "legendary",
+      "tier": 4,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 3,
+        "tag": "stability"
+      },
+      "loops": [
+        "quest-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that nudges you toward smaller commits and cleaner diffs in vibe coding so collaborators trust the pace you set. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "spawn_bias": "market",
+        "poi": "Gridfall Atrium"
+      },
+      "cost": {
+        "creds": 170
+      }
+    },
+    {
+      "id": "item-093",
+      "name": "Flux Antenna",
+      "category": "rig",
+      "rarity": "legendary",
+      "tier": 4,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 3,
+        "tag": "speed"
+      },
+      "loops": [
+        "ether-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Module impact that nudges you toward smaller commits and cleaner diffs in vibe coding while keeping the room engaged. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "spawn_bias": "hub",
+        "poi": "Signal Chapel"
+      },
+      "cost": {
+        "creds": 814
+      }
+    },
+    {
+      "id": "item-094",
+      "name": "Harbor Module",
+      "category": "implant",
+      "rarity": "rare",
+      "tier": 1,
+      "effects": {
+        "stat": "control",
+        "magnitude": 1,
+        "tag": "stealth"
+      },
+      "loops": [
+        "ether-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Module impact that reinforces test-first loops while you vibe code in public while keeping the room engaged. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "spawn_bias": "market",
+        "poi": "Signal Chapel"
+      },
+      "cost": {
+        "creds": 416
+      }
+    },
+    {
+      "id": "item-095",
+      "name": "Pulse Mirror",
+      "category": "module",
+      "rarity": "legendary",
+      "tier": 4,
+      "effects": {
+        "stat": "control",
+        "magnitude": 5,
+        "tag": "speed"
+      },
+      "loops": [
+        "quest-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Module impact that adds a soft landing after a failed build so you can reset so collaborators trust the pace you set. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "spawn_bias": "hub",
+        "poi": "Teal Market"
+      },
+      "cost": {
+        "creds": 139
+      }
+    },
+    {
+      "id": "item-096",
+      "name": "Rift Injector",
+      "category": "cyberware",
+      "rarity": "legendary",
+      "tier": 4,
+      "effects": {
+        "stat": "module_slots",
+        "magnitude": 3,
+        "tag": "stealth"
+      },
+      "loops": [
+        "vendor-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Module impact that keeps the vibe meter high when you context-switch so collaborators trust the pace you set. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "spawn_bias": "market",
+        "poi": "Gridfall Atrium"
+      },
+      "cost": {
+        "creds": 591
+      }
+    },
+    {
+      "id": "item-097",
+      "name": "Vertex Injector",
+      "category": "rig",
+      "rarity": "common",
+      "tier": 2,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 5,
+        "tag": "stealth"
+      },
+      "loops": [
+        "world-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Module impact that keeps the vibe meter high when you context-switch while keeping the room engaged. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "spawn_bias": "residential",
+        "poi": "Circuit Docks"
+      },
+      "cost": {
+        "creds": 461
+      }
+    },
+    {
+      "id": "item-098",
+      "name": "Neon Injector",
+      "category": "implant",
+      "rarity": "common",
+      "tier": 2,
+      "effects": {
+        "stat": "program_slots",
+        "magnitude": 6,
+        "tag": "speed"
+      },
+      "loops": [
+        "terminal-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Module impact that reinforces test-first loops while you vibe code in public so collaborators trust the pace you set. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "spawn_bias": "residential",
+        "poi": "Circuit Docks"
+      },
+      "cost": {
+        "creds": 297
+      }
+    },
+    {
+      "id": "item-099",
+      "name": "Glyph Spool",
+      "category": "console",
+      "rarity": "common",
+      "tier": 2,
+      "effects": {
+        "stat": "program_slots",
+        "magnitude": 4,
+        "tag": "resilience"
+      },
+      "loops": [
+        "vendor-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Module impact that translates chaos into a readable backlog before you ship and keeps the narrative calm for the stream. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "spawn_bias": "core",
+        "poi": "Lagoon Switchyard"
+      },
+      "cost": {
+        "creds": 762
+      }
+    },
+    {
+      "id": "item-100",
+      "name": "Pulse Spool",
+      "category": "rig",
+      "rarity": "common",
+      "tier": 4,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 3,
+        "tag": "resilience"
+      },
+      "loops": [
+        "vendor-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Module impact that stabilizes flow state during long vibe-coding sessions while keeping the room engaged. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "spawn_bias": "hub",
+        "poi": "Signal Chapel"
+      },
+      "cost": {
+        "creds": 592
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill-001",
+      "name": "Decker Construct Pulse",
+      "archetype": "decker",
+      "tier": 3,
+      "cooldown": 1,
+      "trace_impact": 5,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 6
+      },
+      "loops": [
+        "terminal-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps the vibe meter high when you context-switch and keeps the review queue respectful. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Quiet Mesh Plaza"
+      }
+    },
+    {
+      "id": "skill-002",
+      "name": "Architect Protocol Bridge",
+      "archetype": "architect",
+      "tier": 2,
+      "cooldown": 4,
+      "trace_impact": 5,
+      "effects": {
+        "stat": "control",
+        "magnitude": 2
+      },
+      "loops": [
+        "terminal-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Skill impact that translates chaos into a readable backlog before you ship so collaborators trust the pace you set. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "poi": "Data Bazaar"
+      }
+    },
+    {
+      "id": "skill-003",
+      "name": "Decker Chain Lock",
+      "archetype": "decker",
+      "tier": 2,
+      "cooldown": 4,
+      "trace_impact": 5,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 6
+      },
+      "loops": [
+        "vendor-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps pair-programming cadence calm when trace pressure spikes while keeping the room engaged. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "poi": "Signal Chapel"
+      }
+    },
+    {
+      "id": "skill-004",
+      "name": "Fixer Thread Fold",
+      "archetype": "fixer",
+      "tier": 1,
+      "cooldown": 1,
+      "trace_impact": 3,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 6
+      },
+      "loops": [
+        "vendor-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps the vibe meter high when you context-switch while keeping the room engaged. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "poi": "Gridfall Atrium"
+      }
+    },
+    {
+      "id": "skill-005",
+      "name": "Decker Cadence Trace",
+      "archetype": "decker",
+      "tier": 2,
+      "cooldown": 4,
+      "trace_impact": 2,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 7
+      },
+      "loops": [
+        "terminal-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Skill impact that nudges you toward smaller commits and cleaner diffs in vibe coding while keeping the room engaged. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Teal Market"
+      }
+    },
+    {
+      "id": "skill-006",
+      "name": "Architect Subroutine Lock",
+      "archetype": "architect",
+      "tier": 1,
+      "cooldown": 3,
+      "trace_impact": 1,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 4
+      },
+      "loops": [
+        "vendor-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps pair-programming cadence calm when trace pressure spikes without breaking the teal-grid rhythm. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "poi": "Ferry Node 7"
+      }
+    },
+    {
+      "id": "skill-007",
+      "name": "Decker Gesture Shift",
+      "archetype": "decker",
+      "tier": 2,
+      "cooldown": 1,
+      "trace_impact": 5,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 7
+      },
+      "loops": [
+        "combat-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Skill impact that stabilizes flow state during long vibe-coding sessions and keeps the narrative calm for the stream. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "poi": "Gridfall Atrium"
+      }
+    },
+    {
+      "id": "skill-008",
+      "name": "Fixer Cadence Index",
+      "archetype": "fixer",
+      "tier": 2,
+      "cooldown": 2,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 5
+      },
+      "loops": [
+        "quest-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Skill impact that adds a soft landing after a failed build so you can reset and keeps the narrative calm for the stream. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "poi": "Circuit Docks"
+      }
+    },
+    {
+      "id": "skill-009",
+      "name": "Fixer Construct Index",
+      "archetype": "fixer",
+      "tier": 4,
+      "cooldown": 2,
+      "trace_impact": 3,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 3
+      },
+      "loops": [
+        "quest-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Skill impact that adds a soft landing after a failed build so you can reset and keeps the narrative calm for the stream. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Ferry Node 7"
+      }
+    },
+    {
+      "id": "skill-010",
+      "name": "Fixer Construct Vector",
+      "archetype": "fixer",
+      "tier": 4,
+      "cooldown": 2,
+      "trace_impact": 3,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 7
+      },
+      "loops": [
+        "quest-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Skill impact that translates chaos into a readable backlog before you ship while keeping the room engaged. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Data Bazaar"
+      }
+    },
+    {
+      "id": "skill-011",
+      "name": "Fixer Chain Drift",
+      "archetype": "fixer",
+      "tier": 1,
+      "cooldown": 4,
+      "trace_impact": 5,
+      "effects": {
+        "stat": "control",
+        "magnitude": 5
+      },
+      "loops": [
+        "quest-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Skill impact that nudges you toward smaller commits and cleaner diffs in vibe coding without breaking the teal-grid rhythm. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "poi": "Lagoon Switchyard"
+      }
+    },
+    {
+      "id": "skill-012",
+      "name": "Decker Protocol Fold",
+      "archetype": "decker",
+      "tier": 4,
+      "cooldown": 2,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 4
+      },
+      "loops": [
+        "world-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Skill impact that reinforces test-first loops while you vibe code in public so collaborators trust the pace you set. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "poi": "Data Bazaar"
+      }
+    },
+    {
+      "id": "skill-013",
+      "name": "Decker Subroutine Lock",
+      "archetype": "decker",
+      "tier": 1,
+      "cooldown": 2,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 6
+      },
+      "loops": [
+        "terminal-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that stabilizes flow state during long vibe-coding sessions so collaborators trust the pace you set. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "poi": "Signal Chapel"
+      }
+    },
+    {
+      "id": "skill-014",
+      "name": "Architect Gesture Lock",
+      "archetype": "architect",
+      "tier": 4,
+      "cooldown": 2,
+      "trace_impact": 3,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 2
+      },
+      "loops": [
+        "combat-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Skill impact that reinforces test-first loops while you vibe code in public and keeps the review queue respectful. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "poi": "Gridfall Atrium"
+      }
+    },
+    {
+      "id": "skill-015",
+      "name": "Decker Construct Drift",
+      "archetype": "decker",
+      "tier": 4,
+      "cooldown": 1,
+      "trace_impact": 5,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 3
+      },
+      "loops": [
+        "world-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps pair-programming cadence calm when trace pressure spikes while keeping the room engaged. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "poi": "Latchpoint Yard"
+      }
+    },
+    {
+      "id": "skill-016",
+      "name": "Decker Mantra Trace",
+      "archetype": "decker",
+      "tier": 4,
+      "cooldown": 3,
+      "trace_impact": 1,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 6
+      },
+      "loops": [
+        "quest-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Skill impact that stabilizes flow state during long vibe-coding sessions and keeps the review queue respectful. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "poi": "Latchpoint Yard"
+      }
+    },
+    {
+      "id": "skill-017",
+      "name": "Fixer Thread Trace",
+      "archetype": "fixer",
+      "tier": 1,
+      "cooldown": 3,
+      "trace_impact": 2,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 6
+      },
+      "loops": [
+        "terminal-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Skill impact that adds a soft landing after a failed build so you can reset without breaking the teal-grid rhythm. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "poi": "Lagoon Switchyard"
+      }
+    },
+    {
+      "id": "skill-018",
+      "name": "Architect Chain Trace",
+      "archetype": "architect",
+      "tier": 2,
+      "cooldown": 4,
+      "trace_impact": 2,
+      "effects": {
+        "stat": "control",
+        "magnitude": 2
+      },
+      "loops": [
+        "vendor-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that translates chaos into a readable backlog before you ship so collaborators trust the pace you set. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "poi": "Circuit Docks"
+      }
+    },
+    {
+      "id": "skill-019",
+      "name": "Decker Protocol Shift",
+      "archetype": "decker",
+      "tier": 3,
+      "cooldown": 4,
+      "trace_impact": 5,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 4
+      },
+      "loops": [
+        "terminal-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Skill impact that stabilizes flow state during long vibe-coding sessions and keeps the narrative calm for the stream. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "poi": "Signal Chapel"
+      }
+    },
+    {
+      "id": "skill-020",
+      "name": "Architect Subroutine Pulse",
+      "archetype": "architect",
+      "tier": 3,
+      "cooldown": 3,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 7
+      },
+      "loops": [
+        "terminal-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Skill impact that translates chaos into a readable backlog before you ship and keeps the review queue respectful. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "poi": "Trace Alley"
+      }
+    },
+    {
+      "id": "skill-021",
+      "name": "Fixer Construct Bridge",
+      "archetype": "fixer",
+      "tier": 3,
+      "cooldown": 1,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 3
+      },
+      "loops": [
+        "combat-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that tunes your attention for deliberate refactor passes while keeping the room engaged. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "poi": "Data Bazaar"
+      }
+    },
+    {
+      "id": "skill-022",
+      "name": "Fixer Subroutine Vector",
+      "archetype": "fixer",
+      "tier": 4,
+      "cooldown": 2,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 5
+      },
+      "loops": [
+        "world-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that stabilizes flow state during long vibe-coding sessions and keeps the narrative calm for the stream. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "poi": "Gridfall Atrium"
+      }
+    },
+    {
+      "id": "skill-023",
+      "name": "Architect Thread Vector",
+      "archetype": "architect",
+      "tier": 1,
+      "cooldown": 3,
+      "trace_impact": 5,
+      "effects": {
+        "stat": "control",
+        "magnitude": 2
+      },
+      "loops": [
+        "combat-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps pair-programming cadence calm when trace pressure spikes with fewer late-night regressions. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "poi": "Ferry Node 7"
+      }
+    },
+    {
+      "id": "skill-024",
+      "name": "Decker Protocol Lock",
+      "archetype": "decker",
+      "tier": 2,
+      "cooldown": 3,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 2
+      },
+      "loops": [
+        "vendor-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps pair-programming cadence calm when trace pressure spikes and keeps the narrative calm for the stream. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "poi": "Lagoon Switchyard"
+      }
+    },
+    {
+      "id": "skill-025",
+      "name": "Decker Subroutine Bridge",
+      "archetype": "decker",
+      "tier": 2,
+      "cooldown": 4,
+      "trace_impact": 3,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 3
+      },
+      "loops": [
+        "world-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Skill impact that nudges you toward smaller commits and cleaner diffs in vibe coding so collaborators trust the pace you set. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "poi": "Trace Alley"
+      }
+    },
+    {
+      "id": "skill-026",
+      "name": "Fixer Construct Whisper",
+      "archetype": "fixer",
+      "tier": 1,
+      "cooldown": 4,
+      "trace_impact": 2,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 4
+      },
+      "loops": [
+        "terminal-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Skill impact that translates chaos into a readable backlog before you ship without breaking the teal-grid rhythm. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "poi": "Trace Alley"
+      }
+    },
+    {
+      "id": "skill-027",
+      "name": "Decker Routine Bridge",
+      "archetype": "decker",
+      "tier": 4,
+      "cooldown": 3,
+      "trace_impact": 1,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 6
+      },
+      "loops": [
+        "combat-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Skill impact that tunes your attention for deliberate refactor passes while keeping the room engaged. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "poi": "Trace Alley"
+      }
+    },
+    {
+      "id": "skill-028",
+      "name": "Decker Subroutine Whisper",
+      "archetype": "decker",
+      "tier": 1,
+      "cooldown": 2,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 4
+      },
+      "loops": [
+        "quest-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Skill impact that adds a soft landing after a failed build so you can reset and keeps the review queue respectful. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Trace Alley"
+      }
+    },
+    {
+      "id": "skill-029",
+      "name": "Decker Mantra Drift",
+      "archetype": "decker",
+      "tier": 3,
+      "cooldown": 4,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 2
+      },
+      "loops": [
+        "ether-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps pair-programming cadence calm when trace pressure spikes while keeping the room engaged. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "poi": "Data Bazaar"
+      }
+    },
+    {
+      "id": "skill-030",
+      "name": "Architect Construct Bridge",
+      "archetype": "architect",
+      "tier": 3,
+      "cooldown": 2,
+      "trace_impact": 2,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 6
+      },
+      "loops": [
+        "quest-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Skill impact that stabilizes flow state during long vibe-coding sessions so collaborators trust the pace you set. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Trace Alley"
+      }
+    },
+    {
+      "id": "skill-031",
+      "name": "Decker Ritual Lock",
+      "archetype": "decker",
+      "tier": 3,
+      "cooldown": 3,
+      "trace_impact": 5,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 2
+      },
+      "loops": [
+        "vendor-loop",
+        "quest-loop"
+      ],
+      "vibe_implication": "Skill impact that tunes your attention for deliberate refactor passes without breaking the teal-grid rhythm. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "poi": "Quiet Mesh Plaza"
+      }
+    },
+    {
+      "id": "skill-032",
+      "name": "Architect Ritual Lock",
+      "archetype": "architect",
+      "tier": 3,
+      "cooldown": 1,
+      "trace_impact": 5,
+      "effects": {
+        "stat": "control",
+        "magnitude": 6
+      },
+      "loops": [
+        "world-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps pair-programming cadence calm when trace pressure spikes without breaking the teal-grid rhythm. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "poi": "Gridfall Atrium"
+      }
+    },
+    {
+      "id": "skill-033",
+      "name": "Architect Mantra Trace",
+      "archetype": "architect",
+      "tier": 1,
+      "cooldown": 1,
+      "trace_impact": 5,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 7
+      },
+      "loops": [
+        "combat-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Skill impact that reinforces test-first loops while you vibe code in public with fewer late-night regressions. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "poi": "Gridfall Atrium"
+      }
+    },
+    {
+      "id": "skill-034",
+      "name": "Architect Protocol Bridge",
+      "archetype": "architect",
+      "tier": 3,
+      "cooldown": 4,
+      "trace_impact": 2,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 4
+      },
+      "loops": [
+        "vendor-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Skill impact that translates chaos into a readable backlog before you ship so collaborators trust the pace you set. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "poi": "Latchpoint Yard"
+      }
+    },
+    {
+      "id": "skill-035",
+      "name": "Fixer Cadence Bridge",
+      "archetype": "fixer",
+      "tier": 4,
+      "cooldown": 3,
+      "trace_impact": 5,
+      "effects": {
+        "stat": "control",
+        "magnitude": 4
+      },
+      "loops": [
+        "ether-loop",
+        "quest-loop"
+      ],
+      "vibe_implication": "Skill impact that adds a soft landing after a failed build so you can reset and keeps the narrative calm for the stream. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "poi": "Teal Market"
+      }
+    },
+    {
+      "id": "skill-036",
+      "name": "Architect Cadence Trace",
+      "archetype": "architect",
+      "tier": 1,
+      "cooldown": 4,
+      "trace_impact": 1,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 5
+      },
+      "loops": [
+        "terminal-loop",
+        "quest-loop"
+      ],
+      "vibe_implication": "Skill impact that reinforces test-first loops while you vibe code in public without breaking the teal-grid rhythm. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "poi": "Latchpoint Yard"
+      }
+    },
+    {
+      "id": "skill-037",
+      "name": "Architect Ritual Fold",
+      "archetype": "architect",
+      "tier": 4,
+      "cooldown": 3,
+      "trace_impact": 5,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 3
+      },
+      "loops": [
+        "quest-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps pair-programming cadence calm when trace pressure spikes and keeps the review queue respectful. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Ferry Node 7"
+      }
+    },
+    {
+      "id": "skill-038",
+      "name": "Fixer Construct Vector",
+      "archetype": "fixer",
+      "tier": 1,
+      "cooldown": 4,
+      "trace_impact": 2,
+      "effects": {
+        "stat": "control",
+        "magnitude": 6
+      },
+      "loops": [
+        "combat-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that adds a soft landing after a failed build so you can reset so collaborators trust the pace you set. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "poi": "Signal Chapel"
+      }
+    },
+    {
+      "id": "skill-039",
+      "name": "Architect Construct Index",
+      "archetype": "architect",
+      "tier": 4,
+      "cooldown": 1,
+      "trace_impact": 1,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 3
+      },
+      "loops": [
+        "terminal-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Skill impact that tunes your attention for deliberate refactor passes and keeps the narrative calm for the stream. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "poi": "Teal Market"
+      }
+    },
+    {
+      "id": "skill-040",
+      "name": "Fixer Subroutine Pulse",
+      "archetype": "fixer",
+      "tier": 1,
+      "cooldown": 2,
+      "trace_impact": 3,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 4
+      },
+      "loops": [
+        "world-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Skill impact that nudges you toward smaller commits and cleaner diffs in vibe coding and keeps the review queue respectful. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Ferry Node 7"
+      }
+    },
+    {
+      "id": "skill-041",
+      "name": "Architect Chain Vector",
+      "archetype": "architect",
+      "tier": 1,
+      "cooldown": 4,
+      "trace_impact": 3,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 6
+      },
+      "loops": [
+        "quest-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Skill impact that adds a soft landing after a failed build so you can reset without breaking the teal-grid rhythm. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "poi": "Gridfall Atrium"
+      }
+    },
+    {
+      "id": "skill-042",
+      "name": "Architect Chain Fold",
+      "archetype": "architect",
+      "tier": 1,
+      "cooldown": 2,
+      "trace_impact": 3,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 6
+      },
+      "loops": [
+        "combat-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Skill impact that translates chaos into a readable backlog before you ship without breaking the teal-grid rhythm. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Quiet Mesh Plaza"
+      }
+    },
+    {
+      "id": "skill-043",
+      "name": "Architect Cadence Trace",
+      "archetype": "architect",
+      "tier": 3,
+      "cooldown": 3,
+      "trace_impact": 5,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 6
+      },
+      "loops": [
+        "quest-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that translates chaos into a readable backlog before you ship and keeps the narrative calm for the stream. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Signal Chapel"
+      }
+    },
+    {
+      "id": "skill-044",
+      "name": "Fixer Construct Pulse",
+      "archetype": "fixer",
+      "tier": 3,
+      "cooldown": 4,
+      "trace_impact": 5,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 7
+      },
+      "loops": [
+        "vendor-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Skill impact that stabilizes flow state during long vibe-coding sessions with fewer late-night regressions. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "poi": "Signal Chapel"
+      }
+    },
+    {
+      "id": "skill-045",
+      "name": "Decker Mantra Index",
+      "archetype": "decker",
+      "tier": 1,
+      "cooldown": 2,
+      "trace_impact": 5,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 5
+      },
+      "loops": [
+        "world-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps pair-programming cadence calm when trace pressure spikes and keeps the narrative calm for the stream. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "poi": "Latchpoint Yard"
+      }
+    },
+    {
+      "id": "skill-046",
+      "name": "Decker Mantra Drift",
+      "archetype": "decker",
+      "tier": 1,
+      "cooldown": 4,
+      "trace_impact": 2,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 7
+      },
+      "loops": [
+        "ether-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Skill impact that reinforces test-first loops while you vibe code in public and keeps the review queue respectful. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Gridfall Atrium"
+      }
+    },
+    {
+      "id": "skill-047",
+      "name": "Architect Construct Pulse",
+      "archetype": "architect",
+      "tier": 2,
+      "cooldown": 3,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 5
+      },
+      "loops": [
+        "world-loop",
+        "quest-loop"
+      ],
+      "vibe_implication": "Skill impact that adds a soft landing after a failed build so you can reset without breaking the teal-grid rhythm. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "poi": "Quiet Mesh Plaza"
+      }
+    },
+    {
+      "id": "skill-048",
+      "name": "Fixer Subroutine Whisper",
+      "archetype": "fixer",
+      "tier": 3,
+      "cooldown": 2,
+      "trace_impact": 2,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 6
+      },
+      "loops": [
+        "world-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that tunes your attention for deliberate refactor passes without breaking the teal-grid rhythm. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "poi": "Signal Chapel"
+      }
+    },
+    {
+      "id": "skill-049",
+      "name": "Fixer Gesture Bridge",
+      "archetype": "fixer",
+      "tier": 4,
+      "cooldown": 3,
+      "trace_impact": 3,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 6
+      },
+      "loops": [
+        "terminal-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps the vibe meter high when you context-switch and keeps the review queue respectful. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "poi": "Trace Alley"
+      }
+    },
+    {
+      "id": "skill-050",
+      "name": "Fixer Ritual Pulse",
+      "archetype": "fixer",
+      "tier": 1,
+      "cooldown": 3,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "control",
+        "magnitude": 3
+      },
+      "loops": [
+        "terminal-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that tunes your attention for deliberate refactor passes with fewer late-night regressions. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "poi": "Signal Chapel"
+      }
+    },
+    {
+      "id": "skill-051",
+      "name": "Architect Cadence Drift",
+      "archetype": "architect",
+      "tier": 2,
+      "cooldown": 2,
+      "trace_impact": 2,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 2
+      },
+      "loops": [
+        "quest-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps the vibe meter high when you context-switch while keeping the room engaged. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "poi": "Ferry Node 7"
+      }
+    },
+    {
+      "id": "skill-052",
+      "name": "Decker Routine Lock",
+      "archetype": "decker",
+      "tier": 2,
+      "cooldown": 4,
+      "trace_impact": 2,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 4
+      },
+      "loops": [
+        "ether-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Skill impact that tunes your attention for deliberate refactor passes and keeps the narrative calm for the stream. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "poi": "Data Bazaar"
+      }
+    },
+    {
+      "id": "skill-053",
+      "name": "Architect Mantra Shift",
+      "archetype": "architect",
+      "tier": 1,
+      "cooldown": 2,
+      "trace_impact": 1,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 5
+      },
+      "loops": [
+        "quest-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps pair-programming cadence calm when trace pressure spikes and keeps the narrative calm for the stream. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "poi": "Latchpoint Yard"
+      }
+    },
+    {
+      "id": "skill-054",
+      "name": "Architect Protocol Vector",
+      "archetype": "architect",
+      "tier": 1,
+      "cooldown": 4,
+      "trace_impact": 5,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 5
+      },
+      "loops": [
+        "terminal-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps pair-programming cadence calm when trace pressure spikes with fewer late-night regressions. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "poi": "Signal Chapel"
+      }
+    },
+    {
+      "id": "skill-055",
+      "name": "Fixer Gesture Drift",
+      "archetype": "fixer",
+      "tier": 2,
+      "cooldown": 3,
+      "trace_impact": 2,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 7
+      },
+      "loops": [
+        "vendor-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that adds a soft landing after a failed build so you can reset while keeping the room engaged. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Circuit Docks"
+      }
+    },
+    {
+      "id": "skill-056",
+      "name": "Architect Cadence Index",
+      "archetype": "architect",
+      "tier": 4,
+      "cooldown": 3,
+      "trace_impact": 1,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 7
+      },
+      "loops": [
+        "ether-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Skill impact that nudges you toward smaller commits and cleaner diffs in vibe coding without breaking the teal-grid rhythm. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "poi": "Ferry Node 7"
+      }
+    },
+    {
+      "id": "skill-057",
+      "name": "Decker Subroutine Shift",
+      "archetype": "decker",
+      "tier": 3,
+      "cooldown": 4,
+      "trace_impact": 3,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 4
+      },
+      "loops": [
+        "ether-loop",
+        "quest-loop"
+      ],
+      "vibe_implication": "Skill impact that stabilizes flow state during long vibe-coding sessions while keeping the room engaged. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "poi": "Lagoon Switchyard"
+      }
+    },
+    {
+      "id": "skill-058",
+      "name": "Architect Gesture Pulse",
+      "archetype": "architect",
+      "tier": 1,
+      "cooldown": 2,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 7
+      },
+      "loops": [
+        "ether-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Skill impact that tunes your attention for deliberate refactor passes and keeps the narrative calm for the stream. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "poi": "Signal Chapel"
+      }
+    },
+    {
+      "id": "skill-059",
+      "name": "Decker Subroutine Index",
+      "archetype": "decker",
+      "tier": 2,
+      "cooldown": 2,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 4
+      },
+      "loops": [
+        "quest-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps the vibe meter high when you context-switch and keeps the narrative calm for the stream. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Ferry Node 7"
+      }
+    },
+    {
+      "id": "skill-060",
+      "name": "Decker Chain Shift",
+      "archetype": "decker",
+      "tier": 1,
+      "cooldown": 3,
+      "trace_impact": 1,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 2
+      },
+      "loops": [
+        "world-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that stabilizes flow state during long vibe-coding sessions with fewer late-night regressions. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Circuit Docks"
+      }
+    },
+    {
+      "id": "skill-061",
+      "name": "Decker Mantra Whisper",
+      "archetype": "decker",
+      "tier": 2,
+      "cooldown": 4,
+      "trace_impact": 1,
+      "effects": {
+        "stat": "control",
+        "magnitude": 7
+      },
+      "loops": [
+        "terminal-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Skill impact that translates chaos into a readable backlog before you ship so collaborators trust the pace you set. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Ferry Node 7"
+      }
+    },
+    {
+      "id": "skill-062",
+      "name": "Decker Protocol Bridge",
+      "archetype": "decker",
+      "tier": 4,
+      "cooldown": 1,
+      "trace_impact": 5,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 7
+      },
+      "loops": [
+        "ether-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Skill impact that tunes your attention for deliberate refactor passes and keeps the narrative calm for the stream. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "poi": "Teal Market"
+      }
+    },
+    {
+      "id": "skill-063",
+      "name": "Architect Ritual Pulse",
+      "archetype": "architect",
+      "tier": 2,
+      "cooldown": 1,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 7
+      },
+      "loops": [
+        "world-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Skill impact that nudges you toward smaller commits and cleaner diffs in vibe coding with fewer late-night regressions. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "poi": "Data Bazaar"
+      }
+    },
+    {
+      "id": "skill-064",
+      "name": "Fixer Construct Pulse",
+      "archetype": "fixer",
+      "tier": 4,
+      "cooldown": 4,
+      "trace_impact": 3,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 5
+      },
+      "loops": [
+        "quest-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps the vibe meter high when you context-switch and keeps the review queue respectful. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "poi": "Quiet Mesh Plaza"
+      }
+    },
+    {
+      "id": "skill-065",
+      "name": "Decker Cadence Trace",
+      "archetype": "decker",
+      "tier": 2,
+      "cooldown": 2,
+      "trace_impact": 2,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 2
+      },
+      "loops": [
+        "world-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that tunes your attention for deliberate refactor passes and keeps the review queue respectful. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "poi": "Quiet Mesh Plaza"
+      }
+    },
+    {
+      "id": "skill-066",
+      "name": "Fixer Thread Whisper",
+      "archetype": "fixer",
+      "tier": 2,
+      "cooldown": 3,
+      "trace_impact": 2,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 3
+      },
+      "loops": [
+        "quest-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that nudges you toward smaller commits and cleaner diffs in vibe coding so collaborators trust the pace you set. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "poi": "Teal Market"
+      }
+    },
+    {
+      "id": "skill-067",
+      "name": "Decker Mantra Pulse",
+      "archetype": "decker",
+      "tier": 2,
+      "cooldown": 1,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 7
+      },
+      "loops": [
+        "combat-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Skill impact that stabilizes flow state during long vibe-coding sessions without breaking the teal-grid rhythm. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "poi": "Latchpoint Yard"
+      }
+    },
+    {
+      "id": "skill-068",
+      "name": "Decker Thread Bridge",
+      "archetype": "decker",
+      "tier": 2,
+      "cooldown": 3,
+      "trace_impact": 2,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 4
+      },
+      "loops": [
+        "combat-loop",
+        "quest-loop"
+      ],
+      "vibe_implication": "Skill impact that adds a soft landing after a failed build so you can reset without breaking the teal-grid rhythm. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "poi": "Trace Alley"
+      }
+    },
+    {
+      "id": "skill-069",
+      "name": "Fixer Chain Shift",
+      "archetype": "fixer",
+      "tier": 3,
+      "cooldown": 2,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 5
+      },
+      "loops": [
+        "terminal-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Skill impact that stabilizes flow state during long vibe-coding sessions while keeping the room engaged. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "poi": "Teal Market"
+      }
+    },
+    {
+      "id": "skill-070",
+      "name": "Architect Chain Trace",
+      "archetype": "architect",
+      "tier": 4,
+      "cooldown": 3,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "control",
+        "magnitude": 6
+      },
+      "loops": [
+        "ether-loop",
+        "quest-loop"
+      ],
+      "vibe_implication": "Skill impact that translates chaos into a readable backlog before you ship without breaking the teal-grid rhythm. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "poi": "Signal Chapel"
+      }
+    },
+    {
+      "id": "skill-071",
+      "name": "Decker Cadence Bridge",
+      "archetype": "decker",
+      "tier": 4,
+      "cooldown": 2,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "control",
+        "magnitude": 4
+      },
+      "loops": [
+        "ether-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Skill impact that reinforces test-first loops while you vibe code in public while keeping the room engaged. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "poi": "Data Bazaar"
+      }
+    },
+    {
+      "id": "skill-072",
+      "name": "Decker Construct Trace",
+      "archetype": "decker",
+      "tier": 2,
+      "cooldown": 4,
+      "trace_impact": 5,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 2
+      },
+      "loops": [
+        "combat-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Skill impact that nudges you toward smaller commits and cleaner diffs in vibe coding without breaking the teal-grid rhythm. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Quiet Mesh Plaza"
+      }
+    },
+    {
+      "id": "skill-073",
+      "name": "Decker Gesture Bridge",
+      "archetype": "decker",
+      "tier": 3,
+      "cooldown": 2,
+      "trace_impact": 2,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 7
+      },
+      "loops": [
+        "terminal-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Skill impact that translates chaos into a readable backlog before you ship without breaking the teal-grid rhythm. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "poi": "Gridfall Atrium"
+      }
+    },
+    {
+      "id": "skill-074",
+      "name": "Decker Gesture Fold",
+      "archetype": "decker",
+      "tier": 3,
+      "cooldown": 4,
+      "trace_impact": 5,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 4
+      },
+      "loops": [
+        "terminal-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that tunes your attention for deliberate refactor passes while keeping the room engaged. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Ferry Node 7"
+      }
+    },
+    {
+      "id": "skill-075",
+      "name": "Architect Construct Drift",
+      "archetype": "architect",
+      "tier": 4,
+      "cooldown": 3,
+      "trace_impact": 3,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 2
+      },
+      "loops": [
+        "terminal-loop",
+        "quest-loop"
+      ],
+      "vibe_implication": "Skill impact that reinforces test-first loops while you vibe code in public and keeps the narrative calm for the stream. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "poi": "Latchpoint Yard"
+      }
+    },
+    {
+      "id": "skill-076",
+      "name": "Architect Ritual Whisper",
+      "archetype": "architect",
+      "tier": 4,
+      "cooldown": 2,
+      "trace_impact": 3,
+      "effects": {
+        "stat": "control",
+        "magnitude": 5
+      },
+      "loops": [
+        "terminal-loop",
+        "quest-loop"
+      ],
+      "vibe_implication": "Skill impact that reinforces test-first loops while you vibe code in public and keeps the review queue respectful. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Lagoon Switchyard"
+      }
+    },
+    {
+      "id": "skill-077",
+      "name": "Architect Ritual Bridge",
+      "archetype": "architect",
+      "tier": 4,
+      "cooldown": 3,
+      "trace_impact": 2,
+      "effects": {
+        "stat": "control",
+        "magnitude": 7
+      },
+      "loops": [
+        "ether-loop",
+        "quest-loop"
+      ],
+      "vibe_implication": "Skill impact that translates chaos into a readable backlog before you ship without breaking the teal-grid rhythm. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Latchpoint Yard"
+      }
+    },
+    {
+      "id": "skill-078",
+      "name": "Decker Chain Pulse",
+      "archetype": "decker",
+      "tier": 1,
+      "cooldown": 2,
+      "trace_impact": 2,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 7
+      },
+      "loops": [
+        "combat-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps pair-programming cadence calm when trace pressure spikes so collaborators trust the pace you set. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "poi": "Quiet Mesh Plaza"
+      }
+    },
+    {
+      "id": "skill-079",
+      "name": "Decker Construct Trace",
+      "archetype": "decker",
+      "tier": 4,
+      "cooldown": 1,
+      "trace_impact": 1,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 6
+      },
+      "loops": [
+        "vendor-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps the vibe meter high when you context-switch so collaborators trust the pace you set. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "poi": "Quiet Mesh Plaza"
+      }
+    },
+    {
+      "id": "skill-080",
+      "name": "Fixer Ritual Whisper",
+      "archetype": "fixer",
+      "tier": 1,
+      "cooldown": 2,
+      "trace_impact": 1,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 6
+      },
+      "loops": [
+        "world-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps pair-programming cadence calm when trace pressure spikes without breaking the teal-grid rhythm. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "poi": "Gridfall Atrium"
+      }
+    },
+    {
+      "id": "skill-081",
+      "name": "Fixer Chain Vector",
+      "archetype": "fixer",
+      "tier": 3,
+      "cooldown": 3,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 6
+      },
+      "loops": [
+        "ether-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Skill impact that reinforces test-first loops while you vibe code in public and keeps the narrative calm for the stream. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "poi": "Signal Chapel"
+      }
+    },
+    {
+      "id": "skill-082",
+      "name": "Decker Routine Pulse",
+      "archetype": "decker",
+      "tier": 4,
+      "cooldown": 4,
+      "trace_impact": 1,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 7
+      },
+      "loops": [
+        "ether-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps pair-programming cadence calm when trace pressure spikes so collaborators trust the pace you set. (Loop: ether-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "poi": "Teal Market"
+      }
+    },
+    {
+      "id": "skill-083",
+      "name": "Decker Subroutine Index",
+      "archetype": "decker",
+      "tier": 1,
+      "cooldown": 4,
+      "trace_impact": 3,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 2
+      },
+      "loops": [
+        "quest-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Skill impact that tunes your attention for deliberate refactor passes with fewer late-night regressions. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Latchpoint Yard"
+      }
+    },
+    {
+      "id": "skill-084",
+      "name": "Decker Cadence Trace",
+      "archetype": "decker",
+      "tier": 2,
+      "cooldown": 4,
+      "trace_impact": 1,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 3
+      },
+      "loops": [
+        "world-loop",
+        "quest-loop"
+      ],
+      "vibe_implication": "Skill impact that reinforces test-first loops while you vibe code in public with fewer late-night regressions. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "poi": "Quiet Mesh Plaza"
+      }
+    },
+    {
+      "id": "skill-085",
+      "name": "Architect Subroutine Fold",
+      "archetype": "architect",
+      "tier": 2,
+      "cooldown": 3,
+      "trace_impact": 1,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 5
+      },
+      "loops": [
+        "vendor-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Skill impact that reinforces test-first loops while you vibe code in public so collaborators trust the pace you set. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "poi": "Gridfall Atrium"
+      }
+    },
+    {
+      "id": "skill-086",
+      "name": "Fixer Mantra Index",
+      "archetype": "fixer",
+      "tier": 3,
+      "cooldown": 4,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "control",
+        "magnitude": 4
+      },
+      "loops": [
+        "combat-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps the vibe meter high when you context-switch and keeps the review queue respectful. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "poi": "Gridfall Atrium"
+      }
+    },
+    {
+      "id": "skill-087",
+      "name": "Architect Thread Drift",
+      "archetype": "architect",
+      "tier": 3,
+      "cooldown": 1,
+      "trace_impact": 3,
+      "effects": {
+        "stat": "control",
+        "magnitude": 5
+      },
+      "loops": [
+        "quest-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps pair-programming cadence calm when trace pressure spikes and keeps the narrative calm for the stream. (Loop: quest-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "poi": "Lagoon Switchyard"
+      }
+    },
+    {
+      "id": "skill-088",
+      "name": "Decker Subroutine Drift",
+      "archetype": "decker",
+      "tier": 1,
+      "cooldown": 3,
+      "trace_impact": 3,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 3
+      },
+      "loops": [
+        "terminal-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that nudges you toward smaller commits and cleaner diffs in vibe coding without breaking the teal-grid rhythm. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "poi": "Ferry Node 7"
+      }
+    },
+    {
+      "id": "skill-089",
+      "name": "Architect Chain Whisper",
+      "archetype": "architect",
+      "tier": 4,
+      "cooldown": 1,
+      "trace_impact": 3,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 2
+      },
+      "loops": [
+        "combat-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Skill impact that adds a soft landing after a failed build so you can reset and keeps the review queue respectful. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "poi": "Signal Chapel"
+      }
+    },
+    {
+      "id": "skill-090",
+      "name": "Decker Thread Fold",
+      "archetype": "decker",
+      "tier": 2,
+      "cooldown": 2,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "control",
+        "magnitude": 3
+      },
+      "loops": [
+        "world-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Skill impact that tunes your attention for deliberate refactor passes while keeping the room engaged. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "poi": "Ferry Node 7"
+      }
+    },
+    {
+      "id": "skill-091",
+      "name": "Decker Cadence Drift",
+      "archetype": "decker",
+      "tier": 4,
+      "cooldown": 3,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 4
+      },
+      "loops": [
+        "terminal-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that tunes your attention for deliberate refactor passes without breaking the teal-grid rhythm. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "poi": "Ferry Node 7"
+      }
+    },
+    {
+      "id": "skill-092",
+      "name": "Decker Mantra Index",
+      "archetype": "decker",
+      "tier": 4,
+      "cooldown": 3,
+      "trace_impact": 1,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 4
+      },
+      "loops": [
+        "combat-loop",
+        "quest-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps the vibe meter high when you context-switch while keeping the room engaged. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "poi": "Lagoon Switchyard"
+      }
+    },
+    {
+      "id": "skill-093",
+      "name": "Decker Thread Index",
+      "archetype": "decker",
+      "tier": 3,
+      "cooldown": 2,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 3
+      },
+      "loops": [
+        "terminal-loop",
+        "world-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps the vibe meter high when you context-switch while keeping the room engaged. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "poi": "Ferry Node 7"
+      }
+    },
+    {
+      "id": "skill-094",
+      "name": "Fixer Mantra Shift",
+      "archetype": "fixer",
+      "tier": 4,
+      "cooldown": 3,
+      "trace_impact": 1,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 3
+      },
+      "loops": [
+        "terminal-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps pair-programming cadence calm when trace pressure spikes and keeps the narrative calm for the stream. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Latchpoint Yard"
+      }
+    },
+    {
+      "id": "skill-095",
+      "name": "Fixer Construct Shift",
+      "archetype": "fixer",
+      "tier": 3,
+      "cooldown": 4,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "control",
+        "magnitude": 7
+      },
+      "loops": [
+        "vendor-loop",
+        "combat-loop"
+      ],
+      "vibe_implication": "Skill impact that tunes your attention for deliberate refactor passes without breaking the teal-grid rhythm. (Loop: vendor-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "poi": "Trace Alley"
+      }
+    },
+    {
+      "id": "skill-096",
+      "name": "Decker Thread Fold",
+      "archetype": "decker",
+      "tier": 4,
+      "cooldown": 4,
+      "trace_impact": 5,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 7
+      },
+      "loops": [
+        "world-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps the vibe meter high when you context-switch with fewer late-night regressions. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "poi": "Lagoon Switchyard"
+      }
+    },
+    {
+      "id": "skill-097",
+      "name": "Architect Chain Index",
+      "archetype": "architect",
+      "tier": 1,
+      "cooldown": 3,
+      "trace_impact": 2,
+      "effects": {
+        "stat": "reputation",
+        "magnitude": 2
+      },
+      "loops": [
+        "combat-loop",
+        "quest-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps the vibe meter high when you context-switch while keeping the room engaged. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "poi": "Data Bazaar"
+      }
+    },
+    {
+      "id": "skill-098",
+      "name": "Fixer Protocol Drift",
+      "archetype": "fixer",
+      "tier": 2,
+      "cooldown": 2,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "flow",
+        "magnitude": 5
+      },
+      "loops": [
+        "world-loop",
+        "vendor-loop"
+      ],
+      "vibe_implication": "Skill impact that translates chaos into a readable backlog before you ship and keeps the narrative calm for the stream. (Loop: world-loop)",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Quiet Mesh Plaza"
+      }
+    },
+    {
+      "id": "skill-099",
+      "name": "Decker Cadence Trace",
+      "archetype": "decker",
+      "tier": 4,
+      "cooldown": 4,
+      "trace_impact": 1,
+      "effects": {
+        "stat": "perception",
+        "magnitude": 7
+      },
+      "loops": [
+        "combat-loop",
+        "terminal-loop"
+      ],
+      "vibe_implication": "Skill impact that keeps pair-programming cadence calm when trace pressure spikes while keeping the room engaged. (Loop: combat-loop)",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "poi": "Lagoon Switchyard"
+      }
+    },
+    {
+      "id": "skill-100",
+      "name": "Architect Construct Shift",
+      "archetype": "architect",
+      "tier": 4,
+      "cooldown": 1,
+      "trace_impact": 4,
+      "effects": {
+        "stat": "nerve",
+        "magnitude": 4
+      },
+      "loops": [
+        "terminal-loop",
+        "ether-loop"
+      ],
+      "vibe_implication": "Skill impact that nudges you toward smaller commits and cleaner diffs in vibe coding while keeping the room engaged. (Loop: terminal-loop)",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "poi": "Data Bazaar"
+      }
+    }
+  ],
+  "decks": [
+    {
+      "id": "deck-01",
+      "name": "Delta Drift",
+      "focus": "scan",
+      "palette": "teal",
+      "module_slots": 3,
+      "program_slots": 4,
+      "starting_items": [
+        "item-001",
+        "item-002",
+        "item-003"
+      ],
+      "starting_skills": [
+        "skill-001",
+        "skill-002"
+      ],
+      "vibe_implication": "Built for scanning loops and steady vibe coding delivery; keeps live mapping calm while you map repo districts.",
+      "world_placement": {
+        "district_tag": "teal-grid",
+        "poi": "Latchpoint Yard"
+      }
+    },
+    {
+      "id": "deck-02",
+      "name": "Cascade Anchor",
+      "focus": "combat",
+      "palette": "teal-ember",
+      "module_slots": 4,
+      "program_slots": 3,
+      "starting_items": [
+        "item-004",
+        "item-005",
+        "item-006",
+        "item-007"
+      ],
+      "starting_skills": [
+        "skill-003",
+        "skill-004"
+      ],
+      "vibe_implication": "Keeps pressure steady during combat loops so you can narrate fixes, revert safely, and return to vibe coding cadence.",
+      "world_placement": {
+        "district_tag": "teal-cascade",
+        "poi": "Circuit Docks"
+      }
+    },
+    {
+      "id": "deck-03",
+      "name": "Lagoon Whisper",
+      "focus": "terminal",
+      "palette": "teal-mist",
+      "module_slots": 3,
+      "program_slots": 5,
+      "starting_items": [
+        "item-008",
+        "item-009",
+        "item-010"
+      ],
+      "starting_skills": [
+        "skill-005",
+        "skill-006"
+      ],
+      "vibe_implication": "Optimized for terminal loops; keeps your vibe coding voice soft while you harden credentials and audit logs.",
+      "world_placement": {
+        "district_tag": "teal-lagoon",
+        "poi": "Signal Chapel"
+      }
+    },
+    {
+      "id": "deck-04",
+      "name": "Ward Signal",
+      "focus": "quest",
+      "palette": "teal-night",
+      "module_slots": 2,
+      "program_slots": 4,
+      "starting_items": [
+        "item-011",
+        "item-012"
+      ],
+      "starting_skills": [
+        "skill-007",
+        "skill-008"
+      ],
+      "vibe_implication": "Quest-first deck that keeps stakeholder comms clear; aligns vibe coding check-ins with teal-world objectives.",
+      "world_placement": {
+        "district_tag": "teal-ward",
+        "poi": "Teal Market"
+      }
+    },
+    {
+      "id": "deck-05",
+      "name": "Spine Relay",
+      "focus": "ether",
+      "palette": "teal-bone",
+      "module_slots": 5,
+      "program_slots": 2,
+      "starting_items": [
+        "item-013",
+        "item-014",
+        "item-015",
+        "item-016",
+        "item-017"
+      ],
+      "starting_skills": [
+        "skill-009",
+        "skill-010"
+      ],
+      "vibe_implication": "Ether-ready kit for high-risk dives; keeps vibe coding story calm while you narrate the run in real time.",
+      "world_placement": {
+        "district_tag": "teal-spine",
+        "poi": "Gridfall Atrium"
+      }
+    },
+    {
+      "id": "deck-06",
+      "name": "Market Pulse",
+      "focus": "vendor",
+      "palette": "teal-amber",
+      "module_slots": 3,
+      "program_slots": 3,
+      "starting_items": [
+        "item-018",
+        "item-019",
+        "item-020"
+      ],
+      "starting_skills": [
+        "skill-011",
+        "skill-012"
+      ],
+      "vibe_implication": "Trade-forward deck that keeps the teal economy readable while you vibe code, ship patches, and negotiate scope.",
+      "world_placement": {
+        "district_tag": "teal-market",
+        "poi": "Data Bazaar"
+      }
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440209",
+  "slug": "iron-04a-senna-ghost",
+  "title": "Senna's Ghost",
+  "category": "side",
+  "archetype": "escort",
+  "description": "Forge has been having nightmares. She sees her daughter - but it might not be dreams. Someone matching her description was seen in corporate labor camps.",
+  "narrative_beats": [
+    "The impossible hope",
+    "Labor camp intel",
+    "The extraction",
+    "Ghost or daughter"
+  ],
+  "npc_giver_id": "npc_forge",
+  "location_tags": ["NewForge", "CorporateLaborCamp", "SafeHouse"],
+  "risk_tiers_allowed": ["high"],
+  "objectives": [
+    {
+      "id": "obj_ghost_dreams",
+      "type": "talk",
+      "diegetic_text": "Forge confides in you. She's been seeing her daughter in dreams. But there's more - a rumor.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_forge" }
+    },
+    {
+      "id": "obj_ghost_intel",
+      "type": "hack",
+      "diegetic_text": "Access corporate labor camp records. Find any matches for Forge's daughter.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "data_acquired", "value": "labor_camp_records" }
+    },
+    {
+      "id": "obj_ghost_confirm",
+      "type": "scout",
+      "diegetic_text": "A girl matching the description. Right age, right appearance. But the records say she died.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "intel_gathered", "value": "daughter_confirmation" }
+    },
+    {
+      "id": "obj_ghost_extract",
+      "type": "escort",
+      "diegetic_text": "Extract the girl from the labor camp. If it's Forge's daughter, bring her home.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "npc_escorted", "value": "labor_camp_girl" }
+    },
+    {
+      "id": "obj_ghost_truth",
+      "type": "talk",
+      "diegetic_text": "It's not her daughter. But Mira remembers Forge's daughter - they were friends. She has a message.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "npc_interact", "value": "npc_mira_labor" }
+    },
+    {
+      "id": "obj_ghost_closure",
+      "type": "talk",
+      "diegetic_text": "Tell Forge the truth. Her daughter is gone - but Mira carries her last words.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "npc_interact", "value": "npc_forge" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 200,
+    "base_creds": 300,
+    "items": [{ "id": "daughter_memory_chip", "count": 1 }],
+    "rep_delta": { "ironhand": 35 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.25, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "iron-04-forge-master", "value": true }
+  ],
+  "unlocks_on_complete": [],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "mira_lost"
+  },
+  "world_modifiers_on_success": ["forge_closure_complete", "mira_rescued", "forge_fully_loyal"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_forge",
+        "lines": [
+          "I've been having dreams. My daughter.",
+          "I know she's dead. I saw... I saw the body.",
+          "But someone told me they saw a girl. Corporate labor camp.",
+          "Right age. Right look.",
+          "It can't be her. I know it can't.",
+          "But I need to know for sure. Please."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_forge",
+        "lines": [
+          "Not her. I knew. I knew it couldn't be.",
+          "But this girl - Mira - she knew my daughter?",
+          "She said... she said my girl talked about me. At the end.",
+          "Said she wasn't scared because she knew mama would find her.",
+          "I didn't find her. But you found Mira.",
+          "That's something. That's more than I had."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "False Hope",
+    "ambient_cues": ["labor_camp_machinery", "quiet_grief"],
+    "mission_board_text": "Investigate rumors of Forge's daughter. Find the truth."
+  }
+}

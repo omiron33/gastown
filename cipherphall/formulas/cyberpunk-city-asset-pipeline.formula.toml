@@ -1,0 +1,157 @@
+description = """
+Cyberpunk City Asset Pipeline & Isometric Camera Plan - Auto-generated from plans/cyberpunk-city-asset-pipeline-plan.md
+"""
+formula = "cyberpunk-city-asset-pipeline"
+type = "workflow"
+version = 1
+source_plan = "plans/cyberpunk-city-asset-pipeline-plan.md"
+[convoy]
+name = "Cyberpunk Asset Pipeline"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: — Theming System Foundation"
+description = """
+Execute all tasks in Phase 1: — Theming System Foundation:
+- [ ] Create asset pipeline types (`src/app/assetPipeline/types.ts`)
+- [ ] Create theme manager with CRUD operations (`src/app/assetPipeline/themeManager.ts`)
+- [ ] Create Cipherphall theme with races, styles, districts (`src/app/assetPipeline/themes/cipherphall.ts`)
+- [ ] Create theme index export (`src/app/assetPipeline/index.ts`)
+- [ ] Test theme loading and switching in isolation (build verified)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: — Asset Catalog Generation"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: — Asset Catalog Generation:
+- [ ] Create `scripts/enumerate-city-assets.mjs` with all 90 asset definitions
+- [ ] Define base prompts for each asset category (buildings, props, NPCs, ICE)
+- [ ] Define NPC prompts with race-specific traits
+- [ ] Define tech-magic props with subtle glow aesthetics
+- [ ] Generate `assets/pipeline/asset-catalog.json` output
+- [ ] Validate catalog against existing manifest (2 existing, 88 new)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: — Pipeline State Management"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: — Pipeline State Management:
+- [ ] Create state manager for asset generation workflow (`src/app/assetPipeline/stateManager.ts`)
+- [ ] Implement state transitions: catalog → draft → image → mesh → integrated
+- [ ] Add localStorage persistence with JSON export/import alternative
+- [ ] Add state history tracking for audit trail
+- [ ] Implement bulk state updates for batch operations
+- [ ] Add budget tracking with alert levels (warning/critical/stop)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-4"
+title = "Phase 4: — Bulk Selection UI"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 4: — Bulk Selection UI:
+- [ ] Create `AdminAssetPipelineScreen.tsx` with tabbed layout (Suggested / Linked)
+- [ ] Implement "Suggested" tab showing catalog assets awaiting work
+- [ ] Implement "Linked" tab showing integrated assets with POI connections
+- [ ] Implement filter controls (category, district, status, priority)
+- [ ] Implement bulk selection with checkboxes
+- [ ] Add asset card with naming convention display (id in code style)
+- [ ] Add expandable detail panel with full prompt preview and history
+- [ ] Implement bulk actions: transition to Draft, Approve Images, Approve Meshes
+- [ ] Add budget tracking UI with progress bar and alert levels
+- [ ] Add route `/admin/asset-pipeline` to App.tsx
+- [ ] Add responsive CSS styles for grid layout
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-5"
+title = "Phase 5: — Isometric Camera System"
+needs = ["phase-4"]
+description = """
+Execute all tasks in Phase 5: — Isometric Camera System:
+- [ ] Create `IsometricCamera.tsx` component with fixed 40° pitch
+- [ ] Implement edge-scroll panning (mouse near screen edges)
+- [ ] Implement arrow key panning
+- [ ] Implement mouse wheel zoom (distance + height proportional)
+- [ ] Modify `WorldScene.tsx` to add camera mode toggle
+- [ ] Add keyboard shortcut (C key) for camera toggle
+- [ ] Add UI toggle buttons for camera mode
+- [ ] Test POI interaction at all zoom levels (validation phase)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-6"
+title = "Phase 6: — Mesh Integration Pipeline"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 6: — Mesh Integration Pipeline:
+- [ ] Create `manifestIntegration.ts` for approved mesh handling
+- [ ] Implement path helpers for GLB destinations
+- [ ] Generate manifest entries with provenance metadata
+- [ ] Create validation functions for integration readiness
+- [ ] Create integration request preparation workflow
+- [ ] Implement POI linkage report generation
+- [ ] Create shell script generator for CLI integration
+- [ ] Export manifest integration functions from index.ts
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-7"
+title = "Phase 7: — Validation & Polish"
+needs = ["phase-4", "phase-5", "phase-6"]
+description = """
+Execute all tasks in Phase 7: — Validation & Polish:
+- [ ] Run enumerate-city-assets.mjs to generate 90 asset catalog
+- [ ] Verify validate-asset-manifest.mjs runs successfully (18 existing assets)
+- [ ] Build passes with all new components
+- [ ] IsometricCamera component created with edge-scroll, zoom, arrow key panning
+- [ ] Camera toggle UI and keyboard shortcut (C key) working
+- [ ] AdminAssetPipelineScreen with filters, bulk selection, budget tracking
+- [ ] Manifest integration pipeline ready for CLI usage
+- [ ] Run UI tests after dev server started (manual verification)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-7"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["gate-build"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

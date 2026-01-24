@@ -1,0 +1,82 @@
+description = """
+The Deck — Cyberdeck Console UI - Auto-generated from plans/vibe-terminal-ui-plan.md
+"""
+formula = "the-deck"
+type = "workflow"
+version = 1
+source_plan = "plans/vibe-terminal-ui-plan.md"
+[convoy]
+name = "The Deck Convoy"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Core Deck Console"
+description = """
+Execute all tasks in Phase 1: Core Deck Console:
+- [ ] Create `DeckContext` with Matrix state
+- [ ] Create `<TheDeck />` component with:
+- [ ] Wire up to `queue_vibe` as "slot job"
+- [ ] Display job status with Matrix terminology
+- [ ] Add to admin screens with tab navigation
+- [ ] Fixer selector (Ms. Claude, Mr. Codex, etc.) — inline in `TheDeck.tsx:DeckHeader`
+- [ ] Show fixer availability (online/offline/busy) — via ◉/○ indicators
+- [ ] Display which fixer is running current job — via `activeFixer` state
+- [ ] Fixer reputation/trust indicators
+- [ ] Target repository selector ("corp system") — via `/target` command + header display
+- [ ] Listen to Tauri events for job progress — via DeckContext.refreshData polling
+- [ ] Stream output as "data extraction" — via MatrixStream with line types
+- [ ] Show ICE encounters (errors, blocks) — via "ice" line type in stream
+- [ ] Trace meter (how much attention you're drawing) — via DeckStatusBar.getTraceDisplay
+- [ ] Data cache notifications (checkpoints) — via "cache" line type
+- [ ] Handle run completion with "loot" display — via "loot" line type + nuyen display
+- [ ] Implement `/team` command (swarm) — in `DeckContext.executeCommand`
+- [ ] Show team status (N runners / M available) — in DeckStatusBar
+- [ ] Display parallel runs in split view
+- [ ] Aggregate team results as "operation debriefing"
+- [ ] Abort all team members option
+- [ ] Command parser for street slang — in `DeckContext.executeCommand`
+- [ ] Tab completion for commands — in `CommandLine.tsx` via Tab key with cycling
+- [ ] Help system with examples — `/help` command implemented
+- [ ] Command history with search (Ctrl+R) — history via ↑/↓ arrows, Ctrl+R deferred
+- [ ] Aliases support (multiple names per command) — e.g., /run=/job=/slot, /team=/crew=/squad
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-6"
+title = "Phase 6: Diegetic Matrix Integration"
+needs = ["phase-5"]
+description = """
+Execute all tasks in Phase 6: Diegetic Matrix Integration:
+- [ ] `<DeckPopup />` - opens on street terminal interaction
+- [ ] Deck appears on in-world dataterms and kiosks — deferred to world integration
+- [ ] `<DeckHologram />` - floating AR display (elf/orc tech) — deferred to world integration
+- [ ] Sound effects (keystrokes, ICE alerts, jack-in sound) — via `useDeckSounds` hook
+- [ ] CRT scanline + glitch shader effects — via `.the-deck__scanlines` CSS overlay
+- [ ] Persona icons for runner visualization — via `<PersonaIcon />` component
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-6"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["gate-build"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

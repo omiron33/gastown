@@ -1,0 +1,83 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440009",
+  "slug": "mid-crew-002-yarrow-access",
+  "title": "Access: Yarrow's Permit",
+  "category": "midgame",
+  "archetype": "retrieve",
+  "description": "You don't get access by asking. You get it by bringing proof.",
+  "narrative_beats": [
+    "Traversal gate",
+    "Social asset",
+    "Proof required"
+  ],
+  "npc_giver_id": "npc_ashline",
+  "location_tags": ["DistrictGate", "Latchpoint", "Vendor", "Ops"],
+  "risk_tiers_allowed": ["low", "medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_yarrow_receive_intro",
+      "type": "talk",
+      "diegetic_text": "Take Ashline's intro. Learn what Yarrow requires.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_ashline" }
+    },
+    {
+      "id": "obj_yarrow_get_proof",
+      "type": "retrieve",
+      "diegetic_text": "Acquire the proof token.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "item_obtained", "value": "permit_token_yarrow" }
+    },
+    {
+      "id": "obj_yarrow_meet",
+      "type": "talk",
+      "diegetic_text": "Find Yarrow and present the proof.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "npc_interact", "value": "npc_yarrow" }
+    },
+    {
+      "id": "obj_yarrow_unlock_access",
+      "type": "verify",
+      "diegetic_text": "Unlock the route.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "flag_set", "value": "route_yarrow_access" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 140,
+    "base_creds": 250,
+    "risk_multipliers": { "low": 1.0, "medium": 1.2, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "mid-crew-001-ashline-favor", "value": true }
+  ],
+  "unlocks_on_complete": ["mid-crew-003-recruit-first-ally"],
+  "world_modifiers_on_success": ["route_yarrow_access"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_yarrow",
+        "lines": [
+          "Names don't buy access. Receipts do."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_yarrow",
+        "lines": [
+          "You brought proof. That means you can be trusted with a door."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Access Permit",
+    "mission_board_text": "Yarrow controls a gate. Bring proof to unlock the route."
+  }
+}

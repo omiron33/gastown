@@ -1,0 +1,128 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440305",
+  "slug": "circ-03-pulse-recruitment",
+  "title": "Pulse Recruitment",
+  "category": "faction",
+  "archetype": "favor",
+  "description": "The Circuit needs a Refinery - someone to process raw data into usable intelligence. Pulse is the best data refiner in the district. But he's hiding from something.",
+  "narrative_beats": [
+    "The data refiner",
+    "Pulse's debt",
+    "Corporate hunters",
+    "The new Refinery"
+  ],
+  "npc_giver_id": "npc_vesper",
+  "location_tags": ["CircuitSanctuary", "DataDen", "PulseHideout"],
+  "risk_tiers_allowed": ["medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_pulse_need",
+      "type": "talk",
+      "diegetic_text": "Vesper explains: raw data is useless without refinement. The Circuit needs someone who can process information.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_vesper" }
+    },
+    {
+      "id": "obj_pulse_find",
+      "type": "scout",
+      "diegetic_text": "Pulse - real name Marcus Webb. Legendary data refiner. But he's been off the grid for months.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "intel_gathered", "value": "pulse_location" }
+    },
+    {
+      "id": "obj_pulse_contact",
+      "type": "talk",
+      "diegetic_text": "Find Pulse in a rundown data den. He's terrified - corporate hunters are after him.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "npc_interact", "value": "npc_pulse" }
+    },
+    {
+      "id": "obj_pulse_problem",
+      "type": "scout",
+      "diegetic_text": "Pulse stole data from his former employer. They want it back - and his head.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "intel_gathered", "value": "pulse_debt" }
+    },
+    {
+      "id": "obj_pulse_hunters",
+      "type": "clear",
+      "diegetic_text": "Eliminate the corporate extraction team. Make it clear Pulse is under Circuit protection.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "targets_eliminated", "value": "extraction_team" }
+    },
+    {
+      "id": "obj_pulse_data",
+      "type": "choose",
+      "diegetic_text": "The stolen data - corporate research on consciousness transfer. Destroy it, use it, or return it for peace?",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "choice_made", "value": "stolen_data" },
+      "class_variants": {
+        "decker": { "description": "Use the research - advance Circuit's transcendence goals" },
+        "fixer": { "description": "Negotiate return for Pulse's freedom - end the hunt permanently" },
+        "architect": { "description": "Destroy it publicly - no corporation should have this power" }
+      }
+    },
+    {
+      "id": "obj_pulse_install",
+      "type": "talk",
+      "diegetic_text": "Pulse agrees to join. Set him up as the Circuit's Refinery.",
+      "target_count": 1,
+      "ordered_index": 6,
+      "success_criteria": { "type": "npc_interact", "value": "npc_pulse" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 225,
+    "base_creds": 500,
+    "items": [{ "id": "refined_data_access", "count": 1 }],
+    "rep_delta": { "circuit": 70 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.3, "high": 1.6 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "circ-02-witness-protocol", "value": true }
+  ],
+  "unlocks_on_complete": ["circ-03a-pulse-debt", "circ-04-drift-awakening"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "pulse_captured"
+  },
+  "world_modifiers_on_success": ["pulse_recruited", "refinery_role_filled", "corporate_hunters_eliminated"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_vesper",
+        "lines": [
+          "Raw data is noise. Unfiltered. Overwhelming.",
+          "We need a refiner. Someone who can extract meaning.",
+          "Marcus Webb - they call him Pulse. Best in the district.",
+          "But he's hiding. Corporate hunters. Stolen research.",
+          "Find him. Protect him. Bring him home."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_pulse",
+        "lines": [
+          "I thought I was dead. Running forever.",
+          "You stopped that. You gave me a place.",
+          "The Circuit... you actually believe in something.",
+          "I'll refine your data. Make sense of the chaos.",
+          "Just don't make me run again."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Rescue the Refiner",
+    "ambient_cues": ["data_crunch", "paranoid_whisper"],
+    "mission_board_text": "Recruit Pulse as the Circuit's Refinery."
+  }
+}

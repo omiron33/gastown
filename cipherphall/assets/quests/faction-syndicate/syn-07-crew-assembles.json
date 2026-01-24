@@ -1,0 +1,154 @@
+{
+  "id": "660e8400-e29b-41d4-a716-446655440120",
+  "slug": "syn-07-crew-assembles",
+  "title": "The Crew Assembles",
+  "category": "faction",
+  "archetype": "escort",
+  "description": "Nyx needs her sister's neural backup recovered. Coda needs his family freed from blackmail. Complete their personal missions, then prove you can lead them together.",
+  "narrative_beats": [
+    "Sister's keeper",
+    "Burning the ledger",
+    "The proving"
+  ],
+  "npc_giver_id": null,
+  "location_tags": ["BiotechnicaFacility", "AccountantConvoy", "JointOperationSite"],
+  "risk_tiers_allowed": ["high"],
+  "objectives": [
+    {
+      "id": "obj_crew_nyx_briefing",
+      "type": "talk",
+      "diegetic_text": "Nyx's personal mission: recover her sister Lina's neural backup from Biotechnica cold storage.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_nyx" }
+    },
+    {
+      "id": "obj_crew_nyx_infiltrate",
+      "type": "reach",
+      "diegetic_text": "Infiltrate Biotechnica cold storage facility.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "zone_enter", "value": "biotechnica_cold_storage" }
+    },
+    {
+      "id": "obj_crew_nyx_locate",
+      "type": "hack",
+      "diegetic_text": "Locate Lina's backup among millions of data assets.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "data_located", "value": "lina_backup" }
+    },
+    {
+      "id": "obj_crew_nyx_extract",
+      "type": "retrieve",
+      "diegetic_text": "Extract the backup without triggering data integrity alerts.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "item_retrieved", "value": "lina_neural_backup" }
+    },
+    {
+      "id": "obj_crew_coda_briefing",
+      "type": "talk",
+      "diegetic_text": "Coda's personal mission: destroy the blackmail file a fixer called 'The Accountant' is holding over his family.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "npc_interact", "value": "npc_coda" }
+    },
+    {
+      "id": "obj_crew_coda_locate",
+      "type": "scout",
+      "diegetic_text": "Locate The Accountant's mobile operations center - a convoy of armored vehicles.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "location_discovered", "value": "accountant_convoy" }
+    },
+    {
+      "id": "obj_crew_coda_strike",
+      "type": "clear",
+      "diegetic_text": "Strike the convoy. Destroy the files. Handle the dead-man switches first.",
+      "target_count": 1,
+      "ordered_index": 6,
+      "success_criteria": { "type": "combat_complete", "value": "accountant_neutralized" }
+    },
+    {
+      "id": "obj_crew_coda_family",
+      "type": "escort",
+      "diegetic_text": "Extract Coda's family to safety.",
+      "target_count": 1,
+      "ordered_index": 7,
+      "success_criteria": { "type": "escort_complete", "value": "coda_family_safe" }
+    },
+    {
+      "id": "obj_crew_joint_op",
+      "type": "clear",
+      "diegetic_text": "Joint operation: Nyx and Coda work together for the first time. Lead them. Prove you can unify.",
+      "target_count": 1,
+      "ordered_index": 8,
+      "success_criteria": { "type": "operation_complete", "value": "crew_proving" }
+    },
+    {
+      "id": "obj_crew_formalize",
+      "type": "talk",
+      "diegetic_text": "Formalize the Crew bond. Nyx and Coda are yours.",
+      "target_count": 1,
+      "ordered_index": 9,
+      "success_criteria": { "type": "event_complete", "value": "crew_bond_formed" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 300,
+    "base_creds": 1000,
+    "items": [{ "id": "crew_command_access", "count": 1 }],
+    "programs": [{ "id": "program_crew_sync", "count": 1 }],
+    "rep_delta": { "syndicate": 100 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.3, "high": 1.7 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "syn-07-the-legends", "value": true }
+  ],
+  "unlocks_on_complete": ["syn-08-the-council"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "crew_incomplete"
+  },
+  "world_modifiers_on_success": ["nyx_recruited", "coda_recruited", "crew_role_filled", "lina_recovered", "coda_family_free"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_nyx",
+        "lines": [
+          "You want my loyalty? Earn it.",
+          "My sister. Lina. Biotechnica has her neural backup in cold storage.",
+          "They don't know it's viable. But I do.",
+          "Get her out. Then we'll talk about working together."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_nyx",
+        "lines": [
+          "You got her out. Lina. My sister.",
+          "She can be reconstructed now. She can live again.",
+          "I'm yours. Whatever you need. Wherever you point me.",
+          "We're Crew now."
+        ]
+      },
+      {
+        "speaker": "npc_coda",
+        "lines": [
+          "My family is safe. The Accountant is gone.",
+          "You didn't just help me. You freed dozens of operatives from his leverage.",
+          "That's... not what I expected.",
+          "I'm in. Crew. Whatever that means now."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Crew Formation",
+    "ambient_cues": ["cold_storage_hum", "convoy_engines"],
+    "mission_board_text": "Complete Nyx and Coda's personal missions. Form your Crew."
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440212",
+  "slug": "iron-06-discipline-problem",
+  "title": "Discipline Problem",
+  "category": "faction",
+  "archetype": "scout",
+  "description": "Iron Hand's enforcement is inconsistent. Some lieutenants are too harsh, others too soft. Ironjaw needs someone who understands justice, not just violence.",
+  "narrative_beats": [
+    "Enforcement crisis",
+    "The Hammer legend",
+    "Finding Hammer"
+  ],
+  "npc_giver_id": "npc_ironjaw",
+  "location_tags": ["IronHandCompound", "EnforcementPost", "PrisonComplex"],
+  "risk_tiers_allowed": ["low", "medium"],
+  "objectives": [
+    {
+      "id": "obj_disc_crisis",
+      "type": "talk",
+      "diegetic_text": "Iron Hand's discipline is inconsistent. Territory disputes, internal conflicts, external challenges.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_ironjaw" }
+    },
+    {
+      "id": "obj_disc_legend",
+      "type": "talk",
+      "diegetic_text": "Viktor 'Hammer' Volkov. Former enforcer, legendary reputation. But he's in corporate prison.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "npc_interact", "value": "npc_cinder" }
+    },
+    {
+      "id": "obj_disc_intel",
+      "type": "hack",
+      "diegetic_text": "Access prison records. Find Hammer's location, security level, any weaknesses.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "data_acquired", "value": "prison_records" }
+    },
+    {
+      "id": "obj_disc_assess",
+      "type": "scout",
+      "diegetic_text": "The prison is a corporate facility. High security. But Hammer has friends on the inside.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "intel_gathered", "value": "prison_assessment" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 80,
+    "base_creds": 200,
+    "items": [{ "id": "prison_intel", "count": 1 }],
+    "rep_delta": { "ironhand": 20 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.2, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "iron-05-backbone", "value": true }
+  ],
+  "unlocks_on_complete": ["iron-06-hammer-falls"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "alternate_lead": "iron-06-hammer-falls"
+  },
+  "world_modifiers_on_success": ["hammer_located", "prison_intel_gathered"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_ironjaw",
+        "lines": [
+          "My lieutenants... some are too harsh. Some too soft.",
+          "Discipline needs to be consistent. Fair. Understood.",
+          "There's a man who knew how to do this. Viktor Volkov.",
+          "They called him Hammer. Not because he was violent.",
+          "Because when he struck, everyone understood why.",
+          "He's in corporate prison. Has been for three years.",
+          "Find out how we get him out."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "system",
+        "lines": [
+          "Prison intel acquired. Viktor 'Hammer' Volkov.",
+          "Corporate facility. Maximum security wing.",
+          "But the records show something interesting.",
+          "He's been teaching other inmates. Building a following.",
+          "The warden is corrupt. The guards are underpaid.",
+          "There's a way in. There's always a way in."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Find the Enforcer",
+    "mission_board_text": "Locate Viktor 'Hammer' Volkov in corporate prison."
+  }
+}

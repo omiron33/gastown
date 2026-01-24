@@ -1,0 +1,49 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440018",
+  "slug": "midgame-cluster-plant-backdoor",
+  "title": "Cluster: Plant the Backdoor",
+  "category": "midgame",
+  "archetype": "stabilize",
+  "description": "The seed is not the backdoor. The backdoor is what survives attention.",
+  "narrative_beats": [
+    "Stabilize the seed",
+    "Confirm the door"
+  ],
+  "npc_giver_id": null,
+  "location_tags": ["District", "Ether", "Backdoor"],
+  "risk_tiers_allowed": ["low", "medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_cluster_backdoor_stabilize",
+      "type": "verify",
+      "diegetic_text": "Complete: Stabilize the Backdoor Seed",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "quest_complete", "value": "mid-backdoor-001-seed-stabilize" }
+    },
+    {
+      "id": "obj_cluster_backdoor_confirm",
+      "type": "verify",
+      "diegetic_text": "Complete: Confirm the Door Under Fire",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "quest_complete", "value": "mid-backdoor-002-confirm-and-exfil" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 0,
+    "base_creds": 0,
+    "quest_evidence": ["backdoor_cluster_complete"],
+    "risk_multipliers": { "low": 1.0, "medium": 1.0, "high": 1.0 }
+  },
+  "unlock_gates": [
+    { "type": "flag", "key": "backdoor_seed_planted", "value": true }
+  ],
+  "unlocks_on_complete": [],
+  "world_modifiers_on_success": ["backdoor_cluster_complete"],
+  "repeatable": false,
+  "presentation": {
+    "ui_tagline": "Backdoor Cluster",
+    "mission_board_text": "Plant the Backdoor: 2 quests to establish persistent access."
+  }
+}

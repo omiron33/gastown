@@ -1,0 +1,65 @@
+description = """
+Blender Scene Prompting Plan - Auto-generated from plans/blender-scene-prompting-plan.md
+"""
+formula = "blender-scene-prompting"
+type = "workflow"
+version = 1
+source_plan = "plans/blender-scene-prompting-plan.md"
+[convoy]
+name = "Blender Scene Prompting"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Manual Critical Scene Assets + Discovery"
+description = """
+Execute all tasks in Phase 1: Manual Critical Scene Assets + Discovery:
+- [ ] Manually curate critical MVP props/assets per scene to unblock scene assembly.
+- [ ] Extract visual goals per scene from questline narrative beats.
+- [ ] Identify palette and mood variants (clinic/corp/ether/yard).
+- [ ] List critical prop types per scene (counter, relay, vault, etc.).
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Design/Architecture"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Design/Architecture:
+- [ ] Define a prompt template (scene type, palette, props, mood, scale).
+- [ ] Map each scene to prompt parameters and naming conventions.
+- [ ] Define Blender import + placement rules for generated assets.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: Implementation"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: Implementation:
+- [ ] Write prompts for each scene and store in a prompt library doc.
+- [ ] Generate/select assets per prompt and place into Blender scenes.
+- [ ] Harmonize materials and ensure scene-scale consistency.
+- [ ] Render thumbnails for each scene for visual review.
+- [ ] Check scale vs player and adjust prompt guidance as needed.
+- [ ] Iterate prompts based on visual feedback and update scenes.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-3"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

@@ -1,0 +1,135 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440003",
+  "slug": "onboard-retrieve-token",
+  "title": "Retrieve: Vault Key",
+  "category": "onboarding",
+  "archetype": "retrieve",
+  "description": "There's a key in the Ether. Not yours. Not theirs. Pull it before the watcher notices it's missing.",
+  "narrative_beats": [
+    "Vault run",
+    "Corp shadow",
+    "Trace is real",
+    "First real key"
+  ],
+  "npc_giver_id": "npc_rook_vance",
+  "location_tags": ["Ops", "Ether", "Vault"],
+  "risk_tiers_allowed": ["low", "medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_retrieve_brief_and_prep",
+      "type": "talk",
+      "diegetic_text": "Get the vault brief. Choose your risk. Set your loadout.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_rook_vance" }
+    },
+    {
+      "id": "obj_retrieve_enter_ops",
+      "type": "reach",
+      "diegetic_text": "Get to Ops. Jack in.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "zone_enter", "value": "ops_interior" }
+    },
+    {
+      "id": "obj_retrieve_jack_in",
+      "type": "hack",
+      "diegetic_text": "Cross into the Ether.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "interaction_complete", "value": "ops_terminal_jack_in" }
+    },
+    {
+      "id": "obj_retrieve_open_vault",
+      "type": "hack",
+      "diegetic_text": "Open the vault while holding trace below the burn line.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "vault_opened", "value": "ether_vault" }
+    },
+    {
+      "id": "obj_retrieve_extract_token",
+      "type": "retrieve",
+      "diegetic_text": "Take the token. Leave no echo.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "item_obtained", "value": "vault_access_token" }
+    },
+    {
+      "id": "obj_retrieve_whisper_choice",
+      "type": "choose",
+      "diegetic_text": "Something in the Ether offers you a shape. Choose carefully.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "class_selected", "value": true },
+      "class_variants": {
+        "decker": { "description": "Breach. Extract. Vanish. Trace is a leash. Cut it." },
+        "fixer": { "description": "Know who pays. Never fight for free." },
+        "architect": { "description": "Own the grid. Turn terrain into weapon." }
+      }
+    },
+    {
+      "id": "obj_retrieve_return_to_rook",
+      "type": "return",
+      "diegetic_text": "Return to Rook with the key.",
+      "target_count": 1,
+      "ordered_index": 6,
+      "success_criteria": { "type": "npc_interact", "value": "npc_rook_vance" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 100,
+    "base_creds": 250,
+    "programs": [{ "id": "program_uncommon_starter", "count": 1 }],
+    "quest_evidence": ["vault_access_token"],
+    "risk_multipliers": { "low": 1.0, "medium": 1.2, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "onboard-collect-caches", "value": true }
+  ],
+  "unlocks_on_complete": ["vibework-onboarding-chain"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "alternate_lead": "clinic_prep",
+    "modifier_on_failure": "trace_burn_mark"
+  },
+  "world_modifiers_on_success": [
+    "agent_runs_unlocked",
+    "class_selection_complete",
+    "district_gates_unlocked",
+    "loadout_loop_enabled"
+  ],
+  "world_modifiers_on_failure": ["hub_noise_increased"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_rook_vance",
+        "lines": [
+          "Those shards weren't loot. They're a map.",
+          "Ops has a door into the Ether. You open it, you don't blink.",
+          "There's a key in a vault that doesn't want to be real.",
+          "Trace hits the top - you're done. Not dead. Marked."
+        ]
+      }
+    ],
+    "player_choices": [
+      { "id": "accept", "text": "I'm ready.", "action": "accept_quest" },
+      { "id": "decline", "text": "Need more prep.", "action": "decline" }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_rook_vance",
+        "lines": [
+          "That key changes what you can touch.",
+          "You're in the system now. Welcome."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Onboarding Capstone",
+    "ambient_cues": ["corp_hum", "trace_pressure", "vault_lock"],
+    "mission_board_text": "Pull an access token from a watched Ether vault. Trace pressure applies."
+  }
+}

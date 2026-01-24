@@ -1,0 +1,48 @@
+description = """
+Gastown Town Root Default (CWD) - Auto-generated from /Users/shanefisher/Code/cipherphall/plans/gastown-town-root-default-plan.md
+"""
+formula = "gastown-town-root-default"
+type = "workflow"
+version = 1
+source_plan = "/Users/shanefisher/Code/cipherphall/plans/gastown-town-root-default-plan.md"
+[convoy]
+name = "Gastown Town Root"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: — Implementation"
+description = """
+Execute all tasks in Phase 1: — Implementation:
+- [ ] Default town root to current working directory in CLI startup (auto-detect town root if present, falls back to cwd).
+- [ ] Resolve rig root from town root (prefer ~/gt/<repo> when present) so bd/gt share bead IDs.
+- [ ] Auto-detect `~/Code/gt` and `~/code/gt` before `~/gt` for modern repo layouts.
+- [ ] Default town root to current working directory in Tauri init.
+- [ ] Run `gt` from the configured town root so GT_TOWN_ROOT works outside the town dir.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: — Plan + Task Updates"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: — Plan + Task Updates:
+- [ ] Create/update tasks for this plan.
+- [ ] Update `plans/master-plan-planner.md`.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-2"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

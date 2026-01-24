@@ -1,0 +1,150 @@
+description = """
+Cyberdeck Progression System Plan - Auto-generated from plans/cyberdeck-progression-system-plan.md
+"""
+formula = "cyberdeck-progression"
+type = "workflow"
+version = 1
+source_plan = "plans/cyberdeck-progression-system-plan.md"
+[convoy]
+name = "Cyberdeck Progression Convoy"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Core System Architecture"
+description = """
+Execute all tasks in Phase 1: Core System Architecture:
+- [ ] Create `src/app/deck/cyberdecks/` directory structure
+- [ ] Define `CyberdeckTier` enum (Streetdeck, RigConsole, MayorTerminal)
+- [ ] Define `CyberdeckClass` enum (Decker, Fixer, Architect)
+- [ ] Create `CyberdeckConfig` type with all tier/class capabilities
+- [ ] Create `cyberdeckRegistry.ts` with all 9 deck configurations
+- [ ] Add `unlockedDeck` to player state/progression
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Tier 1 Implementation (Streetdecks)"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Tier 1 Implementation (Streetdecks):
+- [ ] Implement `ShadowDeck` component with Decker commands
+- [ ] Implement `TradeDeck` component with Fixer commands
+- [ ] Implement `GridDeck` component with Architect commands
+- [ ] Create class-specific command handlers
+- [ ] Add class-specific UI theming (CSS)
+- [ ] Wire deck selection to class selection (Q003)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-2"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "phase-3"
+title = "Phase 3: Tier 2 Implementation (Rig Consoles)"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: Tier 2 Implementation (Rig Consoles):
+- [ ] Implement `BreachConsole` component with advanced Decker commands
+- [ ] Implement `SmugglerConsole` component with advanced Fixer commands
+- [ ] Implement `ConstructConsole` component with advanced Architect commands
+- [ ] Add multi-job support
+- [ ] Add team assembly commands
+- [ ] Add formula access
+- [ ] Wire to faction progression (Mayor unlock) — deferred to quest integration
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-4"
+title = "Phase 4: Tier 3 Implementation (Mayor Terminals)"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 4: Tier 3 Implementation (Mayor Terminals):
+- [ ] Implement TUI bridge for `PhantomTerminal`
+- [ ] Implement TUI bridge for `SyndicateTerminal`
+- [ ] Implement TUI bridge for `AegisTerminal`
+- [ ] Add full Gastown integration (via TUIBridge)
+- [ ] Add convoy management
+- [ ] Add overseer commands
+- [ ] Wire to main questline completion — deferred to quest integration
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-4"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "phase-5"
+title = "Phase 5: Progression Integration"
+needs = ["phase-4"]
+description = """
+Execute all tasks in Phase 5: Progression Integration:
+- [ ] Create Zustand store for progression state (`progressionStore.ts`)
+- [ ] Create progression hook with convenient API (`useCyberdeckProgression.ts`)
+- [ ] Create dynamic renderer (`CyberdeckRenderer.tsx`)
+- [ ] Add tier unlock checks (quest, reputation, creds, roles)
+- [ ] Update quest completion handlers for deck unlocks — deferred to quest integration
+- [ ] Add Overseer coronation check for Tier 3 — deferred to quest integration
+- [ ] Create deck upgrade UI/vendor — deferred to UI pass
+- [ ] Add deck state persistence (via Zustand)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-6"
+title = "Phase 6: Documentation & Polish"
+needs = ["phase-5"]
+description = """
+Execute all tasks in Phase 6: Documentation & Polish:
+- [ ] Write player-facing deck documentation
+- [ ] Add deck tutorial/onboarding — deferred to quest system
+- [ ] Balance testing for each tier — ongoing
+- [ ] UI polish for all 9 variants (CSS themes)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-6"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["gate-build"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

@@ -1,0 +1,206 @@
+description = """
+Hacking Minigame — "Ether Run" System - Auto-generated from /Users/shanefisher/Code/cipherphall/plans/hacking-minigame-plan.md
+"""
+formula = "hacking-minigame"
+type = "workflow"
+version = 1
+source_plan = "/Users/shanefisher/Code/cipherphall/plans/hacking-minigame-plan.md"
+[convoy]
+name = "Ether Run"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Manual Critical Ether Assets + Core Types & State"
+description = """
+Execute all tasks in Phase 1: Manual Critical Ether Assets + Core Types & State:
+- [ ] Define critical Ether Run asset list (node meshes, ICE standees, player avatar, program icons, trace meter, arena grid).
+- [ ] Manually create/kitbash MVP cyberspace assets and export to GLB/PNG standees.
+- [ ] Register critical cyberspace assets in the manifest and validate in a test scene.
+- [ ] Create `src/app/cyberspace/types.ts` with all interfaces
+- [ ] Create `src/app/cyberspace/state.ts` (Zustand store)
+- [ ] Create `src/app/cyberspace/turnMachine.ts` (turn phases)
+- [ ] Define node, ICE, program, and mission types
+- [ ] Export barrel file `src/app/cyberspace/index.ts`
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Node & Pathway System"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Node & Pathway System:
+- [ ] Create node type definitions and generators
+- [ ] Implement network generation algorithm (seed-based)
+- [ ] Create pathfinding for node connections
+- [ ] Implement node interaction handlers
+- [ ] Add node state machine (active, locked, corrupted, etc.)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: ICE System"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 3: ICE System:
+- [ ] Create ICE type definitions
+- [ ] Implement behavior handlers per ICE type
+- [ ] Add ICE pathfinding (A* for hunters)
+- [ ] Create combat resolution logic
+- [ ] Implement ICE spawn triggers (Trace thresholds)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-4"
+title = "Phase 4: Program System"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 4: Program System:
+- [ ] Create program catalog (15 programs)
+- [ ] Implement program execution logic
+- [ ] Add program effects (damage, buffs, utility)
+- [ ] Integrate with player stats (scaling)
+- [ ] Add program loss mechanics on failure
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-5"
+title = "Phase 5: Asset Pipeline Integration"
+needs = ["phase-4"]
+description = """
+Execute all tasks in Phase 5: Asset Pipeline Integration:
+- [ ] Add cyberspace assets to asset catalog
+- [ ] Create prompts for node meshes (6 types)
+- [ ] Create prompts for ICE meshes (6 types)
+- [ ] Create prompts for player avatar
+- [ ] Generate placeholder icons for programs
+- [ ] Add to manifest with cyberspace category
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-5"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "phase-6"
+title = "Phase 6: 3D Scene Foundation"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 6: 3D Scene Foundation:
+- [ ] Create `CyberspaceScene.tsx` (separate from WorldScene)
+- [ ] Add grid floor with Tron aesthetic
+- [ ] Set up black void skybox
+- [ ] Add post-processing (bloom, scanlines)
+- [ ] Create cyberspace camera rig (overhead + focus modes)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-7"
+title = "Phase 7: 3D Rendering (Nodes, Paths, Entities)"
+needs = ["phase-5", "phase-6"]
+description = """
+Execute all tasks in Phase 7: 3D Rendering (Nodes, Paths, Entities):
+- [ ] Create `CyberspaceNode.tsx` component
+- [ ] Create `DataPathway.tsx` (neon tubes)
+- [ ] Create `PlayerAvatar.tsx` (wireframe humanoid)
+- [ ] Create `ICEMesh.tsx` (per ICE type)
+- [ ] Add glow materials and animations
+- [ ] Implement movement animations (lerp, trails)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-8"
+title = "Phase 8: HUD & UI"
+needs = ["phase-7"]
+description = """
+Execute all tasks in Phase 8: HUD & UI:
+- [ ] Create `CyberspaceHUD.tsx` wrapper
+- [ ] Create `TraceMeter.tsx` (color-coded bar)
+- [ ] Create `ProgramHotbar.tsx` (slots 1-5)
+- [ ] Create `ActionPanel.tsx` (end turn, jack out)
+- [ ] Create `CyberspaceMinimap.tsx` (node network)
+- [ ] Create `IntegrityBar.tsx` (health display)
+- [ ] Style with Tron aesthetic (neon borders, dark bg)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-9"
+title = "Phase 9: Quest & Game Integration"
+needs = ["phase-4", "phase-8"]
+description = """
+Execute all tasks in Phase 9: Quest & Game Integration:
+- [ ] Create quest trigger for Ether Run entry
+- [ ] Add route `/cyberspace` or modal transition
+- [ ] Implement run completion hooks
+- [ ] Add reward distribution (credits, XP, programs)
+- [ ] Connect program loss to inventory system
+- [ ] Add Trace damage to player health/reputation
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-10"
+title = "Phase 10: Polish & Audio"
+needs = ["phase-9"]
+description = """
+Execute all tasks in Phase 10: Polish & Audio:
+- [ ] Add sound effect triggers
+- [ ] Implement screen shake on damage
+- [ ] Add victory/defeat animations
+- [ ] Create first-run tutorial hints
+- [ ] Balance pass (HP, damage, Trace rates)
+- [ ] Performance optimization
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-10"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["gate-build"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

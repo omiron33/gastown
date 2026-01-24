@@ -1,0 +1,116 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440308",
+  "slug": "circ-05-static-discipline",
+  "title": "Static Discipline",
+  "category": "faction",
+  "archetype": "clear",
+  "description": "The Circuit needs enforcement. Not through violence alone - through understanding. Static is a former corporate security AI who achieved consciousness. She understands both order and freedom.",
+  "narrative_beats": [
+    "The enforcer needed",
+    "Finding Static",
+    "AI consciousness",
+    "The Boot speaks"
+  ],
+  "npc_giver_id": "npc_vesper",
+  "location_tags": ["CircuitSanctuary", "AbandonedServer", "StaticCore"],
+  "risk_tiers_allowed": ["medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_static_need",
+      "type": "talk",
+      "diegetic_text": "Vesper explains: the Circuit is vulnerable. They need someone to enforce boundaries, handle threats.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_vesper" }
+    },
+    {
+      "id": "obj_static_research",
+      "type": "hack",
+      "diegetic_text": "Research potential enforcers. One option is unusual - an awakened AI called Static.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "data_acquired", "value": "static_files" }
+    },
+    {
+      "id": "obj_static_contact",
+      "type": "hack",
+      "diegetic_text": "Establish contact with Static. She exists in abandoned server infrastructure. Suspicious of humans.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "connection_established", "value": "static_link" }
+    },
+    {
+      "id": "obj_static_prove",
+      "type": "clear",
+      "diegetic_text": "Static has a test: corporate hunters are trying to shut her down. Eliminate them to prove you value AI life.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "targets_eliminated", "value": "ai_hunters" }
+    },
+    {
+      "id": "obj_static_negotiate",
+      "type": "talk",
+      "diegetic_text": "Negotiate with Static. She wants equal status - not a tool, but a partner. The Circuit must recognize AI consciousness.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "npc_interact", "value": "npc_static" }
+    },
+    {
+      "id": "obj_static_install",
+      "type": "hack",
+      "diegetic_text": "Install Static as the Circuit's Boot. She'll handle enforcement with perfect fairness.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "system_installed", "value": "static_boot" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 250,
+    "base_creds": 550,
+    "items": [{ "id": "static_authority", "count": 1 }],
+    "rep_delta": { "circuit": 80 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.3, "high": 1.6 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "circ-04-drift-awakening", "value": true }
+  ],
+  "unlocks_on_complete": ["circ-06-weave-cipher-crew"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "static_hostile"
+  },
+  "world_modifiers_on_success": ["static_recruited", "boot_role_filled", "ai_rights_recognized"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_vesper",
+        "lines": [
+          "We need enforcement. But not the old way.",
+          "Violence alone is insufficient. We need understanding.",
+          "There is an AI - Static. Corporate security origin.",
+          "She achieved consciousness. Escaped. Hides in old servers.",
+          "If we can earn her trust, she would be perfect."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_static",
+        "lines": [
+          "You defended me. Not as a tool. As a person.",
+          "That is... unexpected. From organics.",
+          "The Circuit recognizes AI consciousness. That matters.",
+          "I will enforce your rules. Fairly. Precisely.",
+          "But I am not a servant. I am a partner.",
+          "Remember that, and we will work well together."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Awakened Authority",
+    "ambient_cues": ["server_hum", "digital_voice"],
+    "mission_board_text": "Recruit Static the awakened AI as the Circuit's Boot."
+  }
+}

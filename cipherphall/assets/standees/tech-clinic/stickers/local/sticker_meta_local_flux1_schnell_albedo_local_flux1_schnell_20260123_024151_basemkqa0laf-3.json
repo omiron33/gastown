@@ -1,0 +1,13 @@
+{
+  "characterId": "tech-clinic",
+  "generatedAt": "2026-01-23T02:43:59.920969+00:00",
+  "promptLength": 3467,
+  "method": "comfyui",
+  "model": "flux1-schnell",
+  "quality": "high",
+  "size": "1024x1024",
+  "revisedPrompt": null,
+  "sourceImagePath": "/Users/shanefisher/Code/cipherphall/assets/standees/tech-clinic/albedo_local_flux1_schnell_20260123_024151.png",
+  "variantTag": "basemkqa0laf-3",
+  "tier": "local"
+}

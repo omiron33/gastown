@@ -1,0 +1,16 @@
+zsh:1: no such file or directory: /opt/homebrew/bin/gt
+zsh:1: no such file or directory: /opt/homebrew/bin/gt
+Error: cannot verify beads version: bd version check timed out
+Usage:
+  gt rig start <rig>... [flags]
+
+Flags:
+  -h, --help   help for start
+
+Error: cannot verify beads version: bd version check timed out
+Usage:
+  gt rig start <rig>... [flags]
+
+Flags:
+  -h, --help   help for start
+

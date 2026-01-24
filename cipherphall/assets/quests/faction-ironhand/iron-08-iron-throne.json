@@ -1,0 +1,160 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440215",
+  "slug": "iron-08-iron-throne",
+  "title": "Iron Throne",
+  "category": "faction",
+  "archetype": "choose",
+  "description": "Ironjaw is stepping down. The Iron Hand needs new leadership. You've built the infrastructure, recruited the key people. Now claim what you've earned.",
+  "narrative_beats": [
+    "Ironjaw's announcement",
+    "The challengers",
+    "The final trial",
+    "Coronation"
+  ],
+  "npc_giver_id": "npc_ironjaw",
+  "location_tags": ["IronHandCompound", "TrialGround", "ThroneRoom"],
+  "risk_tiers_allowed": ["high"],
+  "objectives": [
+    {
+      "id": "obj_throne_announce",
+      "type": "talk",
+      "diegetic_text": "Ironjaw announces his retirement. Old wounds, long years. Iron Hand needs fresh blood.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_ironjaw" }
+    },
+    {
+      "id": "obj_throne_challengers",
+      "type": "talk",
+      "diegetic_text": "Two other candidates emerge. Cinder - loyal veteran. Slate - ambitious tactician. Both have support.",
+      "target_count": 2,
+      "ordered_index": 1,
+      "success_criteria": { "type": "npcs_interact", "value": "challenger_dialogue" }
+    },
+    {
+      "id": "obj_throne_trial",
+      "type": "choose",
+      "diegetic_text": "The final trial: each candidate leads a team against a common enemy. Corporate forward base.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "choice_made", "value": "trial_approach" },
+      "class_variants": {
+        "decker": { "description": "Disable base systems first - surgical, minimal casualties" },
+        "fixer": { "description": "Coordinate with the other teams - shared victory, but impressive" },
+        "architect": { "description": "Strike first, strike hardest - leave no doubt about capability" }
+      }
+    },
+    {
+      "id": "obj_throne_execute",
+      "type": "clear",
+      "diegetic_text": "Execute your plan. Your team includes all the allies you've recruited.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "objective_complete", "value": "trial_victory" }
+    },
+    {
+      "id": "obj_throne_vote",
+      "type": "talk",
+      "diegetic_text": "Iron Hand votes. Forge, Convoy, Hammer, Rust, Ledger - they all speak for you.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "event_complete", "value": "leadership_vote" }
+    },
+    {
+      "id": "obj_throne_coronation",
+      "type": "talk",
+      "diegetic_text": "Ironjaw steps down. You take the Iron Throne. Ironjaw becomes your Mayor - your second.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "npc_interact", "value": "npc_ironjaw" }
+    },
+    {
+      "id": "obj_throne_roles",
+      "type": "talk",
+      "diegetic_text": "Assign Gastown roles. Your Iron Hand is now operational infrastructure.",
+      "target_count": 1,
+      "ordered_index": 6,
+      "success_criteria": { "type": "event_complete", "value": "gastown_roles_assigned" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 500,
+    "base_creds": 1500,
+    "items": [
+      { "id": "iron_throne", "count": 1 },
+      { "id": "overseer_authority", "count": 1 }
+    ],
+    "rep_delta": { "ironhand": 200 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.3, "high": 1.8 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "iron-07-right-hand", "value": true }
+  ],
+  "unlocks_on_complete": ["gastown-operational", "iron-endgame"],
+  "fail_forward_rules": {
+    "enabled": false
+  },
+  "world_modifiers_on_success": [
+    "player_overseer",
+    "ironjaw_mayor",
+    "gastown_ironhand_operational",
+    "all_roles_filled"
+  ],
+  "gastown_role_assignments": {
+    "overseer": "player",
+    "mayor": "npc_ironjaw",
+    "refinery": "npc_forge",
+    "witness": "npc_ledger",
+    "deacon": "npc_convoy",
+    "boot": "npc_hammer",
+    "crew": ["npc_blade", "npc_ghost"],
+    "dogs": "npc_rust",
+    "polecats": "recruited_scouts"
+  },
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_ironjaw",
+        "lines": [
+          "I'm stepping down.",
+          "These wounds... they don't heal like they used to.",
+          "Iron Hand needs someone who can lead for the next twenty years.",
+          "You've built more than I could have asked.",
+          "Forge. Convoy. Hammer. Rust. Ledger. Your crew.",
+          "Now prove you can lead them. One final trial."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_ironjaw",
+        "lines": [
+          "Iron Hand has spoken. You are the new leader.",
+          "I'll stay. Advisor. Second in command. Whatever you need.",
+          "Forge runs the weapons. Convoy the supplies. Hammer the discipline.",
+          "Ledger watches the money. Rust leads the scouts. Your crew protects you.",
+          "This is Iron Hand as I always imagined it.",
+          "Strong. Disciplined. Just.",
+          "Lead well. I'll be watching."
+        ]
+      }
+    ],
+    "player_choices": [
+      {
+        "id": "choice_ironjaw_role",
+        "prompt": "What role do you want Ironjaw to take?",
+        "options": [
+          { "id": "mayor_full", "text": "Full Mayor - run Gastown's day-to-day" },
+          { "id": "advisor_shadow", "text": "Shadow advisor - stay hidden, guide from behind" },
+          { "id": "enforcer_special", "text": "Special enforcer - handle problems personally" }
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Claim the Throne",
+    "ambient_cues": ["crowd_chanting", "drums_tribal", "forge_fire"],
+    "mission_board_text": "Complete the Iron Hand questline. Become Overseer of Gastown."
+  }
+}

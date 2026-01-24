@@ -1,0 +1,99 @@
+description = """
+Concierge System - AI Vibe Coding Interface - Auto-generated from /Users/shanefisher/Code/cipherphall/plans/concierge-system-plan.md
+"""
+formula = "concierge-system"
+type = "workflow"
+version = 1
+source_plan = "/Users/shanefisher/Code/cipherphall/plans/concierge-system-plan.md"
+[convoy]
+name = "Concierge System"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: TUI Summary Command"
+description = """
+Execute all tasks in Phase 1: TUI Summary Command:
+- [ ] Add `/summary [timeframe]` command to TUI (default: 24h)
+- [ ] Query closed beads, merged work, completed convoy phases
+- [ ] Filter to ONLY Gastown-tracked work (has bead trail)
+- [ ] Format as end-user digestible summary (not terminal output)
+- [ ] Summary returned via `gt mail` to overseer
+- [ ] TUI displays mail notification
+- [ ] User can read full summary in TUI mail view
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Concierge Account Connection"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Concierge Account Connection:
+- [ ] Add concierge config to `~/.config/cipherphall/concierge.toml`
+- [ ] Support Claude CLI auth (`claude` command)
+- [ ] Support Codex CLI auth (`codex` command)
+- [ ] Support API key fallback
+- [ ] "Mr. Codex" - Codex-backed concierge personality
+- [ ] "Ms. Claude" - Claude-backed concierge personality
+- [ ] Character appears in TUI with personality-appropriate responses
+- [ ] Concierge spawns CLI session on interaction
+- [ ] Session has read access to Gastown state
+- [ ] Can send nudges, check status, request summaries
+- [ ] Session context managed (not infinite)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: Automated Health Monitoring"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: Automated Health Monitoring:
+- [ ] Concierge periodically checks fleet health
+- [ ] Detects stalled convoys (no progress > threshold)
+- [ ] Detects zombie polecats (session dead, work orphaned)
+- [ ] Detects context exhaustion (agent at 0%)
+- [ ] Auto-nudge idle agents with context
+- [ ] Escalate persistent stalls to player
+- [ ] Suggest actions ("Polecat alpha seems stuck, want me to restart them?")
+- [ ] Restart exhausted agents
+- [ ] Re-sling orphaned work
+- [ ] Close completed beads that weren't auto-closed
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-4"
+title = "Phase 4: In-Game Integration & Degradation Narrative"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 4: In-Game Integration & Degradation Narrative:
+- [ ] Concierge appears as NPC in game world
+- [ ] Player interacts via in-world terminal
+- [ ] Concierge responses styled as in-universe communication
+- [ ] System issues become story events:
+- [ ] Player "helps" by interacting (which triggers real recovery)
+- [ ] Uptime streaks ("Fleet running smooth for 3 days!")
+- [ ] Recovery achievements ("Saved 5 orphaned polecats")
+- [ ] Narrative progression tied to real work completion
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-4"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

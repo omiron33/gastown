@@ -1,0 +1,13 @@
+{
+  "characterId": "neko-gal",
+  "generatedAt": "2026-01-24T02:22:40.616369+00:00",
+  "promptLength": 3161,
+  "method": "openai-api",
+  "model": "gpt-image-1.5",
+  "quality": "low",
+  "size": "1024x1024",
+  "revisedPrompt": null,
+  "sourceImagePath": "/Users/shanefisher/Code/cipherphall/assets/standees/neko-gal/albedo_final_gpt_image_1_5_20260124_022019.png",
+  "variantTag": "vmkropj3x-1",
+  "tier": "mini"
+}

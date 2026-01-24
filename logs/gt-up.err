@@ -1,0 +1,20 @@
+zsh:1: no such file or directory: /opt/homebrew/bin/gt
+zsh:1: no such file or directory: /opt/homebrew/bin/gt
+Error: cannot verify beads version: bd version check timed out
+Usage:
+  gt up [flags]
+
+Flags:
+  -h, --help      help for up
+  -q, --quiet     Only show errors
+      --restore   Also restore crew (from settings) and polecats (from hooks)
+
+Error: cannot verify beads version: bd version check timed out
+Usage:
+  gt up [flags]
+
+Flags:
+  -h, --help      help for up
+  -q, --quiet     Only show errors
+      --restore   Also restore crew (from settings) and polecats (from hooks)
+

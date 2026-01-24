@@ -1,0 +1,15 @@
+{
+  "id": "img-1768358017870",
+  "index": 0,
+  "prompt": "Create a stylized, low-poly 3D game asset in the cyberpunk style of Quaternius game kits.\n\nRequirements:\n- Low-poly with slightly more detail than Kenney style\n- Cyberpunk aesthetic: neon accents, tech panels, holographic elements\n- Color palette with cyan, magenta, purple accents on dark bases\n- Angular, tech-influenced geometric shapes\n- Clean surfaces with glowing trim/edge lighting effects\n- Plain neutral background (solid dark gray)\n- Studio lighting with subtle rim highlights\n\nStyle constraints:\n- Cyberpunk industrial aesthetic\n- Neon glow effects on edges/trim\n- Tech panel details and circuit patterns\n- No photorealism, no anime style\n\n\n\nFraming (for props/objects):\n- Full object visible\n- Slight angle to show depth/dimension\n- Centered in frame\n- Consistent scale (show relative size if possible)\n- Simple shadow on ground plane\n\n\nDistrict aesthetic: Neutral zone aesthetic. Mix of clean and worn surfaces. Central landmark architecture.\n\n\nAsset Details:\nAsset: Vendor Terminal\nRole: This is an environmental prop in a cyberpunk setting. that the player can interact with for hacking or information. Gameplay: contains a hackable terminal\nDescription: A vendor shop terminal. Product displays around it. Credit scanner. Shopping interface hologram. Cyberpunk retail aesthetic.\nContext: Gear purchasing",
+  "model": "gpt-image-1.5",
+  "size": "1024x1024",
+  "quality": "auto",
+  "background": "opaque",
+  "output_format": "png",
+  "output_compression": null,
+  "request_id": "req_fa8b16e721f14b16bed9671a99b0eb1c",
+  "revised_prompt": null,
+  "created_at": "2026-01-14T02:33:37.870399+00:00",
+  "image_count": 4
+}

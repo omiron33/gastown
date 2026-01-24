@@ -1,0 +1,20 @@
+sources:
+  - name: Kenney
+    license: CC0
+    notes: Primary source for modular kits and props.
+  - name: Quaternius
+    license: CC0
+    notes: Primary source for stylized environment sets and characters.
+  - name: Poly Haven
+    license: CC0
+    notes: Use for HDRIs, textures, and select hero props.
+  - name: MakeHuman
+    license: CC0
+    notes: Use for higher fidelity character bases if needed.
+  - name: Mixamo
+    license: Royalty-free (no raw redistribution)
+    notes: Only for animation clips; keep source files out of vendor exports.
+licenseHandling:
+  storeLicenseText: assets/vendor/<source>/<pack>/LICENSE.txt
+  attributionField: assets.manifests.assets[].attribution
+  allowNonCC0: false

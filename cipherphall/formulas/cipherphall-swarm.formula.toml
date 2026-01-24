@@ -1,0 +1,103 @@
+description = """
+Cipherphall swarm intake workflow.
+
+Turns a single prompt into parallel work:
+- decompose into subtasks
+- create beads
+- create convoy
+- sling to rig
+
+Usage:
+```bash
+gt formula run cipherphall-swarm --prompt="<prompt>" --rig=cipherphall --max_tasks=5
+```
+"""
+formula = "cipherphall-swarm"
+type = "workflow"
+version = 1
+
+[vars.prompt]
+description = "The operator prompt to decompose into parallel tasks"
+required = true
+
+[vars.rig]
+description = "Rig name to sling work to (defaults to current rig)"
+required = false
+
+[vars.max_tasks]
+description = "Maximum number of swarm tasks to create"
+required = false
+
+[[steps]]
+id = "decompose"
+title = "Decompose prompt into parallel tasks"
+description = """
+Read {{prompt}} and produce 3-8 parallelizable subtasks (use {{max_tasks}} if provided).
+
+Rules:
+- Tasks should be independent and runnable in parallel.
+- Use explicit file paths or components where possible.
+- Keep each task small and concrete (1-3 files or a focused change).
+- If a task is pure coordination, drop it.
+
+Output:
+- A numbered list of task titles + 1-2 sentences each.
+"""
+
+[[steps]]
+id = "create-beads"
+title = "Create beads for each task"
+needs = ["decompose"]
+description = """
+Create a bead for each task using bd. Example:
+
+```bash
+bd create --title "Swarm: <short task title>" --description "<task details>" --labels ch:job
+```
+
+Capture all created bead IDs in order.
+"""
+
+[[steps]]
+id = "create-convoy"
+title = "Create convoy to track the swarm"
+needs = ["create-beads"]
+description = """
+Create a convoy that tracks all created bead IDs.
+
+Example:
+```bash
+gt convoy create "Swarm: <short prompt>" <bead-ids>
+```
+
+If a convoy already exists for this work, use `gt convoy add` instead.
+"""
+
+[[steps]]
+id = "sling"
+title = "Sling swarm beads to the rig"
+needs = ["create-convoy"]
+description = """
+Sling all bead IDs to the rig in parallel.
+
+If {{rig}} is provided:
+```bash
+gt sling <bead-ids> {{rig}}
+```
+
+Otherwise, sling to the current rig:
+```bash
+gt sling <bead-ids>
+```
+"""
+
+[[steps]]
+id = "report"
+title = "Report swarm summary"
+needs = ["sling"]
+description = """
+Report back with:
+- Convoy ID
+- Bead IDs
+- Rig target
+"""

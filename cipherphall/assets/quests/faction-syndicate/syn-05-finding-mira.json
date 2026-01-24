@@ -1,0 +1,114 @@
+{
+  "id": "660e8400-e29b-41d4-a716-446655440115",
+  "slug": "syn-05-finding-mira",
+  "title": "Finding Mira",
+  "category": "faction",
+  "archetype": "scout",
+  "description": "Mira Solace was cleared of suspicion but vanished afterward. Kira wants her for Deacon. First, you have to find someone who doesn't want to be found.",
+  "narrative_beats": [
+    "Cold trail",
+    "Storage unit discovery",
+    "The investigation",
+    "Site of tragedy"
+  ],
+  "npc_giver_id": "npc_kira_tanaka",
+  "location_tags": ["SyndicateHQ", "Rustbelt", "StorageUnit", "CollapsedBuilding"],
+  "risk_tiers_allowed": ["low", "medium"],
+  "objectives": [
+    {
+      "id": "obj_mira_briefing",
+      "type": "talk",
+      "diegetic_text": "Kira briefs you on Mira Solace. Former logistics. Catastrophic mission failure. Self-imposed exile.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_kira_tanaka" }
+    },
+    {
+      "id": "obj_mira_last_address",
+      "type": "reach",
+      "diegetic_text": "Her last known address is abandoned.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "zone_enter", "value": "mira_old_address" }
+    },
+    {
+      "id": "obj_mira_colleagues",
+      "type": "talk",
+      "diegetic_text": "Her former colleagues won't talk.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "investigation_complete", "value": "colleague_silence" }
+    },
+    {
+      "id": "obj_mira_finances",
+      "type": "hack",
+      "diegetic_text": "Financial records show she's been paying for a storage unit in the Rustbelt.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "intel_gathered", "value": "mira_storage_unit" }
+    },
+    {
+      "id": "obj_mira_storage",
+      "type": "reach",
+      "diegetic_text": "Inside the storage unit: files on the mission that killed her team. She's been investigating.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "zone_enter", "value": "mira_storage" }
+    },
+    {
+      "id": "obj_mira_locate",
+      "type": "reach",
+      "diegetic_text": "She's at the site where her team died. A collapsed building in the industrial zone. She goes there every week.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "zone_enter", "value": "team_death_site" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 100,
+    "base_creds": 200,
+    "items": [{ "id": "mira_investigation_files", "count": 1 }],
+    "rep_delta": { "syndicate": 25 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.2, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "syn-04-hostile-takeover", "value": true }
+  ],
+  "unlocks_on_complete": ["syn-05-deacon-burden"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "alternate_lead": "syn-05-deacon-burden",
+    "modifier_on_failure": "mira_still_hiding"
+  },
+  "world_modifiers_on_success": ["mira_located", "mission_files_obtained"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_kira_tanaka",
+        "lines": [
+          "The Syndicate is growing. We need a Deacon - someone to run logistics, background operations.",
+          "Mira Solace is the best I've ever seen. She's also in hiding.",
+          "Three years ago, a mission went wrong. Her team died. She's been gone since.",
+          "Find her. Bring her back. Whatever it takes."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "system",
+        "lines": [
+          "The storage unit contains mission files, maps, interview transcripts.",
+          "She's been investigating what went wrong. For three years.",
+          "And she's found something: Director Vance. The source of the bad intel.",
+          "He's dead now. But his files aren't."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Tracking a Ghost",
+    "ambient_cues": ["empty_apartment", "storage_dust"],
+    "mission_board_text": "Find Mira Solace. She doesn't want to be found."
+  }
+}

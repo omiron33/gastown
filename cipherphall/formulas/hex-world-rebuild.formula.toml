@@ -1,0 +1,155 @@
+description = """
+Hex World Rebuild - Auto-generated from /Users/shanefisher/Code/cipherphall/plans/hex-world-rebuild-plan.md
+"""
+formula = "hex-world-rebuild"
+type = "workflow"
+version = 1
+source_plan = "/Users/shanefisher/Code/cipherphall/plans/hex-world-rebuild-plan.md"
+[convoy]
+name = "Hex World Rebuild"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Manual Critical Hex Assets + Hex Grid Core"
+description = """
+Execute all tasks in Phase 1: Manual Critical Hex Assets + Hex Grid Core:
+- [ ] Define critical hex asset list (tile standees, POI markers, interaction highlights).
+- [ ] Manually create/kitbash MVP hex assets and export to GLB/PNG standees.
+- [ ] Register critical hex assets in the manifest and validate in a hex test scene.
+- [ ] Audit existing `src/app/combat/grid/hexGrid.ts` - document what exists
+- [ ] Add missing utilities: `hexRing()`, `hexSpiral()`, `hexLine()`
+- [ ] Create `src/app/world/hex/` directory for world-specific hex code
+- [ ] Write unit tests for all hex math functions
+- [ ] Test edge cases: negative coords, large distances, boundary conditions
+- [ ] Export unified hex API from `src/app/world/hex/index.ts`
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: POI Hex Mapping"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: POI Hex Mapping:
+- [ ] Define hub hex bounds (12x10 grid, which hexes are walkable)
+- [ ] Create `HexPOI` type extending current POI with hex coords
+- [ ] Map existing 5 terminals to hex positions
+- [ ] Map existing 4 NPCs to hex positions
+- [ ] Map existing gates/portals to hex positions
+- [ ] Create `poiToHex()` and `hexToPoi()` lookup functions
+- [ ] Write tests for POI placement (no overlaps, within bounds)
+- [ ] Validate approach radius in hex terms (adjacent hexes)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: Movement System"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: Movement System:
+- [ ] Audit existing `HexMovementController.tsx` - extract pure logic
+- [ ] Create `src/app/world/hex/hexMovement.ts` - Pure functions (no React)
+- [ ] Implement `findPath(from, to, obstacles)` with A*
+- [ ] Implement `getValidMoves(from, obstacles)` - adjacent walkable hexes
+- [ ] Implement `wasdToHexDirection(key, cameraRotation)`
+- [ ] Handle blocked hexes, hazards, occupied spaces
+- [ ] Write pathfinding tests: direct path, obstacle avoidance, no path
+- [ ] Write movement validation tests: bounds, collision, queuing
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-test"
+title = "Gate: Test Check"
+needs = ["phase-3"]
+description = "Verify test passes before continuing"
+
+[steps.gate]
+type = "test"
+command = "npm test -- --grep hex"
+[[steps]]
+id = "phase-4"
+title = "Phase 4: Board State"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 4: Board State:
+- [ ] Define `HexBoardState` type (entities, terrain, fog, etc.)
+- [ ] Create `src/app/world/hex/hexBoardState.ts` - State operations
+- [ ] Implement `placeEntity(state, entityId, hex)`
+- [ ] Implement `moveEntity(state, entityId, path)`
+- [ ] Implement `removeEntity(state, entityId)`
+- [ ] Implement `getEntitiesAt(state, hex)` and `getEntityHex(state, entityId)`
+- [ ] Handle turn-based state snapshots (for undo/replay)
+- [ ] Write state transition tests
+- [ ] Create Zustand store wrapping pure state functions
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-5"
+title = "Phase 5: Integration Layer"
+needs = ["phase-4"]
+description = """
+Execute all tasks in Phase 5: Integration Layer:
+- [ ] Create `useHexWorld()` hook combining movement + state + POIs
+- [ ] Wire keyboard input (WASD) to hex movement system
+- [ ] Wire click events to hex pathfinding
+- [ ] Wire POI interactions to existing terminal/dialog systems
+- [ ] Handle scene transitions (portal hexes)
+- [ ] Add event emitters for rendering layer to subscribe to
+- [ ] Integration test: input → state change → event emitted
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-5"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "phase-6"
+title = "Phase 6: Rendering"
+needs = ["phase-5"]
+description = """
+Execute all tasks in Phase 6: Rendering:
+- [ ] Flip `USE_DIORAMA_BOARD = true` in WorldScene.tsx
+- [ ] Remove `HubGridFloor` component and references
+- [ ] Remove `HubCityGeometry` component and references
+- [ ] Remove `WorldFrameDriver` (old movement)
+- [ ] Remove free-roam collision code
+- [ ] Adjust `IsometricCamera` for board view (distance, bounds)
+- [ ] Wire `DioramaBoard` to `hexBoardStore` terrain
+- [ ] Wire `StandeeEntity` positions to entity hex coords
+- [ ] Add hop animation triggers from movement events
+- [ ] Visual polish: hex highlights, path preview, selection rings
+- [ ] Remove dead GLB imports and asset references
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-6"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

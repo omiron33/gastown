@@ -1,0 +1,193 @@
+description = """
+Cyberpunk Atmosphere System - Auto-generated from plans/cyberpunk-atmosphere-plan.md
+"""
+formula = "cyberpunk-atmosphere"
+type = "workflow"
+version = 1
+source_plan = "plans/cyberpunk-atmosphere-plan.md"
+[convoy]
+name = "Cyberpunk Atmosphere"
+threat_level = "standard"
+
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Manual Critical Atmosphere Assets + Foundation & Context"
+description = """
+Execute Phase 1 from plans/cyberpunk-atmosphere-plan.md:
+- Note: Missing assets fall back to `ast_placeholder_token_a` (standee token placeholder).
+- Define critical atmosphere assets and manually create/curate MVP textures/LUTs
+- Register critical atmosphere assets in the asset tree
+- Create AtmosphereProvider context
+- Define atmosphere state types
+- Set up performance scaling config
+- Create useAtmosphere hook
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Ambient Particles"
+needs = ["phase-1"]
+description = """
+Execute Phase 2 from plans/cyberpunk-atmosphere-plan.md:
+- Create AmbientParticles component using drei/particles
+- Implement dust, code fragments, and ember particle types
+- Add density scaling based on performance settings
+- Integrate with district mood for color/intensity
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+
+[[steps]]
+id = "phase-3"
+title = "Phase 3: Weather System"
+needs = ["phase-1"]
+description = """
+Execute Phase 3 from plans/cyberpunk-atmosphere-plan.md:
+- Create WeatherSystem component
+- Implement rain particles with neon reflections
+- Add fog/haze volumetric effect
+- Create storm mode with lightning flashes
+- Weather transitions with lerp
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+
+[[steps]]
+id = "phase-4"
+title = "Phase 4: Post-Processing Effects"
+needs = ["phase-1"]
+description = """
+Execute Phase 4 from plans/cyberpunk-atmosphere-plan.md:
+- Set up EffectComposer with postprocessing
+- Add bloom effect for neon glow
+- Implement glitch effect (triggered on corruption)
+- Add scanlines overlay option
+- Chromatic aberration for intense moments
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+
+[[steps]]
+id = "phase-5"
+title = "Phase 5: Data Stream Visualization"
+needs = ["phase-2", "phase-3"]
+description = """
+Execute Phase 5 from plans/cyberpunk-atmosphere-plan.md:
+- Create DataStreamNetwork component
+- Implement particle streams between network nodes
+- Add data burst effects on hacking events
+- Integrate with existing network visualization
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+
+[[steps]]
+id = "phase-6"
+title = "Phase 6: Gear Aura System (3D)"
+needs = ["phase-4"]
+description = """
+Execute Phase 6 from plans/cyberpunk-atmosphere-plan.md:
+- Create GearAuraSystem for legendary items
+- Implement 3D particle auras around equipped gear
+- Add rarity-based color schemes
+- Integrate with character model attachment points
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+
+[[steps]]
+id = "phase-7"
+title = "Phase 7: District Mood System"
+needs = ["phase-5"]
+description = """
+Execute Phase 7 from plans/cyberpunk-atmosphere-plan.md:
+- Create district mood detection from POI data
+- Implement mood-based atmosphere presets
+- Add transition effects between districts
+- Corrupted zone visual distortion
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+
+[[steps]]
+id = "phase-8"
+title = "Phase 8: Performance & Settings"
+needs = ["phase-6", "phase-7"]
+description = """
+Execute Phase 8 from plans/cyberpunk-atmosphere-plan.md:
+- Create AtmosphereSettings UI panel
+- Implement quality presets (Low/Medium/High/Ultra)
+- Add per-effect toggles
+- Frame rate adaptive scaling
+- Mobile detection and automatic downgrade
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+
+[[steps]]
+id = "phase-9"
+title = "Phase 9: Audio Integration Points"
+needs = ["phase-8"]
+description = """
+Execute Phase 9 from plans/cyberpunk-atmosphere-plan.md:
+- Define audio hook points for weather
+- Add event emitters for particle bursts
+- Document integration API for sound system
+- Placeholder audio triggers
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+
+[[steps]]
+id = "phase-10"
+title = "Phase 10: Polish & Testing"
+needs = ["phase-9"]
+description = """
+Execute Phase 10 from plans/cyberpunk-atmosphere-plan.md:
+- Performance profiling across devices
+- Visual polish pass
+- Bug fixes and edge cases
+- Documentation update
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-10"]
+command = "pnpm build"
+description = "Verify build passes before completing"
+
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["gate-build"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

@@ -1,0 +1,90 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440011",
+  "slug": "mid-break-icewall-001-wallmap-decode",
+  "title": "Decode: Wall Map Shard",
+  "category": "midgame",
+  "archetype": "decode",
+  "description": "Turn their policy into a path. Then prove the path exists.",
+  "narrative_beats": [
+    "Telemetry translation",
+    "Probe run",
+    "Class-flavored decode"
+  ],
+  "npc_giver_id": "npc_lira_voss",
+  "location_tags": ["Clinic", "Ops", "Ether", "IceWall"],
+  "risk_tiers_allowed": ["low", "medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_wallmap_present_shard",
+      "type": "present",
+      "diegetic_text": "Bring the shard to an analysis surface.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "item_present", "value": "containment_shard_01" }
+    },
+    {
+      "id": "obj_wallmap_choose_decode",
+      "type": "choose",
+      "diegetic_text": "Choose how you'll decode the shard.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "decode_method_selected", "value": true },
+      "class_variants": {
+        "decker": { "description": "Brute it - faster decode, higher trace density" },
+        "fixer": { "description": "Buy the missing words - cleaner map, requires trade" },
+        "architect": { "description": "Stabilize it - anchor construct, smoother spikes" }
+      }
+    },
+    {
+      "id": "obj_wallmap_probe_segment",
+      "type": "hack",
+      "diegetic_text": "Probe the segment. Keep Trace below the burn line.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "probe_complete", "value": true }
+    },
+    {
+      "id": "obj_wallmap_return_proof",
+      "type": "return",
+      "diegetic_text": "Return with proof the segment is real.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "npc_interact", "value": "npc_lira_voss" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 120,
+    "base_creds": 200,
+    "quest_evidence": ["icewall_segment_map_01"],
+    "risk_multipliers": { "low": 1.0, "medium": 1.2, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "item", "key": "containment_shard_01", "value": true }
+  ],
+  "unlocks_on_complete": ["mid-break-icewall-002-power-relay-weakpoint"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_lira_voss",
+        "lines": [
+          "This shard isn't a file. It's a confession.",
+          "They write routes as rules. It's a ward with legal teeth.",
+          "Pick your method. I can't pick your shape for you."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_lira_voss",
+        "lines": [
+          "Good. Now it's not a rumor. It's a route."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "ICE Wall Decode",
+    "mission_board_text": "Decode a containment shard into a usable ICE Wall segment map."
+  }
+}

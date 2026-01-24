@@ -1,0 +1,13 @@
+{
+  "characterId": "chrome-fixer",
+  "generatedAt": "2026-01-22T09:20:29.416551+00:00",
+  "promptLength": 3439,
+  "method": "comfyui",
+  "model": "flux1-schnell",
+  "quality": "high",
+  "size": "1024x1024",
+  "revisedPrompt": null,
+  "sourceImagePath": "/Users/shanefisher/Code/cipherphall/assets/standees/chrome-fixer/albedo_local_flux1_schnell_20260122_091840.png",
+  "variantTag": "basemkp8qo6a-3",
+  "tier": "local"
+}

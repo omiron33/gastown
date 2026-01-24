@@ -1,0 +1,72 @@
+{
+  "version": "1.0",
+  "description": "Standee batch for Cipherphall Card Hunter migration",
+  "defaults": {
+    "size": "1024x1024",
+    "background": "transparent",
+    "style": "chibi-cyberpunk"
+  },
+  "characters": [
+    {
+      "id": "neon-medic",
+      "name": "Neon Medic",
+      "archetype": "street medic netrunner",
+      "description": "A compassionate street doc who patches up runners between jobs. Quick hands, quicker reflexes.",
+      "accentColors": ["cyan", "lime"],
+      "props": ["glowing injector tool", "small holo tablet displaying vitals"],
+      "clothing": "white medical coat with neon trim, tactical boots",
+      "hair": "short silver-white, swept back",
+      "pose": "standing ready, one hand raised with injector",
+      "expression": "focused, determined"
+    },
+    {
+      "id": "chrome-fixer",
+      "name": "Chrome Fixer",
+      "archetype": "corporate fixer turned independent",
+      "description": "An ex-corpo dealmaker who knows where the bodies are buried. Impeccable suit, chrome arm.",
+      "accentColors": ["gold", "deep purple"],
+      "props": ["holographic business card", "chrome cybernetic left arm with gold inlays"],
+      "clothing": "tailored black suit with purple pinstripes, mirrored shades",
+      "hair": "slicked back black, corporate cut",
+      "pose": "confident stance, arms slightly spread",
+      "expression": "smug, calculating"
+    },
+    {
+      "id": "ghost-decker",
+      "name": "Ghost Decker",
+      "archetype": "elite netrunner hacker",
+      "description": "A legendary hacker who exists more in cyberspace than meatspace. Pale, wired, dangerous.",
+      "accentColors": ["electric blue", "hot pink"],
+      "props": ["neural interface cables trailing from temples", "floating holographic code fragments"],
+      "clothing": "black hoodie with circuit patterns, fingerless gloves with LED traces",
+      "hair": "long white with pink tips, partially covering one eye",
+      "pose": "slight hunch forward, fingers poised as if typing",
+      "expression": "intense, distant gaze"
+    },
+    {
+      "id": "street-samurai",
+      "name": "Street Samurai",
+      "archetype": "cybernetic enforcer",
+      "description": "A walking weapon with more chrome than flesh. Loyal to those who pay, lethal to those who don't.",
+      "accentColors": ["crimson", "silver"],
+      "props": ["retractable monofilament blade from wrist", "targeting monocle over right eye"],
+      "clothing": "armored longcoat, tactical vest underneath, combat boots",
+      "hair": "military buzzcut, small metal implants visible on scalp",
+      "pose": "combat ready, blade partially extended",
+      "expression": "cold, professional"
+    },
+    {
+      "id": "tech-clinic",
+      "name": "Tech Clinic",
+      "archetype": "clinic",
+      "description": "A compact neon-lit clinic for patching up runners and tuning cyberware.",
+      "accentColors": ["cyan", "magenta"],
+      "props": [],
+      "clothing": "n/a",
+      "hair": "n/a",
+      "pose": "n/a",
+      "expression": "n/a",
+      "assetType": "building"
+    }
+  ]
+}

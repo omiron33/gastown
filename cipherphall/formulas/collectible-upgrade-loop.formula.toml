@@ -1,0 +1,84 @@
+description = """
+Collectible Upgrade Loop (Stickers, Standee Materials, Tier FX) - Auto-generated from /Users/shanefisher/Code/cipherphall/plans/collectible-upgrade-loop-plan.md
+"""
+formula = "collectible-upgrade-loop"
+type = "workflow"
+version = 1
+source_plan = "/Users/shanefisher/Code/cipherphall/plans/collectible-upgrade-loop-plan.md"
+[convoy]
+name = "Collectible Upgrade Loop"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Manual Critical Collectible Assets + Discovery"
+description = """
+Execute all tasks in Phase 1: Manual Critical Collectible Assets + Discovery:
+- [ ] Define tier system (Silver/Gold now) and upgrade rules.
+- [ ] Manually create/curate critical assets: tier badges, particle textures, material swatches.
+- [ ] Validate tier assets in UI prototypes (badge + sparkles).
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Data Model & Persistence"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Data Model & Persistence:
+- [ ] Define upgrade metadata schema (tier, source, timestamp, downgrade targets).
+- [ ] Add persistence for upgrades and unlocks.
+- [ ] Implement upgrade history tracking for stickers/materials.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: UX & Upgrade Flow"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: UX & Upgrade Flow:
+- [ ] Replace lower-tier sticker views when upgraded.
+- [ ] Add downgrade choice modal (e.g., downgrade to Silver or remove all).
+- [ ] Add material tier selector with locked states and unlock feedback.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-3"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "phase-4"
+title = "Phase 4: Tier FX & Validation"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 4: Tier FX & Validation:
+- [ ] Apply tier FX in UI (Gold sparkles, Silver shimmer).
+- [ ] Apply tier FX in world (standee aura/particle hints).
+- [ ] Validate upgrade/downgrade loop end-to-end.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-4"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

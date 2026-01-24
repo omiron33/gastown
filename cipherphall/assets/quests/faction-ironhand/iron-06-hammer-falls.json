@@ -1,0 +1,113 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440213",
+  "slug": "iron-06-hammer-falls",
+  "title": "Hammer Falls",
+  "category": "faction",
+  "archetype": "clear",
+  "description": "Viktor 'Hammer' Volkov is in corporate prison. The warden is corrupt, the guards are weak, and Hammer has allies inside. Time for a prison break.",
+  "narrative_beats": [
+    "The plan",
+    "Inside man",
+    "The break",
+    "Hammer's code"
+  ],
+  "npc_giver_id": "npc_ironjaw",
+  "location_tags": ["CorporatePrison", "PrisonYard", "ControlRoom"],
+  "risk_tiers_allowed": ["high"],
+  "objectives": [
+    {
+      "id": "obj_hammer_plan",
+      "type": "choose",
+      "diegetic_text": "Plan the prison break. Bribe the warden, assault the facility, or trigger a riot.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "choice_made", "value": "break_approach" },
+      "class_variants": {
+        "decker": { "description": "Hack the systems - doors, cameras, communications. Ghost extraction" },
+        "fixer": { "description": "Bribe the warden - expensive but clean. Walk out the front door" },
+        "architect": { "description": "Assault the facility - fast, loud, overwhelming force" }
+      }
+    },
+    {
+      "id": "obj_hammer_inside",
+      "type": "talk",
+      "diegetic_text": "Contact Hammer's inside man - a guard named Torres. He owes Hammer his life.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "npc_interact", "value": "npc_torres" }
+    },
+    {
+      "id": "obj_hammer_execute",
+      "type": "clear",
+      "diegetic_text": "Execute the plan. Get to maximum security. Get Hammer out.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "objective_complete", "value": "prison_breach" }
+    },
+    {
+      "id": "obj_hammer_extract",
+      "type": "escort",
+      "diegetic_text": "Hammer is out - but he won't leave without the others. Three men who followed him inside.",
+      "target_count": 4,
+      "ordered_index": 3,
+      "success_criteria": { "type": "npcs_extracted", "value": "hammer_group" }
+    },
+    {
+      "id": "obj_hammer_code",
+      "type": "talk",
+      "diegetic_text": "Hammer explains his code. Justice, not cruelty. Discipline, not fear. He'll serve Iron Hand.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "npc_interact", "value": "npc_hammer" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 300,
+    "base_creds": 700,
+    "items": [{ "id": "hammer_authority", "count": 1 }],
+    "rep_delta": { "ironhand": 90 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.3, "high": 1.7 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "iron-06-discipline-problem", "value": true }
+  ],
+  "unlocks_on_complete": ["iron-07-right-hand"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "hammer_captured"
+  },
+  "world_modifiers_on_success": ["hammer_recruited", "boot_role_filled", "prison_contacts_gained", "iron_hand_discipline_established"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_ironjaw",
+        "lines": [
+          "We know where Hammer is. Now we get him out.",
+          "Corporate prison. Maximum security. Guards, cameras, walls.",
+          "But the warden's corrupt. Torres is inside. We have options.",
+          "Whatever approach you choose, make it work.",
+          "Hammer is worth more than ten soldiers. Get him."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_hammer",
+        "lines": [
+          "Three years. Concrete and steel. Waiting.",
+          "You came. Not just for me - for my people.",
+          "That's rare. That's Iron Hand as it should be.",
+          "I have a code. Justice, not cruelty. Discipline, not fear.",
+          "Break the code, you answer to me.",
+          "But follow it? I'll make Iron Hand something to believe in."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Prison Break",
+    "ambient_cues": ["alarm_klaxon", "shouts_cells", "boots_concrete"],
+    "mission_board_text": "Break Viktor 'Hammer' Volkov out of corporate prison."
+  }
+}

@@ -1,0 +1,98 @@
+description = """
+World Realization Plan - Auto-generated from /Users/shanefisher/Code/cipherphall/plans/world-realization-plan.md
+"""
+formula = "world-realization"
+type = "workflow"
+version = 1
+source_plan = "/Users/shanefisher/Code/cipherphall/plans/world-realization-plan.md"
+[convoy]
+name = "World Realization"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: — Manual Critical Interior Assets + Vertical Slice"
+description = """
+Execute all tasks in Phase 1: — Manual Critical Interior Assets + Vertical Slice:
+- [ ] Manually author/curate critical GLB interiors (clinic/vendor/ops) and portal door props.
+- [ ] Exterior street with **3 enterable buildings** (shell + door portal).
+- [ ] Interior A: clinic. Interior B: ops. Interior C: vendor.
+- [ ] Walk in, interact, exit, return outside to same spot.
+- [ ] No modal/dialog component used for gameplay.
+- [ ] Entering a building does not reload the app; it’s an in-world transition.
+- [ ] Swap procedural interior shells for Blender-authored GLB interiors (clinic/vendor/ops).
+- [ ] Align portal spawn/exit positions with door meshes for clean transitions.
+- [ ] Add hover tooltips on hub buildings to reinforce enterable doors.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: — Movement & Collision (Make Space Matter)"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: — Movement & Collision (Make Space Matter):
+- [ ] Capsule collisions against walls, building shells, and interior geometry.
+- [ ] Stairs/ramps supported (or avoided by design).
+- [ ] Camera collision clamp so it doesn’t clip through walls.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: — Interior Templates & Expansion"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: — Interior Templates & Expansion:
+- [ ] Interior template library (small shop, clinic, ops room, apartment stairwell, warehouse, server room).
+- [ ] POI mapping updated so each terminal app lives inside a matching interior.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-4"
+title = "Phase 4: — Dressing & Atmosphere Pass"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 4: — Dressing & Atmosphere Pass:
+- [ ] Prop scatter rules per district/interior type.
+- [ ] Lighting pass: emissive signage + key lights.
+- [ ] Audio beds per zone.
+- [ ] Optional postprocessing (kept within perf budget). *(Optional - not blocking)*
+- [ ] Hub layout refresh (NPC + spawn placement, tiled plaza floor, temp props).
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-5"
+title = "Phase 5: — Navigation & Readability"
+needs = ["phase-4"]
+description = """
+Execute all tasks in Phase 5: — Navigation & Readability:
+- [ ] Landmarks and signage so the player can navigate without UI.
+- [ ] Street signs + building silhouettes favored over minimap.
+- [ ] Performance budgets (draw calls, triangles, texture memory). *(Deferred: requires runtime profiling)*
+- [ ] Stress test on "many repos" city layout. *(Deferred: requires runtime with large dataset)*
+- [ ] Save/load tests for "inside interior on reload" and "mid-transition recovery". *(Deferred: requires runtime testing)*
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-5"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

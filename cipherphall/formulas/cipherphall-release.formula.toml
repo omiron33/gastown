@@ -1,0 +1,110 @@
+description = """
+Cipherphall release workflow from version bump to tagged push.
+
+Usage:
+```bash
+bd mol wisp create cipherphall-release --var version=0.1.0
+```
+"""
+formula = "cipherphall-release"
+type = "workflow"
+version = 1
+
+[vars.version]
+description = "The semantic version to release (e.g., 0.1.0)"
+required = true
+
+[[steps]]
+id = "preflight-branch"
+title = "Preflight: Verify branch and sync"
+description = """
+Confirm you are on main and up to date.
+
+```bash
+git status
+git branch --show-current
+git fetch origin
+```
+"""
+
+[[steps]]
+id = "preflight-clean"
+title = "Preflight: Ensure clean working tree"
+needs = ["preflight-branch"]
+description = """
+The release should start from a clean tree.
+
+```bash
+git status
+```
+"""
+
+[[steps]]
+id = "update-versions"
+title = "Update version numbers"
+needs = ["preflight-clean"]
+description = """
+Update versions in all release surfaces.
+
+Targets:
+- Cargo workspace version: Cargo.toml
+- Tauri bundle version: src-tauri/Cargo.toml
+- UI version: package.json
+
+Suggested commands:
+```bash
+pnpm version --no-git-tag-version {{version}}
+perl -pi -e 's/^version = "[^"]+"/version = "{{version}}"/' Cargo.toml src-tauri/Cargo.toml
+```
+"""
+
+[[steps]]
+id = "run-validation"
+title = "Run validations and builds"
+needs = ["update-versions"]
+description = """
+Run the standard validation and build pipeline.
+
+```bash
+./scripts/validate_all.sh
+pnpm build
+cargo check -p cipherphall-engine
+```
+"""
+
+[[steps]]
+id = "commit-release"
+title = "Commit release"
+needs = ["run-validation"]
+description = """
+Commit the version bump and validation updates.
+
+```bash
+git add -A
+git commit -m "chore(release): v{{version}}"
+```
+"""
+
+[[steps]]
+id = "tag-release"
+title = "Tag release"
+needs = ["commit-release"]
+description = """
+Create the annotated release tag.
+
+```bash
+git tag -a v{{version}} -m "Release v{{version}}"
+```
+"""
+
+[[steps]]
+id = "push-release"
+title = "Push release"
+needs = ["tag-release"]
+description = """
+Push the release commit and tag.
+
+```bash
+git push origin main --tags
+```
+"""

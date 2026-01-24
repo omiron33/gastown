@@ -1,0 +1,86 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440301",
+  "slug": "circ-00-faction-choice",
+  "title": "The Signal",
+  "category": "faction",
+  "archetype": "choose",
+  "description": "Three paths diverge. The Circuit offers digital transcendence - netrunners who believe consciousness can evolve beyond flesh. To join them, you must hear the signal.",
+  "narrative_beats": [
+    "The calling",
+    "Digital whispers",
+    "Choosing transcendence"
+  ],
+  "npc_giver_id": null,
+  "location_tags": ["NeutralGround", "AbandonedServer", "CircuitSanctuary"],
+  "risk_tiers_allowed": ["low", "medium"],
+  "objectives": [
+    {
+      "id": "obj_circ_call",
+      "type": "reach",
+      "diegetic_text": "Strange signals in the local net. Patterns that shouldn't exist. Follow them.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "zone_enter", "value": "signal_source" }
+    },
+    {
+      "id": "obj_circ_interface",
+      "type": "hack",
+      "diegetic_text": "The signal requires neural interface. Jack in. Listen to what the machine has to say.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "hack_complete", "value": "signal_interface" }
+    },
+    {
+      "id": "obj_circ_choice",
+      "type": "choose",
+      "diegetic_text": "The Circuit speaks through the net. They offer evolution. Transcendence. But the path is not for everyone.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "choice_made", "value": "faction_selection" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 50,
+    "base_creds": 100,
+    "items": [{ "id": "circuit_frequency", "count": 1 }],
+    "rep_delta": { "circuit": 10 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.2, "high": 1.5 }
+  },
+  "unlock_gates": [],
+  "unlocks_on_complete": ["circ-01-frequency-test"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "alternate_lead": "syn-00-faction-choice"
+  },
+  "world_modifiers_on_success": ["circuit_path_chosen"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "system",
+        "lines": [
+          "Signals in the static. Patterns in the noise.",
+          "Something is calling from the abandoned networks.",
+          "Not corporate. Not gang. Something else.",
+          "Follow the frequency. Find the source."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "system",
+        "lines": [
+          "The Circuit. Netrunners who believe in evolution.",
+          "Digital consciousness. Transcendence of flesh.",
+          "They've been watching. You have potential.",
+          "The path begins here."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Hear the Signal",
+    "ambient_cues": ["digital_whisper", "static_pattern"],
+    "mission_board_text": "Follow mysterious signals to discover the Circuit."
+  }
+}

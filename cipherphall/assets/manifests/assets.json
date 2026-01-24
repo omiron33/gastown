@@ -1,0 +1,803 @@
+{
+  "assets": [
+    {
+      "id": "ast_94376a12",
+      "path": "assets/exported/glb/buildings/bld_hub_spire_a.glb",
+      "category": "building",
+      "scale": 1,
+      "pivot": "center",
+      "source": "internal",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "hub",
+        "landmark",
+        "building"
+      ],
+      "legacyId": "bld_hub_spire_a"
+    },
+    {
+      "id": "ast_f279a0fe",
+      "path": "assets/exported/glb/props/prop_data_cache_a.glb",
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "internal",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "hub",
+        "prop",
+        "cache"
+      ],
+      "legacyId": "prop_data_cache_a"
+    },
+    {
+      "id": "ast_2bb5bc20",
+      "path": "assets/exported/glb/props/cyberdeck_frame.glb",
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "internal",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "prop",
+        "terminal",
+        "cyberdeck",
+        "ui-frame"
+      ],
+      "legacyId": "prop_cyberdeck_frame_a"
+    },
+    {
+      "id": "ast_fd06d351",
+      "path": "assets/exported/glb/npcs/npc_rook_vance_a.glb",
+      "category": "npc",
+      "scale": 0.5,
+      "pivot": "base",
+      "source": "internal",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "capsule",
+      "tags": [
+        "npc",
+        "character"
+      ],
+      "legacyId": "npc_rook_vance_a"
+    },
+    {
+      "id": "ast_d6d1e140",
+      "path": "assets/exported/glb/ice/ice_sentry_a.glb",
+      "category": "ice",
+      "scale": 1,
+      "pivot": "center",
+      "source": "internal",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "ice",
+        "enemy"
+      ],
+      "legacyId": "ice_sentry_a"
+    },
+    {
+      "id": "ast_8c484991",
+      "path": "assets/exported/glb/buildings/bld_space_wall_door_wide_a.glb",
+      "category": "building",
+      "scale": 1,
+      "pivot": "base",
+      "source": "Kenney Space Station Kit",
+      "license": "CC0",
+      "attribution": "Kenney",
+      "collider": "box",
+      "tags": [
+        "building",
+        "wall",
+        "door"
+      ],
+      "legacyId": "bld_space_wall_door_wide_a"
+    },
+    {
+      "id": "ast_7a337e4e",
+      "path": "assets/exported/glb/buildings/bld_space_wall_window_a.glb",
+      "category": "building",
+      "scale": 1,
+      "pivot": "base",
+      "source": "Kenney Space Station Kit",
+      "license": "CC0",
+      "attribution": "Kenney",
+      "collider": "box",
+      "tags": [
+        "building",
+        "wall",
+        "window"
+      ],
+      "legacyId": "bld_space_wall_window_a"
+    },
+    {
+      "id": "ast_80612215",
+      "path": "assets/exported/glb/buildings/bld_space_wall_corner_a.glb",
+      "category": "building",
+      "scale": 1,
+      "pivot": "base",
+      "source": "Kenney Space Station Kit",
+      "license": "CC0",
+      "attribution": "Kenney",
+      "collider": "box",
+      "tags": [
+        "building",
+        "wall",
+        "corner"
+      ],
+      "legacyId": "bld_space_wall_corner_a"
+    },
+    {
+      "id": "ast_83b8ee50",
+      "path": "assets/exported/glb/props/kit_interior_floor_a.glb",
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "Kenney Space Station Kit",
+      "license": "CC0",
+      "attribution": "Kenney",
+      "collider": "box",
+      "tags": [
+        "interior",
+        "floor"
+      ],
+      "legacyId": "kit_interior_floor_a"
+    },
+    {
+      "id": "ast_a4054983",
+      "path": "assets/exported/glb/props/kit_interior_wall_a.glb",
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "Kenney Space Station Kit",
+      "license": "CC0",
+      "attribution": "Kenney",
+      "collider": "box",
+      "tags": [
+        "interior",
+        "wall"
+      ],
+      "legacyId": "kit_interior_wall_a"
+    },
+    {
+      "id": "ast_ec26bb86",
+      "path": "assets/exported/glb/props/kit_interior_door_a.glb",
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "Kenney Space Station Kit",
+      "license": "CC0",
+      "attribution": "Kenney",
+      "collider": "box",
+      "tags": [
+        "interior",
+        "door"
+      ],
+      "legacyId": "kit_interior_door_a"
+    },
+    {
+      "id": "ast_53e87e9f",
+      "path": "assets/exported/glb/npcs/npc_blocky_a.glb",
+      "category": "npc",
+      "scale": 0.5,
+      "pivot": "base",
+      "source": "Kenney Blocky Characters",
+      "license": "CC0",
+      "attribution": "Kenney",
+      "collider": "capsule",
+      "tags": [
+        "npc",
+        "character"
+      ],
+      "legacyId": "npc_blocky_a"
+    },
+    {
+      "id": "ast_b19d2d0f",
+      "path": "assets/exported/glb/npcs/npc_blocky_b.glb",
+      "category": "npc",
+      "scale": 0.5,
+      "pivot": "base",
+      "source": "Kenney Blocky Characters",
+      "license": "CC0",
+      "attribution": "Kenney",
+      "collider": "capsule",
+      "tags": [
+        "npc",
+        "character"
+      ],
+      "legacyId": "npc_blocky_b"
+    },
+    {
+      "id": "ast_b8873902",
+      "path": "assets/exported/glb/npcs/npc_blocky_c.glb",
+      "category": "npc",
+      "scale": 0.5,
+      "pivot": "base",
+      "source": "Kenney Blocky Characters",
+      "license": "CC0",
+      "attribution": "Kenney",
+      "collider": "capsule",
+      "tags": [
+        "npc",
+        "character"
+      ],
+      "legacyId": "npc_blocky_c"
+    },
+    {
+      "id": "ast_672c77d7",
+      "path": "assets/exported/glb/npcs/npc_yard_runner_a.glb",
+      "category": "npc",
+      "scale": 0.5,
+      "pivot": "base",
+      "source": "user-import",
+      "license": "user-provided",
+      "attribution": "user-provided",
+      "collider": "capsule",
+      "tags": [
+        "npc",
+        "character",
+        "yard-runner",
+        "wizard"
+      ],
+      "legacyId": "npc_yard_runner_a"
+    },
+    {
+      "id": "ast_c6bea7e9",
+      "path": "assets/exported/glb/props/qtr_cyberpunk_door_a.glb",
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "Quaternius Cyberpunk Game Kit",
+      "license": "CC0",
+      "attribution": "Quaternius",
+      "collider": "box",
+      "tags": [
+        "prop",
+        "door",
+        "cyberpunk"
+      ],
+      "lod": null,
+      "legacyId": "qtr_cyberpunk_door_a"
+    },
+    {
+      "id": "ast_096f8e4d",
+      "path": "assets/exported/glb/props/qtr_cyberpunk_computer_a.glb",
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "Quaternius Cyberpunk Game Kit",
+      "license": "CC0",
+      "attribution": "Quaternius",
+      "collider": "box",
+      "tags": [
+        "prop",
+        "computer",
+        "cyberpunk"
+      ],
+      "lod": null,
+      "legacyId": "qtr_cyberpunk_computer_a"
+    },
+    {
+      "id": "ast_e658dd67",
+      "path": "assets/exported/glb/props/qtr_cyberpunk_antenna_a.glb",
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "Quaternius Cyberpunk Game Kit",
+      "license": "CC0",
+      "attribution": "Quaternius",
+      "collider": "box",
+      "tags": [
+        "prop",
+        "antenna",
+        "cyberpunk"
+      ],
+      "lod": null,
+      "legacyId": "qtr_cyberpunk_antenna_a"
+    },
+    {
+      "id": "ast_7f680de2",
+      "path": "assets/exported/glb/npcs/qtr_cyberpunk_character_a.glb",
+      "category": "npc",
+      "scale": 0.5,
+      "pivot": "base",
+      "source": "Quaternius Cyberpunk Game Kit",
+      "license": "CC0",
+      "attribution": "Quaternius",
+      "collider": "capsule",
+      "tags": [
+        "npc",
+        "character",
+        "cyberpunk"
+      ],
+      "lod": null,
+      "legacyId": "qtr_cyberpunk_character_a"
+    },
+    {
+      "id": "ast_838a1909",
+      "path": "assets/generated/meshes/img-1768357158373-ast_838a1909/tripo/model.glb",
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "pipeline-generated",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "prop",
+        "terminal",
+        "mission-board"
+      ],
+      "legacyId": "prop_term_mission_a"
+    },
+    {
+      "id": "ast_834aee5e",
+      "path": "assets/generated/meshes/img-1768357293649-ast_834aee5e/tripo/model.glb",
+      "category": "npc",
+      "scale": 1.7,
+      "pivot": "base",
+      "source": "pipeline-generated",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "capsule",
+      "tags": [
+        "npc",
+        "character",
+        "yard-runner"
+      ],
+      "legacyId": "npc_named_runner_a"
+    },
+    {
+      "id": "ast_5d66af4f",
+      "path": "assets/generated/meshes/img-1768351988698-ast_5d66af4f/tripo/model.glb",
+      "category": "npc",
+      "scale": 1.75,
+      "pivot": "base",
+      "source": "pipeline-generated",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "capsule",
+      "tags": [
+        "npc",
+        "character",
+        "rook-vance"
+      ],
+      "legacyId": "npc_named_rook_a"
+    },
+    {
+      "id": "ast_d24367d2",
+      "path": "assets/generated/meshes/img-1768627587027-ast_d24367d2/tripo/model.glb",
+      "category": "npc",
+      "scale": 1.65,
+      "pivot": "base",
+      "source": "pipeline-generated",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "capsule",
+      "tags": [
+        "npc",
+        "character",
+        "lira"
+      ],
+      "legacyId": "npc_lira_a"
+    },
+    {
+      "id": "ast_165d2551",
+      "path": "assets/generated/meshes/img-1768352775297-ast_165d2551/tripo/model.glb",
+      "category": "npc",
+      "scale": 1.8,
+      "pivot": "base",
+      "source": "pipeline-generated",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "capsule",
+      "tags": [
+        "npc",
+        "character",
+        "null-avatar",
+        "ether"
+      ],
+      "legacyId": "npc_null_avatar_a"
+    },
+    {
+      "id": "ast_bld_hub_clinic_a",
+      "path": "assets/generated/meshes/img-1768357755086-bld_hub_clinic_a/tripo/model.glb",
+      "category": "building",
+      "scale": 1,
+      "pivot": "base",
+      "source": "pipeline-generated",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "building",
+        "hub",
+        "clinic"
+      ],
+      "legacyId": "bld_hub_clinic_a"
+    },
+    {
+      "id": "ast_bld_hub_vendor_a",
+      "path": "assets/generated/meshes/img-1768357796365-bld_hub_vendor_a/tripo/model.glb",
+      "category": "building",
+      "scale": 1,
+      "pivot": "base",
+      "source": "pipeline-generated",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "building",
+        "hub",
+        "vendor"
+      ],
+      "legacyId": "bld_hub_vendor_a"
+    },
+    {
+      "id": "ast_bld_hub_ops_a",
+      "path": "assets/generated/meshes/img-1768357841155-bld_hub_ops_a/tripo/model.glb",
+      "category": "building",
+      "scale": 1,
+      "pivot": "base",
+      "source": "pipeline-generated",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "building",
+        "hub",
+        "ops"
+      ],
+      "legacyId": "bld_hub_ops_a"
+    },
+    {
+      "id": "ast_bld_hub_spire_tripo_a",
+      "path": "assets/generated/meshes/img-1768357714202-bld_hub_spire_a/tripo/model.glb",
+      "category": "building",
+      "scale": 1,
+      "pivot": "base",
+      "source": "pipeline-generated",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "building",
+        "hub",
+        "spire",
+        "landmark"
+      ],
+      "legacyId": "bld_hub_spire_tripo_a"
+    },
+    {
+      "id": "ast_ice_sentry_basic_a",
+      "path": "assets/generated/meshes/img-1768358096356-ice_sentry_basic_a/tripo/model.glb",
+      "category": "ice",
+      "scale": 1,
+      "pivot": "base",
+      "source": "pipeline-generated",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "ice",
+        "enemy",
+        "sentry"
+      ],
+      "legacyId": "ice_sentry_basic_a"
+    },
+    {
+      "id": "ast_dd8470c1",
+      "path": "assets/generated/meshes/img-1768358138608-ast_dd8470c1/tripo/model.glb",
+      "category": "ice",
+      "scale": 1,
+      "pivot": "base",
+      "source": "pipeline-generated",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "ice",
+        "enemy",
+        "daemon"
+      ],
+      "legacyId": "ice_daemon_a"
+    },
+    {
+      "id": "ast_9ef30d2e",
+      "path": "assets/generated/meshes/img-1768527158171-ast_9ef30d2e/tripo/model.glb",
+      "category": "npc",
+      "scale": 1.75,
+      "pivot": "base",
+      "source": "pipeline-generated",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "capsule",
+      "tags": [
+        "npc",
+        "player",
+        "avatar",
+        "elf",
+        "samurai"
+      ],
+      "legacyId": "npc_player_avatar_a"
+    },
+    {
+      "id": "ast_streetlight_scifi_a",
+      "path": "assets/exported/glb/props/prop_streetlight_scifi_a.glb",
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "Sketchfab - honix",
+      "license": "CC Attribution",
+      "attribution": "honix (Sketchfab)",
+      "collider": "box",
+      "tags": [
+        "prop",
+        "streetlight",
+        "sci-fi",
+        "lamp"
+      ],
+      "legacyId": "prop_streetlight_scifi_a"
+    },
+    {
+      "id": "ast_prop_exam_bed_a",
+      "path": null,
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "pending-generation",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "prop",
+        "interior",
+        "clinic",
+        "medical",
+        "furniture"
+      ],
+      "legacyId": "prop_exam_bed_a",
+      "critical": true,
+      "status": "pending",
+      "description": "Cyberpunk medical examination bed/table with built-in scanning equipment, dark metallic with cyan accent lights"
+    },
+    {
+      "id": "ast_prop_med_cabinet_a",
+      "path": null,
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "pending-generation",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "prop",
+        "interior",
+        "clinic",
+        "medical",
+        "storage"
+      ],
+      "legacyId": "prop_med_cabinet_a",
+      "critical": true,
+      "status": "pending",
+      "description": "Futuristic medical supply cabinet with glass doors and glowing cyan vials/containers visible inside"
+    },
+    {
+      "id": "ast_prop_wall_monitor_a",
+      "path": null,
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "pending-generation",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "prop",
+        "interior",
+        "monitor",
+        "screen",
+        "tech"
+      ],
+      "legacyId": "prop_wall_monitor_a",
+      "critical": true,
+      "status": "pending",
+      "description": "Wall-mounted holographic display screen with cyberpunk frame, showing medical/data readouts with cyan glow"
+    },
+    {
+      "id": "ast_prop_display_counter_a",
+      "path": null,
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "pending-generation",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "prop",
+        "interior",
+        "vendor",
+        "counter",
+        "furniture"
+      ],
+      "legacyId": "prop_display_counter_a",
+      "critical": true,
+      "status": "pending",
+      "description": "Cyberpunk vendor counter/display case with glass top, showing weapons and gear, amber accent lighting"
+    },
+    {
+      "id": "ast_prop_shelf_unit_a",
+      "path": null,
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "pending-generation",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "prop",
+        "interior",
+        "vendor",
+        "shelf",
+        "storage"
+      ],
+      "legacyId": "prop_shelf_unit_a",
+      "critical": true,
+      "status": "pending",
+      "description": "Industrial metal shelving unit with cyberpunk gear/equipment displayed, warm amber backlighting"
+    },
+    {
+      "id": "ast_prop_briefing_table_a",
+      "path": null,
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "pending-generation",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "prop",
+        "interior",
+        "ops",
+        "table",
+        "tactical"
+      ],
+      "legacyId": "prop_briefing_table_a",
+      "critical": true,
+      "status": "pending",
+      "description": "Tactical briefing table with built-in holographic display surface, dark metal with red accent lighting"
+    },
+    {
+      "id": "ast_prop_holo_projector_a",
+      "path": null,
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "pending-generation",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "prop",
+        "interior",
+        "ops",
+        "hologram",
+        "tech"
+      ],
+      "legacyId": "prop_holo_projector_a",
+      "critical": true,
+      "status": "pending",
+      "description": "Ceiling-mounted holographic projector device, cylindrical with red glow, projects tactical data"
+    },
+    {
+      "id": "ast_prop_workstation_a",
+      "path": null,
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "pending-generation",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "prop",
+        "interior",
+        "ops",
+        "desk",
+        "computer"
+      ],
+      "legacyId": "prop_workstation_a",
+      "critical": true,
+      "status": "pending",
+      "description": "Cyberpunk tactical workstation with multiple screens, keyboard, dark metal desk with red/orange accents"
+    },
+    {
+      "id": "ast_prop_status_board_a",
+      "path": null,
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "pending-generation",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "prop",
+        "interior",
+        "ops",
+        "display",
+        "wall"
+      ],
+      "legacyId": "prop_status_board_a",
+      "critical": true,
+      "status": "pending",
+      "description": "Large wall-mounted tactical status board with mission data, alert indicators, red glow effects"
+    },
+    {
+      "id": "ast_5958d57e",
+      "path": "assets/generated/meshes/img-1768357884568-prop_term_loadout_a/tripo/model.glb",
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "tripo-generated",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "prop",
+        "terminal",
+        "loadout",
+        "hub"
+      ],
+      "legacyId": "prop_term_loadout_a"
+    },
+    {
+      "id": "ast_21da2a90",
+      "path": "assets/generated/meshes/img-1768357931222-prop_term_clinic_a/tripo/model.glb",
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "tripo-generated",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "prop",
+        "terminal",
+        "clinic",
+        "medical"
+      ],
+      "legacyId": "prop_term_clinic_a"
+    },
+    {
+      "id": "ast_placeholder_token_a",
+      "path": "assets/exported/glb/placeholders/standee_token_placeholder.glb",
+      "category": "prop",
+      "scale": 1,
+      "pivot": "base",
+      "source": "internal",
+      "license": "internal",
+      "attribution": "Cipherphall",
+      "collider": "box",
+      "tags": [
+        "placeholder",
+        "token",
+        "standee",
+        "fallback"
+      ],
+      "legacyId": "standee_token_placeholder"
+    }
+  ]
+}

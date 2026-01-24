@@ -1,0 +1,19 @@
+
+{"ts":"2026-01-24T10:55:42Z","source":"gt","type":"session_start","actor":"deacon","payload":{"actor_pid":"deacon-40517","cwd":"/Users/shanefisher/Code/gt/deacon","role":"deacon","session_id":"deacon-40517","topic":"patrol"},"visibility":"feed"}
+{"ts":"2026-01-24T10:55:56Z","source":"gt","type":"session_start","actor":"boot","payload":{"actor_pid":"boot-42821","cwd":"/Users/shanefisher/Code/gt/deacon/dogs/boot","role":"boot","session_id":"boot-42821"},"visibility":"feed"}
+{"ts":"2026-01-24T10:56:47Z","source":"gt","type":"nudge","actor":"deacon","payload":{"reason":"[from deacon] session-started","rig":"","target":"deacon"},"visibility":"feed"}
+{"ts":"2026-01-24T11:12:26Z","source":"gt","type":"mail","actor":"overseer","payload":{"subject":"System Status Check","to":"mayor"},"visibility":"feed"}
+{"ts":"2026-01-24T11:13:22Z","source":"gt","type":"mail","actor":"overseer","payload":{"subject":"PRIORITY: Implement Concierge Persona System","to":"mayor"},"visibility":"feed"}
+{"ts":"2026-01-24T11:21:25Z","source":"gt","type":"handoff","actor":"deacon","payload":{"subject":"Routine cycle","to_session":true},"visibility":"feed"}
+{"ts":"2026-01-24T11:21:27Z","source":"gt","type":"session_start","actor":"deacon","payload":{"actor_pid":"deacon-610","cwd":"/Users/shanefisher/Code/gt/deacon","role":"deacon","session_id":"deacon-610","topic":"patrol"},"visibility":"feed"}
+{"ts":"2026-01-24T11:21:31Z","source":"gt","type":"nudge","actor":"deacon","payload":{"reason":"[from deacon] session-started","rig":"","target":"deacon"},"visibility":"feed"}
+{"ts":"2026-01-24T11:27:12Z","source":"gt","type":"mail","actor":"deacon/","payload":{"subject":"ESCALATION: 84 zombie processes detected","to":"mayor/"},"visibility":"feed"}
+{"ts":"2026-01-24T11:27:55Z","source":"gt","type":"mail","actor":"deacon/","payload":{"subject":"ESCALATION: Dog alpha stuck \u003e48h","to":"mayor/"},"visibility":"feed"}
+{"ts":"2026-01-24T11:30:53Z","source":"gt","type":"handoff","actor":"deacon","payload":{"subject":"Patrol 1 with escalations","to_session":true},"visibility":"feed"}
+{"ts":"2026-01-24T11:30:55Z","source":"gt","type":"session_start","actor":"deacon","payload":{"actor_pid":"deacon-55975","cwd":"/Users/shanefisher/Code/gt/deacon","role":"deacon","session_id":"deacon-55975","topic":"patrol"},"visibility":"feed"}
+{"ts":"2026-01-24T11:31:01Z","source":"gt","type":"nudge","actor":"deacon","payload":{"reason":"[from deacon] session-started","rig":"","target":"deacon"},"visibility":"feed"}
+{"ts":"2026-01-24T11:35:33Z","source":"gt","type":"sling","actor":"mayor","payload":{"bead":"ciconcierge-system","target":"mayor"},"visibility":"feed"}
+{"ts":"2026-01-24T11:35:49Z","source":"gt","type":"mail","actor":"overseer","payload":{"subject":"Process Work Order","to":"mayor/"},"visibility":"feed"}
+{"ts":"2026-01-24T11:44:47Z","source":"gt","type":"mail","actor":"mayor/","payload":{"subject":"Concierge Persona Progress: Phase 1.4 Complete","to":"overseer"},"visibility":"feed"}
+{"ts":"2026-01-24T11:48:04Z","source":"gt","type":"mail","actor":"mayor/","payload":{"subject":"Concierge Persona Progress: Phase 1 COMPLETE, Phase 2 DB Ready","to":"overseer"},"visibility":"feed"}
+{"ts":"2026-01-24T11:50:18Z","source":"gt","type":"mail","actor":"mayor/","payload":{"subject":"Concierge Persona: Phase 1 \u0026 2 COMPLETE","to":"overseer"},"visibility":"feed"}

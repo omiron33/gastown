@@ -1,0 +1,200 @@
+description = """
+Cipherphall Engine — Standalone Agent Orchestrator - Auto-generated from /Users/shanefisher/Code/cipherphall/plans/cipherphall-engine-plan.md
+"""
+formula = "cipherphall-engine"
+type = "workflow"
+version = 1
+source_plan = "/Users/shanefisher/Code/cipherphall/plans/cipherphall-engine-plan.md"
+[convoy]
+name = "Cipherphall Engine Convoy"
+threat_level = "hot"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Core Engine Foundation"
+description = """
+Execute all tasks in Phase 1: Core Engine Foundation:
+- [ ] Create `cipherphall-engine` crate with workspace setup (workspace: `Cargo.toml`, `cipherphall-engine/Cargo.toml`)
+- [ ] Implement `engine/types.rs` (in `cipherphall-engine/src/engine/types.rs`):
+- [ ] Implement `engine/ledger.rs` (in `cipherphall-engine/src/engine/ledger.rs`):
+- [ ] Implement `engine/checkpoint.rs` (in `cipherphall-engine/src/engine/checkpoint.rs`):
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Plan Parser & Prompt Builder"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Plan Parser & Prompt Builder:
+- [ ] Implement `plan/parser.rs` (in `cipherphall-engine/src/plan/parser.rs`):
+- [ ] Implement `plan/prompt.rs` (in `cipherphall-engine/src/plan/prompt.rs`):
+- [ ] Implement `plan/templates.rs` (in `cipherphall-engine/src/plan/templates.rs`):
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: Provider Abstraction"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 3: Provider Abstraction:
+- [ ] Implement `provider/traits.rs` (in `cipherphall-engine/src/provider/traits.rs`):
+- [ ] Implement `provider/claude.rs` (in `cipherphall-engine/src/provider/claude.rs`):
+- [ ] Implement `provider/codex.rs` (in `cipherphall-engine/src/provider/codex.rs`):
+- [ ] Provider detection (which CLIs are available) (in `cipherphall-engine/src/provider/mod.rs`)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-4"
+title = "Phase 4: Dispatcher & Swarm"
+needs = ["phase-2", "phase-3"]
+description = """
+Execute all tasks in Phase 4: Dispatcher & Swarm:
+- [ ] Implement `engine/dispatcher.rs` (in `cipherphall-engine/src/engine/dispatcher.rs`):
+- [ ] Implement `engine/swarm.rs` (in `cipherphall-engine/src/engine/swarm.rs` + queue priority in `cipherphall-engine/src/engine/ledger.rs`):
+- [ ] Implement `engine/recovery.rs` (in `cipherphall-engine/src/engine/recovery.rs`):
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-4"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "cargo build --release"
+[[steps]]
+id = "phase-5"
+title = "Phase 5: IPC Server"
+needs = ["phase-4"]
+description = """
+Execute all tasks in Phase 5: IPC Server:
+- [ ] Implement `ipc/protocol.rs` (in `cipherphall-engine/src/ipc/protocol.rs`):
+- [ ] Implement `ipc/server.rs` (in `cipherphall-engine/src/ipc/server.rs`):
+- [ ] Implement `ipc/handler.rs` (in `cipherphall-engine/src/ipc/handler.rs`):
+- [ ] Implement `ipc/client.rs` (in `cipherphall-engine/src/ipc/client.rs`):
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-6"
+title = "Phase 6: TUI Foundation"
+needs = ["phase-5"]
+description = """
+Execute all tasks in Phase 6: TUI Foundation:
+- [ ] Implement `tui/app.rs` (in `cipherphall-engine/src/tui/app.rs`):
+- [ ] Throttle Gastown refresh + compute stats from cached snapshots for responsive tabbing (background snapshot refresh).
+- [ ] Cache provider availability checks to avoid CLI lookups every tick.
+- [ ] Gastown prompts sling to Mayor (auto-convoy) for hands-off orchestration.
+- [ ] Auto-initialize beads DB on first Gastown command if missing.
+- [ ] Preflight tmux requirement for Mayor sling (clear error if missing).
+- [ ] Add `/flush` command to close all open queued jobs from the TUI.
+- [ ] Auto-start Mayor session before slinging in Gastown mode.
+- [ ] Add `/masterplan` command to queue the master plan operation prompt.
+- [ ] Implement `tui/state.rs` (in `cipherphall-engine/src/tui/state.rs`):
+- [ ] Implement `tui/input.rs` (in `cipherphall-engine/src/tui/input.rs`):
+- [ ] Ensure fixer selection modal is accessible even in Gastown mode (with mode note).
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-6"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "cargo build --release"
+[[steps]]
+id = "phase-7"
+title = "Phase 7: TUI Views"
+needs = ["phase-6"]
+description = """
+Execute all tasks in Phase 7: TUI Views:
+- [ ] Implement `tui/views/deck.rs` (inline in `cipherphall-engine/src/tui/app.rs`):
+- [ ] Implement `tui/views/ops.rs` (inline in `cipherphall-engine/src/tui/app.rs`):
+- [ ] Implement `tui/views/runners.rs` (inline in `cipherphall-engine/src/tui/app.rs`):
+- [ ] Implement `tui/views/feed.rs` (inline in `cipherphall-engine/src/tui/app.rs`):
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-8"
+title = "Phase 8: TUI Widgets"
+needs = ["phase-7"]
+description = """
+Execute all tasks in Phase 8: TUI Widgets:
+- [ ] Implement `tui/widgets/progress.rs` (inline in `cipherphall-engine/src/tui/app.rs`):
+- [ ] Implement `tui/widgets/job_row.rs` (inline in `cipherphall-engine/src/tui/app.rs`):
+- [ ] Implement `tui/widgets/runner_slot.rs` (inline in `cipherphall-engine/src/tui/app.rs`):
+- [ ] Implement `tui/widgets/chatter.rs` (inline in `cipherphall-engine/src/tui/app.rs`):
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-9"
+title = "Phase 9: CLI Binaries"
+needs = ["phase-6"]
+description = """
+Execute all tasks in Phase 9: CLI Binaries:
+- [ ] Implement `bin/cipherphall.rs` (in `cipherphall-engine/src/bin/cipherphall.rs`):
+- [ ] Implement `bin/ch.rs` (in `cipherphall-engine/src/bin/ch.rs`):
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-10"
+title = "Phase 10: Tauri Integration"
+needs = ["phase-9"]
+description = """
+Execute all tasks in Phase 10: Tauri Integration:
+- [ ] Add `cipherphall-engine` as workspace dependency (workspace: `Cargo.toml`)
+- [ ] Create `tauri.rs` module with command wrappers (in `cipherphall-engine/src/tauri.rs`)
+- [ ] Expose engine functionality via Tauri commands (optional feature) (in `src-tauri/src/commands/mod.rs`, `src-tauri/src/main.rs`)
+- [ ] Library functions for non-Tauri use (in `cipherphall-engine/src/tauri.rs`)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-10"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "cargo build --release && pnpm build"
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["gate-build"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

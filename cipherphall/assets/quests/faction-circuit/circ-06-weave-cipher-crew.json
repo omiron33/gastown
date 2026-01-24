@@ -1,0 +1,133 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440309",
+  "slug": "circ-06-weave-cipher-crew",
+  "title": "Weave and Cipher",
+  "category": "faction",
+  "archetype": "favor",
+  "description": "Every leader needs a personal crew. Weave is a pattern-weaver who can predict outcomes. Cipher is a code-breaker who can crack anything. Together, they're your inner circle.",
+  "narrative_beats": [
+    "Building the crew",
+    "Finding Weave",
+    "Cipher's puzzle",
+    "The inner circle"
+  ],
+  "npc_giver_id": "npc_vesper",
+  "location_tags": ["CircuitSanctuary", "PatternNexus", "CipherLair"],
+  "risk_tiers_allowed": ["medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_crew_need",
+      "type": "talk",
+      "diegetic_text": "Vesper advises: you need people who answer directly to you. Your inner circle. Your crew.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_vesper" }
+    },
+    {
+      "id": "obj_weave_find",
+      "type": "reach",
+      "diegetic_text": "Weave - real name Yuki Tanaka. Pattern-weaver, probability specialist. Find her at the Pattern Nexus.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "zone_enter", "value": "pattern_nexus" }
+    },
+    {
+      "id": "obj_weave_test",
+      "type": "decode",
+      "diegetic_text": "Weave tests you: predict the outcome of three upcoming events. Prove you can see patterns too.",
+      "target_count": 3,
+      "ordered_index": 2,
+      "success_criteria": { "type": "predictions_correct", "value": 3 }
+    },
+    {
+      "id": "obj_weave_recruit",
+      "type": "talk",
+      "diegetic_text": "Weave is impressed. She'll join - but warns you that knowing the future is a burden.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "npc_interact", "value": "npc_weave" }
+    },
+    {
+      "id": "obj_cipher_find",
+      "type": "hack",
+      "diegetic_text": "Cipher - real name unknown. Master code-breaker. Contact requires solving a layered encryption puzzle.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "hack_complete", "value": "cipher_contact" }
+    },
+    {
+      "id": "obj_cipher_puzzle",
+      "type": "decode",
+      "diegetic_text": "Cipher's test: break an encryption she created specifically for you. Prove your mind is worthy.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "encryption_broken", "value": "cipher_test" }
+    },
+    {
+      "id": "obj_cipher_recruit",
+      "type": "talk",
+      "diegetic_text": "Cipher approves. You solved what no one else could. She'll follow you - and break anything you need.",
+      "target_count": 1,
+      "ordered_index": 6,
+      "success_criteria": { "type": "npc_interact", "value": "npc_cipher" }
+    },
+    {
+      "id": "obj_crew_form",
+      "type": "talk",
+      "diegetic_text": "Present Weave and Cipher to Vesper. Your crew is complete.",
+      "target_count": 1,
+      "ordered_index": 7,
+      "success_criteria": { "type": "npc_interact", "value": "npc_vesper" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 300,
+    "base_creds": 600,
+    "items": [
+      { "id": "weave_loyalty", "count": 1 },
+      { "id": "cipher_loyalty", "count": 1 }
+    ],
+    "rep_delta": { "circuit": 85 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.3, "high": 1.6 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "circ-05-static-discipline", "value": true }
+  ],
+  "unlocks_on_complete": ["circ-07-trace-scouts"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "incomplete_crew"
+  },
+  "world_modifiers_on_success": ["weave_recruited", "cipher_recruited", "crew_role_filled", "inner_circle_complete"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_vesper",
+        "lines": [
+          "You've built well. Echo, Pulse, Drift, Static.",
+          "But you need people who are personally yours.",
+          "Two names. Weave - she sees patterns, predicts outcomes.",
+          "Cipher - she breaks codes, opens any lock.",
+          "Find them. Prove yourself. They will be your right hand."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_vesper",
+        "lines": [
+          "Weave and Cipher. Excellent choices.",
+          "Together, you can see the future and unlock any door.",
+          "The Circuit is nearly complete.",
+          "One more thing needed. Then transcendence awaits."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Build Your Crew",
+    "ambient_cues": ["pattern_flow", "encryption_crackle"],
+    "mission_board_text": "Recruit Weave and Cipher as your personal crew."
+  }
+}

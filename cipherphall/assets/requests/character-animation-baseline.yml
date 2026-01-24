@@ -1,0 +1,12 @@
+baselineSkeleton:
+  target: Mixamo-compatible humanoid
+  scale: meters
+  rootBone: hips
+  notes: Use a single skeleton across NPCs to simplify animation reuse.
+animationSet:
+  clips: [idle, walk, run, interact]
+  sourcePriority: [Quaternius Universal Animation Library, Mixamo]
+  currentImplementation: procedural-bob
+  notes: >-
+    Procedural fallback animation is active until the animation library
+    pipeline lands. Replace with imported clips when available.

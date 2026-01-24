@@ -1,0 +1,120 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440202",
+  "slug": "iron-01-initiation",
+  "title": "Initiation",
+  "category": "faction",
+  "archetype": "clear",
+  "description": "The Iron Hand doesn't recruit. You survive, or you don't. Three bouts in the Ring. A problem to handle. An interview with Ironjaw himself.",
+  "narrative_beats": [
+    "The Ring",
+    "Three bouts",
+    "The problem",
+    "The interview"
+  ],
+  "npc_giver_id": null,
+  "location_tags": ["RustRing", "BackRooms"],
+  "risk_tiers_allowed": ["medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_init_enter_ring",
+      "type": "reach",
+      "diegetic_text": "Enter the Rust Ring. The invitation guarantees safe passage. For now.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "zone_enter", "value": "rust_ring_arena" }
+    },
+    {
+      "id": "obj_init_bout1",
+      "type": "clear",
+      "diegetic_text": "Bout 1 - 'Meat Grinder': Large, slow, hits hard. Survive through speed and precision.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "combat_complete", "value": "bout_meat_grinder" }
+    },
+    {
+      "id": "obj_init_bout2",
+      "type": "clear",
+      "diegetic_text": "Bout 2 - 'The Dance': Fast, technical, former professional. Endure five rounds.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "combat_complete", "value": "bout_the_dance" }
+    },
+    {
+      "id": "obj_init_bout3",
+      "type": "clear",
+      "diegetic_text": "Bout 3 - 'Chrome and Steel': Augmented opponent. Disable the cybernetics.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "combat_complete", "value": "bout_chrome_steel" }
+    },
+    {
+      "id": "obj_init_problem",
+      "type": "choose",
+      "diegetic_text": "A problem outside the ring: Kelvin 'Ears' Morgan is selling fighter info. Handle him.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "choice_made", "value": "snitch_handling" },
+      "class_variants": {
+        "decker": { "description": "Expose his clients - take down the betting ring" },
+        "fixer": { "description": "Blackmail him - turn him into your informant" },
+        "architect": { "description": "Beat him publicly - send a message" }
+      }
+    },
+    {
+      "id": "obj_init_interview",
+      "type": "talk",
+      "diegetic_text": "The interview. Ironjaw and two lieutenants: Slate and Cinder. Prove your worth.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "npc_interact", "value": "npc_ironjaw" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 175,
+    "base_creds": 400,
+    "items": [{ "id": "ironhand_provisional_mark", "count": 1 }],
+    "rep_delta": { "ironhand": 60 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.25, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "iron-01-street-credentials", "value": true }
+  ],
+  "unlocks_on_complete": ["iron-01a-blood-debt", "iron-02-intel-blackout"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "alternate_lead": "iron-01-initiation-retry"
+  },
+  "world_modifiers_on_success": ["ironhand_provisional_member", "ironjaw_aware"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "system",
+        "lines": [
+          "The Rust Ring. Midnight.",
+          "Three bouts. Win or survive.",
+          "A problem to handle between matches.",
+          "Then Ironjaw himself will judge."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_ironjaw",
+        "lines": [
+          "You fight. You handle problems. You don't flinch.",
+          "Three questions:",
+          "Why do you want to stand with us?",
+          "What would you die for?",
+          "Who have you killed, and why?",
+          "Answer well, and you're Iron Hand."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Trial by Combat",
+    "ambient_cues": ["crowd_roar", "blood_sand"],
+    "mission_board_text": "Survive the Rust Ring trials. Meet Ironjaw."
+  }
+}

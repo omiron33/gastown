@@ -1,0 +1,138 @@
+{
+  "id": "660e8400-e29b-41d4-a716-446655440118",
+  "slug": "syn-06-enforcement-protocol",
+  "title": "Enforcement Protocol",
+  "category": "faction",
+  "archetype": "retrieve",
+  "description": "The Syndicate needs discipline without terror. Recruit Rex Null as Boot, rescue the captured Polecat, and establish enforcement protocols that work.",
+  "narrative_beats": [
+    "The rescue",
+    "Rex's philosophy",
+    "Establishing authority",
+    "The protocol"
+  ],
+  "npc_giver_id": "npc_kira_tanaka",
+  "location_tags": ["CorporateBlackSite", "RexLocation", "SyndicateHQ"],
+  "risk_tiers_allowed": ["medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_enforce_briefing",
+      "type": "talk",
+      "diegetic_text": "Kira needs you to rescue Spark-2, recruit an enforcer, and establish discipline protocols.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_kira_tanaka" }
+    },
+    {
+      "id": "obj_enforce_locate_blacksite",
+      "type": "reach",
+      "diegetic_text": "Locate the corporate black site where Spark-2 is being held.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "zone_enter", "value": "corporate_mobile_blacksite" }
+    },
+    {
+      "id": "obj_enforce_rescue",
+      "type": "escort",
+      "diegetic_text": "Rescue Spark-2. They're alive but being interrogated.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "escort_complete", "value": "spark2_rescue" }
+    },
+    {
+      "id": "obj_enforce_recover_cargo",
+      "type": "retrieve",
+      "diegetic_text": "Recover the encrypted drives.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "item_retrieved", "value": "encrypted_drives" }
+    },
+    {
+      "id": "obj_enforce_find_rex",
+      "type": "reach",
+      "diegetic_text": "Find Rex Null. Former corporate enforcer with ethics concerns.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "zone_enter", "value": "rex_location" }
+    },
+    {
+      "id": "obj_enforce_recruit_rex",
+      "type": "talk",
+      "diegetic_text": "Recruit Rex by demonstrating that enforcement can be principled.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "npc_interact", "value": "npc_rex_null" }
+    },
+    {
+      "id": "obj_enforce_spark2_fate",
+      "type": "choose",
+      "diegetic_text": "Decide Spark-2's fate - they were captured, not traitors. Your call, not Kira's.",
+      "target_count": 1,
+      "ordered_index": 6,
+      "success_criteria": { "type": "choice_made", "value": "spark2_fate" }
+    },
+    {
+      "id": "obj_enforce_establish_protocol",
+      "type": "choose",
+      "diegetic_text": "Define how Boot operates. Strict protocol? Discretionary? Minimal intervention?",
+      "target_count": 1,
+      "ordered_index": 7,
+      "success_criteria": { "type": "choice_made", "value": "boot_protocol" },
+      "class_variants": {
+        "decker": { "description": "Discretionary - Boot has judgment authority, messier but more humane" },
+        "fixer": { "description": "Strict Protocol - clear rules, automatic consequences, no exceptions" },
+        "architect": { "description": "Minimal - Boot only handles existential threats, everything else escalates to you" }
+      }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 225,
+    "base_creds": 600,
+    "items": [{ "id": "boot_command_access", "count": 1 }],
+    "rep_delta": { "syndicate": 70 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.25, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "syn-06-the-rogue", "value": true }
+  ],
+  "unlocks_on_complete": ["syn-06a-rex-unfinished", "syn-07-the-legends"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "spark2_lost"
+  },
+  "world_modifiers_on_success": ["rex_recruited", "boot_role_filled", "enforcement_operational"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_kira_tanaka",
+        "lines": [
+          "We've located Spark-2. Corporate mobile black site in the industrial zone.",
+          "I want them back. And I want the drives.",
+          "I also want you to find Rex Null. Former corporate enforcer.",
+          "He's got ethics concerns about the job. Good. So do I.",
+          "Bring him in. Establish Boot protocol. The Syndicate needs discipline.",
+          "But discipline without terror. That's the line we walk."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_rex_null",
+        "lines": [
+          "You showed me enforcement can have principles.",
+          "Spark-2 wasn't a traitor. They were captured. You treated that differently.",
+          "That's what I was looking for.",
+          "I'll be your Boot. Your enforcer. Your discipline.",
+          "But we do this right. Evidence. Review. Second chances when possible.",
+          "And clean execution when it's not."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Building Discipline",
+    "ambient_cues": ["black_site_hum", "prisoner_breathing"],
+    "mission_board_text": "Rescue the captured Polecat. Recruit an enforcer. Establish Boot protocol."
+  }
+}

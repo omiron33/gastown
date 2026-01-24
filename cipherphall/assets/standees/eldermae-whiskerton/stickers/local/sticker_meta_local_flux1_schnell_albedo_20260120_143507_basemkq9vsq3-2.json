@@ -1,0 +1,13 @@
+{
+  "characterId": "eldermae-whiskerton",
+  "generatedAt": "2026-01-23T02:41:10.472835+00:00",
+  "promptLength": 3382,
+  "method": "comfyui",
+  "model": "flux1-schnell",
+  "quality": "high",
+  "size": "1024x1024",
+  "revisedPrompt": null,
+  "sourceImagePath": "/Users/shanefisher/Code/cipherphall/assets/standees/eldermae-whiskerton/albedo_20260120_143507.png",
+  "variantTag": "basemkq9vsq3-2",
+  "tier": "local"
+}

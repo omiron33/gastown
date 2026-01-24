@@ -1,0 +1,115 @@
+{
+  "id": "660e8400-e29b-41d4-a716-446655440121",
+  "slug": "syn-08-the-council",
+  "title": "The Council",
+  "category": "faction",
+  "archetype": "talk",
+  "description": "Before the coronation, the council must agree. Each key figure needs to be convinced - or their concerns addressed.",
+  "narrative_beats": [
+    "Council convened",
+    "Individual concerns",
+    "Torch's challenge"
+  ],
+  "npc_giver_id": "npc_kira_tanaka",
+  "location_tags": ["SyndicateHQ", "CouncilChamber"],
+  "risk_tiers_allowed": ["low", "medium"],
+  "objectives": [
+    {
+      "id": "obj_council_convene",
+      "type": "talk",
+      "diegetic_text": "Kira convenes the council. The Syndicate has never formalized leadership transition before.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_kira_tanaka" }
+    },
+    {
+      "id": "obj_council_vex",
+      "type": "talk",
+      "diegetic_text": "Address Vex's concern: 'What stops you from becoming what we fled?'",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "npc_interact", "value": "npc_vex_lumen" }
+    },
+    {
+      "id": "obj_council_silas",
+      "type": "talk",
+      "diegetic_text": "Address Silas's observation: 'I've watched you. Tell me who you've become.'",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "npc_interact", "value": "npc_silas_grey" }
+    },
+    {
+      "id": "obj_council_mira",
+      "type": "talk",
+      "diegetic_text": "Address Mira's question: 'What happens to me if you fail?'",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "npc_interact", "value": "npc_mira_solace" }
+    },
+    {
+      "id": "obj_council_rex",
+      "type": "talk",
+      "diegetic_text": "Address Rex's test: 'If I say you're compromised, what do you do?'",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "npc_interact", "value": "npc_rex_null" }
+    },
+    {
+      "id": "obj_council_torch",
+      "type": "talk",
+      "diegetic_text": "[If absorbed] Address Torch's challenge: 'Prove you're not Kira's puppet.'",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "npc_interact", "value": "npc_torch" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 150,
+    "base_creds": 300,
+    "items": [{ "id": "council_approval", "count": 1 }],
+    "rep_delta": { "syndicate": 50 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.2, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "syn-07-crew-assembles", "value": true }
+  ],
+  "unlocks_on_complete": ["syn-08-coronation"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "council_doubts"
+  },
+  "world_modifiers_on_success": ["council_convinced"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_kira_tanaka",
+        "lines": [
+          "The Syndicate has never done this before.",
+          "Formal leadership transition. You as Overseer. Me as Mayor.",
+          "But it requires buy-in from the key figures.",
+          "Talk to them. Address their concerns. This is politics, not protocol."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "system",
+        "lines": [
+          "The council is satisfied.",
+          "Vex believes you understand the danger of becoming what you fight.",
+          "Silas has witnessed your journey. He approves.",
+          "Mira trusts the Deacon role will survive leadership changes.",
+          "Rex knows his authority is real.",
+          "Even Torch - if he's here - sees you as more than Kira's instrument.",
+          "The coronation can proceed."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Political Preparation",
+    "ambient_cues": ["council_murmurs", "formal_proceedings"],
+    "mission_board_text": "Convince the council to support the leadership transition."
+  }
+}

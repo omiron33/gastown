@@ -1,0 +1,13 @@
+{
+  "characterId": "chrome-fixer",
+  "defaultMeshId": null,
+  "entries": [
+    {
+      "id": "mesh-1769073660596",
+      "imagePath": "/Users/shanefisher/Code/cipherphall/assets/standees/chrome-fixer/albedo_local_flux1_schnell_20260122_091840.png",
+      "meshPath": "/Users/shanefisher/Code/cipherphall/assets/exported/glb/standees/chrome-fixer/albedo_local_flux1_schnell_20260122_091840.glb",
+      "createdAt": "2026-01-22T09:24:50.845958+00:00",
+      "isDefault": false
+    }
+  ]
+}

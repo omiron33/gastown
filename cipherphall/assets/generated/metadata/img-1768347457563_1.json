@@ -1,0 +1,15 @@
+{
+  "id": "img-1768347457563",
+  "index": 1,
+  "prompt": "Create a stylized, low-poly 3D game asset in the style of Kenney asset packs.\n\nRequirements:\n- Clean, simple geometry (faceted/low-poly aesthetic)\n- Flat or very lightly shaded colors (no gradients, no painterly texture)\n- Bright, readable color palette\n- Game-ready proportions\n- No tiny details, no cloth wrinkles, no noise\n- Smooth surfaces suitable for mesh reconstruction\n- Plain neutral background (solid gray or white)\n- Even, studio-style lighting (no dramatic shadows)\n\nStyle constraints:\n- Looks like it belongs in a Kenney asset pack\n- Simple shapes over realism\n- Readable silhouette at small size\n- No photorealism, no anime style, no painterly style\n\n\n\nPose & framing (for characters):\n- Full body visible, head to toe\n- Neutral idle pose with arms slightly away from body\n- Front-facing or slight 3/4 turn\n- Symmetrical stance\n- Centered in frame with padding\n- Standing on simple ground plane\n\n\nRace: Human\nHuman with standard proportions. Varied skin tone (any realistic human skin color).\nNormal human height and build. No unusual features beyond standard human variation.\n\n\nDistrict aesthetic: Neutral zone aesthetic. Mix of clean and worn surfaces. Central landmark architecture.\n\n\nAsset Details:\nAsset: NULL Avatar\nRole: This is a character in a cyberpunk RPG\nDescription: NULL entity avatar. Humanoid silhouette made of holographic static and void patterns. No distinct features. Purple and black with teal data streams. Ethereal presence.\nContext: Ether entity - speaks in imperatives",
+  "model": "gpt-image-1.5",
+  "size": "1024x1024",
+  "quality": "auto",
+  "background": "opaque",
+  "output_format": "png",
+  "output_compression": null,
+  "request_id": "req_2b740922099843b383af0649f2a42b93",
+  "revised_prompt": null,
+  "created_at": "2026-01-13T23:37:37.563021+00:00",
+  "image_count": 4
+}

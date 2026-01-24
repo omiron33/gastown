@@ -1,0 +1,102 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440001",
+  "slug": "onboard-clear-daemon",
+  "title": "Clear: Noise in the Spire",
+  "category": "onboarding",
+  "archetype": "clear",
+  "description": "Somebody's running a loop through the yard's relay. Find the noise, cut it clean, bring me proof.",
+  "narrative_beats": [
+    "First contact",
+    "Proof of work",
+    "Touch the wire",
+    "Bring back the trace"
+  ],
+  "npc_giver_id": "npc_rook_vance",
+  "location_tags": ["Latchpoint", "RelaySpire", "YardOutskirts"],
+  "risk_tiers_allowed": ["low", "medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_clear_daemon_reach_zone",
+      "type": "reach",
+      "diegetic_text": "Follow the interference to its source.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "zone_enter", "value": "objective_zone_relay_spire" }
+    },
+    {
+      "id": "obj_clear_daemon_stabilize_node",
+      "type": "hack",
+      "diegetic_text": "Stabilize the relay node long enough to break the loop.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "interaction_complete", "value": "relay_node" }
+    },
+    {
+      "id": "obj_clear_daemon_return_to_rook",
+      "type": "return",
+      "diegetic_text": "Bring the stabilization trace back to Rook.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "npc_interact", "value": "npc_rook_vance" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 60,
+    "base_creds": 150,
+    "items": [{ "id": "item_common_consumable", "count": 1 }],
+    "programs": [{ "id": "program_quieting", "count": 1 }],
+    "risk_multipliers": { "low": 1.0, "medium": 1.2, "high": 1.5 }
+  },
+  "unlock_gates": [],
+  "unlocks_on_complete": ["onboard-collect-caches"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "alternate_lead": "clinic_cleanse",
+    "modifier_on_failure": "corruption_tag"
+  },
+  "world_modifiers_on_success": ["signal_spike_resolved"],
+  "world_modifiers_on_failure": ["corruption_zone_relay"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_rook_vance",
+        "lines": [
+          "You new here or just playing quiet?",
+          "Relay's got a loop in it. Not ours.",
+          "You want work, you earn it. You cut the noise. Clean.",
+          "Bring me proof and I'll keep your name from drifting."
+        ]
+      }
+    ],
+    "player_choices": [
+      { "id": "ask_noise", "text": "What's the noise?", "action": "show_info" },
+      { "id": "accept", "text": "I'll handle it.", "action": "accept_quest" },
+      { "id": "decline", "text": "Not today.", "action": "decline" }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_rook_vance",
+        "lines": [
+          "That's proof.",
+          "You didn't panic. That matters.",
+          "Next one's not so clean. You still in?"
+        ]
+      }
+    ],
+    "quest_complete_failure": [
+      {
+        "speaker": "npc_rook_vance",
+        "lines": [
+          "You felt it, didn't you.",
+          "Come back when you can hold the line. I'll keep the job warm."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "First Contract",
+    "ambient_cues": ["static_interference", "relay_hum"],
+    "mission_board_text": "Clear a daemon loop near the Relay Spire. Proof required."
+  }
+}

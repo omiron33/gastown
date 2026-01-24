@@ -1,0 +1,9 @@
+{
+  "characterId": "street-samurai",
+  "generatedAt": "2026-01-20T06:35:44.914449+00:00",
+  "promptLength": 3990,
+  "method": "openai-api",
+  "model": "gpt-image-1.5",
+  "size": "1024x1536",
+  "revisedPrompt": null
+}

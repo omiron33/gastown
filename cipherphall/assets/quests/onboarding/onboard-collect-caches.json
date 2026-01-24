@@ -1,0 +1,102 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440002",
+  "slug": "onboard-collect-caches",
+  "title": "Collect: Shard Drift",
+  "category": "onboarding",
+  "archetype": "collect",
+  "description": "Bring me the shards. Not the clean ones. The ones that still hum.",
+  "narrative_beats": [
+    "Clinic contact",
+    "Residue harvest",
+    "Taint accumulates",
+    "Prep for vault run"
+  ],
+  "npc_giver_id": "npc_lira_voss",
+  "location_tags": ["Latchpoint", "Clinic", "ShardCaches"],
+  "risk_tiers_allowed": ["low", "medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_collect_meet_lira",
+      "type": "talk",
+      "diegetic_text": "Find the Clinic. Find Lira.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_lira_voss" }
+    },
+    {
+      "id": "obj_collect_scan_and_locate",
+      "type": "scout",
+      "diegetic_text": "Scan for shard drift; triangulate cache pings.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "scan_complete", "value": "shard_caches" }
+    },
+    {
+      "id": "obj_collect_pickup_shards",
+      "type": "collect",
+      "diegetic_text": "Recover the data shards before they go cold.",
+      "target_tags": ["data_shard"],
+      "target_count": 4,
+      "ordered_index": 2,
+      "success_criteria": { "type": "item_count", "value": 4 }
+    },
+    {
+      "id": "obj_collect_return_to_lira",
+      "type": "return",
+      "diegetic_text": "Bring the shards back to the Clinic.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "npc_interact", "value": "npc_lira_voss" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 80,
+    "base_creds": 200,
+    "items": [{ "id": "item_shard_bundle", "count": 1 }],
+    "risk_multipliers": { "low": 1.0, "medium": 1.2, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "onboard-clear-daemon", "value": true }
+  ],
+  "unlocks_on_complete": ["onboard-retrieve-token"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "taint_accumulated"
+  },
+  "world_modifiers_on_success": ["shards_collected"],
+  "world_modifiers_on_failure": ["taint_level_increased"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_lira_voss",
+        "lines": [
+          "You're the one Rook sent.",
+          "You've got a signature on you. Ether leaves bruises.",
+          "Bring me the shards that are still humming. I can read them. I can clean you.",
+          "Pick your risk. The hotter the shards, the more they pay - and the worse they cling."
+        ]
+      }
+    ],
+    "player_choices": [
+      { "id": "ask_why", "text": "Why me?", "action": "show_info" },
+      { "id": "accept", "text": "I'll collect them.", "action": "accept_quest" },
+      { "id": "decline", "text": "Not today.", "action": "decline" }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_lira_voss",
+        "lines": [
+          "Good. They're still alive.",
+          "This is a map, not a prize.",
+          "Next, you pull something from a place that doesn't want to be opened."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Residue Harvest",
+    "ambient_cues": ["shard_hum", "scan_pulse"],
+    "mission_board_text": "Collect data shards scattered around Latchpoint. Taint risk applies."
+  }
+}

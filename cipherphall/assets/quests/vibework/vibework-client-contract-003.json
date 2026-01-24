@@ -1,0 +1,79 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440007",
+  "slug": "vibework-client-contract-003",
+  "title": "PROOF OF HAND / BRANCH REQUIRED",
+  "category": "vibework",
+  "archetype": "contract",
+  "description": "Create a fork. Make a change. Return it clean. Payment on merge.",
+  "narrative_beats": [
+    "Expert proof",
+    "Branch and merge",
+    "Thread returned"
+  ],
+  "npc_giver_id": "null_entity",
+  "location_tags": ["MissionBoard", "Ether"],
+  "risk_tiers_allowed": ["low"],
+  "objectives": [
+    {
+      "id": "obj_contract_003_create_branch",
+      "type": "verify",
+      "diegetic_text": "Create a new branch for your planned change.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "branch_exists", "value": true }
+    },
+    {
+      "id": "obj_contract_003_implement_change",
+      "type": "verify",
+      "diegetic_text": "Implement the smallest planned change.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "commit_on_branch", "value": true }
+    },
+    {
+      "id": "obj_contract_003_merge_to_main",
+      "type": "verify",
+      "diegetic_text": "Merge it back to main.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "merge_complete", "value": true }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 0,
+    "base_creds": 0,
+    "quest_evidence": ["work_pu_25", "expert_skip_complete"],
+    "risk_multipliers": { "low": 1.0, "medium": 1.0, "high": 1.0 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "vibework-client-contract-001", "value": true }
+  ],
+  "unlocks_on_complete": [],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "null_entity",
+        "lines": [
+          "CREATE A FORK",
+          "MAKE A CHANGE",
+          "RETURN IT CLEAN",
+          "PAYMENT ON MERGE"
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "system",
+        "lines": [
+          "THREAD RETURNED",
+          "WORK CREDIT POSTED"
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Expert Proof",
+    "mission_board_text": "Branch, implement, merge. Expert fast-track to satisfy Work ledger."
+  }
+}

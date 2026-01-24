@@ -1,0 +1,92 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440013",
+  "slug": "mid-break-icewall-003-decoy-trace-and-spike",
+  "title": "Breach: Decoy and Spike",
+  "category": "midgame",
+  "archetype": "hack",
+  "description": "Make noise on purpose. Then move in the silence it creates.",
+  "narrative_beats": [
+    "Decoy phase",
+    "Spike window",
+    "First breach"
+  ],
+  "npc_giver_id": null,
+  "location_tags": ["Ops", "Ether", "IceWall", "Corridor"],
+  "risk_tiers_allowed": ["low", "medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_breach_select_decoy",
+      "type": "choose",
+      "diegetic_text": "Choose your decoy method.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "decoy_selected", "value": true },
+      "class_variants": {
+        "decker": { "description": "Ghost burst - shorter decoy, higher risk" },
+        "fixer": { "description": "Lure kit - longer decoy, requires prep purchase" },
+        "architect": { "description": "Anchor decoy - construct holds attention" }
+      }
+    },
+    {
+      "id": "obj_breach_run_decoy_phase",
+      "type": "defend",
+      "diegetic_text": "Run the decoy. Keep Trace below burn long enough to complete it.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "decoy_complete", "value": true }
+    },
+    {
+      "id": "obj_breach_execute_spike",
+      "type": "reach",
+      "diegetic_text": "Spike the segment and cross the corridor before correction.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "spike_cross_complete", "value": true }
+    },
+    {
+      "id": "obj_breach_confirm_proof",
+      "type": "return",
+      "diegetic_text": "Bring proof of breach.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "receipt_posted", "value": true }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 180,
+    "base_creds": 350,
+    "risk_multipliers": { "low": 1.0, "medium": 1.2, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "flag", "key": "icewall_trace_density_down", "value": true }
+  ],
+  "unlocks_on_complete": [],
+  "world_modifiers_on_success": ["icewall_breach_01"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "system",
+        "lines": [
+          "DECOY REQUIRED",
+          "SPIKE WINDOW: LIMITED",
+          "BREACH TARGET: CORRIDOR SEGMENT"
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "system",
+        "lines": [
+          "BREACH CONFIRMED",
+          "NEW CORRIDOR ACCESS UNLOCKED",
+          "WARNING: VALE-LIKE CORRECTION SIGNATURE DETECTED"
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "ICE Wall Breach",
+    "mission_board_text": "Execute a decoy-and-spike breach through the ICE Wall corridor."
+  }
+}

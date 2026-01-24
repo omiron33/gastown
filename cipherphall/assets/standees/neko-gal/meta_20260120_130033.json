@@ -1,0 +1,9 @@
+{
+  "characterId": "neko-gal",
+  "generatedAt": "2026-01-20T13:01:27.008773+00:00",
+  "promptLength": 3437,
+  "method": "openai-api",
+  "model": "gpt-image-1.5",
+  "size": "1024x1536",
+  "revisedPrompt": null
+}

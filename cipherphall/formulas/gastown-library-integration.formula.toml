@@ -1,0 +1,90 @@
+description = """
+Gastown Library Integration - Cipherphall Engine - Auto-generated from /Users/shanefisher/Code/cipherphall/plans/gastown-library-integration-plan.md
+"""
+formula = "gastown-library-integration"
+type = "workflow"
+version = 1
+source_plan = "/Users/shanefisher/Code/cipherphall/plans/gastown-library-integration-plan.md"
+[convoy]
+name = "Gastown Integration"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: — Guardrails & Config"
+description = """
+Execute all tasks in Phase 1: — Guardrails & Config:
+- [ ] Extract author usage stance into a short warning block.
+- [ ] Add explicit opt‑in config (CLI flag + env) for Gastown mode.
+- [ ] Define town root / rig root resolution and default labels for Cipherphall jobs.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: — Gastown Client + Mapping"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: — Gastown Client + Mapping:
+- [ ] Implement `gt`/`bd` CLI client wrapper with JSON parsing.
+- [ ] Map Beads issues → `JobSummary` (Cipherphall status mapping).
+- [ ] Map convoys → `OperationSummary` (progress + counts).
+- [ ] Map town agents → `TownRoster` for TUI.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: — Engine + Tauri Integration"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: — Engine + Tauri Integration:
+- [ ] Wire `sr_*` Tauri commands to use Gastown when enabled.
+- [ ] Ensure queue/cancel/retry map to `bd`/`gt` actions.
+- [ ] Add clear error messages when gt/bd are missing.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-4"
+title = "Phase 4: — TUI Integration (The Grid View)"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 4: — TUI Integration (The Grid View):
+- [ ] Add new **Grid** view showing Mayor/agents/rigs/hooks.
+- [ ] Show Operations + Job Board + Runners using Gastown data when enabled.
+- [ ] Add warning banner + help text updates.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-5"
+title = "Phase 5: — Docs + Plan Updates"
+needs = ["phase-4"]
+description = """
+Execute all tasks in Phase 5: — Docs + Plan Updates:
+- [ ] Add “Author Usage Notes” to `docs/welcome-to-gas-town-agent-brief.md`.
+- [ ] Update `plans/master-plan-planner.md`.
+- [ ] Create task files and sync checklists.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-5"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

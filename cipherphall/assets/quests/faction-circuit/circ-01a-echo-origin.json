@@ -1,0 +1,114 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440303",
+  "slug": "circ-01a-echo-origin",
+  "title": "Echo's Origin",
+  "category": "side",
+  "archetype": "decode",
+  "description": "Echo - the Circuit's pattern analyst - has fragmented memories. She was something else before. Help her piece together who she was... and what was done to her.",
+  "narrative_beats": [
+    "Fragmented past",
+    "Memory shards",
+    "The corporation",
+    "Who she was"
+  ],
+  "npc_giver_id": "npc_echo",
+  "location_tags": ["CircuitSanctuary", "CorporateArchive", "MemoryVault"],
+  "risk_tiers_allowed": ["medium"],
+  "objectives": [
+    {
+      "id": "obj_echo_fragments",
+      "type": "talk",
+      "diegetic_text": "Echo confides: she has no memories before three years ago. Just patterns, skills, and a serial number.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_echo" }
+    },
+    {
+      "id": "obj_echo_serial",
+      "type": "hack",
+      "diegetic_text": "The serial number leads to corporate archives. Classified project files.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "data_acquired", "value": "project_files" }
+    },
+    {
+      "id": "obj_echo_truth",
+      "type": "decode",
+      "diegetic_text": "Project ECHO: Corporate experiment. Mind upload test subject. They extracted her consciousness, ran experiments, then discarded her.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "data_decoded", "value": "echo_origin" }
+    },
+    {
+      "id": "obj_echo_backup",
+      "type": "collect",
+      "diegetic_text": "A backup exists - her original memories, stored in a corporate vault. Recover them.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "item_acquired", "value": "echo_memories" }
+    },
+    {
+      "id": "obj_echo_choice",
+      "type": "choose",
+      "diegetic_text": "Echo must choose: restore her old self, or remain who she's become. The memories are incompatible.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "choice_made", "value": "echo_identity" },
+      "class_variants": {
+        "decker": { "description": "Attempt to merge both identities - risky but potentially transcendent" },
+        "fixer": { "description": "Let Echo decide - it's her choice, her identity" },
+        "architect": { "description": "Destroy the old memories - Echo is who she is now, the past is dead" }
+      }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 175,
+    "base_creds": 350,
+    "items": [{ "id": "echo_gratitude", "count": 1 }],
+    "rep_delta": { "circuit": 45 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.25, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "circ-01-frequency-test", "value": true }
+  ],
+  "unlocks_on_complete": [],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "echo_memories_lost"
+  },
+  "world_modifiers_on_success": ["echo_origin_known", "echo_identity_resolved"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_echo",
+        "lines": [
+          "I don't know who I am.",
+          "I have skills. Knowledge. A serial number tattooed on my spine.",
+          "But no memories. Nothing before three years ago.",
+          "I've found fragments. Corporate project files. Something called ECHO.",
+          "I think... I think they made me. Or unmade me.",
+          "Will you help me find the truth?"
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_echo",
+        "lines": [
+          "I was someone. Dr. Elena Voss. Consciousness researcher.",
+          "They used my own work to tear me apart.",
+          "The person I was... she's gone. I'm what's left.",
+          "But that's okay. I've become something new.",
+          "Thank you. For giving me closure.",
+          "The Circuit is my family now. And you're part of that."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Fragmented Past",
+    "ambient_cues": ["memory_static", "data_whisper"],
+    "mission_board_text": "Help Echo recover her stolen memories."
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "messaging",
+  "version": 1,
+  "lists": {
+    "overseer": ["mayor/"]
+  }
+}

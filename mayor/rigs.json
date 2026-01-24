@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "rigs": {
+    "cipherphall": {
+      "git_url": "/Users/shanefisher/Code/gt/cipherphall",
+      "added_at": "2026-01-17T13:09:06.273422-06:00",
+      "beads": {
+        "repo": "",
+      "prefix": "ci"
+      }
+    }
+  }
+}

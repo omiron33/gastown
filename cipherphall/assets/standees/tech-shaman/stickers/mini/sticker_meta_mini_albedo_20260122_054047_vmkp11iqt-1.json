@@ -1,0 +1,13 @@
+{
+  "characterId": "tech-shaman",
+  "generatedAt": "2026-01-22T05:44:34.201903+00:00",
+  "promptLength": 2701,
+  "method": "openai-api",
+  "model": "gpt-image-1.5",
+  "quality": "low",
+  "size": "1024x1024",
+  "revisedPrompt": null,
+  "sourceImagePath": "/Users/shanefisher/Code/cipherphall/assets/standees/tech-shaman/albedo_20260122_054047.png",
+  "variantTag": "vmkp11iqt-1",
+  "tier": "mini"
+}

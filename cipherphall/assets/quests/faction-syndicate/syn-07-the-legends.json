@@ -1,0 +1,108 @@
+{
+  "id": "660e8400-e29b-41d4-a716-446655440119",
+  "slug": "syn-07-the-legends",
+  "title": "The Legends",
+  "category": "faction",
+  "archetype": "scout",
+  "description": "Kira identifies two elite operators for your personal Crew: Nyx the infiltrator and Coda the systems specialist. They're ghosts. Finding them is the first test.",
+  "narrative_beats": [
+    "Paper cranes",
+    "Puzzle trail",
+    "Personal stakes"
+  ],
+  "npc_giver_id": "npc_kira_tanaka",
+  "location_tags": ["SyndicateHQ", "CraneTrail", "PuzzleNetwork"],
+  "risk_tiers_allowed": ["medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_legends_briefing",
+      "type": "talk",
+      "diegetic_text": "Kira briefs you on the candidates. Nyx and Coda. The best. And completely invisible.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_kira_tanaka" }
+    },
+    {
+      "id": "obj_legends_nyx_trail",
+      "type": "scout",
+      "diegetic_text": "Find Nyx. No public presence, no fixed address. But she leaves paper cranes at sites where she's been.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "trail_followed", "value": "nyx_crane_trail" }
+    },
+    {
+      "id": "obj_legends_nyx_meeting",
+      "type": "reach",
+      "diegetic_text": "The cranes lead to a meeting point. She's already there. Waiting.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "zone_enter", "value": "nyx_meeting_point" }
+    },
+    {
+      "id": "obj_legends_coda_puzzles",
+      "type": "hack",
+      "diegetic_text": "Find Coda. Deep web presence under rotating handles. He left calling cards - puzzles.",
+      "target_count": 3,
+      "ordered_index": 3,
+      "success_criteria": { "type": "puzzles_solved", "value": 3 }
+    },
+    {
+      "id": "obj_legends_coda_meeting",
+      "type": "talk",
+      "diegetic_text": "The final puzzle reveals his location. He's impressed you solved them.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "npc_interact", "value": "npc_coda" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 150,
+    "base_creds": 400,
+    "items": [{ "id": "nyx_contact_established", "count": 1 }, { "id": "coda_contact_established", "count": 1 }],
+    "rep_delta": { "syndicate": 40 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.2, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "syn-06-enforcement-protocol", "value": true }
+  ],
+  "unlocks_on_complete": ["syn-07-crew-assembles"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "alternate_lead": "syn-07-crew-assembles",
+    "modifier_on_failure": "crew_trail_cold"
+  },
+  "world_modifiers_on_success": ["nyx_found", "coda_found"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_kira_tanaka",
+        "lines": [
+          "You need Crew. Personal operators who answer to you directly.",
+          "I have two candidates. The best. Nyx and Coda.",
+          "Nyx is an infiltrator. She doesn't exist on any database.",
+          "Look for paper cranes. It's her signature.",
+          "Coda is a systems specialist. Deep web legend.",
+          "He leaves puzzles as calling cards. Solve them.",
+          "Finding them is the first test. They don't work for organizations.",
+          "They work for people they respect."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_nyx",
+        "lines": [
+          "You followed the cranes. Most people give up.",
+          "I've been watching you since the second one.",
+          "You're interesting. Let's talk."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Finding Ghosts",
+    "ambient_cues": ["paper_cranes", "puzzle_chimes"],
+    "mission_board_text": "Find Nyx and Coda. They're legends. They're ghosts. They might be yours."
+  }
+}

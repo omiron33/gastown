@@ -1,0 +1,89 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440005",
+  "slug": "vibework-client-contract-001",
+  "title": "CLIENT PILOT / VIBE APP",
+  "category": "vibework",
+  "archetype": "contract",
+  "description": "Build a tiny vibe app: inventory counter. Plan + first ship required.",
+  "narrative_beats": [
+    "Client request",
+    "Tangible artifact",
+    "Planning lesson",
+    "First ship"
+  ],
+  "npc_giver_id": "npc_yard_vendor",
+  "location_tags": ["MissionBoard", "Ops"],
+  "risk_tiers_allowed": ["low"],
+  "objectives": [
+    {
+      "id": "obj_contract_001_create_project",
+      "type": "verify",
+      "diegetic_text": "Create the project folder for your inventory counter.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "directory_exists", "value": "inventory-counter" }
+    },
+    {
+      "id": "obj_contract_001_init_repo",
+      "type": "verify",
+      "diegetic_text": "Initialize git and make your first commit.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "git_commit_exists", "value": true }
+    },
+    {
+      "id": "obj_contract_001_create_plan",
+      "type": "verify",
+      "diegetic_text": "Write a plan with Outcomes, Scope, and Steps.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "plan_headings_exist", "value": true }
+    },
+    {
+      "id": "obj_contract_001_execute_first_task",
+      "type": "verify",
+      "diegetic_text": "Execute the first task from your plan.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "diff_exists", "value": true }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 0,
+    "base_creds": 0,
+    "quest_evidence": ["work_pu_25", "contract_verified"],
+    "risk_multipliers": { "low": 1.0, "medium": 1.0, "high": 1.0 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "vibework-onboarding-chain", "value": true }
+  ],
+  "unlocks_on_complete": ["vibework-client-contract-002", "vibework-client-contract-003"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_yard_vendor",
+        "lines": [
+          "DELIVERABLE: inventory counter",
+          "REQUIRED: plan + first ship",
+          "PAYMENT: posted on verification",
+          "NOTE: Provider choice allowed (Codex / Claude)"
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "system",
+        "lines": [
+          "WORK CREDIT POSTED",
+          "CONTRACT VERIFIED",
+          "PAYMENT RELEASED"
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Vibe App Pilot",
+    "mission_board_text": "Build a minimal inventory counter app. Plan + ship = payout."
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440207",
+  "slug": "iron-04-bleeding-block",
+  "title": "Bleeding Block",
+  "category": "faction",
+  "archetype": "scout",
+  "description": "Iron Hand's weapons are failing. Old stock, poor maintenance, corporate surplus. Ironjaw knows someone who can fix this - but she's gone underground.",
+  "narrative_beats": [
+    "Equipment crisis",
+    "The forge legend",
+    "Underground contacts"
+  ],
+  "npc_giver_id": "npc_ironjaw",
+  "location_tags": ["IronHandCompound", "UndergroundMarket", "IndustrialRuins"],
+  "risk_tiers_allowed": ["low", "medium"],
+  "objectives": [
+    {
+      "id": "obj_bleed_crisis",
+      "type": "talk",
+      "diegetic_text": "Three fighters wounded by weapon malfunctions this week. Iron Hand needs a real armorer.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_ironjaw" }
+    },
+    {
+      "id": "obj_bleed_legend",
+      "type": "talk",
+      "diegetic_text": "Senna 'Forge' Malik. Best weaponsmith in the district. But she disappeared after losing everything.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "npc_interact", "value": "npc_slate" }
+    },
+    {
+      "id": "obj_bleed_search",
+      "type": "scout",
+      "diegetic_text": "Find Forge. Check the underground markets, old contacts, her former workshop.",
+      "target_count": 3,
+      "ordered_index": 2,
+      "success_criteria": { "type": "locations_searched", "value": 3 }
+    },
+    {
+      "id": "obj_bleed_locate",
+      "type": "reach",
+      "diegetic_text": "She's in the industrial ruins. Living in her old forge. Working small jobs to survive.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "zone_enter", "value": "forge_ruins" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 80,
+    "base_creds": 200,
+    "items": [{ "id": "forge_location", "count": 1 }],
+    "rep_delta": { "ironhand": 20 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.2, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "iron-03-counting-house", "value": true }
+  ],
+  "unlocks_on_complete": ["iron-04-forge-master"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "alternate_lead": "iron-04-forge-master"
+  },
+  "world_modifiers_on_success": ["forge_located"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_ironjaw",
+        "lines": [
+          "Three of my people hurt this week. Weapon malfunctions.",
+          "We're using corporate surplus. Old stock. Dangerous.",
+          "There's a weaponsmith. Senna Malik. They call her Forge.",
+          "Best I've ever seen. But she went dark. Lost her family.",
+          "Find her. Bring her back."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "system",
+        "lines": [
+          "The industrial ruins. Smoke from a makeshift forge.",
+          "Senna Malik works alone. Small repairs. Survival income.",
+          "She knows you're watching. Doesn't run.",
+          "Time to talk."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Find the Armorer",
+    "mission_board_text": "Track down legendary weaponsmith Senna Malik."
+  }
+}

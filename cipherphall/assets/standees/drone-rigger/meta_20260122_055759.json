@@ -1,0 +1,9 @@
+{
+  "characterId": "drone-rigger",
+  "generatedAt": "2026-01-22T05:58:26.076207+00:00",
+  "promptLength": 3475,
+  "method": "comfyui",
+  "model": "flux1-schnell",
+  "size": "1024x1536",
+  "requestId": "1442da7d-8d77-497c-a546-f5b0096095af"
+}

@@ -1,0 +1,209 @@
+description = """
+Combat System — Tactical Tech Combat - Auto-generated from /Users/shanefisher/Code/cipherphall/plans/combat-system-plan.md
+"""
+formula = "combat-system"
+type = "workflow"
+version = 1
+source_plan = "/Users/shanefisher/Code/cipherphall/plans/combat-system-plan.md"
+[convoy]
+name = "Tactical Combat"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Manual Critical Combat Assets + Core Types & State"
+description = """
+Execute all tasks in Phase 1: Manual Critical Combat Assets + Core Types & State:
+- [ ] Define critical combat asset list (hex tiles, cover props, unit standees, gadget props, targeting markers).
+- [ ] Manually create/kitbash MVP combat assets and export to GLB/PNG standees.
+- [ ] Register critical combat assets in the manifest and validate in a combat test scene.
+- [ ] Create `src/app/combat/types.ts` with all interfaces
+- [ ] Create `src/app/combat/state.ts` (combat state store)
+- [ ] Create `src/app/combat/turnMachine.ts` (turn phases)
+- [ ] Define unit, gadget, enemy, and encounter types
+- [ ] Export barrel file `src/app/combat/index.ts`
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Hex Grid System"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Hex Grid System:
+- [ ] Create `src/app/combat/grid/hexGrid.ts` (hex math)
+- [ ] Create `src/app/combat/grid/hexTypes.ts` (tile types)
+- [ ] Implement hex coordinate system (axial)
+- [ ] Create pathfinding on hex grid (A*)
+- [ ] Implement line-of-sight calculation
+- [ ] Add cover detection per hex
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: Unit System"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 3: Unit System:
+- [ ] Create `src/app/combat/units/unitTypes.ts`
+- [ ] Implement player combat unit
+- [ ] Implement enemy unit base class
+- [ ] Create enemy AI behaviors
+- [ ] Implement ally unit controls
+- [ ] Add initiative and turn order
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-4"
+title = "Phase 4: Gadget System"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 4: Gadget System:
+- [ ] Create `src/app/combat/gadgets/gadgetCatalog.ts`
+- [ ] Implement throwable gadgets (grenades)
+- [ ] Implement deployable gadgets (turrets, drones)
+- [ ] Implement consumables (heals, stims)
+- [ ] Add gadget targeting and effects
+- [ ] Integrate with inventory system
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-5"
+title = "Phase 5: Combat Actions"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 5: Combat Actions:
+- [ ] Implement move action
+- [ ] Implement attack action with hit calculation
+- [ ] Implement gadget use action
+- [ ] Implement overwatch action
+- [ ] Implement take cover action
+- [ ] Add action point tracking
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-5"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "phase-6"
+title = "Phase 6: Asset Pipeline Integration"
+needs = ["gate-build"]
+description = """
+Execute all tasks in Phase 6: Asset Pipeline Integration:
+- [ ] Add combat assets to asset catalog
+- [ ] Create prompts for hex tiles (3 types)
+- [ ] Create prompts for gadget models (8 types)
+- [ ] Create prompts for enemy models (6 types)
+- [ ] Create prompts for ally models (4 types)
+- [ ] Add to manifest with combat category
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-7"
+title = "Phase 7: 3D Grid Rendering"
+needs = ["phase-2", "phase-6"]
+description = """
+Execute all tasks in Phase 7: 3D Grid Rendering:
+- [ ] Create `CombatOverlay.tsx` (hex grid layer)
+- [ ] Create `HexTile.tsx` component
+- [ ] Create `CoverIndicator.tsx`
+- [ ] Create `MovementPreview.tsx` (path line)
+- [ ] Create `RangeIndicator.tsx` (attack range)
+- [ ] Add grid show/hide transitions
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-8"
+title = "Phase 8: Combat UI"
+needs = ["phase-7"]
+description = """
+Execute all tasks in Phase 8: Combat UI:
+- [ ] Create `CombatHUD.tsx` wrapper
+- [ ] Create `TurnOrderBar.tsx` (initiative display)
+- [ ] Create `ActionBar.tsx` (move, attack, gadget, etc.)
+- [ ] Create `UnitInfoPanel.tsx` (HP, status)
+- [ ] Create `TargetingReticle.tsx` (hit % display)
+- [ ] Create `DamageNumbers.tsx` (floating text)
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-9"
+title = "Phase 9: Encounter Integration"
+needs = ["phase-3", "phase-4", "phase-5", "phase-8"]
+description = """
+Execute all tasks in Phase 9: Encounter Integration:
+- [ ] Create encounter trigger system
+- [ ] Implement detection-based triggers
+- [ ] Add player-initiated combat
+- [ ] Create zone-based encounters
+- [ ] Implement combat start/end transitions
+- [ ] Connect to quest system
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-10"
+title = "Phase 10: Polish & Balance"
+needs = ["phase-9"]
+description = """
+Execute all tasks in Phase 10: Polish & Balance:
+- [ ] Add sound effect triggers
+- [ ] Implement camera transitions
+- [ ] Add victory/defeat screens
+- [ ] Create combat tutorial
+- [ ] Balance enemy stats and AI
+- [ ] Performance optimization
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-10"]
+description = "Verify build passes before continuing"
+
+[steps.gate]
+type = "build"
+command = "pnpm build"
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["gate-build"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

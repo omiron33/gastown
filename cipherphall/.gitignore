@@ -1,0 +1,51 @@
+# Node / frontend
+node_modules/
+dist/
+.vite/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Rust / Tauri
+target/
+**/target/
+src-tauri/gen/
+src-tauri/.tauri/
+Cargo.lock
+**/Cargo.lock
+
+# App state
+.grid/
+.beads/
+.events.jsonl
+deacon/
+
+# Env files
+.env
+.env.*
+!.env.example
+.env.local
+
+# OS / editor
+.DS_Store
+*.swp
+*.swo
+.idea/
+*.iml
+
+# Large binary files
+*.blend
+*.blend1
+assets/blender_backups/
+blender_backups/
+
+# Render factory
+render-factory/config.env
+render-factory/jobs/pending/*
+render-factory/jobs/running/*
+render-factory/jobs/done/*
+render-factory/jobs/failed/*
+render-factory/logs/*.log
+render-factory/projects/*/output/

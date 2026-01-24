@@ -1,0 +1,70 @@
+description = """
+Image-to-3D Asset Generation Pipeline Plan - Auto-generated from plans/image-to-3d-pipeline-plan.md
+"""
+formula = "image-to-3d-pipeline"
+type = "workflow"
+version = 1
+source_plan = "plans/image-to-3d-pipeline-plan.md"
+[convoy]
+name = "Image-to-3D Pipeline"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Discovery"
+description = """
+Execute all tasks in Phase 1: Discovery:
+- [ ] Audit current asset pipeline, manifest metadata, and loader expectations.
+- [ ] Define MVP asset categories (character + prop) and required provenance fields.
+- [ ] Select image-to-3D generation backend and document its input/output constraints.
+- [ ] Map admin workflow states (prompt, image preview, mesh preview, approval).
+- [ ] Verify Blender CLI availability for headless normalization/export.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Design/Architecture"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Design/Architecture:
+- [ ] Design data model for prompt runs, image artifacts, mesh artifacts, and asset records.
+- [ ] Define storage layout for generated images, raw meshes, and normalized GLBs.
+- [ ] Specify normalization rules (scale, pivot, collider type, tags) for generated assets.
+- [ ] Define admin UI flow and API/agent interface for job orchestration.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: Implementation"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: Implementation:
+- [ ] Implement admin UI to create and track prompt → image jobs.
+- [ ] Implement image generation integration and metadata persistence.
+- [ ] Implement image-to-3D conversion step and store intermediate meshes.
+- [ ] Implement GLB normalization + manifest registration + asset preview.
+- [ ] Hook approved assets into world spawn + character selection (via integration instructions + POI example).
+- [ ] Run end-to-end pipeline on one character and one prop. *(Deferred: requires API keys - OpenAI + Tripo)*
+- [ ] Validate manifest entries, scale, pivot, and colliders (pass `validate:assets`). (Script works, validates 18 assets)
+- [ ] Confirm admin-only gating and no runtime generation exposure. (ADMIN_ENABLED + supportsTauri checks in place)
+- [ ] Verify in-world spawn and character selection for generated assets. *(Deferred: requires runtime testing)*
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-3"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

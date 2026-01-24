@@ -1,0 +1,78 @@
+description = """
+Cyberdeck Diegetic Terminal View - Auto-generated from /Users/shanefisher/Code/cipherphall/plans/cyberdeck-diegetic-terminal-plan.md
+"""
+formula = "cyberdeck-diegetic-terminal"
+type = "workflow"
+version = 1
+source_plan = "/Users/shanefisher/Code/cipherphall/plans/cyberdeck-diegetic-terminal-plan.md"
+[convoy]
+name = "Cyberdeck Diegetic Terminal"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Manual Critical Cyberdeck Asset + UI Refactor"
+description = """
+Execute all tasks in Phase 1: Manual Critical Cyberdeck Asset + UI Refactor:
+- [ ] Manually author/curate the cyberdeck GLB and confirm scale/orientation for first-person view.
+- [ ] Extract terminal markup from `TerminalOverlay` into `TerminalShell` (pure UI component).
+- [ ] Update `TerminalOverlay` to render `TerminalShell` with overlay framing/scrim.
+- [ ] Add a new `TerminalSurface` component that renders `TerminalShell` without overlay chrome.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Cyberdeck Rig + Screen Mapping"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Cyberdeck Rig + Screen Mapping:
+- [ ] Add `cyberdeck_frame.glb` to the assets pipeline (or a dedicated UI assets folder).
+- [ ] Create `CyberdeckRig` R3F component to load the model and attach to the camera.
+- [ ] Add a `screenAnchor` transform for the UI surface.
+- [ ] Render `TerminalSurface` inside the screen area using `Html transform`.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: Interaction Flow + Mode Lock"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: Interaction Flow + Mode Lock:
+- [ ] In `WorldScreen`, replace `TerminalOverlay` with `CyberdeckScreen` for terminal interactions.
+- [ ] Store/restore camera mode when entering/exiting cyberdeck mode.
+- [ ] Ensure input is routed to terminal UI and world controls are disabled.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-4"
+title = "Phase 4: Validation & Polish"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 4: Validation & Polish:
+- [ ] Verify the cyberdeck fills the viewport in first-person mode.
+- [ ] Confirm player/world remains static in terminal mode.
+- [ ] Ensure UI readability and pointer alignment on the screen.
+- [ ] Validate exit handling and world state persistence.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-4"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

@@ -1,0 +1,82 @@
+{
+  "id": "660e8400-e29b-41d4-a716-446655440100",
+  "slug": "syn-00-faction-choice",
+  "title": "The Corporate Ladder",
+  "category": "faction",
+  "archetype": "choose",
+  "description": "Three paths diverge in the shadow of the ICE Wall. The Syndicate offers structure, protocol, and surgical precision. Choose your allegiance.",
+  "narrative_beats": [
+    "Faction crossroads",
+    "Philosophy revealed",
+    "Commitment required"
+  ],
+  "npc_giver_id": null,
+  "location_tags": ["Latchpoint", "FactionCrossroads"],
+  "risk_tiers_allowed": ["low"],
+  "objectives": [
+    {
+      "id": "obj_faction_research",
+      "type": "scout",
+      "diegetic_text": "Learn about the three factions vying for influence.",
+      "target_count": 3,
+      "ordered_index": 0,
+      "success_criteria": { "type": "faction_intel_gathered", "value": ["syndicate", "ironhand", "circuit"] }
+    },
+    {
+      "id": "obj_faction_choose_syndicate",
+      "type": "choose",
+      "diegetic_text": "Commit to the Syndicate path. Clean code. Clean cuts.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "faction_selected", "value": "syndicate" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 100,
+    "base_creds": 0,
+    "items": [{ "id": "syndicate_access_token", "count": 1 }],
+    "rep_delta": { "syndicate": 100 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.0, "high": 1.0 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "onboard-retrieve-token", "value": true }
+  ],
+  "unlocks_on_complete": ["syn-01-rumor-mill"],
+  "fail_forward_rules": {
+    "enabled": false
+  },
+  "world_modifiers_on_success": ["faction_syndicate_joined"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "system",
+        "lines": [
+          "The ICE Wall looms. You can't break it alone.",
+          "Three factions offer paths to power. Each demands commitment.",
+          "The Syndicate: ex-corporate operatives who run tighter than the corps ever did.",
+          "Choose wisely. This shapes everything that follows."
+        ]
+      }
+    ],
+    "player_choices": [
+      { "id": "choose_syndicate", "text": "The Syndicate. Structure wins.", "action": "select_faction_syndicate" },
+      { "id": "choose_ironhand", "text": "The Iron Hand. Strength wins.", "action": "select_faction_ironhand" },
+      { "id": "choose_circuit", "text": "The Circuit. Understanding wins.", "action": "select_faction_circuit" },
+      { "id": "need_more_info", "text": "Tell me more about each.", "action": "show_faction_details" }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "system",
+        "lines": [
+          "The Syndicate acknowledges your interest.",
+          "But interest is not membership. Prove yourself."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Choose Your Path",
+    "mission_board_text": "Three factions. Three philosophies. One choice."
+  }
+}

@@ -1,0 +1,63 @@
+description = """
+Manual ChatGPT Asset Generation Workflow - Auto-generated from /Users/shanefisher/Code/cipherphall/plans/manual-chatgpt-asset-gen-plan.md
+"""
+formula = "manual-chatgpt-asset-gen"
+type = "workflow"
+version = 1
+source_plan = "/Users/shanefisher/Code/cipherphall/plans/manual-chatgpt-asset-gen-plan.md"
+[convoy]
+name = "Manual ChatGPT Asset Gen"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Prompt Export System"
+description = """
+Execute all tasks in Phase 1: Prompt Export System:
+- [ ] Create ChatGPT batch export manifest schema
+- [ ] Add export function to asset pipeline
+- [ ] Generate README with ChatGPT workflow instructions
+- [ ] Add "Export for ChatGPT" button to Admin Asset Pipeline UI
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: ChatGPT Workflow Instructions"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: ChatGPT Workflow Instructions:
+
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: Import System"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: Import System:
+- [ ] Create import function that reads manifest and matches images
+- [ ] Validate imported images (PNG, dimensions)
+- [ ] Copy matched images to asset pipeline paths
+- [ ] Update asset state to image_ready on successful import
+- [ ] Add "Import ChatGPT Batch" button to UI
+- [ ] Show import preview with match status
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-3"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

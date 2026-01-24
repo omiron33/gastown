@@ -1,0 +1,15 @@
+{
+  "id": "img-1768527193193",
+  "index": 3,
+  "prompt": "Create a stylized, low-poly 3D game asset in the style of Kenney asset packs.\n\nRequirements:\n- Clean, simple geometry (faceted/low-poly aesthetic)\n- Flat or very lightly shaded colors (no gradients, no painterly texture)\n- Bright, readable color palette\n- Game-ready proportions\n- No tiny details, no cloth wrinkles, no noise\n- Smooth surfaces suitable for mesh reconstruction\n- Plain neutral background (solid gray or white)\n- Even, studio-style lighting (no dramatic shadows)\n\nStyle constraints:\n- Looks like it belongs in a Kenney asset pack\n- Simple shapes over realism\n- Readable silhouette at small size\n- No photorealism, no anime style, no painterly style\n\n\n\nPose & framing (for creatures/animals):\n- Full body visible from head to tail/feet\n- Natural standing pose on all legs (if quadruped)\n- Profile or slight 3/4 view to show body shape\n- Centered in frame with padding\n- Standing on simple ground plane\n- Show proportions accurately (not anthropomorphized unless specified)\n- Natural animal anatomy and posture\n\n\nDistrict aesthetic: Neutral zone aesthetic. Mix of clean and worn surfaces. Central landmark architecture.\n\n\nAsset Details:\nAsset: Player Avatar\nRole: This is a character in a cyberpunk RPG\nDescription: A shadowrun-style male elf street samurai. Tall, lean athletic build with sharp angular elven features and pointed ears. Cybernetic eye with glowing red iris replacing left eye, visible tech around the socket. Carries a sleek black katana on back. Wearing tactical cyberpunk street gear - armored jacket, combat pants, boots. Confident combat-ready stance. Dark hair, pale skin. Subtle elven elegance mixed with street warrior edge.\nContext: Player character avatar - shadowrun elf with katana and cyber eye",
+  "model": "gpt-image-1.5",
+  "size": "1024x1024",
+  "quality": "auto",
+  "background": "opaque",
+  "output_format": "png",
+  "output_compression": null,
+  "request_id": "req_c89444f349764b2081d2171e583731f1",
+  "revised_prompt": null,
+  "created_at": "2026-01-16T01:33:13.193783+00:00",
+  "image_count": 4
+}

@@ -1,0 +1,63 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440006",
+  "slug": "vibework-client-contract-002",
+  "title": "COURIER / MIRROR REQUIRED",
+  "category": "vibework",
+  "archetype": "contract",
+  "description": "Link your project to a remote and push history somewhere that can be retrieved.",
+  "narrative_beats": [
+    "Publish the artifact",
+    "Mirror established",
+    "No secrets required"
+  ],
+  "npc_giver_id": "npc_courier_api",
+  "location_tags": ["MissionBoard", "Ops"],
+  "risk_tiers_allowed": ["low"],
+  "objectives": [
+    {
+      "id": "obj_contract_002_link_remote",
+      "type": "verify",
+      "diegetic_text": "Add a remote origin and push your history.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "git_remote_exists", "value": "origin" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 0,
+    "base_creds": 0,
+    "quest_evidence": ["work_pu_5_bonus"],
+    "risk_multipliers": { "low": 1.0, "medium": 1.0, "high": 1.0 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "vibework-client-contract-001", "value": true }
+  ],
+  "unlocks_on_complete": [],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_courier_api",
+        "lines": [
+          "DELIVERABLE: remote mirror",
+          "ACCEPTED: local mirror OR public mirror",
+          "PAYMENT: bonus on verification",
+          "WARNING: no secrets required"
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "system",
+        "lines": [
+          "MIRROR CONFIRMED",
+          "WORK CREDIT POSTED"
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Optional Advanced",
+    "mission_board_text": "Link a remote mirror. Local bare repo or GitHub accepted. Bonus payout."
+  }
+}

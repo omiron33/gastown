@@ -1,0 +1,70 @@
+description = """
+Image Gen Backend Toggle (OpenAI vs ComfyUI) - Auto-generated from /Users/shanefisher/Code/cipherphall/plans/image-gen-backend-toggle-plan.md
+"""
+formula = "image-gen-backend-toggle"
+type = "workflow"
+version = 1
+source_plan = "/Users/shanefisher/Code/cipherphall/plans/image-gen-backend-toggle-plan.md"
+[convoy]
+name = "Image Gen Backend Toggle"
+threat_level = "standard"
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Backend Wiring"
+description = """
+Execute all tasks in Phase 1: Backend Wiring:
+- [ ] Add ComfyUI generation path in Tauri (queue prompt, poll history, download output).
+- [ ] Accept backend selector in image generation commands and route accordingly.
+- [ ] Store backend label in metadata (image model field or method).
+- [ ] Route sticker generation through ComfyUI when backend is local.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Frontend Toggle + Routing"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Frontend Toggle + Routing:
+- [ ] Add backend toggle UI and persist selection.
+- [ ] Route standee image generation and catalog image generation via selected backend.
+- [ ] Ensure admin image generation settings include backend selector.
+- [ ] Ignore generated standee/export assets in Vite watch to avoid HMR reloads.
+- [ ] Defer preview/results until image + stickers complete; show preview spinner during generation.
+- [ ] Clarify sticker prompt to enforce hexagon shape and pointy-top rotation.
+- [ ] Attach model/tier metadata to standee images and stickers (naming + UI badges).
+- [ ] Strip white ComfyUI backgrounds to restore transparent standee alpha.
+- [ ] Split pipeline controls into Prompt/Image/Stickers/Variants/Mesh/Full Pipeline with confirm modal.
+- [ ] Auto-run local base pipeline (prompt/image/stickers/mesh) after character creation.
+- [ ] Load latest prompt from history when character selected.
+- [ ] Add mesh delete command + UI action.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "phase-3"
+title = "Phase 3: Validation"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3: Validation:
+- [ ] Run a local ComfyUI generation from the UI with the chibi prompt.
+- [ ] Verify OpenAI path still works via toggle.
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-3"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

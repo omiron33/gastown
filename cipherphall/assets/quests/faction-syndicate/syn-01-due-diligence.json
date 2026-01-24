@@ -1,0 +1,119 @@
+{
+  "id": "660e8400-e29b-41d4-a716-446655440102",
+  "slug": "syn-01-due-diligence",
+  "title": "Due Diligence",
+  "category": "faction",
+  "archetype": "retrieve",
+  "description": "Kira Tanaka doesn't take walk-ins. Her screening process is the job. The manifest you're reconstructing? It's your own activity logs.",
+  "narrative_beats": [
+    "The test begins",
+    "Data reconstruction",
+    "Ambush survival",
+    "The reveal"
+  ],
+  "npc_giver_id": null,
+  "location_tags": ["RelaySpire", "DeadDrop", "AmbushSite"],
+  "risk_tiers_allowed": ["low", "medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_dd_locate_drop",
+      "type": "reach",
+      "diegetic_text": "Locate the dead drop in the Relay Spire. The coordinates were embedded in a shipment manifest.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "zone_enter", "value": "relay_spire_dead_drop" }
+    },
+    {
+      "id": "obj_dd_reconstruct",
+      "type": "hack",
+      "diegetic_text": "The manifest is corrupted. Reconstruct the data.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "ether_run_complete", "value": "manifest_reconstruction" },
+      "class_variants": {
+        "decker": { "description": "Pattern recognition through the noise - this is what you were born for" },
+        "fixer": { "description": "Cross-reference with known data sources - your network knows pieces" },
+        "architect": { "description": "Structural analysis of the corruption pattern - deliberate, not random" }
+      }
+    },
+    {
+      "id": "obj_dd_deliver",
+      "type": "reach",
+      "diegetic_text": "Deliver the reconstructed manifest to coordinates embedded in the header.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "zone_enter", "value": "manifest_delivery_site" }
+    },
+    {
+      "id": "obj_dd_survive_ambush",
+      "type": "defend",
+      "diegetic_text": "Someone's waiting at the drop point. Survive.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "combat_complete", "value": "dead_drop_ambush" }
+    },
+    {
+      "id": "obj_dd_meet_kira",
+      "type": "talk",
+      "diegetic_text": "A figure emerges from the shadows. Kira Tanaka. She's been watching the whole time.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "npc_interact", "value": "npc_kira_tanaka" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 150,
+    "base_creds": 300,
+    "items": [{ "id": "syndicate_provisional_badge", "count": 1 }],
+    "rep_delta": { "syndicate": 50 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.25, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "syn-01-rumor-mill", "value": true }
+  ],
+  "unlocks_on_complete": ["syn-01a-mika-debt", "syn-01b-chrome-gambit", "syn-02-vex-files"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "alternate_lead": "syn-01-due-diligence-retry",
+    "modifier_on_failure": "kira_disappointed"
+  },
+  "world_modifiers_on_success": ["syndicate_provisional_member", "kira_aware"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "system",
+        "lines": [
+          "The dead drop contains a corrupted manifest.",
+          "Reconstruct it. Follow the coordinates in the header.",
+          "This is a test. Act like it."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_kira_tanaka",
+        "lines": [
+          "The manifest you reconstructed? It was your own activity logs.",
+          "I've been profiling you since your first Ether run.",
+          "You recognized the pattern. That tells me something.",
+          "Provisional access granted. Don't make me regret it."
+        ]
+      }
+    ],
+    "quest_complete_failure": [
+      {
+        "speaker": "npc_kira_tanaka",
+        "lines": [
+          "You missed the pattern. That's... disappointing.",
+          "Come back when you're ready to see what's in front of you."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Syndicate Screening",
+    "ambient_cues": ["data_corruption", "surveillance_ping"],
+    "mission_board_text": "A dead drop contains a test. Reconstruct the data. Follow the coordinates. Survive."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "characterId": "neko-gal",
+  "defaultMeshId": null,
+  "entries": [
+    {
+      "id": "mesh-1769221372443",
+      "imagePath": "/Users/shanefisher/Code/cipherphall/assets/standees/neko-gal/albedo_final_gpt_image_1_5_20260124_022019.png",
+      "meshPath": "/Users/shanefisher/Code/cipherphall/assets/exported/glb/standees/neko-gal/albedo_final_gpt_image_1_5_20260124_022019.glb",
+      "createdAt": "2026-01-24T02:22:52.443063+00:00",
+      "isDefault": false
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440208",
+  "slug": "iron-04-forge-master",
+  "title": "Forge Master",
+  "category": "faction",
+  "archetype": "favor",
+  "description": "Senna 'Forge' Malik lost her family to corporate violence. She'll work for Iron Hand - but first, she needs closure. The killers are still out there.",
+  "narrative_beats": [
+    "Forge's price",
+    "The Cutters",
+    "Daughter's necklace",
+    "The new forge"
+  ],
+  "npc_giver_id": "npc_forge",
+  "location_tags": ["ForgeRuins", "CutterTerritory", "NewForge"],
+  "risk_tiers_allowed": ["medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_forge_price",
+      "type": "talk",
+      "diegetic_text": "Forge agrees to work - but she needs something first. The Cutters killed her family. She wants justice.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_forge" }
+    },
+    {
+      "id": "obj_forge_cutters",
+      "type": "scout",
+      "diegetic_text": "The Cutters are a small gang. Hired muscle. Find who paid them.",
+      "target_count": 1,
+      "ordered_index": 1,
+      "success_criteria": { "type": "intel_gathered", "value": "cutter_employer" }
+    },
+    {
+      "id": "obj_forge_strike",
+      "type": "clear",
+      "diegetic_text": "Eliminate the Cutter leadership. Forge wants to be there.",
+      "target_count": 3,
+      "ordered_index": 2,
+      "success_criteria": { "type": "targets_eliminated", "value": "cutter_leaders" }
+    },
+    {
+      "id": "obj_forge_necklace",
+      "type": "collect",
+      "diegetic_text": "Her daughter's necklace. The Cutter boss took it as a trophy. Recover it.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "item_acquired", "value": "daughter_necklace" }
+    },
+    {
+      "id": "obj_forge_closure",
+      "type": "talk",
+      "diegetic_text": "Give Forge the necklace. Help her find closure, not just revenge.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "npc_interact", "value": "npc_forge" }
+    },
+    {
+      "id": "obj_forge_setup",
+      "type": "reach",
+      "diegetic_text": "Help Forge set up a proper workshop in Iron Hand territory. She's ready to work.",
+      "target_count": 1,
+      "ordered_index": 5,
+      "success_criteria": { "type": "zone_enter", "value": "new_forge_workshop" }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 225,
+    "base_creds": 550,
+    "items": [{ "id": "forge_custom_weapon", "count": 1 }],
+    "rep_delta": { "ironhand": 75 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.3, "high": 1.6 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "iron-04-bleeding-block", "value": true }
+  ],
+  "unlocks_on_complete": ["iron-04a-senna-ghost", "iron-05-supply-chain"],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "forge_incomplete_revenge"
+  },
+  "world_modifiers_on_success": ["forge_recruited", "refinery_role_filled", "cutters_eliminated", "weapon_quality_improved"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_forge",
+        "lines": [
+          "I know why you're here. Ironjaw needs weapons that work.",
+          "I can do that. Used to be the best.",
+          "But I need something first.",
+          "The Cutters. They killed my husband. My daughter.",
+          "Took her necklace as a trophy.",
+          "I want them dead. And I want that necklace back.",
+          "Then I'll build whatever Iron Hand needs."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_forge",
+        "lines": [
+          "The necklace. She made it in school. Wire and scrap.",
+          "I thought revenge would feel better.",
+          "It doesn't. But it's done.",
+          "Show me the workshop. I'm ready to work.",
+          "Your weapons will never fail. I promise you that."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Justice for Family",
+    "ambient_cues": ["forge_fire", "metal_working"],
+    "mission_board_text": "Help Forge avenge her family. Gain a master weaponsmith."
+  }
+}

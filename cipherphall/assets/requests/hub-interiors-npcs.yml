@@ -1,0 +1,27 @@
+requestId: hub-interiors-npcs
+style: neon-noir
+scale: meters
+licenseRequired: CC0
+requests:
+  - category: building
+    tags: [hub, exterior, shell]
+    targetBudget:
+      maxTriangles: 12000
+      maxTextureSize: 2048
+  - category: prop
+    tags: [interior, clinic, ops, vendor]
+    targetBudget:
+      maxTriangles: 5000
+      maxTextureSize: 1024
+  - category: npc
+    tags: [hub, vendor, ops, clinic]
+    targetBudget:
+      maxTriangles: 8000
+      maxTextureSize: 2048
+  - category: animation
+    tags: [idle, walk, run, interact]
+    targetBudget:
+      maxClips: 8
+notes: >-
+  First pass focuses on modular kits and stylized characters that read well
+  under emissive lighting. Requests should avoid heavy photogrammetry.

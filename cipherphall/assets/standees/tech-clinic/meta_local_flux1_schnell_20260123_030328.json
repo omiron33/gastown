@@ -1,0 +1,10 @@
+{
+  "characterId": "tech-clinic",
+  "generatedAt": "2026-01-23T03:04:22.928205+00:00",
+  "promptLength": 2003,
+  "method": "comfyui",
+  "model": "flux1-schnell",
+  "tier": "local",
+  "size": "2048x2048",
+  "requestId": "6fbdcbf1-bff3-4ea1-9e63-5d7388a02921"
+}

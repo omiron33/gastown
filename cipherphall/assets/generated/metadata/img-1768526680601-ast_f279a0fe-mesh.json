@@ -1,0 +1,10 @@
+{
+  "run_id": "img-1768526680601-ast_f279a0fe",
+  "backend": "tripo",
+  "image_path": "assets/generated/images/img-1768526720156_2.png",
+  "mesh_path": "/Users/shanefisher/Code/cipherphall/assets/generated/meshes/img-1768526680601-ast_f279a0fe/tripo/model.glb",
+  "task_id": "1a995df3-f1ed-4693-be24-affa153edd69",
+  "model_url": "https://tripo-data.rg1.data.tripo3d.com/tcli_afafdb6d46f44df8b4aa6cc050a1f9b4/20260116/1a995df3-f1ed-4693-be24-affa153edd69/tripo_pbr_model_1a995df3-f1ed-4693-be24-affa153edd69.glb?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly90cmlwby1kYXRhLnJnMS5kYXRhLnRyaXBvM2QuY29tL3RjbGlfYWZhZmRiNmQ0NmY0NGRmOGI0YWE2Y2MwNTBhMWY5YjQvMjAyNjAxMTYvMWE5OTVkZjMtZjFlZC00NjkzLWJlMjQtYWZmYTE1M2VkZDY5L3RyaXBvX3Bicl9tb2RlbF8xYTk5NWRmMy1mMWVkLTQ2OTMtYmUyNC1hZmZhMTUzZWRkNjkuZ2xiIiwiQ29uZGl0aW9uIjp7IkRhdGVMZXNzVGhhbiI6eyJBV1M6RXBvY2hUaW1lIjoxNzY4NjA4MDAwfX19XX0_&Signature=RYRG1FqLRRpAwhQNJFbeOEbvUw343wPHJRXJZoZ1hb4W5VIBx1gqEMfTC~hQt6dhl6exov5-IvbGfZlZhNv7LzJv6U2fZewq5CigjyvsR4TZYRVo3Dox3QV~KgCp8S~OILb6LxdTYGNewRmFZGvRWTIu0p8-vGHCawkwBlAN2JK7vSQhiAnCjqsdzBp9aNOYq6H4OSrPKdCOgi5pzCN3nAd1HwJF6tFbiCFckO6rPAC-wvhPH0P2lRZkFespwHHFNjFw0BzeGv35LExT4rL9YkoV1eN7ilsTY~vuCp2iRvY83oZI6PXr1WX3oejo4FdyCCerWplI42VpAi3kmDzarg__&Key-Pair-Id=K1676C64NMVM2J",
+  "status": "completed",
+  "created_at": "2026-01-16T01:41:58.223198+00:00"
+}

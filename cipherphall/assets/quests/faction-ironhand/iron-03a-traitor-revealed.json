@@ -1,0 +1,112 @@
+{
+  "id": "670e8400-e29b-41d4-a716-446655440206",
+  "slug": "iron-03a-traitor-revealed",
+  "title": "Traitor Revealed",
+  "category": "side",
+  "archetype": "decode",
+  "description": "Ledger's numbers don't lie. The backup ambush wasn't bad luck - someone talked. Follow the financial trail to find the traitor.",
+  "narrative_beats": [
+    "Pattern recognition",
+    "Three suspects",
+    "The proof",
+    "Justice or mercy"
+  ],
+  "npc_giver_id": "npc_ledger",
+  "location_tags": ["LedgerBasement", "IronHandCompound", "SuspectLocations"],
+  "risk_tiers_allowed": ["medium", "high"],
+  "objectives": [
+    {
+      "id": "obj_traitor_patterns",
+      "type": "talk",
+      "diegetic_text": "Ledger has found financial anomalies. Someone in Iron Hand is being paid.",
+      "target_count": 1,
+      "ordered_index": 0,
+      "success_criteria": { "type": "npc_interact", "value": "npc_ledger" }
+    },
+    {
+      "id": "obj_traitor_suspects",
+      "type": "scout",
+      "diegetic_text": "Three suspects: Cinder (lieutenant), Tracks (logistics), Hollow (communications). Investigate each.",
+      "target_count": 3,
+      "ordered_index": 1,
+      "success_criteria": { "type": "intel_gathered", "value": "suspect_investigation" }
+    },
+    {
+      "id": "obj_traitor_proof",
+      "type": "collect",
+      "diegetic_text": "Find proof. Physical evidence, digital trails, or witness testimony.",
+      "target_count": 1,
+      "ordered_index": 2,
+      "success_criteria": { "type": "item_acquired", "value": "traitor_evidence" }
+    },
+    {
+      "id": "obj_traitor_confront",
+      "type": "talk",
+      "diegetic_text": "Confront the traitor. It's Hollow - she's being blackmailed. Her son is hostage.",
+      "target_count": 1,
+      "ordered_index": 3,
+      "success_criteria": { "type": "npc_interact", "value": "npc_hollow" }
+    },
+    {
+      "id": "obj_traitor_decision",
+      "type": "choose",
+      "diegetic_text": "Hollow's fate. Ironjaw wants blood. But her son is innocent.",
+      "target_count": 1,
+      "ordered_index": 4,
+      "success_criteria": { "type": "choice_made", "value": "hollow_fate" },
+      "class_variants": {
+        "decker": { "description": "Fake her death, relocate her and son - feed false intel back" },
+        "fixer": { "description": "Rescue her son first - then let Ironjaw decide with full context" },
+        "architect": { "description": "Execute her publicly - the law is the law, no exceptions" }
+      }
+    }
+  ],
+  "reward_bundle": {
+    "base_xp": 150,
+    "base_creds": 400,
+    "items": [{ "id": "ledger_loyalty", "count": 1 }],
+    "rep_delta": { "ironhand": 40 },
+    "risk_multipliers": { "low": 1.0, "medium": 1.25, "high": 1.5 }
+  },
+  "unlock_gates": [
+    { "type": "quest_complete", "key": "iron-03-counting-house", "value": true }
+  ],
+  "unlocks_on_complete": [],
+  "fail_forward_rules": {
+    "enabled": true,
+    "modifier_on_failure": "traitor_escapes"
+  },
+  "world_modifiers_on_success": ["traitor_handled", "hollow_fate_decided", "intel_leak_plugged"],
+  "repeatable": false,
+  "dialogue": {
+    "quest_start": [
+      {
+        "speaker": "npc_ledger",
+        "lines": [
+          "Numbers don't lie. People do.",
+          "Someone in Iron Hand has been receiving payments. Corporate. Encrypted.",
+          "Three people had access to backup route information.",
+          "Cinder. Tracks. Hollow.",
+          "Find me proof. Then we handle it properly."
+        ]
+      }
+    ],
+    "quest_complete_success": [
+      {
+        "speaker": "npc_ironjaw",
+        "lines": [
+          "Hollow. She's been with us eight years.",
+          "Her son... I didn't know.",
+          "You handled this your way. Maybe that was right.",
+          "Either way, the leak is plugged.",
+          "Ledger, you did good work. Keep watching the numbers."
+        ]
+      }
+    ]
+  },
+  "presentation": {
+    "ui_tagline": "Hunt the Mole",
+    "ambient_cues": ["paper_shuffle", "accusation_tension"],
+    "mission_board_text": "Follow the money to find the traitor in Iron Hand."
+  }
+}
