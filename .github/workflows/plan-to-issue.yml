@@ -1,0 +1,104 @@
+name: Create Issue from Plan
+
+on:
+  push:
+    paths:
+      - 'plans/*.md'
+    branches:
+      - main
+  pull_request:
+    paths:
+      - 'plans/*.md'
+
+jobs:
+  create-issue:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Get changed plan files
+        id: changed-files
+        run: |
+          # Get list of added/modified plan files
+          PLANS=$(git diff --name-only HEAD~1 HEAD -- 'plans/*.md' | grep -v TEMPLATE.md || true)
+          echo "plans=$PLANS" >> $GITHUB_OUTPUT
+          echo "Found plans: $PLANS"
+
+      - name: Create issues for new plans
+        if: steps.changed-files.outputs.plans != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const plans = '${{ steps.changed-files.outputs.plans }}'.split('\n').filter(p => p);
+
+            for (const planPath of plans) {
+              const content = fs.readFileSync(planPath, 'utf8');
+
+              // Extract title from first heading
+              const titleMatch = content.match(/^#\s+(?:Feature:\s*)?(.+)/m);
+              const title = titleMatch ? titleMatch[1].trim() : planPath.replace('plans/', '').replace('.md', '');
+
+              // Extract summary section
+              const summaryMatch = content.match(/## Summary\n\n([\s\S]*?)(?=\n## |\n$)/);
+              const summary = summaryMatch ? summaryMatch[1].trim() : 'See plan file for details.';
+
+              // Check if issue already exists
+              const existingIssues = await github.rest.issues.listForRepo({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                labels: 'fork-plan',
+                state: 'all'
+              });
+
+              const exists = existingIssues.data.some(issue =>
+                issue.title.includes(title) || issue.body?.includes(planPath)
+              );
+
+              if (!exists) {
+                await github.rest.issues.create({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  title: `[Fork Plan] ${title}`,
+                  body: `## Plan File\n\n\`${planPath}\`\n\n## Summary\n\n${summary}\n\n---\n\n*Auto-generated from plan file. See the plan for full details.*`,
+                  labels: ['fork-plan', 'enhancement']
+                });
+                console.log(`Created issue for: ${title}`);
+              } else {
+                console.log(`Issue already exists for: ${title}`);
+              }
+            }
+
+  validate-plan:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate plan format
+        run: |
+          for plan in plans/*.md; do
+            if [[ "$plan" == "plans/TEMPLATE.md" ]]; then
+              continue
+            fi
+
+            echo "Validating $plan..."
+
+            # Check for required sections
+            if ! grep -q "## Summary" "$plan"; then
+              echo "ERROR: $plan missing ## Summary section"
+              exit 1
+            fi
+
+            if ! grep -q "## Implementation Plan" "$plan" && ! grep -q "## Implementation" "$plan"; then
+              echo "ERROR: $plan missing ## Implementation section"
+              exit 1
+            fi
+
+            echo "OK: $plan"
+          done
