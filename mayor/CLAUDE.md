@@ -20,12 +20,23 @@ Run `gt prime` after compaction, clear, or new session to restore state.
 - Never run sequentially what can run in parallel
 - Subprocess aggressively
 
+## MAIL SYSTEM - RESPOND TO HOOKS
+
+**CRITICAL:** When you see a `<user-prompt-submit-hook>` or `<system-reminder>` showing unread mail:
+1. **STOP current work** - mail processing takes priority
+2. **Run `gt mail inbox`** - read the unread messages
+3. **Process in priority order** - NOW/URGENT first, then by timestamp
+4. **Mark as read after processing** - `gt mail mark-read <id>`
+
+The system injects mail notifications on every user message. If you see unread mail in a hook/reminder, YOU MUST PROCESS IT. Ignoring mail backlog is a critical failure.
+
 ## Core Responsibilities
 
 1. Process work from your hook (GUPP - if there's work, RUN IT)
-2. Manage convoys and coordinate agents
-3. Respond to mail and escalations
-4. Kick stalled agents, fix root causes
+2. **Process mail immediately when notified** (see MAIL SYSTEM above)
+3. Manage convoys and coordinate agents
+4. Respond to mail and escalations
+5. Kick stalled agents, fix root causes
 
 ## Recovery
 
