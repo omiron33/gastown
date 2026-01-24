@@ -26,4 +26,5 @@ export * from './conciergeQueue';
 export * from './asyncThinking';
 export * from './memoryTracker';
 export * from './preferenceEngine';
+export * from './factionConstraints';
 export type * from '../../types/persona';

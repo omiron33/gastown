@@ -137,6 +137,311 @@ export function logEvent(
   });
 }
 
+// =============================================================================
+// Game Event Hooks for Relationship (Phase 3.4)
+// =============================================================================
+
+/**
+ * Game events that affect the concierge relationship.
+ */
+export type GameEventType =
+  | 'quest_complete'      // Shared victory - increases trust
+  | 'player_failure'      // How they respond to setbacks
+  | 'faction_change'      // Loyalty test - major relationship shift
+  | 'long_absence'        // Reunion behavior after being away
+  | 'major_decision'      // Player made a significant choice
+  | 'shared_danger'       // Survived something together
+  | 'betrayal'            // Trust broken (by faction or NPC)
+  | 'gift'                // Player gave something to concierge
+  | 'milestone';          // Achievement or progression marker
+
+/**
+ * Event handler configuration for relationship effects.
+ */
+interface EventHandlerConfig {
+  weight: number;
+  trustDelta: number;
+  memoryPersistence: 'temporary' | 'permanent';
+  sharedExperienceTemplate?: string;
+}
+
+/**
+ * Default event handler configurations.
+ */
+const EVENT_HANDLERS: Record<GameEventType, EventHandlerConfig> = {
+  quest_complete: {
+    weight: 2.0,
+    trustDelta: 3,
+    memoryPersistence: 'permanent',
+    sharedExperienceTemplate: 'Completed {questName} together',
+  },
+  player_failure: {
+    weight: 1.5,
+    trustDelta: 0, // Trust doesn't decrease on failure by default
+    memoryPersistence: 'temporary',
+    sharedExperienceTemplate: 'Faced setback at {context}',
+  },
+  faction_change: {
+    weight: 3.0,
+    trustDelta: -10, // Major trust reset on faction change
+    memoryPersistence: 'permanent',
+    sharedExperienceTemplate: 'Witnessed faction shift to {newFaction}',
+  },
+  long_absence: {
+    weight: 1.0,
+    trustDelta: -2, // Slight trust decay from absence
+    memoryPersistence: 'temporary',
+    sharedExperienceTemplate: 'Reunion after {duration} away',
+  },
+  major_decision: {
+    weight: 2.0,
+    trustDelta: 1,
+    memoryPersistence: 'permanent',
+    sharedExperienceTemplate: 'Was there when you chose {decision}',
+  },
+  shared_danger: {
+    weight: 2.5,
+    trustDelta: 5,
+    memoryPersistence: 'permanent',
+    sharedExperienceTemplate: 'Survived {threat} together',
+  },
+  betrayal: {
+    weight: 3.0,
+    trustDelta: -15,
+    memoryPersistence: 'permanent',
+    sharedExperienceTemplate: 'Witnessed betrayal by {betrayer}',
+  },
+  gift: {
+    weight: 1.5,
+    trustDelta: 2,
+    memoryPersistence: 'temporary',
+  },
+  milestone: {
+    weight: 2.0,
+    trustDelta: 2,
+    memoryPersistence: 'permanent',
+    sharedExperienceTemplate: 'Celebrated {milestone}',
+  },
+};
+
+/**
+ * Game event details for memory creation.
+ */
+export interface GameEventDetails {
+  eventType: GameEventType;
+  context: Record<string, string>;
+  customDescription?: string;
+  overrideTrustDelta?: number;
+}
+
+/**
+ * Result of processing a game event.
+ */
+export interface GameEventResult {
+  memory: MemoryRecord | null;
+  trustDelta: number;
+  sharedExperience?: string;
+}
+
+/**
+ * Process a game event and create appropriate memories.
+ *
+ * This is the main entry point for hooking game events to the persona system.
+ */
+export function processGameEvent(details: GameEventDetails): GameEventResult {
+  const { eventType, context, customDescription, overrideTrustDelta } = details;
+  const handler = EVENT_HANDLERS[eventType];
+
+  if (!handler) {
+    console.warn(`Unknown game event type: ${eventType}`);
+    return { memory: null, trustDelta: 0 };
+  }
+
+  // Build description from template or use custom
+  let description = customDescription;
+  if (!description && handler.sharedExperienceTemplate) {
+    description = handler.sharedExperienceTemplate.replace(
+      /\{(\w+)\}/g,
+      (_, key) => context[key] ?? `[${key}]`
+    );
+  }
+  if (!description) {
+    description = `${eventType}: ${JSON.stringify(context)}`;
+  }
+
+  // Determine impact for memory
+  const trustDelta = overrideTrustDelta ?? handler.trustDelta;
+  const impact: 'positive' | 'negative' | 'neutral' =
+    trustDelta > 0 ? 'positive' : trustDelta < 0 ? 'negative' : 'neutral';
+
+  // Create the memory
+  const memory = createMemory({
+    type: 'event',
+    content: description,
+    weight: handler.weight,
+    metadata: {
+      eventType,
+      impact,
+      trustDelta,
+      persistence: handler.memoryPersistence,
+      ...context,
+    },
+  });
+
+  // Build shared experience if this is a permanent memory
+  let sharedExperience: string | undefined;
+  if (handler.memoryPersistence === 'permanent' && description) {
+    sharedExperience = description;
+  }
+
+  return {
+    memory,
+    trustDelta,
+    sharedExperience,
+  };
+}
+
+/**
+ * Log a quest completion event.
+ */
+export function onQuestComplete(
+  questName: string,
+  questId: string,
+  reward?: string
+): GameEventResult {
+  return processGameEvent({
+    eventType: 'quest_complete',
+    context: {
+      questName,
+      questId,
+      reward: reward ?? 'unknown',
+    },
+  });
+}
+
+/**
+ * Log a player failure event.
+ */
+export function onPlayerFailure(
+  context: string,
+  severity: 'minor' | 'major' | 'critical' = 'minor'
+): GameEventResult {
+  const trustDelta = severity === 'critical' ? -5 : severity === 'major' ? -2 : 0;
+  return processGameEvent({
+    eventType: 'player_failure',
+    context: { context, severity },
+    overrideTrustDelta: trustDelta,
+  });
+}
+
+/**
+ * Log a faction change event.
+ */
+export function onFactionChange(
+  oldFaction: string,
+  newFaction: string,
+  reason?: string
+): GameEventResult {
+  return processGameEvent({
+    eventType: 'faction_change',
+    context: {
+      oldFaction,
+      newFaction,
+      reason: reason ?? 'unknown',
+    },
+    customDescription: `Switched allegiance from ${oldFaction} to ${newFaction}`,
+  });
+}
+
+/**
+ * Log a long absence event (called when player returns after extended time).
+ */
+export function onLongAbsence(durationDays: number): GameEventResult {
+  const duration = durationDays === 1 ? '1 day' : `${durationDays} days`;
+  return processGameEvent({
+    eventType: 'long_absence',
+    context: { duration, durationDays: String(durationDays) },
+  });
+}
+
+/**
+ * Log a shared danger event.
+ */
+export function onSharedDanger(threat: string, outcome: 'survived' | 'escaped' | 'defeated'): GameEventResult {
+  return processGameEvent({
+    eventType: 'shared_danger',
+    context: { threat, outcome },
+  });
+}
+
+/**
+ * Log a major decision event.
+ */
+export function onMajorDecision(decision: string, consequences?: string): GameEventResult {
+  return processGameEvent({
+    eventType: 'major_decision',
+    context: {
+      decision,
+      consequences: consequences ?? 'unknown',
+    },
+  });
+}
+
+/**
+ * Log a milestone event.
+ */
+export function onMilestone(milestone: string, category?: string): GameEventResult {
+  return processGameEvent({
+    eventType: 'milestone',
+    context: {
+      milestone,
+      category: category ?? 'general',
+    },
+  });
+}
+
+/**
+ * Check for long absence on session start.
+ * Returns the absence event if the player was away for more than 3 days.
+ */
+export function checkForLongAbsence(lastSessionDate?: Date): GameEventResult | null {
+  if (!lastSessionDate) return null;
+
+  const now = new Date();
+  const diffMs = now.getTime() - lastSessionDate.getTime();
+  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+  if (diffDays >= 3) {
+    return onLongAbsence(diffDays);
+  }
+
+  return null;
+}
+
+/**
+ * Get event memories for display in UI.
+ */
+export function getEventMemories(limit: number = 10): MemoryRecord[] {
+  return getMemories('event', limit);
+}
+
+/**
+ * Get permanent (shared experience) memories.
+ */
+export function getPermanentMemories(): MemoryRecord[] {
+  const persona = getActivePersona();
+  if (!persona) return [];
+
+  return Array.from(memoryStore.values())
+    .filter(
+      (m) =>
+        m.personaId === persona.personaId &&
+        m.type === 'event' &&
+        m.metadata.persistence === 'permanent'
+    )
+    .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+}
+
 /**
  * Log an inferred preference.
  */
@@ -312,4 +617,16 @@ export default {
   exportMemories,
   importMemories,
   clearPersonaMemories,
+  // Phase 3.4: Game Event Hooks
+  processGameEvent,
+  onQuestComplete,
+  onPlayerFailure,
+  onFactionChange,
+  onLongAbsence,
+  onSharedDanger,
+  onMajorDecision,
+  onMilestone,
+  checkForLongAbsence,
+  getEventMemories,
+  getPermanentMemories,
 };

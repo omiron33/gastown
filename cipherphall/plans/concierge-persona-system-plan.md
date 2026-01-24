@@ -251,7 +251,7 @@ What do you want to hit first?
 
 ---
 
-## Phase 2: Persona Persistence & Evolution Hooks ✓ COMPLETE
+## Phase 2: Persona Persistence & Evolution Hooks ✓ COMPLETE (including 2.4 Event Hooks)
 
 ### 2.1 Trait Memory System
 - [x] Create `persona_memory` table in database (migration 0014)
@@ -283,12 +283,17 @@ What do you want to hit first?
 - [x] Create preference adjustment system - applyPreference()
 
 ### 2.4 Event Hooks for Relationship
-- [ ] Define game events that affect relationship:
+- [x] Define game events that affect relationship:
   - `quest_complete` — Shared victory
   - `player_failure` — How they respond to setbacks
   - `faction_change` — Loyalty test
   - `long_absence` — Reunion behavior
-- [ ] Hook events to memory creation
+  - `major_decision` — Player made a significant choice
+  - `shared_danger` — Survived something together
+  - `betrayal` — Trust broken (by faction or NPC)
+  - `gift` — Player gave something to concierge
+  - `milestone` — Achievement or progression marker
+- [x] Hook events to memory creation
 
 **Deliverables:**
 - `src-tauri/src/db/migrations.rs` — Migration 0014 adds persona_memory + persona_preferences tables ✓
@@ -298,18 +303,18 @@ What do you want to hit first?
 
 ---
 
-## Phase 3: In-Game Persona Configuration
+## Phase 3: In-Game Persona Configuration ✓ COMPLETE
 
 ### 3.1 Persona Customization UI
-- [ ] Add "Concierge Settings" to game menu
-- [ ] Allow player to:
+- [x] Add "Concierge Settings" to game menu
+- [x] Allow player to:
   - Choose from preset personas
   - Adjust trait sliders (within faction bounds)
   - Set preferred name/title
   - Review interaction history
 
 ### 3.2 Faction-Locked Constraints
-- [ ] Each faction has trait bounds:
+- [x] Each faction has trait bounds:
   ```typescript
   const FACTION_CONSTRAINTS: Record<FactionId, Partial<TraitBounds>> = {
     uprising: { formality: { max: 5 }, warmth: { min: 6 } },
@@ -318,24 +323,24 @@ What do you want to hit first?
     solo: { warmth: { max: 3 }, loyalty: { min: 8 } }
   };
   ```
-- [ ] Enforce constraints in customization UI
+- [x] Enforce constraints in customization UI
 
 ### 3.3 Name & Title System
-- [ ] Player can name their concierge
-- [ ] Title options per faction:
-  - Uprising: Partner, Comrade, Shadow
-  - Syndicate: Fixer, Handler, Muscle
-  - Corporate: Assistant, Liaison, Coordinator
-  - Solo: Construct, Ghost, Core
+- [x] Player can name their concierge
+- [x] Title options per faction:
+  - Uprising: Partner, Comrade, Shadow, Runner, Cell Lead, Backup
+  - Syndicate: Fixer, Handler, Muscle, Cleaner, Operator, Contact
+  - Corporate: Assistant, Liaison, Coordinator, Analyst, Advisor, Attaché
+  - Solo: Construct, Ghost, Core, Echo, Node, Daemon
 
 ### 3.4 Voice Sample Preview
-- [ ] Show example responses with current settings
-- [ ] "Preview how they'd deliver news" button
+- [x] Show example responses with current settings
+- [x] "Preview how they'd deliver news" button (greeting, status, bad news)
 
 **Deliverables:**
-- `src/app/screens/ConciergeSettings.tsx` — Customization UI
-- `src/lib/persona/factionConstraints.ts` — Trait bounds
-- Integration with game settings system
+- `src/app/screens/ConciergeSettings.tsx` — Customization UI ✓
+- `src/lib/persona/factionConstraints.ts` — Trait bounds ✓
+- Integration with game settings system ✓
 
 ---
 
