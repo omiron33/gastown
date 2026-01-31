@@ -14,34 +14,44 @@ import {
   createPlaceholderSprite,
 } from "../combat/standees/types";
 import { HEX_SIZE } from "../combat/grid/hexGrid";
+import { computeTokenScale } from './worldScale';
 
 // Placeholder token GLB path
 const PLACEHOLDER_TOKEN_PATH = "/assets/exported/glb/placeholders/standee_token_placeholder.glb";
 
-// Token sizing - scale to nearly fill hex
-const TOKEN_SCALE = HEX_SIZE * 1.8; // Token diameter relative to hex size
-const TOKEN_ROTATION_Y = Math.PI / 6; // 30 degrees to align with pointy-top hex
+// Neon medic standee GLB path (player mesh)
+const NEON_MEDIC_PATH = "/assets/exported/glb/standees/standee_neon-medic.glb";
+
+// Token sizing - GLB model is ~0.45 units wide, hex tile is sqrt(3)*HEX_SIZE ≈ 1.73 units wide.
+// Scale so standee base fills ~85% of hex tile width: (1.73 * 0.85) / 0.45 ≈ 3.3
+// Default scale for legacy medium character GLBs
+const TOKEN_SCALE = computeTokenScale("character", "medium");
+// Floor hex corners use angle = (PI/3)*i - PI/6 (pointy-top, first corner at -30°).
+// GLB token base is exported with no rotation from Blender.
+// Rotation needed to align GLB hex edges with floor hex edges.
+const TOKEN_ROTATION_Y = 0; // No rotation — GLB already matches floor hex orientation
 
 // ============================================================================
 // Configuration
 // ============================================================================
 
 export const ENTITY_STANDEE_CONFIG = {
-  // Animation states
-  idleBobAmplitude: 0.015,
+  // Bob animation disabled - tokens grounded on board surface like D&D miniatures
+  // Kept at 0 so external code referencing these fields still compiles
+  idleBobAmplitude: 0,
   idleBobFrequency: 1.2,
 
-  walkBobAmplitude: 0.04,
+  walkBobAmplitude: 0,
   walkBobFrequency: 4.0,
 
-  runBobAmplitude: 0.06,
+  runBobAmplitude: 0,
   runBobFrequency: 6.0,
 
-  interactBobAmplitude: 0.02,
+  interactBobAmplitude: 0,
   interactBobFrequency: 8.0,
 
-  // Hop animation (for tile-based movement)
-  hopHeight: 0.25,
+  // Hop animation disabled - standees stay grounded like board-game tokens
+  hopHeight: 0,
   hopDuration: 0.2, // seconds per hop
 
   // Ground shadow
@@ -109,6 +119,9 @@ export type StandeeEntityProps = {
   /** Custom tint color (overrides entity type color) */
   tintColor?: string;
 
+  /** Custom GLB mesh path (overrides placeholder token) */
+  meshPath?: string;
+
   /** Click handler */
   onClick?: () => void;
 
@@ -142,30 +155,34 @@ const ENTITY_COLORS: Record<EntityType, string> = {
 
 type PlaceholderTokenProps = {
   tintColor: string;
+  meshPath?: string;
   onClick?: (e: { stopPropagation: () => void }) => void;
   onPointerEnter?: (e: { stopPropagation: () => void }) => void;
   onPointerLeave?: (e: { stopPropagation: () => void }) => void;
 };
 
-/** Loads and renders the placeholder token GLB with tint color */
-function PlaceholderToken({ tintColor, onClick, onPointerEnter, onPointerLeave }: PlaceholderTokenProps) {
-  const gltf = useGLTF(PLACEHOLDER_TOKEN_PATH);
+/** Loads and renders a token GLB - only tints placeholder tokens, preserves real standee materials */
+function PlaceholderToken({ tintColor, meshPath, onClick, onPointerEnter, onPointerLeave }: PlaceholderTokenProps) {
+  const isRealMesh = !!meshPath;
+  const gltf = useGLTF(meshPath ?? PLACEHOLDER_TOKEN_PATH);
   const clonedScene = useMemo(() => {
     const clone = gltf.scene.clone(true);
-    // Apply tint color to all meshes
-    clone.traverse((child) => {
-      if ((child as THREE.Mesh).isMesh) {
-        const mesh = child as THREE.Mesh;
-        if (mesh.material) {
-          const mat = (mesh.material as THREE.MeshStandardMaterial).clone();
-          mat.color = new THREE.Color(tintColor);
-          mat.emissive = new THREE.Color(tintColor).multiplyScalar(0.2);
-          mesh.material = mat;
+    // Only tint placeholder tokens - real standee GLBs keep their original materials
+    if (!isRealMesh) {
+      clone.traverse((child) => {
+        if ((child as THREE.Mesh).isMesh) {
+          const mesh = child as THREE.Mesh;
+          if (mesh.material) {
+            const mat = (mesh.material as THREE.MeshStandardMaterial).clone();
+            mat.color = new THREE.Color(tintColor);
+            mat.emissive = new THREE.Color(tintColor).multiplyScalar(0.2);
+            mesh.material = mat;
+          }
         }
-      }
-    });
+      });
+    }
     return clone;
-  }, [gltf.scene, tintColor]);
+  }, [gltf.scene, tintColor, isRealMesh]);
 
   return (
     <primitive
@@ -179,8 +196,9 @@ function PlaceholderToken({ tintColor, onClick, onPointerEnter, onPointerLeave }
   );
 }
 
-// Preload the placeholder token
+// Preload token GLBs
 useGLTF.preload(PLACEHOLDER_TOKEN_PATH);
+useGLTF.preload(NEON_MEDIC_PATH);
 
 // ============================================================================
 // Main Component
@@ -200,6 +218,7 @@ export const StandeeEntity = forwardRef<StandeeEntityRef, StandeeEntityProps>(
       showLabel = false,
       visible = true,
       tintColor,
+      meshPath,
       onClick,
       onPointerEnter,
       onPointerLeave,
@@ -303,9 +322,13 @@ export const StandeeEntity = forwardRef<StandeeEntityRef, StandeeEntityProps>(
         }
       }
 
-      // Apply position
-      const baseY = posVec.y + groundOffset + standeeHeight / 2;
-      group.position.set(posVec.x, baseY + bob + hopOffset, posVec.z);
+      // Apply position - grounded on board surface (D&D miniature style)
+      // Y = tile elevation + minimal base offset + hop arc (no bob)
+      // Hex floor tiles are extruded 0.1 units above their elevation.
+      // Place standee on TOP of the hex surface, not at the elevation origin.
+      const FLOOR_THICKNESS = 0.1;
+      const baseY = posVec.y + FLOOR_THICKNESS + 0.005; // floor surface + epsilon
+      group.position.set(posVec.x, baseY + hopOffset, posVec.z);
 
       // Apply facing
       group.rotation.y = facing;
@@ -323,6 +346,7 @@ export const StandeeEntity = forwardRef<StandeeEntityRef, StandeeEntityProps>(
         <Suspense fallback={null}>
           <PlaceholderToken
             tintColor={entityColor}
+            meshPath={meshPath}
             onClick={(e) => {
               e.stopPropagation();
               onClick?.();
@@ -416,6 +440,7 @@ export const PlayerStandee = forwardRef<StandeeEntityRef, PlayerStandeeProps>(
         entityType="player"
         name="Runner"
         showLabel={false}
+        meshPath={NEON_MEDIC_PATH}
         {...props}
       />
     );

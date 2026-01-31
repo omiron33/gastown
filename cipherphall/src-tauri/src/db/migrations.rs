@@ -539,7 +539,16 @@ CREATE INDEX IF NOT EXISTS idx_persona_preferences_persona ON persona_preference
 CREATE INDEX IF NOT EXISTS idx_persona_preferences_key ON persona_preferences(preference_key);
 "#;
 
-const MIGRATIONS: [(&str, &str); 14] = [
+const MIGRATION_SQL_0015: &str = r#"
+-- Fix deck_telemetry schema mismatch
+-- Add columns referenced by telemetry.rs but missing from original migration 0011
+
+ALTER TABLE deck_telemetry ADD COLUMN IF NOT EXISTS dashboard_views BIGINT NOT NULL DEFAULT 0;
+ALTER TABLE deck_telemetry ADD COLUMN IF NOT EXISTS last_dashboard_view BIGINT;
+ALTER TABLE deck_telemetry ADD COLUMN IF NOT EXISTS last_agent_action BIGINT;
+"#;
+
+const MIGRATIONS: [(&str, &str); 15] = [
     ("0001_initial", MIGRATION_SQL_0001),
     ("0002_gear_loadout", MIGRATION_SQL_0002),
     ("0003_image_runs", MIGRATION_SQL_0003),
@@ -554,6 +563,7 @@ const MIGRATIONS: [(&str, &str); 14] = [
     ("0012_standee_character_asset_type", MIGRATION_SQL_0012),
     ("0013_standee_cutout_queue", MIGRATION_SQL_0013),
     ("0014_persona_memory", MIGRATION_SQL_0014),
+    ("0015_deck_telemetry_missing_cols", MIGRATION_SQL_0015),
 ];
 
 pub fn apply_all() -> Result<()> {

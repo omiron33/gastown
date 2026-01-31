@@ -1,0 +1,34 @@
+{
+  "characterId": "corpo-assassin",
+  "generatedAt": "2026-01-30T15:55:18.484143+00:00",
+  "prompt": "Single female corporate wetwork specialist in chibi proportions (head 40–45% of total height), razor-clean cutout silhouette; sleek high-tech stealth operative with designer minimalism; AR contact lenses showing subtle targeting HUD inside the eyes only; compact suppressed pistol held low and ready; elegant silent heels; overall look: a ghost in luxury tactical gear, lethal and precise. Style: chibi cyberpunk character design, stylized anime proportions, crisp linework with clean cel-shaded rendering, high-contrast neon micro-accents, studio-quality cutout for transparent PNG, sharp edges with zero glow bleed outside silhouette. Pose: full-body, vertically centered; elegant but lethal stance with slight contrapposto; weight on back leg, front foot angled forward; torso squared toward camera; pistol in dominant hand held low near thigh, muzzle down-forward; off-hand relaxed but poised near midline as if ready to draw a blade or stabilize aim. Framing: full_body. Background: transparent, alpha channel. Expression: ice-cold, emotionless, focused stare. Lighting: clean studio rim light + soft key light; subtle neon edge highlights confined strictly within silhouette; no bloom. Colors: midnight blue primary suit with platinum accents; restrained neon cyan targeting UI in eyes only; minimal magenta highlights on tech seams. Clothing: sleek form-fitting stealth suit with tailored designer lines; matte fabric panels with subtle tech seam piping; high collar; silent elegant heels integrated with the suit; minimal corporate-grade hardware with concealed fasteners. Hair: short platinum bob with razor-sharp edges, precise geometric cut, slight asymmetry for attitude. Props: compact silenced pistol with suppressor, held low; AR contact lenses with targeting data visible as a subtle in-eye HUD only. Effects: in-eye AR targeting overlay only (thin lines, micro-reticles), strictly contained within the iris/pupil area; no external particles. Mood: clinical, controlled, lethal calm. Perspective: eye-level, slight 3/4 turn for depth, no tilt. Detail: stylized-high (clean shapes, readable at small size), micro-details limited to suit seams and minimal tech accents. Silhouette: strong readable silhouette with clear separation between head, bob haircut edges, shoulders, hips, heels, and pistol; no stray strands or thin elements that fray the alpha; keep weapon and limbs fully inside frame. Texture: matte stealth fabric with subtle satin highlights; minimal brushed-metal on pistol; no noisy grain. Composition: single character only; full body visible; centered vertical composition with generous transparent padding; maintain clean negative space around extremities for easy UI placement. Emphasis: ice-cold face and AR eyes, platinum bob shape, midnight-blue stealth suit contours, suppressed pistol readiness. Avoid: no background/environment, no floor/ground plane, no cast shadows, no fog, no haze, no bloom, no glow spill outside silhouette, no particles/sparks outside silhouette, no motion blur, no text/logos/watermarks, no extra characters, no cropped limbs/weapon, no oversized props, no cluttered accessories, no extreme perspective, no Dutch angle",
+  "negative_prompt": "text, watermark",
+  "promptLength": 3184,
+  "method": "comfyui",
+  "backend": "comfyui",
+  "model": "flux1-schnell",
+  "tier": "local",
+  "size": "1024x1024",
+  "requestId": "fd9c8832-da16-4979-8a96-17ed39eac0f5",
+  "seed": 14050380073762162146,
+  "sampler": {
+    "steps": 50,
+    "cfg": 7.0,
+    "sampler_name": "dpmpp_2m_sde",
+    "scheduler": "karras",
+    "denoise": 1.0
+  },
+  "resolution": {
+    "width": 1024,
+    "height": 1024
+  },
+  "nsfw_level": "sfw",
+  "hq_mode": true,
+  "unet": "flux1-schnell.safetensors",
+  "clip": {
+    "clip_name1": "t5xxl_fp16.safetensors",
+    "clip_name2": "clip_l.safetensors",
+    "type": "flux"
+  },
+  "vae": "flux_ae.safetensors"
+}

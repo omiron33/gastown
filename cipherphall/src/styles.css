@@ -15274,6 +15274,45 @@ a:hover {
   background-color: rgba(15, 15, 25, 0.6);
 }
 
+/* Naughty/NSFW toggle */
+.asset-image-gen__toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(15, 15, 25, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  transition: all 0.2s ease;
+}
+
+.asset-image-gen__toggle-label:hover {
+  border-color: rgba(255, 100, 150, 0.5);
+  background: rgba(25, 20, 35, 0.9);
+}
+
+.asset-image-gen__toggle-input {
+  width: 14px;
+  height: 14px;
+  accent-color: #ff6b9d;
+  cursor: pointer;
+}
+
+.asset-image-gen__toggle-text {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #64748b;
+  transition: color 0.2s ease;
+}
+
+.asset-image-gen__toggle-text.active {
+  color: #ff6b9d;
+  text-shadow: 0 0 8px rgba(255, 107, 157, 0.4);
+}
+
 .asset-image-gen__btn {
   background: linear-gradient(135deg, rgba(30, 25, 50, 0.9) 0%, rgba(40, 30, 60, 0.8) 100%);
   border: 1px solid rgba(100, 116, 139, 0.3);
@@ -15329,6 +15368,139 @@ a:hover {
   border: 1px solid rgba(239, 68, 68, 0.3);
   border-radius: 4px;
   font-size: 12px;
+  color: #fca5a5;
+}
+
+/* Queue Status Panel */
+.asset-image-gen__queue-panel {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: rgba(30, 30, 40, 0.8);
+  border: 1px solid rgba(100, 100, 120, 0.3);
+  border-radius: 6px;
+}
+
+.asset-image-gen__queue-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.asset-image-gen__queue-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e0e0e0;
+}
+
+.asset-image-gen__queue-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00d9ff;
+  animation: queue-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes queue-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.asset-image-gen__queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.asset-image-gen__queue-item {
+  padding: 8px 10px;
+  background: rgba(40, 40, 50, 0.6);
+  border-radius: 4px;
+  border-left: 3px solid transparent;
+}
+
+.asset-image-gen__queue-item--pending {
+  border-left-color: #666;
+}
+
+.asset-image-gen__queue-item--queued {
+  border-left-color: #f59e0b;
+}
+
+.asset-image-gen__queue-item--generating {
+  border-left-color: #00d9ff;
+}
+
+.asset-image-gen__queue-item--complete {
+  border-left-color: #10b981;
+  opacity: 0.7;
+}
+
+.asset-image-gen__queue-item--error {
+  border-left-color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.asset-image-gen__queue-item-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+}
+
+.asset-image-gen__queue-item-name {
+  font-weight: 500;
+  color: #e0e0e0;
+}
+
+.asset-image-gen__queue-item-type {
+  color: #888;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+
+.asset-image-gen__queue-item-status {
+  margin-left: auto;
+  color: #00d9ff;
+  font-weight: 500;
+}
+
+.asset-image-gen__queue-item--complete .asset-image-gen__queue-item-status {
+  color: #10b981;
+}
+
+.asset-image-gen__queue-item--error .asset-image-gen__queue-item-status {
+  color: #ef4444;
+}
+
+.asset-image-gen__queue-item--queued .asset-image-gen__queue-item-status {
+  color: #f59e0b;
+}
+
+.asset-image-gen__queue-item-elapsed {
+  color: #666;
+  font-size: 10px;
+}
+
+.asset-image-gen__queue-progress {
+  margin-top: 6px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.asset-image-gen__queue-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #00d9ff, #ff00ff);
+  transition: width 0.3s ease;
+}
+
+.asset-image-gen__queue-item-error {
+  margin-top: 4px;
+  font-size: 10px;
   color: #fca5a5;
 }
 
@@ -16168,6 +16340,11 @@ a:hover {
 .asset-image-gen__modal--history {
   width: 1100px;
   max-width: 95vw;
+}
+
+.asset-image-gen__modal--confirm {
+  max-width: 360px;
+  width: 360px;
 }
 
 .asset-image-gen__modal-subtitle {

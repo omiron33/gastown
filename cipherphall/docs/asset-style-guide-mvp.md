@@ -152,7 +152,7 @@ Animations needed: idle, walk, run, interact, jack-in
 ### Rook Vance (Priority 2)
 
 ```
-Style: Grizzled fixer, older, cybernetic eye
+Style: Grizzled fixer, late-50s (~55). Salt-and-pepper hair, heavy stubble. Weathered face, tired eyes. Cybernetic forearm implant (industrial).
 Proportions: Chibi (3 head heights)
 Poly count: 2000-3000 tris
 Materials: 4-5 flat colors

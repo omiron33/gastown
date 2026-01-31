@@ -266,7 +266,7 @@ function DeckImagesTab() {
     settings.backend === "comfyui" ? COMFYUI_SIZE_OPTIONS : OPENAI_SIZE_OPTIONS;
 
   useEffect(() => {
-    if (!sizeOptions.includes(settings.size)) {
+    if (!(sizeOptions as readonly string[]).includes(settings.size)) {
       setSettings((prev) => ({
         ...prev,
         size: sizeOptions[0],
@@ -523,6 +523,7 @@ REMEMBER: The center of the image must be a SOLID BLACK RECTANGLE (no details, n
             >
               <option value="openai">OpenAI (gpt-image-1.5)</option>
               <option value="comfyui">Local (ComfyUI)</option>
+              <option value="gemini">Gemini (gemini-3-pro)</option>
             </select>
             <select
               value={settings.size}

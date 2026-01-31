@@ -1,0 +1,90 @@
+[formula]
+name = "lora-browser-ui-polish"
+version = "2.0.0"
+status = "now"
+priority = 100
+
+[formula.metadata]
+description = "Full LoRA browser UI polish: bigger cards, thumbnails, selection flow, multi-stacking"
+created = "2026-01-26"
+updated = "2026-01-27"
+owner = "mayor"
+rig = "perbot"
+
+[formula.context]
+page = "/lora"
+target_resolution = "1440p widescreen (2560x1440)"
+current_issue = "Cards too small, no thumbnails, missing nav integration, no generation flow"
+thumbnails_available = true
+
+[formula.requirements]
+card_layout = [
+    "4 cards per row on 1440p widescreen",
+    "Maximize space usage for desktop displays",
+    "Responsive: fewer cards per row on smaller screens"
+]
+
+navigation = [
+    "Add /lora route to perbot main navigation",
+    "Add back navigation from /lora to main app",
+    "Consistent with other nav items styling"
+]
+
+thumbnails = [
+    "Display LoRA preview thumbnails (already downloaded)",
+    "Fallback placeholder for missing thumbnails",
+    "Thumbnail sizing consistent with larger card layout"
+]
+
+generation_integration = [
+    "LoRA selection feeds into generation workflow",
+    "Selected LoRAs appear in generation panel",
+    "LoRA strength/weight controls per selection"
+]
+
+multi_stacking = [
+    "Support up to 3 LoRAs stacked simultaneously",
+    "Individual weight control for each stacked LoRA",
+    "Visual indicator showing stacking order",
+    "Easy add/remove from stack UI"
+]
+
+[formula.tasks]
+steps = [
+    # Phase 1: Card Layout
+    "Increase card size - 4 cards per row on 1440p",
+    "Maximize space usage for widescreen desktop",
+    "Test responsive behavior",
+
+    # Phase 2: Navigation
+    "Add /lora to perbot navigation (header/sidebar)",
+    "Add back navigation from /lora to main app",
+
+    # Phase 3: Thumbnails
+    "Display downloaded LoRA thumbnails on cards",
+    "Add fallback placeholder for missing thumbnails",
+    "Ensure thumbnail sizing matches card layout",
+
+    # Phase 4: Generation Integration
+    "Connect LoRA selection to generation flow",
+    "Add LoRA weight/strength slider per selection",
+    "Show selected LoRA(s) in generation panel",
+
+    # Phase 5: Multi-LoRA Stacking
+    "Implement up to 3 LoRA stacking UI",
+    "Per-LoRA weight controls in stack",
+    "Stack order visualization",
+    "Add/remove from stack interaction",
+
+    # Validation
+    "Test full flow at 2560x1440 resolution",
+    "Test LoRA stacking with generation"
+]
+
+[formula.done]
+criteria = """
+- LoRA browser shows 4 large cards per row at 1440p with thumbnails
+- Integrated into perbot navigation
+- LoRA selection flows into generation
+- Up to 3 LoRAs can be stacked with individual weights
+"""

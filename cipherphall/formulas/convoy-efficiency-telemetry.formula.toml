@@ -1,0 +1,33 @@
+# Convoy Efficiency Telemetry Formula
+# Track completion time, efficiency %, agent performance, slowdown detection
+
+[formula]
+name = "convoy-efficiency-telemetry"
+status = "backlog"
+priority = "p2"
+rig = "cipherphall"
+created = "2026-01-24"
+
+[formula.plan]
+path = "plans/convoy-efficiency-telemetry-plan.md"
+phases = 5
+
+[formula.context]
+problem = "No visibility into convoy/agent efficiency; can't detect slowdowns or bad patterns"
+solution = "Track duration, efficiency %, retries, tokens; detect and alert on slowdowns"
+
+[formula.metrics]
+convoy = ["started_at", "completed_at", "duration_ms", "efficiency_pct", "slowdown_flags"]
+phase = ["duration_ms", "tokens_used", "retries", "blocked_ms"]
+agent = ["tasks_completed", "avg_duration_ms", "success_rate", "tokens_per_task"]
+system = ["active_agents", "queue_depth", "latency_ms", "throughput"]
+
+[formula.slowdown_triggers]
+duration_2x = "Phase taking 2x estimated time"
+retry_20pct = "Agent retry rate > 20%"
+queue_growing = "Queue depth growing while agents idle"
+throughput_drop = "Throughput drops 50% from baseline"
+
+[formula.routing]
+default = "mayor"
+escalate_to = "overseer"

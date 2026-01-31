@@ -1,64 +1,308 @@
+# Autonomous Standee Asset Pipeline
+# Full HQ pipeline: prompt -> image -> sticker -> mesh -> defaults
+# Runs without Tauri app. Hits OpenAI API + Blender directly.
+# Output is identical to inline UI generation.
+
 description = """
-Standee Asset Pipeline Rebuild - Auto-generated from /Users/shanefisher/Code/cipherphall/plans/standee-asset-pipeline-rebuild-plan.md
+Autonomous Standee Asset Pipeline - Bulk HQ generation for all characters.
+Generates images (OpenAI gpt-image-1.5), stickers (hex-masked, empty center),
+and 3D meshes (Blender slab cutout) for every character in the standee catalog.
+Sets all outputs as defaults. Skips characters already fully integrated (e.g., rook-vance).
 """
-formula = "standee-asset-pipeline-rebuild"
+formula = "standee-asset-pipeline"
 type = "workflow"
-version = 1
-source_plan = "/Users/shanefisher/Code/cipherphall/plans/standee-asset-pipeline-rebuild-plan.md"
+version = 2
+created = "2026-01-30"
+
 [convoy]
-name = "Standee Asset Pipeline Rebuild"
+name = "Standee Asset Pipeline - Bulk HQ"
 threat_level = "standard"
-[[steps]]
-id = "phase-2"
-title = "Phase 2: Regenerate Asset Catalog (Standee v1)"
-# phase-1 already complete - no dependencies
-description = """
-Execute all tasks in Phase 2: Regenerate Asset Catalog (Standee v1):
-- [ ] Confirm the asset record schema and required fields.
-- [ ] Validate the catalog list against current world, hex, and movement plans.
-- [ ] Export catalog to a JSON asset list for pipeline consumption.
 
-Acceptance Criteria:
-- All checkboxes marked complete in plan file
-- Phase header updated with checkmark
-"""
-[[steps]]
-id = "phase-3"
-title = "Phase 3: Pipeline Data Model Updates"
-needs = ["phase-2"]
-description = """
-Execute all tasks in Phase 3: Pipeline Data Model Updates:
-- [ ] Extend asset pipeline types to store standee metadata and variants.
-- [ ] Update pipeline state manager to load standee catalog fields.
-- [ ] Add standee generation status states (image queued, cutout queued, cutout ready).
-- [ ] Map standee size classes to hex footprint rules.
+# ============================================================================
+# Phase 1: Prompt Generation (all characters)
+# ============================================================================
 
-Acceptance Criteria:
-- All checkboxes marked complete in plan file
-- Phase header updated with checkmark
-"""
 [[steps]]
-id = "phase-4"
-title = "Phase 4: Admin Asset Pipeline UI - Standee Generation"
-needs = ["phase-3"]
+id = "phase-1-prompts"
+title = "Phase 1: Generate Standee Prompts"
 description = """
-Execute all tasks in Phase 4: Admin Asset Pipeline UI - Standee Generation:
-- [ ] Replace Tripo balance/mesh UI with standee generation controls.
-- [ ] Integrate prompt editor and per-asset prompt overrides.
-- [ ] Surface standee image previews, selection, and approval controls.
-- [ ] Add queue-to-Blender cutout actions and status badges.
+For each character in assets/pipeline/standee-asset-catalog.json (category=character),
+generate a standee prompt using the Codex CLI (GPT-5.2 orchestrator).
 
-Acceptance Criteria:
-- All checkboxes marked complete in plan file
-- Phase header updated with checkmark
+Skip: rook-vance (already complete)
+
+For each character:
+1. Load character profile from standee-asset-catalog.json (prompt_core, pose_silhouette, etc.)
+2. Call: codex --model gpt-5.2 with the standee prompt template
+3. Save prompt to: assets/standees/{character_id}/prompt_{timestamp}.txt
+
+The prompt template produces a detailed cyberpunk standee description:
+- Full body, front-facing, T-pose or action stance
+- Transparent background, flat lighting
+- Size 1024x1536 (portrait orientation)
+- Cyberpunk aesthetic with character-specific details
+
+Characters to process (from catalog + on-disk directories):
+- chrome-fixer, corpo-assassin, drone-rigger, eldermae-whiskerton
+- etta-gearheart, ghost-decker, junkyard-prophet, nana-whiskers
+- neko-gal, neon-medic, street-samurai, tech-shaman
+- tech-clinic (building - defer to phase-5)
+
+Tool: Tauri invoke orchestrate_standee_prompt OR direct codex CLI call
+Output: assets/standees/{id}/prompt_{backend}_{timestamp}.txt per character
 """
+
+# ============================================================================
+# Phase 2: HQ Image Generation (OpenAI gpt-image-1.5)
+# ============================================================================
+
 [[steps]]
-id = "plan-hygiene"
-title = "Update Plan Status"
-needs = ["phase-4"]
+id = "phase-2-images"
+title = "Phase 2: Generate HQ Standee Images"
+needs = ["phase-1-prompts"]
 description = """
-- Update plan status to Complete
-- Add archive note
-- Move to plans/archived/
-- Update master-plan-planner.md
+For each character with a prompt from Phase 1, generate an HQ standee image
+using OpenAI gpt-image-1.5.
+
+API call parameters:
+  model: gpt-image-1.5
+  size: 1024x1536
+  quality: high
+  background: transparent
+  output_format: png
+
+For each character:
+1. Read prompt from assets/standees/{id}/prompt_*.txt (latest)
+2. Call OpenAI image generation API
+3. Save output to: assets/standees/{id}/albedo_final_gpt_image_1_5_{timestamp}.png
+4. Save metadata to: assets/standees/{id}/meta_final_gpt_image_1_5_{timestamp}.json
+5. Set as default: assets/standees/{id}/default_image.json
+
+Metadata JSON schema:
+{
+  "characterId": "{id}",
+  "generatedAt": "{ISO timestamp}",
+  "prompt": "{full prompt text}",
+  "promptLength": {int},
+  "method": "openai-api",
+  "backend": "openai",
+  "model": "gpt-image-1.5",
+  "tier": "final",
+  "size": "1024x1536",
+  "quality": "high",
+  "background": "transparent",
+  "output_format": "png"
+}
+
+default_image.json schema:
+{
+  "characterId": "{id}",
+  "imagePath": "{absolute path to albedo png}",
+  "updatedAt": "{ISO timestamp}"
+}
+
+Tool: Tauri invoke generate_standee_image OR direct OpenAI API call
+Env: OPENAI_API_KEY required
 """
+
+# ============================================================================
+# Phase 3: Sticker Generation (hex-masked, empty center)
+# ============================================================================
+
+[[steps]]
+id = "phase-3-stickers"
+title = "Phase 3: Generate HQ Stickers"
+needs = ["phase-2-images"]
+description = """
+For each character with a generated image, create an HQ sticker using
+OpenAI gpt-image-1.5 with the proven sticker recipe.
+
+Sticker generation recipe (PROVEN - do not modify):
+1. Orchestrate sticker prompt via codex CLI or orchestrate_sticker_prompt
+   - Template produces: hexagonal sticker design, character-specific styling
+   - Empty gradient center (character accent color) instead of portrait
+   - Character name at bottom in cyberpunk font
+   - Honeycomb edge pattern
+2. Generate sticker image via OpenAI:
+   model: gpt-image-1.5
+   size: 1024x1024
+   quality: high
+3. Apply hex mask via scripts/token_sticker_prep.py:
+   - -30 degree rotation for pointy-top hex alignment
+   - Alpha mask to hexagonal shape
+   - Output both square and hex-masked versions
+
+For each character:
+1. Read default image path from assets/standees/{id}/default_image.json
+2. Generate sticker prompt (orchestrate_sticker_prompt)
+3. Generate sticker image (OpenAI gpt-image-1.5, 1024x1024, quality high)
+4. Run hex mask: python3 scripts/token_sticker_prep.py --input {sticker} --hex --rotation -30
+5. Save outputs to: assets/standees/{id}/stickers/mini/ (or final/ for HQ)
+   - sticker_mini_{model}_{basename}_{tag}.png (square)
+   - sticker_hex_mini_{model}_{basename}_{tag}.png (hex masked)
+   - sticker_meta_mini_{model}_{basename}_{tag}.json
+   - sticker_prompt_mini_{model}_{basename}_{tag}.txt
+6. Set as default: assets/standees/{id}/stickers/default.json
+
+default sticker JSON schema:
+{
+  "characterId": "{id}",
+  "stickerPath": "{abs path to sticker png}",
+  "stickerHexPath": "{abs path to hex sticker png or null}",
+  "imagePath": "{abs path to source albedo png}",
+  "updatedAt": "{ISO timestamp}"
+}
+
+Tool: Tauri invoke orchestrate_sticker_prompt + generate_sticker_image OR direct API calls
+"""
+
+# ============================================================================
+# Phase 4: Mesh Generation (Blender slab cutout)
+# ============================================================================
+
+[[steps]]
+id = "phase-4-meshes"
+title = "Phase 4: Generate 3D Meshes"
+needs = ["phase-2-images"]
+description = """
+For each character with a generated HQ image, create a 3D standee mesh
+using the Blender slab cutout pipeline.
+
+The pipeline uses:
+- scripts/blender_standee_headless.py (headless Blender wrapper)
+- scripts/blender_standee_full.py (core cutout + PBR materials)
+- scripts/standee_batch_runner.py (batch orchestration)
+- Base slab: assets/standees/_base/card_slab_default.blend
+
+For each character:
+1. Read default image from assets/standees/{id}/default_image.json
+2. Run Blender headless:
+   python3 scripts/blender_standee_headless.py --character {id} --image {albedo_path}
+3. Or batch: python3 scripts/standee_batch_runner.py --standees {id1,id2,...} --parallel 2
+4. Output GLB to: assets/exported/glb/standees/standee_{id}.glb
+5. Also creates: assets/standees/{id}/slab_cutout_oak_{basename}.blend
+6. Update mesh_index.json:
+   {
+     "characterId": "{id}",
+     "defaultMeshId": "mesh-{timestamp}",
+     "entries": [{
+       "id": "mesh-{timestamp}",
+       "imagePath": "{abs path to albedo}",
+       "meshPath": "{abs path to GLB}",
+       "createdAt": "{ISO timestamp}",
+       "isDefault": true
+     }]
+   }
+7. Copy/symlink GLB to standee directory if needed
+
+IMPORTANT: Blender must be installed and accessible as `blender` command.
+For remote execution, standee_batch_runner.py supports SSH mode.
+For local execution, use --local flag.
+
+Mesh parameters (from blender_standee_full.py StandeeConfig):
+- Alpha threshold: 0.5
+- Thickness: 0.0502 (matches Card_Slab)
+- Default height: 1.0
+- Baseline band: 0.08 (bottom 8% flattened for stability)
+- Edge style: honeycomb (PBR wood edge materials)
+
+Tool: python3 scripts/standee_batch_runner.py --local --standees {ids} --parallel 2
+"""
+
+# ============================================================================
+# Phase 5: Building Pipeline (deferred - may crash)
+# ============================================================================
+
+[[steps]]
+id = "phase-5-buildings"
+title = "Phase 5: Building Assets (Deferred)"
+needs = ["phase-4-meshes"]
+description = """
+Process building-category assets LAST (tech-clinic, etc.).
+This pipeline is less stable and may crash.
+
+Uses scripts/blender_large_asset_pipeline.py or blender_building_slab_cutout.py
+for larger assets with different size class handling.
+
+For buildings:
+1. Generate image (same as Phase 2 but with building-specific prompts)
+2. Generate sticker (same as Phase 3)
+3. Generate mesh using building pipeline variant
+4. Set defaults
+
+If this phase crashes, mark it as failed and continue to Phase 6.
+The character pipeline is the priority.
+"""
+
+# ============================================================================
+# Phase 6: Manifest & Integration Sync
+# ============================================================================
+
+[[steps]]
+id = "phase-6-integration"
+title = "Phase 6: Manifest & Integration Sync"
+needs = ["phase-4-meshes"]
+description = """
+Update all manifest and catalog files to reflect newly generated assets.
+
+For each generated character:
+1. Update assets/manifests/assets.json:
+   - Add or update asset entry pointing to standee GLB
+   - Category: "npc", collider: "capsule", pivot: "base"
+   - Tags: ["npc", "character", "{character-id}", "standee"]
+
+2. Update assets/pipeline/standee-asset-catalog.json:
+   - Ensure character entry exists with correct metadata
+
+3. Update assets/pipeline/asset-catalog.json:
+   - Mark asset as "Standee generated {date}. Integrated."
+
+4. Update src/app/world/HubBoardScene.tsx NPC_CHARACTER_IDS:
+   - Map NPC IDs to character IDs for any newly generated characters
+   - Only add entries for characters with confirmed GLBs on disk
+
+5. Verify all default files exist:
+   - assets/standees/{id}/default_image.json
+   - assets/standees/{id}/stickers/default.json
+   - assets/standees/{id}/mesh_index.json
+
+6. Run: npm run build (verify TypeScript compiles)
+
+Output: All characters show as "Integrated" in Admin Asset Pipeline screen.
+"""
+
+# ============================================================================
+# Verification Gate
+# ============================================================================
+
+[[steps]]
+id = "gate-verify"
+title = "Gate: Verify Pipeline Output"
+needs = ["phase-6-integration"]
+description = """
+Final verification:
+1. npm run build passes
+2. Every processed character has:
+   - HQ albedo PNG in assets/standees/{id}/
+   - default_image.json pointing to it
+   - Sticker PNG + hex variant in stickers/
+   - stickers/default.json pointing to it
+   - GLB in assets/exported/glb/standees/standee_{id}.glb
+   - mesh_index.json with default set
+   - Entry in assets/manifests/assets.json
+3. No JSON parse errors when loading world scene
+4. NPC_CHARACTER_IDS only maps characters with real GLBs
+"""
+
+[notes]
+skip_characters = ["rook-vance"]
+image_backend = "openai"
+image_model = "gpt-image-1.5"
+image_size = "1024x1536"
+image_quality = "high"
+sticker_size = "1024x1024"
+sticker_quality = "high"
+sticker_style = "empty-center-gradient"
+mesh_pipeline = "blender-slab-cutout"
+mesh_script = "scripts/standee_batch_runner.py"
+hex_mask_rotation = -30

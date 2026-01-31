@@ -1,0 +1,10 @@
+{
+  "characterId": "etta-gearheart",
+  "generatedAt": "2026-01-27T12:06:09.924745+00:00",
+  "promptLength": 3959,
+  "method": "comfyui",
+  "model": "flux1-schnell",
+  "tier": "local",
+  "size": "1024x1024",
+  "requestId": "a474b8a3-2187-46f6-b355-bf85156f838d"
+}

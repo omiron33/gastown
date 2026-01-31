@@ -1,13 +1,13 @@
 {
   "characterId": "chrome-fixer",
-  "defaultMeshId": null,
+  "defaultMeshId": "mesh-1769850000001",
   "entries": [
     {
-      "id": "mesh-1769073660596",
-      "imagePath": "/Users/shanefisher/Code/cipherphall/assets/standees/chrome-fixer/albedo_local_flux1_schnell_20260122_091840.png",
-      "meshPath": "/Users/shanefisher/Code/cipherphall/assets/exported/glb/standees/chrome-fixer/albedo_local_flux1_schnell_20260122_091840.glb",
-      "createdAt": "2026-01-22T09:24:50.845958+00:00",
-      "isDefault": false
+      "id": "mesh-1769850000001",
+      "imagePath": "/Users/shanefisher/Code/gt/cipherphall/assets/standees/chrome-fixer/albedo_final_gpt_image_1_5_20260130_113315.png",
+      "meshPath": "/Users/shanefisher/Code/gt/cipherphall/assets/exported/glb/standees/standee_chrome-fixer.glb",
+      "createdAt": "2026-01-30T18:00:00.000Z",
+      "isDefault": true
     }
   ]
 }

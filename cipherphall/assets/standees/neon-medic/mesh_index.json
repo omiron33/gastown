@@ -1,12 +1,19 @@
 {
   "characterId": "neon-medic",
-  "defaultMeshId": "mesh-1768991131955",
+  "defaultMeshId": "mesh-1769795270201",
   "entries": [
     {
       "id": "mesh-1768991131955",
-      "imagePath": "/Users/shanefisher/Code/cipherphall/assets/standees/neon-medic/albedo_20260121_100057.png",
-      "meshPath": "/Users/shanefisher/Code/cipherphall/assets/exported/glb/standees/neon-medic/albedo_20260121_100057.glb",
+      "imagePath": "/Users/shanefisher/Code/gt/cipherphall/assets/standees/neon-medic/albedo_20260121_100057.png",
+      "meshPath": "/Users/shanefisher/Code/gt/cipherphall/assets/exported/glb/standees/neon-medic/albedo_20260121_100057.glb",
       "createdAt": "2026-01-22T09:14:27.136731+00:00",
+      "isDefault": false
+    },
+    {
+      "id": "mesh-1769795270201",
+      "imagePath": "/Users/shanefisher/Code/gt/cipherphall/assets/standees/neon-medic/albedo_final_gpt_image_1_5_20260130_114534.png",
+      "meshPath": "/Users/shanefisher/Code/gt/cipherphall/assets/exported/glb/standees/standee_neon-medic.glb",
+      "createdAt": "2026-01-30T17:47:50.202110+00:00",
       "isDefault": true
     }
   ]

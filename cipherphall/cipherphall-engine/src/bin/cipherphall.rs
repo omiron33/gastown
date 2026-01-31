@@ -72,6 +72,10 @@ struct Args {
     /// Explicit Gastown town root (overrides GT_TOWN_ROOT)
     #[arg(long)]
     town_root: Option<PathBuf>,
+
+    /// Default provider (claude or codex)
+    #[arg(long)]
+    provider: Option<String>,
 }
 
 fn is_town_root(path: &Path) -> bool {
@@ -132,6 +136,10 @@ async fn main() -> Result<()> {
     }
 
     let args = Args::parse();
+
+    if let Some(provider) = args.provider.as_deref() {
+        std::env::set_var("AGENT_PROVIDER", provider);
+    }
 
     // Ensure grid directory exists
     std::fs::create_dir_all(&args.grid_dir)?;

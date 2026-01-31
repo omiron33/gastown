@@ -1,0 +1,159 @@
+# Blender MCP Integration Formula
+# Enables autonomous 3D mesh creation via Blender
+
+[meta]
+name = "blender-mcp"
+title = "Blender MCP Integration"
+version = "1.0.0"
+priority = 50
+status = "backlog"
+created = "2026-01-24"
+
+[convoy]
+name = "Blender MCP Setup"
+description = "Integrate Blender MCP for autonomous 3D mesh creation with viewport feedback"
+
+# Phase 1: Setup & Connection
+[[phases]]
+id = "phase-1"
+name = "Setup & Connection"
+status = "pending"
+
+[[phases.tasks]]
+id = "1.1"
+name = "Install blender-mcp"
+description = "Install blender-mcp via uvx: `uvx blender-mcp`"
+
+[[phases.tasks]]
+id = "1.2"
+name = "Configure MCP settings"
+description = "Add blender MCP to .mcp.json or Claude settings"
+
+[[phases.tasks]]
+id = "1.3"
+name = "Install Blender addon"
+description = "Install the MCP addon in Blender preferences"
+
+[[phases.tasks]]
+id = "1.4"
+name = "Test connection"
+description = "Verify Claude can connect and execute basic commands"
+
+[[phases.tasks]]
+id = "1.5"
+name = "Document startup procedure"
+description = "Document how to start Blender with MCP addon enabled"
+
+# Phase 2: Basic Operations
+[[phases]]
+id = "phase-2"
+name = "Basic Operations"
+status = "pending"
+needs = ["phase-1"]
+
+[[phases.tasks]]
+id = "2.1"
+name = "Test create primitives"
+description = "Create cube, sphere, cylinder via MCP"
+
+[[phases.tasks]]
+id = "2.2"
+name = "Test transforms"
+description = "Scale, rotate, translate objects"
+
+[[phases.tasks]]
+id = "2.3"
+name = "Test materials"
+description = "Create and apply basic materials"
+
+[[phases.tasks]]
+id = "2.4"
+name = "Test GLB export"
+description = "Export scene to GLB format"
+
+# Phase 3: Viewport Screenshots
+[[phases]]
+id = "phase-3"
+name = "Viewport Screenshots"
+status = "pending"
+needs = ["phase-2"]
+
+[[phases.tasks]]
+id = "3.1"
+name = "Implement viewport capture"
+description = "Capture current viewport as image"
+
+[[phases.tasks]]
+id = "3.2"
+name = "Multiple camera angles"
+description = "Support front/side/top/perspective views"
+
+[[phases.tasks]]
+id = "3.3"
+name = "Return image to agent"
+description = "Make screenshot available to Claude for visual reasoning"
+
+[[phases.tasks]]
+id = "3.4"
+name = "Screenshot storage"
+description = "Store screenshots in temp for iteration history"
+
+# Phase 4: Gastown Integration
+[[phases]]
+id = "phase-4"
+name = "Gastown Integration"
+status = "pending"
+needs = ["phase-3"]
+
+[[phases.tasks]]
+id = "4.1"
+name = "Create mesh creation skill"
+description = "Skill for agents to create meshes via Blender"
+
+[[phases.tasks]]
+id = "4.2"
+name = "Asset pipeline integration"
+description = "Connect to cipherphall asset pipeline"
+
+[[phases.tasks]]
+id = "4.3"
+name = "Image-to-3D workflow"
+description = "Integrate with existing Tripo pipeline as alternative"
+
+[[phases.tasks]]
+id = "4.4"
+name = "Mesh iteration support"
+description = "Support refining meshes based on feedback"
+
+# Phase 5: Autonomous Workflows
+[[phases]]
+id = "phase-5"
+name = "Autonomous Workflows"
+status = "pending"
+needs = ["phase-4"]
+
+[[phases.tasks]]
+id = "5.1"
+name = "Agent-driven ideation"
+description = "Agents can ideate and create meshes autonomously"
+
+[[phases.tasks]]
+id = "5.2"
+name = "Screenshot-based iteration"
+description = "Use viewport screenshots for visual reasoning and iteration"
+
+[[phases.tasks]]
+id = "5.3"
+name = "Style matching"
+description = "Match mesh style to reference images"
+
+[[phases.tasks]]
+id = "5.4"
+name = "Batch generation"
+description = "Support generating multiple mesh variants"
+
+[notes]
+mcp_server = "ahujasid/blender-mcp"
+mcp_command = "uvx blender-mcp"
+blender_version = "3.0+"
+python_version = "3.10+"

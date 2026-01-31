@@ -4,7 +4,8 @@
   "defaults": {
     "size": "1024x1024",
     "background": "transparent",
-    "style": "chibi-cyberpunk"
+    "style": "chibi-cyberpunk",
+    "theme": "cipherphall-cyberpunk"
   },
   "characters": [
     {
@@ -54,6 +55,18 @@
       "hair": "military buzzcut, small metal implants visible on scalp",
       "pose": "combat ready, blade partially extended",
       "expression": "cold, professional"
+    },
+    {
+      "id": "rook-vance",
+      "name": "Rook Vance",
+      "archetype": "grizzled fixer / quest broker",
+      "description": "A late-50s fixer who runs clean logistics in a dirty city. Street-credible, ruthless competence, keeps the yard moving.",
+      "accentColors": ["muted orange", "steel gray"],
+      "props": ["worn holo-slate", "industrial cybernetic forearm"],
+      "clothing": "utilitarian high-collar jacket with minimal neon piping, worn streetwear",
+      "hair": "salt-and-pepper, greying at the temples, slightly unkempt",
+      "pose": "composed stance, one hand resting on holo-slate",
+      "expression": "calm, assessing, slight smirk"
     },
     {
       "id": "tech-clinic",

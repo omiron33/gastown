@@ -1,0 +1,45 @@
+{
+  "characterId": "nana-whiskers",
+  "generatedAt": "2026-01-28T06:28:34.600733+00:00",
+  "prompt": "score_9, score_8_up, score_7_up, Nana Whiskers, chibi proportions, large head, small body, cute style, stylized anime, cyberpunk aesthetic, neon accents, nsfw, nude, breasts, nipples, tasteful nude, soft curves, elegant pose, relaxed, sensual stance, gentle smile, half-lidded eyes, seductive, alluring, clean silhouette, full body, solo character, Background: transparent, alpha channel, clean cutout edges. Expression: warm, wise smile with soft, caring eyes. Lighting: soft key light with controlled purple neon rim light; no bloom or fog, no light spill beyond silhouette. Colors: muted floral base tones contrasted with neon purple and metallic silver accents; subtle cool cyan reflections on metal parts. Clothing: frayed floral kimono with neon piping/trims; layered sash/obi with subtle tech patterns; worn fabric edges but tidy silhouette. Hair: wispy white curls, slightly messy but elegant, with thin metallic highlight strands. Props: steampunk goggles (brass/steel with purple lens tint) and a single small cybernetic cat companion (sleek metal plates, purple status LEDs, silver chassis). Effects: subtle internal neon glow on kimono trims and cat LEDs, strictly constrained within character/cat silhouette (no particles). Mood: gentle, comforting, enigmatic mentor vibe. Perspective: straight-on, eye-level camera; slight three-quarter turn of the body for depth. Detail: stylized high detail (readable shapes, clean materials, game-icon clarity). Silhouette: crisp silhouette with clean alpha; no stray hair strands breaking the cutout; no glow bleed outside edges. Texture: soft fabric weave for kimono, lightly worn fray details; brushed metal and glass for goggles; polished alloy panels for the cat. Composition: full body fully visible, vertically centered with balanced negative space; clear separation between limbs, kimono sleeves, and the cat for readability. Emphasis: face and smile, steampunk goggles, neon kimono trims, and the cybernetic cat’s friendly tech details. Avoid: no background scene, no environment, no floor/ground plane, no cast shadows, no text/logos/watermarks, no extra characters (only Nana plus one cat companion), no fog, no bloom spill, no particles outside silhouette, no glow bleeding past edges, no cropped feet/hands, no exaggerated pin-up anatomy, no deformed hands/fingers, no extra limbs, no realistic photo style",
+  "negative_prompt": "bad anatomy, deformed, mutated, extra limbs, extra fingers, fused fingers, poorly drawn hands, malformed hands, misplaced genitals, vagina on chest, penis on torso, floating dick, random pussy, fused genitals, extra penis, unnatural genital placement, male genitals on female, anatomy error, gross proportions, extra heads, cloned face, low quality, worst quality, blurry, watermark, text, logo, signature, border, background, environment, floor, ground plane, cast shadows, bloom spill, glow bleed outside silhouette, cropped limbs, partial body, extra characters, 3d render, plastic skin",
+  "promptLength": 2714,
+  "method": "comfyui",
+  "backend": "comfyui",
+  "model": "ponyDiffusionV6XL",
+  "tier": "local_nsfw",
+  "size": "1024x1024",
+  "requestId": "b5d8d6dc-2f59-4e56-8f05-7f564d3b1f0b",
+  "seed": 4706154328409646488,
+  "sampler": {
+    "steps": 50,
+    "cfg": 7.0,
+    "sampler_name": "dpmpp_2m_sde",
+    "scheduler": "karras",
+    "denoise": 1.0
+  },
+  "resolution": {
+    "width": 832,
+    "height": 1216
+  },
+  "nsfw_level": "nsfw",
+  "hq_mode": true,
+  "loras": [
+    {
+      "name": "chibipony32.safetensors",
+      "strength_model": 0.699999988079071,
+      "strength_clip": 0.699999988079071
+    },
+    {
+      "name": "nsfw-highress.safetensors",
+      "strength_model": 0.5,
+      "strength_clip": 0.5
+    },
+    {
+      "name": "NSFW_master.safetensors",
+      "strength_model": 0.5,
+      "strength_clip": 0.5
+    }
+  ],
+  "checkpoint": "illustriousXL_v01.safetensors"
+}

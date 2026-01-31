@@ -1,0 +1,158 @@
+description = """
+Shane Fisher Portfolio Website - Auto-generated from plans/portfolio-website.md
+
+Build a professional portfolio website showcasing 7 major projects with compelling
+visual presentation, deployed to custom domain with full SEO optimization.
+"""
+formula = "portfolio-website"
+type = "plan-walkthrough"
+version = 1
+source_plan = "plans/portfolio-website.md"
+
+[convoy]
+name = "Portfolio Website"
+threat_level = "standard"
+
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Asset Collection & Research"
+description = """
+Execute all tasks in Phase 1:
+- [ ] Launch Cipherphall locally and capture 5 key screenshots
+- [ ] Visit sortatools deployed site and capture 5 screenshots
+- [ ] Visit clawdbot.com and openclaw.ai and capture 3 screenshots each
+- [ ] Visit TechnoChristianity deployed site and capture 4 screenshots
+- [ ] Launch agent-browser locally or check GitHub README for demo assets
+- [ ] Launch job-search-pro locally and capture 3 screenshots
+- [ ] Launch vibe-site-builder locally and capture 3 screenshots
+- [ ] Extract project descriptions from each README
+- [ ] Document tech stacks for each project
+- [ ] Collect all live URLs, GitHub links, and deployment info
+- [ ] Create portfolio-assets/ directory with subdirectories for each project
+- [ ] Record 15-second screen capture GIFs for hero projects
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan
+- portfolio-assets/ directory exists with organized screenshots
+- Project metadata documented
+- Phase header updated with checkmark
+"""
+
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Site Architecture & Design"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2:
+- [ ] Create Next.js 15 project with App Router at ~/Code/portfolio-site/
+- [ ] Configure TypeScript, Tailwind CSS, and ESLint
+- [ ] Choose and install UI component library (shadcn/ui recommended)
+- [ ] Design dark cyberpunk theme matching Cipherphall aesthetic
+- [ ] Create project data schema in data/projects.ts
+- [ ] Design responsive layout: mobile-first, tablet, desktop breakpoints
+- [ ] Sketch wireframes for homepage and project detail pages
+- [ ] Plan navigation: sticky header with GitHub/LinkedIn/email links
+- [ ] Design footer with contact form or email link
+- [ ] Create reusable component architecture
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan
+- Next.js project scaffolded and running
+- Data schema defined
+- Component architecture documented
+- Phase header updated with checkmark
+"""
+
+[[steps]]
+id = "phase-3"
+title = "Phase 3: Build Portfolio Site"
+needs = ["phase-2"]
+description = """
+Execute all tasks in Phase 3:
+- [ ] Build homepage with hero section, project grids, about, contact
+- [ ] Build project detail pages with screenshot galleries
+- [ ] Create ProjectCard component
+- [ ] Create TechBadge component with logos
+- [ ] Create ScreenshotGallery component with lightbox
+- [ ] Optimize all images (convert to WebP, compress)
+- [ ] Add loading states and skeleton screens
+- [ ] Implement dark mode toggle
+- [ ] Add smooth scroll navigation
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan
+- All pages and components implemented
+- Images optimized
+- Site functional in development
+- Phase header updated with checkmark
+"""
+
+[[steps]]
+id = "phase-4"
+title = "Phase 4: Polish & Optimization"
+needs = ["phase-3"]
+description = """
+Execute all tasks in Phase 4:
+- [ ] Add SEO metadata to all pages
+- [ ] Generate Open Graph images for social sharing
+- [ ] Add structured data (JSON-LD) for rich search results
+- [ ] Optimize images with Next.js Image component
+- [ ] Run Lighthouse audit and fix performance issues (aim for 90+ score)
+- [ ] Test accessibility
+- [ ] Test responsive design on mobile, tablet, desktop
+- [ ] Add animations for page transitions and scroll reveals
+- [ ] Add analytics
+- [ ] Create custom 404 page
+- [ ] Test all links
+- [ ] Spellcheck and proofread all copy
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan
+- Lighthouse score 90+ on all metrics
+- SEO metadata complete
+- Accessibility tested
+- Phase header updated with checkmark
+"""
+
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-4"]
+gate = true
+command = "npm run build"
+
+[[steps]]
+id = "phase-5"
+title = "Phase 5: Deploy & Launch"
+needs = ["gate-build"]
+description = """
+Execute all tasks in Phase 5:
+- [ ] Push to GitHub (omiron33/portfolio)
+- [ ] Deploy to Vercel
+- [ ] Configure custom domain
+- [ ] Set up SSL certificate
+- [ ] Test production deployment on multiple devices
+- [ ] Submit sitemap to Google Search Console
+- [ ] Share portfolio URL on GitHub profile README
+- [ ] Share on LinkedIn, Twitter/X, relevant communities
+- [ ] Update resume with portfolio link
+- [ ] Monitor analytics for first week
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan
+- Site live at custom domain
+- Analytics tracking visitors
+- Social sharing working
+- Phase header updated with checkmark
+"""
+
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-5"]
+description = """
+- Update plan status to Complete
+- Add archive note with completion date
+- Move to plans/archived/
+- Update master-plan-planner.md with completion status
+"""

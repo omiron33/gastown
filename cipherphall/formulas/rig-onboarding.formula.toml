@@ -1,0 +1,152 @@
+# Rig Onboarding Formula
+# Orchestrates full rig onboarding: audit → scaffold → migrate → verify
+
+[formula]
+name = "rig-onboarding"
+type = "plan-walkthrough"
+version = "1.0.0"
+description = "Onboard an external repository as a Gastown rig"
+
+[convoy]
+name = "Rig Onboarding"
+threat_level = "standard"
+
+[variables]
+repo_path = { type = "string", description = "Absolute path to the repository to onboard" }
+rig_name = { type = "string", description = "Name for the rig (e.g., 'my-project')" }
+prefix = { type = "string", description = "2-3 char bead prefix (e.g., 'mp')" }
+with_claude = { type = "boolean", default = true, description = "Generate CLAUDE.md and .claude/ directory" }
+migrate_to_gt = { type = "boolean", default = true, description = "Move repo into ~/Code/gt/" }
+
+[[steps]]
+id = "audit"
+name = "Audit Repository"
+type = "action"
+description = "Run rig onboarding audit to assess current state"
+agent = "polecat"
+instructions = """
+Run the /rig-onboarding-audit skill on the target repository.
+Generate a gap analysis report.
+Store the report for reference in subsequent steps.
+"""
+
+[[steps]]
+id = "commit-current"
+name = "Commit Current State"
+type = "action"
+description = "Commit any uncommitted changes before scaffolding"
+agent = "polecat"
+depends_on = ["audit"]
+instructions = """
+If there are uncommitted changes:
+1. Stage all changes with git add -A
+2. Create a descriptive commit capturing current state
+3. Note the commit hash for rollback if needed
+"""
+
+[[steps]]
+id = "scaffold"
+name = "Scaffold Rig Structure"
+type = "action"
+description = "Create Gastown rig scaffolding using gt rig create"
+agent = "polecat"
+depends_on = ["commit-current"]
+instructions = """
+Run: gt rig create {{rig_name}} {{repo_path}} --prefix {{prefix}} {{#if with_claude}}--with-claude{{/if}}
+
+This creates:
+- .beads/ directory with config.yaml and metadata.json
+- crew/ directory for human workspaces
+- formulas/ and plans/ directories (unless --minimal)
+- CLAUDE.md and AGENTS.md (if --with-claude)
+- .claude/commands/ and .claude/skills/ (if --with-claude)
+"""
+
+[[steps]]
+id = "customize-claude-md"
+name = "Customize CLAUDE.md"
+type = "action"
+description = "Update CLAUDE.md with project-specific information"
+agent = "polecat"
+depends_on = ["scaffold"]
+instructions = """
+1. Read the repository README.md and package.json (or equivalent)
+2. Identify the tech stack, purpose, and key directories
+3. Update CLAUDE.md with accurate project information
+4. Ensure development commands section is correct
+"""
+
+[[steps]]
+id = "migrate"
+name = "Migrate to Gastown Workspace"
+type = "action"
+description = "Move repository into ~/Code/gt/ if requested"
+agent = "polecat"
+depends_on = ["customize-claude-md"]
+skip_if = "!migrate_to_gt"
+instructions = """
+1. Move repo: mv {{repo_path}} ~/Code/gt/{{rig_name}}
+2. Update rigs.json path to new location
+3. Verify git still works in new location
+"""
+
+[[steps]]
+id = "setup-remote"
+name = "Setup GitHub Remote"
+type = "action"
+description = "Create GitHub repo and push if no remote exists"
+agent = "polecat"
+depends_on = ["migrate"]
+instructions = """
+If no git remote exists:
+1. Create private GitHub repo: gh repo create omiron33/{{rig_name}} --private --source=. --remote=origin --push
+2. Verify push succeeded
+
+If remote exists but not pushed:
+1. git push -u origin main
+"""
+
+[[steps]]
+id = "commit-scaffolding"
+name = "Commit Scaffolding"
+type = "action"
+description = "Commit the Gastown scaffolding changes"
+agent = "polecat"
+depends_on = ["setup-remote"]
+instructions = """
+1. Stage scaffolding files: .beads/, .claude/, CLAUDE.md, AGENTS.md, crew/
+2. Commit with message: "feat: Gastown rig scaffolding"
+3. Push to remote
+"""
+
+[[steps]]
+id = "verify"
+name = "Verify Integration"
+type = "gate"
+description = "Verify rig is fully integrated with Gastown"
+agent = "mayor"
+depends_on = ["commit-scaffolding"]
+instructions = """
+1. Run: gt status — verify rig appears in town status
+2. Run: gt rig status {{rig_name}} — verify healthy status
+3. Run: gt rig boot {{rig_name}} — start witness and refinery
+4. Create test bead: gt bead create {{rig_name}} -t "Integration test"
+5. Verify bead created: gt bead list {{rig_name}}
+6. Report success or failure
+"""
+
+[[steps]]
+id = "notify"
+name = "Notify Completion"
+type = "action"
+description = "Send completion notification"
+agent = "polecat"
+depends_on = ["verify"]
+instructions = """
+Send mail to overseer:
+- Rig {{rig_name}} successfully onboarded
+- Location: ~/Code/gt/{{rig_name}}
+- Prefix: {{prefix}}
+- GitHub: https://github.com/omiron33/{{rig_name}}
+- Test bead created and verified
+"""

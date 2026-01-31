@@ -1,0 +1,39 @@
+# Codex Concierge Diagnostic Formula
+# Diagnose and fix why Codex fails at concierge operations
+
+[formula]
+name = "codex-concierge-diagnostic"
+status = "active"
+priority = "p1"
+rig = "cipherphall"
+created = "2026-01-24"
+
+[formula.plan]
+path = "plans/codex-concierge-diagnostic-plan.md"
+phases = 4
+
+[formula.context]
+problem = "Codex fails at basic concierge operations - doesn't summarize, confused about hierarchy, doesn't parallelize"
+hypothesis = "GPT-5.2 processes instructions differently than Opus 4.5; CLAUDE.md naming, instruction internalization, and skill compliance all factors"
+
+[formula.molecules]
+phase_1 = { name = "catalog-failures", status = "complete", autonomy = "autonomous" }
+phase_2 = { name = "test-protocol", status = "ready", autonomy = "autonomous" }
+phase_3 = { name = "implement-fixes", status = "ready", autonomy = "autonomous" }
+phase_4 = { name = "validation", status = "blocked", blocked_by = "phase_3" }
+
+[formula.outputs]
+primary = [
+    "CODEX.md",
+    "scripts/test-codex-concierge.sh",
+    "docs/codex-diagnostic-findings.md"
+]
+secondary = [
+    "Updated skills files",
+    "Updated AGENTS.md"
+]
+
+[formula.routing]
+default = "concierge"
+escalate_to = "mayor"
+handoff_at = "phase_3"

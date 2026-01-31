@@ -1,0 +1,18 @@
+{
+  "characterId": "rook-vance",
+  "generatedAt": "2026-01-30T14:34:36.571319+00:00",
+  "prompt": "Hexagon badge sticker (strict 6-sided) for ROOK VANCE. Theme: Cyberpunk street fixer token; Shadowrun mysticism; utilitarian grit; hex badge sticker with center portrait insert reserved; small-size readability. Palette: Gunmetal gray base (#2B2F36), graphite (#1A1D22), matte black (#0B0D10), amber glow accents (#FFB000 / #FF8A00), muted teal rune highlights (#2BC7C9), subtle rust/brown wear (#6A4A32). Frame: Strict regular pointy-top hexagon (vertex at 12/6 o’clock; bottom is a vertex); layered gunmetal frame with angular notches at the six corners; inner bezel ring with tiny circuit etching; no rounding. Nameplate: Bottom-attached trapezoid nameplate integrated into the hex border (still inside the hex silhouette); riveted industrial panel with amber backlight slit; centered text with extra tracking. Font: Condensed techno-gothic caps with sharp terminals; high legibility; minimal ornament; slightly brutalist with Thick outer stroke in near-black + inner light stroke; faint amber edge glow; micro-bevel emboss for depth (no chrome). Background: Dark matte graphite with subtle diagonal micro-texture; faint circuit traces radiating toward the center cutout; low-contrast so portrait and nameplate stay dominant. Gender presentation: masculine. Variation: Corner-notch hex frame + amber-underlit nameplate with teal rune micro-etching; worn industrial finish (scuffed, chipped paint) to match a late-50s fixer vibe. Shape constraint: strict regular hexagon only (6 sides), no octagon, no rounded badge, no circle, no shield. Orientation: pointy-top hexagon, single vertex at 12 and 6 o'clock (point at bottom), aligned to vertical axis; no flat top/bottom. Keep all art inside the hex frame with a clean margin. Motifs: AR glyph micro-runes hidden in the inner bezel; tiny data-stream ticks along the hex edges; faint astral sigil watermark behind the portrait cutout (very subtle). Effects: Soft amber underglow from below; subtle teal rim-light on upper edges; light noise grain; restrained bloom only around accents. Composition: Center reserved for portrait insert; keep all ornamentation confined to border/bezel and nameplate; ensure 'ROOK VANCE' reads at thumbnail size; small icon slot left of name (tiny holo-slate glyph) optional if it stays readable. Avoid: octagon/rounded badge/circle/shield; flat-top hex; mis-rotated hex (bottom must be a vertex); non-regular hex sides; cluttered border; photorealism; real-world logos/brands/trademarks; watermark/signature; blurry text; illegible nameplate; low contrast amber on gray; excessive glow/bloom; busy background behind text; tiny unreadable runes; cropped nameplate; uneven stroke weights; muddy colors; also avoid octagon, rounded corners, extra edges, circle, shield, flat-top hex, mis-rotation",
+  "promptLength": 2776,
+  "method": "openai-api",
+  "backend": "openai",
+  "model": "gpt-image-1.5",
+  "quality": "low",
+  "size": "1024x1024",
+  "revisedPrompt": null,
+  "sourceImagePath": "/Users/shanefisher/Code/gt/cipherphall/assets/standees/rook-vance/albedo_final_gpt_image_1_5_20260130_123441.png",
+  "variantTag": "base1-ml0zhnwa",
+  "tier": "mini",
+  "nsfw_level": "sfw",
+  "background": "opaque",
+  "output_format": "png"
+}

@@ -211,7 +211,7 @@ mod tests {
     fn test_request_serialization() {
         let request = Request::JackIn {
             callsign: "RAZOR".into(),
-            provider: "claude".into(),
+            provider: "codex".into(),
             capabilities: vec!["rust".into()],
         };
 

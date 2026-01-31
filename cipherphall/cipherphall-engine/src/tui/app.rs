@@ -41,8 +41,9 @@ use crate::provider::claude::ClaudeProvider;
 use crate::provider::codex::CodexProvider;
 use crate::provider::traits::{OutputLine, Provider, ProviderConfig};
 
+use super::dashboard;
 use super::input::{handle_key_event, handle_paste_event, get_help_content, InputResult};
-use super::state::{ActiveView, AppState, CommandTarget, FeedMessage, FleetMode, FleetPlanPreview, JobFilter, MayorPrompt, Modal};
+use super::state::{ActiveView, AppState, CommandTarget, DashboardType, FeedMessage, FleetMode, FleetPlanPreview, JobFilter, MayorPrompt, Modal};
 
 fn tail_non_empty_lines(text: &str, max_lines: usize, max_line_len: usize) -> String {
     let lines: Vec<String> = text
@@ -354,7 +355,11 @@ fn build_gastown_snapshot(
 
     if plan.roster {
         match gastown.town_roster() {
-            Ok(roster) => {
+            Ok(mut roster) => {
+                // Fetch rig operational statuses and update the roster
+                let rig_statuses = gastown.all_rig_statuses();
+                roster.update_rig_statuses(&rig_statuses);
+
                 snapshot.runners = Some(roster_to_runner_summaries(&roster));
                 roster_snapshot = Some(roster.clone());
                 snapshot.roster = Some(roster);
@@ -708,6 +713,7 @@ pub struct App {
     /// Last telemetry save time
     telemetry_last_saved: Instant,
     /// Active concierge persona for AI character
+    #[allow(dead_code)]
     active_persona: Option<ActivePersona>,
 }
 
@@ -919,6 +925,9 @@ impl App {
             // Check for streaming output from running job
             if let Some(ref mut output_rx) = self.output_rx {
                 while let Ok(line) = output_rx.try_recv() {
+                    // Record agent action for any output
+                    self.telemetry.record_agent_action();
+
                     match line {
                         OutputLine::Stdout(text) => {
                             let normalized = normalize_output_text(&text);
@@ -1088,6 +1097,22 @@ impl App {
                         self.telemetry.reset();
                         let _ = self.telemetry.save(&self.working_dir);
                         self.state.set_status("Telemetry reset");
+                    }
+                    InputResult::OpenRigOnboarding => {
+                        self.open_rig_onboarding();
+                    }
+                    InputResult::ExecuteRigOnboarding {
+                        name,
+                        path,
+                        prefix,
+                        minimal,
+                        with_claude,
+                    } => {
+                        self.execute_rig_onboarding(name, path, prefix, minimal, with_claude);
+                    }
+                    InputResult::OpenDashboard(dashboard_type) => {
+                        self.telemetry.record_dashboard_viewed(&format!("{:?}", dashboard_type));
+                        self.state.open_modal(Modal::Dashboard(dashboard_type));
                     }
                     _ => {}
                 }
@@ -1521,6 +1546,8 @@ impl App {
         }
 
         if let Some(ops) = snapshot.ops {
+            // Track convoy spawns/completions by comparing old vs new operations
+            self.track_operation_transitions(&ops);
             self.state.update_operations(ops);
         }
 
@@ -1585,6 +1612,23 @@ impl App {
             for msg in &messages {
                 if !old_ids.contains(msg.id.as_str()) {
                     self.telemetry.record_mail_received();
+                }
+            }
+            // Update last_mail_received timestamp if we have any mail
+            // This ensures the TUI shows mail activity even if we missed the exact moment
+            if !messages.is_empty() {
+                // Find the most recent mail timestamp
+                if let Some(latest_mail) = messages.first() {
+                    // Mail is typically sorted newest first, but we check all to be safe
+                    if let Some(created_at) = &latest_mail.created_at {
+                        if let Ok(parsed) = chrono::DateTime::parse_from_rfc3339(created_at) {
+                            let timestamp = parsed.timestamp() as u64;
+                            // Only update if this is newer than what we have
+                            if self.telemetry.timestamps.last_mail_received.map_or(true, |t| timestamp > t) {
+                                self.telemetry.timestamps.last_mail_received = Some(timestamp);
+                            }
+                        }
+                    }
                 }
             }
             self.state.mail_inbox = messages;
@@ -1659,6 +1703,10 @@ impl App {
             .map(|j| (j.id.0.as_str(), &j.status))
             .collect();
 
+        // Track if we have any completed jobs at all
+        let mut has_any_completed_jobs = false;
+        let mut has_activity = false;
+
         // Check for state transitions
         for job in new_jobs {
             let old_status = old_states.get(job.id.0.as_str());
@@ -1672,13 +1720,91 @@ impl App {
                 match &job.status {
                     JobStatus::Extracted { .. } => {
                         self.telemetry.record_job_completed();
+                        has_activity = true;
                     }
                     JobStatus::Flatlined { .. } | JobStatus::Aborted { .. } => {
                         self.telemetry.record_job_failed();
+                        has_activity = true;
                     }
                     _ => {}
                 }
             }
+
+            // Track any job state changes as agent activity
+            if let Some(old) = old_status {
+                if **old != job.status {
+                    has_activity = true;
+                }
+            }
+
+            // Check if we have any completed jobs (to update timestamp even if we missed transition)
+            if matches!(&job.status, JobStatus::Extracted { .. } | JobStatus::Flatlined { .. } | JobStatus::Aborted { .. }) {
+                has_any_completed_jobs = true;
+            }
+        }
+
+        // Record agent action if there was any activity
+        if has_activity {
+            self.telemetry.record_agent_action();
+        }
+
+        // If we have completed jobs but no timestamp, set one
+        // This handles the case where the TUI starts up and sees existing completed jobs
+        if has_any_completed_jobs && self.telemetry.timestamps.last_job_completed.is_none() {
+            self.telemetry.timestamps.last_job_completed = Some(
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .map(|d| d.as_secs())
+                    .unwrap_or(0)
+            );
+        }
+    }
+
+    /// Track operation (convoy) transitions for telemetry
+    fn track_operation_transitions(&mut self, new_ops: &[OperationSummary]) {
+        use crate::engine::types::OperationStatus;
+        use std::collections::HashMap;
+
+        // Build map of old operation states
+        let old_states: HashMap<&str, &OperationStatus> = self
+            .state
+            .operations
+            .iter()
+            .map(|op| (op.id.0.as_str(), &op.status))
+            .collect();
+
+        let mut has_activity = false;
+
+        for op in new_ops {
+            let old_status = old_states.get(op.id.0.as_str());
+
+            match old_status {
+                None => {
+                    // New operation detected - convoy spawned
+                    self.telemetry.record_convoy_spawned();
+                    has_activity = true;
+                }
+                Some(old) => {
+                    // Check for status transition to terminal state
+                    let was_active = !matches!(old, OperationStatus::Completed | OperationStatus::Burned);
+                    let is_now_done = matches!(op.status, OperationStatus::Completed | OperationStatus::Burned);
+
+                    if was_active && is_now_done {
+                        self.telemetry.record_convoy_completed();
+                        has_activity = true;
+                    }
+
+                    // Track any status changes as activity
+                    if **old != op.status {
+                        has_activity = true;
+                    }
+                }
+            }
+        }
+
+        // Record agent action if there was any convoy activity
+        if has_activity {
+            self.telemetry.record_agent_action();
         }
     }
 
@@ -1694,6 +1820,8 @@ impl App {
     fn maybe_refresh_periodic(&mut self) {
         // Save telemetry every 30 seconds
         if self.telemetry_last_saved.elapsed() >= Duration::from_secs(30) {
+            // Update git commit timestamp
+            self.telemetry.update_git_commit_time(&self.working_dir);
             let _ = self.telemetry.save(&self.working_dir);
             self.telemetry_last_saved = Instant::now();
         }
@@ -1803,6 +1931,9 @@ impl App {
                     | "handoff"
                     | "swarm"
                     | "summary"
+                    | "focus"
+                    | "remind"
+                    | "reminder"
             );
 
         // Check for slash commands
@@ -2151,9 +2282,12 @@ impl App {
                                 return;
                             };
                             match gastown.mail_mark_read(message_id) {
-                                Ok(_) => self.state.add_feed(FeedMessage::Success(
-                                    "Message marked read.".into(),
-                                )),
+                                Ok(_) => {
+                                    self.telemetry.record_mail_read();
+                                    self.state.add_feed(FeedMessage::Success(
+                                        "Message marked read.".into(),
+                                    ))
+                                }
                                 Err(e) => self.state.add_feed(FeedMessage::Error(format!(
                                     "Mark read failed: {}",
                                     e
@@ -2277,10 +2411,13 @@ impl App {
                             ))),
                         },
                         ["resolve", gate_id] => match gastown.gate_resolve(gate_id) {
-                            Ok(_) => self.state.add_feed(FeedMessage::Success(format!(
-                                "Gate {} resolved.",
-                                gate_id
-                            ))),
+                            Ok(_) => {
+                                self.telemetry.record_gate_resolved();
+                                self.state.add_feed(FeedMessage::Success(format!(
+                                    "Gate {} resolved.",
+                                    gate_id
+                                )));
+                            }
                             Err(e) => self.state.add_feed(FeedMessage::Error(format!(
                                 "Gate resolve error: {}",
                                 e
@@ -2478,7 +2615,20 @@ impl App {
                     }
                 }
                 "summary" => {
-                    self.handle_summary_command(args);
+                    // Show the summary dashboard modal
+                    self.state.open_modal(Modal::Dashboard(DashboardType::Summary));
+                }
+                "focus" => {
+                    // Show the focus dashboard modal
+                    self.state.open_modal(Modal::Dashboard(DashboardType::Focus));
+                }
+                "remind" | "reminder" => {
+                    // Show the reminder dashboard modal
+                    self.state.open_modal(Modal::Dashboard(DashboardType::Reminder));
+                }
+                "beastmode" | "beast" => {
+                    // Show the beast mode dashboard modal - max parallelization guidance
+                    self.state.open_modal(Modal::Dashboard(DashboardType::BeastMode));
                 }
                 "masterplan" | "mp" => {
                     self.queue_prompt_as_job(MASTERPLAN_PROMPT);
@@ -2777,6 +2927,9 @@ impl App {
     }
 
     /// Handle /summary command - generate work summary for timeframe
+    /// Note: Currently unused as /summary now opens the Dashboard modal.
+    /// Kept for potential future use as a text-based alternative.
+    #[allow(dead_code)]
     fn handle_summary_command(&mut self, args: &str) {
         let Some(gastown) = &self.gastown else {
             self.state.add_feed(FeedMessage::Error(
@@ -2968,6 +3121,7 @@ impl App {
                     self.state.mail_inbox.retain(|m| m.id != message_id);
                     // Force mail refresh on next cycle to sync with server
                     self.gastown_refresh_timers.mail = Instant::now() - Duration::from_secs(60);
+                    self.telemetry.record_mail_read();
                 }
                 Err(e) => {
                     self.state.add_feed(FeedMessage::Error(format!(
@@ -3215,6 +3369,110 @@ impl App {
                     "Failed to start fleet scheduler: {}",
                     e
                 )));
+            }
+        }
+    }
+
+    fn open_rig_onboarding(&mut self) {
+        // Load existing rig names and prefixes
+        let mut existing_rigs = Vec::new();
+        let mut existing_prefixes = Vec::new();
+
+        // Get rig names from town roster
+        if let Some(roster) = &self.state.town_roster {
+            for rig in &roster.rig_summaries {
+                existing_rigs.push(rig.name.clone());
+            }
+        }
+
+        // Get prefixes from rigs.json
+        let rigs_path = self.working_dir.join("rigs.json");
+        if let Ok(content) = std::fs::read_to_string(&rigs_path) {
+            if let Ok(json) = serde_json::from_str::<serde_json::Value>(&content) {
+                if let Some(rigs) = json.as_object() {
+                    for (_name, rig_data) in rigs {
+                        if let Some(beads) = rig_data.get("beads").and_then(|b| b.as_object()) {
+                            if let Some(prefix) = beads.get("prefix").and_then(|p| p.as_str()) {
+                                if !prefix.is_empty() {
+                                    existing_prefixes.push(prefix.to_string());
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Set up the onboarding state
+        self.state.rig_onboarding.clear();
+        self.state.rig_onboarding.existing_rigs = existing_rigs;
+        self.state.rig_onboarding.existing_prefixes = existing_prefixes;
+        self.state.open_modal(Modal::RigOnboarding);
+    }
+
+    fn execute_rig_onboarding(
+        &mut self,
+        name: String,
+        path: String,
+        prefix: String,
+        minimal: bool,
+        with_claude: bool,
+    ) {
+        self.state.rig_onboarding.executing = true;
+
+        // Build the gt rig create command
+        let mut args = vec!["rig", "create", &name, &path, "--prefix", &prefix];
+
+        if minimal {
+            args.push("--minimal");
+        }
+        if with_claude {
+            args.push("--with-claude");
+        }
+
+        // Execute the command
+        match std::process::Command::new("gt")
+            .args(&args)
+            .current_dir(&self.working_dir)
+            .output()
+        {
+            Ok(output) => {
+                let success = output.status.success();
+                let message = if success {
+                    format!(
+                        "Successfully onboarded rig '{}'!\n\nRig created at: {}\nPrefix: {}\nRestart the TUI to see the new rig.",
+                        name, path, prefix
+                    )
+                } else {
+                    let stderr = String::from_utf8_lossy(&output.stderr);
+                    let stdout = String::from_utf8_lossy(&output.stdout);
+                    format!(
+                        "Failed to onboard rig:\n\n{}\n{}",
+                        stderr,
+                        if !stdout.is_empty() { stdout.as_ref() } else { "" }
+                    )
+                };
+
+                self.state.rig_onboarding.result_message = Some(message.clone());
+                self.state.rig_onboarding.executing = false;
+
+                if success {
+                    self.state.add_feed(FeedMessage::Success(format!(
+                        "Rig '{}' onboarded successfully",
+                        name
+                    )));
+                } else {
+                    self.state.add_feed(FeedMessage::Error(format!(
+                        "Failed to onboard rig '{}'",
+                        name
+                    )));
+                }
+            }
+            Err(e) => {
+                let message = format!("Failed to execute gt command: {}", e);
+                self.state.rig_onboarding.result_message = Some(message.clone());
+                self.state.rig_onboarding.executing = false;
+                self.state.add_feed(FeedMessage::Error(message));
             }
         }
     }
@@ -4115,42 +4373,104 @@ impl App {
                 ))));
             }
 
+            // Active Rigs section
+            let active_rigs = roster.active_rigs();
             lines.push(Line::from(""));
             lines.push(Line::from(Span::styled(
-                " Rig Agents",
+                format!(" Active Rigs ({})", active_rigs.len()),
                 Style::default().fg(colors::NEON_GREEN).add_modifier(Modifier::BOLD),
             )));
 
-            for rig in &roster.rig_summaries {
+            if active_rigs.is_empty() {
                 lines.push(Line::from(Span::styled(
-                    format!(
-                        " [{}] Polecats:{} Crew:{} Witness:{} Refinery:{}",
-                        rig.name,
-                        rig.polecat_count,
-                        rig.crew_count,
-                        if rig.has_witness { "yes" } else { "no" },
-                        if rig.has_refinery { "yes" } else { "no" },
-                    ),
-                    Style::default().fg(colors::NEON_MAGENTA),
+                    "  (no active rigs)",
+                    Style::default().fg(colors::DIM_TEXT),
                 )));
-                for agent in roster
-                    .rig_agents
-                    .iter()
-                    .filter(|a| a.address.starts_with(&rig.name))
-                {
-                    let mail = if agent.unread_mail > 0 {
-                        format!(" | mail: {}", agent.unread_mail)
-                    } else {
-                        String::new()
+            } else {
+                for rig in active_rigs {
+                    lines.push(Line::from(Span::styled(
+                        format!(
+                            " [{}] Polecats:{} Crew:{} Witness:{} Refinery:{}",
+                            rig.name,
+                            rig.polecat_count,
+                            rig.crew_count,
+                            if rig.has_witness { "yes" } else { "no" },
+                            if rig.has_refinery { "yes" } else { "no" },
+                        ),
+                        Style::default().fg(colors::NEON_MAGENTA),
+                    )));
+                    for agent in roster
+                        .rig_agents
+                        .iter()
+                        .filter(|a| a.address.starts_with(&rig.name))
+                    {
+                        let mail = if agent.unread_mail > 0 {
+                            format!(" | mail: {}", agent.unread_mail)
+                        } else {
+                            String::new()
+                        };
+                        lines.push(Line::from(Span::raw(format!(
+                            "  {} {} | {} | {}{}",
+                            persona_label(&agent.role),
+                            agent_name(agent),
+                            agent_status(agent),
+                            agent_work(agent),
+                            mail,
+                        ))));
+                    }
+                }
+            }
+
+            // Paused Rigs section
+            let paused_rigs = roster.paused_rigs();
+            if !paused_rigs.is_empty() {
+                lines.push(Line::from(""));
+                lines.push(Line::from(Span::styled(
+                    format!(" Paused Rigs ({})", paused_rigs.len()),
+                    Style::default().fg(colors::DIM_TEXT).add_modifier(Modifier::BOLD),
+                )));
+
+                for rig in paused_rigs {
+                    let status_label = match rig.status {
+                        crate::engine::gastown::RigOperationalStatus::Parked => "(parked)",
+                        crate::engine::gastown::RigOperationalStatus::Docked => "(docked)",
+                        _ => "",
                     };
-                    lines.push(Line::from(Span::raw(format!(
-                        "  {} {} | {} | {}{}",
-                        persona_label(&agent.role),
-                        agent_name(agent),
-                        agent_status(agent),
-                        agent_work(agent),
-                        mail,
-                    ))));
+                    lines.push(Line::from(Span::styled(
+                        format!(
+                            " [{}] {} Polecats:{} Crew:{} Witness:{} Refinery:{}",
+                            rig.name,
+                            status_label,
+                            rig.polecat_count,
+                            rig.crew_count,
+                            if rig.has_witness { "yes" } else { "no" },
+                            if rig.has_refinery { "yes" } else { "no" },
+                        ),
+                        Style::default().fg(colors::DIM_TEXT),
+                    )));
+                    // Show agents in dimmed style for paused rigs
+                    for agent in roster
+                        .rig_agents
+                        .iter()
+                        .filter(|a| a.address.starts_with(&rig.name))
+                    {
+                        let mail = if agent.unread_mail > 0 {
+                            format!(" | mail: {}", agent.unread_mail)
+                        } else {
+                            String::new()
+                        };
+                        lines.push(Line::from(Span::styled(
+                            format!(
+                                "  {} {} | {} | {}{}",
+                                persona_label(&agent.role),
+                                agent_name(agent),
+                                agent_status(agent),
+                                agent_work(agent),
+                                mail,
+                            ),
+                            Style::default().fg(colors::DIM_TEXT),
+                        )));
+                    }
                 }
             }
         } else {
@@ -4297,8 +4617,9 @@ impl App {
         // Build telemetry content
         let session_duration = t.session_duration();
         let last_convoy = Telemetry::format_relative(ts.last_convoy_spawned);
-        let last_mail = Telemetry::format_relative(ts.last_mail_sent);
         let last_job = Telemetry::format_relative(ts.last_job_completed);
+        let last_commit = Telemetry::format_relative(ts.last_git_commit);
+        let last_action = Telemetry::format_relative(ts.last_agent_action);
 
         // Row 1: Counters
         let row1 = format!(
@@ -4313,16 +4634,16 @@ impl App {
             c.mails_sent, c.mails_received, c.commands_executed, c.manual_refreshes, c.sessions_started
         );
 
-        // Row 3: Session and timestamps
+        // Row 3: Activity tracking
         let row3 = format!(
-            " Session: {} │ Last convoy: {} │ Last mail: {} │ Last job: {}",
-            session_duration, last_convoy, last_mail, last_job
+            " Last commit: {} │ Last action: {} │ Last convoy: {} │ Last job: {}",
+            last_commit, last_action, last_convoy, last_job
         );
 
         // Row 4: This session
         let row4 = format!(
-            " This session: {} cmds, {} jobs, {} mails │ [T] to reset telemetry",
-            t.session.session_commands, t.session.session_jobs_completed, t.session.session_mails_sent
+            " Session: {} │ {} cmds, {} jobs, {} mails │ [T] to reset telemetry",
+            session_duration, t.session.session_commands, t.session.session_jobs_completed, t.session.session_mails_sent
         );
 
         let text = vec![
@@ -5563,7 +5884,7 @@ impl App {
         };
         let right = format!(" {}{}{} │ ? for help ", status, err_banner, maint_hint);
 
-        let footer_text = format!("{:width$}{}", left, right, width = area.width as usize - right.len());
+        let footer_text = format!("{:width$}{}", left, right, width = (area.width as usize).saturating_sub(right.len()));
 
         let footer = Paragraph::new(footer_text)
             .style(Style::default().fg(colors::DIM_TEXT))
@@ -6625,6 +6946,13 @@ impl App {
             Modal::FleetSelect => {
                 self.draw_fleet_select_modal(f);
             }
+            Modal::RigOnboarding => {
+                self.draw_rig_onboarding_modal(f);
+            }
+            Modal::Dashboard(dashboard_type) => {
+                let town_root = self.gastown.as_ref().and_then(|g| g.config().town_root.as_deref());
+                dashboard::draw_dashboard(f, &self.state, dashboard_type, town_root);
+            }
         }
     }
 
@@ -6765,6 +7093,381 @@ impl App {
         f.render_widget(dialog, area);
     }
 
+    fn draw_rig_onboarding_modal(&self, f: &mut Frame) {
+        let area = centered_rect(75, 80, f.area());
+        f.render_widget(Clear, area);
+        f.render_widget(
+            Block::default().style(Style::default().bg(colors::DARKER_BG)),
+            area,
+        );
+
+        let state = &self.state.rig_onboarding;
+        let mut lines: Vec<Line> = Vec::new();
+
+        lines.push(Line::from(""));
+
+        // Title
+        lines.push(Line::from(Span::styled(
+            "  RIG ONBOARDING WIZARD",
+            Style::default()
+                .fg(colors::NEON_CYAN)
+                .add_modifier(Modifier::BOLD),
+        )));
+        lines.push(Line::from(""));
+
+        // If showing result, just display it
+        if let Some(result_msg) = &state.result_message {
+            let is_success = result_msg.contains("Successfully");
+            let color = if is_success {
+                colors::NEON_GREEN
+            } else {
+                colors::NEON_RED
+            };
+
+            for line in result_msg.lines() {
+                lines.push(Line::from(Span::styled(
+                    format!("  {}", line),
+                    Style::default().fg(color),
+                )));
+            }
+            lines.push(Line::from(""));
+            lines.push(Line::from(Span::styled(
+                "  Press any key to close",
+                Style::default().fg(colors::DIM_TEXT),
+            )));
+
+            let dialog = Paragraph::new(lines)
+                .style(Style::default().fg(colors::NEON_CYAN))
+                .wrap(ratatui::widgets::Wrap { trim: false })
+                .block(
+                    Block::default()
+                        .borders(Borders::ALL)
+                        .border_style(Style::default().fg(colors::NEON_CYAN))
+                        .title(" RESULT ")
+                        .style(Style::default().bg(colors::DARK_BG)),
+                );
+            f.render_widget(dialog, area);
+            return;
+        }
+
+        // Show progress bar
+        let steps = ["Path", "Name", "Prefix", "Options", "Confirm"];
+        let mut progress_line = vec![Span::raw("  ")];
+        for (i, step_name) in steps.iter().enumerate() {
+            let style = if i < state.step {
+                Style::default().fg(colors::NEON_GREEN)
+            } else if i == state.step {
+                Style::default()
+                    .fg(colors::NEON_CYAN)
+                    .add_modifier(Modifier::BOLD)
+            } else {
+                Style::default().fg(colors::DIM_TEXT)
+            };
+
+            let marker = if i < state.step {
+                "✓"
+            } else if i == state.step {
+                "▶"
+            } else {
+                "○"
+            };
+
+            progress_line.push(Span::styled(format!("{} {} ", marker, step_name), style));
+            if i < steps.len() - 1 {
+                progress_line.push(Span::styled(" → ", Style::default().fg(colors::DIM_TEXT)));
+            }
+        }
+        lines.push(Line::from(progress_line));
+        lines.push(Line::from(""));
+        lines.push(Line::from(Span::styled(
+            "  ────────────────────────────────────────────────────",
+            Style::default().fg(colors::NEON_CYAN),
+        )));
+        lines.push(Line::from(""));
+
+        // Step-specific content
+        match state.step {
+            0 => {
+                // Path input
+                lines.push(Line::from(Span::styled(
+                    "  Step 1: Repository Path",
+                    Style::default()
+                        .fg(colors::NEON_ORANGE)
+                        .add_modifier(Modifier::BOLD),
+                )));
+                lines.push(Line::from(""));
+                lines.push(Line::from(Span::styled(
+                    "  Enter the full path to your git repository:",
+                    Style::default().fg(colors::BRIGHT_TEXT),
+                )));
+                lines.push(Line::from(""));
+                lines.push(Line::from(vec![
+                    Span::raw("  ▶ "),
+                    Span::styled(
+                        &state.path,
+                        Style::default()
+                            .fg(colors::NEON_GREEN)
+                            .add_modifier(Modifier::BOLD),
+                    ),
+                    Span::styled("█", Style::default().fg(colors::NEON_GREEN)),
+                ]));
+                lines.push(Line::from(""));
+                lines.push(Line::from(Span::styled(
+                    "  Example: /Users/you/Code/my-project",
+                    Style::default().fg(colors::DIM_TEXT),
+                )));
+            }
+            1 => {
+                // Name input
+                lines.push(Line::from(Span::styled(
+                    "  Step 2: Rig Name",
+                    Style::default()
+                        .fg(colors::NEON_ORANGE)
+                        .add_modifier(Modifier::BOLD),
+                )));
+                lines.push(Line::from(""));
+                lines.push(Line::from(Span::styled(
+                    "  Choose a unique name for this rig:",
+                    Style::default().fg(colors::BRIGHT_TEXT),
+                )));
+                lines.push(Line::from(""));
+                lines.push(Line::from(vec![
+                    Span::raw("  ▶ "),
+                    Span::styled(
+                        &state.name,
+                        Style::default()
+                            .fg(colors::NEON_GREEN)
+                            .add_modifier(Modifier::BOLD),
+                    ),
+                    Span::styled("█", Style::default().fg(colors::NEON_GREEN)),
+                ]));
+                lines.push(Line::from(""));
+                if !state.existing_rigs.is_empty() {
+                    lines.push(Line::from(Span::styled(
+                        format!("  Existing rigs: {}", state.existing_rigs.join(", ")),
+                        Style::default().fg(colors::DIM_TEXT),
+                    )));
+                }
+            }
+            2 => {
+                // Prefix input
+                lines.push(Line::from(Span::styled(
+                    "  Step 3: Beads Prefix",
+                    Style::default()
+                        .fg(colors::NEON_ORANGE)
+                        .add_modifier(Modifier::BOLD),
+                )));
+                lines.push(Line::from(""));
+                lines.push(Line::from(Span::styled(
+                    "  Enter a 2-3 character prefix (alphanumeric only):",
+                    Style::default().fg(colors::BRIGHT_TEXT),
+                )));
+                lines.push(Line::from(""));
+                lines.push(Line::from(vec![
+                    Span::raw("  ▶ "),
+                    Span::styled(
+                        &state.prefix,
+                        Style::default()
+                            .fg(colors::NEON_GREEN)
+                            .add_modifier(Modifier::BOLD),
+                    ),
+                    Span::styled("█", Style::default().fg(colors::NEON_GREEN)),
+                ]));
+                lines.push(Line::from(""));
+                lines.push(Line::from(Span::styled(
+                    "  This prefix will be used for bead IDs (e.g., ci-abc123)",
+                    Style::default().fg(colors::DIM_TEXT),
+                )));
+                lines.push(Line::from(""));
+                if !state.existing_prefixes.is_empty() {
+                    lines.push(Line::from(Span::styled(
+                        format!("  Already in use: {}", state.existing_prefixes.join(", ")),
+                        Style::default().fg(colors::NEON_RED),
+                    )));
+                }
+            }
+            3 => {
+                // Options
+                lines.push(Line::from(Span::styled(
+                    "  Step 4: Options",
+                    Style::default()
+                        .fg(colors::NEON_ORANGE)
+                        .add_modifier(Modifier::BOLD),
+                )));
+                lines.push(Line::from(""));
+                lines.push(Line::from(Span::styled(
+                    "  Configure rig setup options:",
+                    Style::default().fg(colors::BRIGHT_TEXT),
+                )));
+                lines.push(Line::from(""));
+
+                let minimal_marker = if state.minimal { "[x]" } else { "[ ]" };
+                let minimal_style = if state.minimal {
+                    Style::default().fg(colors::NEON_GREEN)
+                } else {
+                    Style::default().fg(colors::BRIGHT_TEXT)
+                };
+                lines.push(Line::from(vec![
+                    Span::raw("  "),
+                    Span::styled(minimal_marker, minimal_style),
+                    Span::raw(" "),
+                    Span::styled("Minimal setup", minimal_style),
+                    Span::raw("  "),
+                    Span::styled("[m]", Style::default().fg(colors::DIM_TEXT)),
+                ]));
+                lines.push(Line::from(Span::styled(
+                    "      Skip optional directories (formulas/, plans/)",
+                    Style::default().fg(colors::DIM_TEXT),
+                )));
+                lines.push(Line::from(""));
+
+                let claude_marker = if state.with_claude { "[x]" } else { "[ ]" };
+                let claude_style = if state.with_claude {
+                    Style::default().fg(colors::NEON_GREEN)
+                } else {
+                    Style::default().fg(colors::BRIGHT_TEXT)
+                };
+                lines.push(Line::from(vec![
+                    Span::raw("  "),
+                    Span::styled(claude_marker, claude_style),
+                    Span::raw(" "),
+                    Span::styled("Generate Claude docs", claude_style),
+                    Span::raw("  "),
+                    Span::styled("[c]", Style::default().fg(colors::DIM_TEXT)),
+                ]));
+                lines.push(Line::from(Span::styled(
+                    "      Create .claude/ directory and CLAUDE.md/AGENTS.md",
+                    Style::default().fg(colors::DIM_TEXT),
+                )));
+            }
+            4 => {
+                // Confirm
+                lines.push(Line::from(Span::styled(
+                    "  Step 5: Confirm",
+                    Style::default()
+                        .fg(colors::NEON_ORANGE)
+                        .add_modifier(Modifier::BOLD),
+                )));
+                lines.push(Line::from(""));
+                lines.push(Line::from(Span::styled(
+                    "  Review your rig configuration:",
+                    Style::default().fg(colors::BRIGHT_TEXT),
+                )));
+                lines.push(Line::from(""));
+
+                lines.push(Line::from(vec![
+                    Span::styled("  Path:    ", Style::default().fg(colors::DIM_TEXT)),
+                    Span::styled(&state.path, Style::default().fg(colors::NEON_GREEN)),
+                ]));
+                lines.push(Line::from(vec![
+                    Span::styled("  Name:    ", Style::default().fg(colors::DIM_TEXT)),
+                    Span::styled(&state.name, Style::default().fg(colors::NEON_GREEN)),
+                ]));
+                lines.push(Line::from(vec![
+                    Span::styled("  Prefix:  ", Style::default().fg(colors::DIM_TEXT)),
+                    Span::styled(&state.prefix, Style::default().fg(colors::NEON_GREEN)),
+                ]));
+                lines.push(Line::from(vec![
+                    Span::styled("  Minimal: ", Style::default().fg(colors::DIM_TEXT)),
+                    Span::styled(
+                        if state.minimal { "yes" } else { "no" },
+                        Style::default().fg(colors::NEON_GREEN),
+                    ),
+                ]));
+                lines.push(Line::from(vec![
+                    Span::styled("  Claude:  ", Style::default().fg(colors::DIM_TEXT)),
+                    Span::styled(
+                        if state.with_claude { "yes" } else { "no" },
+                        Style::default().fg(colors::NEON_GREEN),
+                    ),
+                ]));
+                lines.push(Line::from(""));
+                lines.push(Line::from(Span::styled(
+                    "  Press Enter to create rig, or Backspace to go back",
+                    Style::default()
+                        .fg(colors::NEON_YELLOW)
+                        .add_modifier(Modifier::BOLD),
+                )));
+            }
+            _ => {}
+        }
+
+        // Validation error
+        if let Some(error) = &state.validation_error {
+            lines.push(Line::from(""));
+            lines.push(Line::from(Span::styled(
+                format!("  ⚠ Error: {}", error),
+                Style::default()
+                    .fg(colors::NEON_RED)
+                    .add_modifier(Modifier::BOLD),
+            )));
+        }
+
+        // Show expanded help if toggled, otherwise show contextual help
+        if state.show_expanded_help {
+            lines.push(Line::from(""));
+            lines.push(Line::from(Span::styled(
+                "  ════════════════════════════════════════════════════",
+                Style::default().fg(colors::NEON_YELLOW),
+            )));
+            lines.push(Line::from(""));
+            for help_line in state.get_expanded_help() {
+                lines.push(Line::from(Span::styled(
+                    format!("  {}", help_line),
+                    Style::default().fg(colors::BRIGHT_TEXT),
+                )));
+            }
+            lines.push(Line::from(""));
+            lines.push(Line::from(Span::styled(
+                "  ════════════════════════════════════════════════════",
+                Style::default().fg(colors::NEON_YELLOW),
+            )));
+            lines.push(Line::from(""));
+            lines.push(Line::from(Span::styled(
+                "  Press [?] or [Esc] to close help",
+                Style::default().fg(colors::NEON_YELLOW),
+            )));
+        } else {
+            // Contextual help hint (subtle, at bottom)
+            lines.push(Line::from(""));
+            lines.push(Line::from(Span::styled(
+                format!("  {}", state.get_help_text()),
+                Style::default().fg(colors::DIM_TEXT).add_modifier(Modifier::ITALIC),
+            )));
+
+            // Help text separator
+            lines.push(Line::from(""));
+            lines.push(Line::from(Span::styled(
+                "  ────────────────────────────────────────────────────",
+                Style::default().fg(colors::NEON_CYAN),
+            )));
+            lines.push(Line::from(""));
+
+            let help_text = match state.step {
+                0..=2 => "  [Enter] Next  [Backspace] Edit  [?] Help  [Esc] Cancel",
+                3 => "  [Enter] Next  [m/c] Toggle options  [?] Help  [Backspace] Back  [Esc] Cancel",
+                4 => "  [Enter] Create  [?] Help  [Backspace] Back  [Esc] Cancel",
+                _ => "  [Esc] Cancel",
+            };
+            lines.push(Line::from(Span::styled(
+                help_text,
+                Style::default().fg(colors::DIM_TEXT),
+            )));
+        }
+
+        let dialog = Paragraph::new(lines)
+            .style(Style::default().fg(colors::NEON_CYAN))
+            .wrap(ratatui::widgets::Wrap { trim: false })
+            .block(
+                Block::default()
+                    .borders(Borders::ALL)
+                    .border_style(Style::default().fg(colors::NEON_CYAN))
+                    .title(" RIG ONBOARDING ")
+                    .style(Style::default().bg(colors::DARK_BG)),
+            );
+        f.render_widget(dialog, area);
+    }
+
     fn draw_mail_compose_modal(&self, f: &mut Frame) {
         let area = centered_rect(60, 50, f.area());
         f.render_widget(Clear, area);
@@ -6874,6 +7577,8 @@ fn truncate(s: &str, max: usize) -> String {
 }
 
 /// Parse a timeframe string like "24h", "12h", "48h", "7d" into hours
+/// Note: Currently unused but kept for potential future use.
+#[allow(dead_code)]
 fn parse_timeframe(s: &str) -> Option<u64> {
     let s = s.trim().to_lowercase();
     if s.is_empty() {

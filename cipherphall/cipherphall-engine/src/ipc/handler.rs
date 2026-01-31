@@ -286,11 +286,16 @@ mod tests {
     async fn test_jack_in() {
         let (handler, _temp) = create_test_handler();
 
-        let response = handler.handle(Request::JackIn {
-            callsign: "RAZOR".into(),
-            provider: "claude".into(),
-            capabilities: vec!["rust".into()],
-        }, None).await;
+        let response = handler
+            .handle(
+                Request::JackIn {
+                    callsign: "RAZOR".into(),
+                    provider: "codex".into(),
+                    capabilities: vec!["rust".into()],
+                },
+                None,
+            )
+            .await;
 
         match response {
             Response::JackedIn { callsign, .. } => assert_eq!(callsign, "RAZOR"),

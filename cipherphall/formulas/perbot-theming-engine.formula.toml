@@ -1,0 +1,76 @@
+# PerBot Dynamic Theming Engine Formula
+# Status: Backlog (Future Rig - perbot not yet onboarded)
+
+description = "React UI with hot-swappable themes for PerBot Prompt Studio"
+formula = "perbot-theming-engine"
+type = "workflow"
+version = 1
+priority = 50
+status = "backlog"
+
+[convoy]
+name = "PerBot Theming"
+threat_level = "standard"
+
+[blockers]
+rig_required = "perbot"
+blocker_note = "Rig onboarding pipeline must complete first, then onboard perbot repo"
+
+[[phases]]
+id = "phase-1"
+title = "Theme System Foundation"
+description = "ThemeProvider, CSS variables, theme loader, 3 starter themes"
+
+[[phases]]
+id = "phase-2"
+title = "Glass-First Component Library"
+description = "GlassPanel, GlowButton, Chip, StepperItem, etc."
+needs = ["phase-1"]
+
+[[phases]]
+id = "phase-3"
+title = "Background System"
+description = "Three.js mesh gradients, video backgrounds, blur layer"
+needs = ["phase-2"]
+
+[[phases]]
+id = "phase-4"
+title = "Main Layout & Regions"
+description = "Nebula layout: Header, Stepper, ThoughtCanvas, LivePreview, Queue"
+needs = ["phase-3"]
+
+[[phases]]
+id = "phase-5"
+title = "Theme Packs & Polish"
+description = "Additional themes, animations, theme editor"
+needs = ["phase-4"]
+
+[[steps]]
+id = "theme-provider"
+phase = "phase-1"
+title = "Create ThemeProvider context"
+description = "CSS variable injection, theme switching with lerp transitions"
+
+[[steps]]
+id = "glass-panel"
+phase = "phase-2"
+title = "Create GlassPanel component"
+description = "Base container with theme-aware borders and glass morphism"
+
+[[steps]]
+id = "background-canvas"
+phase = "phase-3"
+title = "Create BackgroundCanvas"
+description = "Support Three.js, video, image, CSS mesh gradient backgrounds"
+
+[[steps]]
+id = "nebula-layout"
+phase = "phase-4"
+title = "Assemble Nebula layout"
+description = "Wire up all regions into main app layout"
+
+[[steps]]
+id = "theme-packs"
+phase = "phase-5"
+title = "Create theme packs"
+description = "Future War, ErosEngine, LustEngine, Architectural themes"

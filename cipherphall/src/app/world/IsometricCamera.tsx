@@ -10,21 +10,21 @@
  */
 
 import { useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useRef, type MutableRefObject } from "react";
+import { useEffect, useRef, useImperativeHandle, forwardRef, type MutableRefObject } from "react";
 import { Vector3 } from "three";
 
 const ISO_CONFIG = {
-  pitchAngle: 35, // degrees from horizontal
+  pitchAngle: 30, // degrees from horizontal — 3/4 perspective, closer to the action
   defaultYawAngle: 45, // default NE direction
-  distanceMin: 6,
+  distanceMin: 4,
   distanceMax: 50,
-  defaultDistance: 16,
+  defaultDistance: 8, // zoomed-in 3/4 view by default
   keyPanSpeed: 12, // units per second for WASD/arrows
   panSmoothing: 0.12,
   zoomSmoothing: 0.1,
   rotateSpeed: 0.4, // degrees per pixel of mouse drag
-  resetDistance: 12, // closer distance for reset view
-  resetPitch: 30, // pitch for reset view
+  resetDistance: 8, // match default distance on reset
+  resetPitch: 30, // match default pitch on reset
 };
 
 type IsometricCameraProps = {
@@ -40,17 +40,23 @@ type IsometricCameraProps = {
   onYawChange?: (yawRadians: number) => void;
 };
 
+/** Imperative handle for external camera control */
+export type IsometricCameraRef = {
+  /** Smoothly pan camera to focus on a world position */
+  focusOnPosition: (pos: { x: number; y: number; z: number }) => void;
+};
+
 const degToRad = (degrees: number) => (degrees * Math.PI) / 180;
 
 const clampValue = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
-const IsometricCamera = ({
+const IsometricCamera = forwardRef<IsometricCameraRef, IsometricCameraProps>(function IsometricCamera({
   mode,
   focusTarget,
   cameraBounds,
   onYawChange,
-}: IsometricCameraProps) => {
+}, ref) {
   const { camera, gl, size } = useThree();
 
   // Camera state
@@ -96,6 +102,13 @@ const IsometricCamera = ({
       currentPosition.current.copy(focusTarget.current);
     }
   }, [focusTarget]);
+
+  // Expose imperative focus method
+  useImperativeHandle(ref, () => ({
+    focusOnPosition: (pos: { x: number; y: number; z: number }) => {
+      targetPosition.current.set(pos.x, 0, pos.z);
+    },
+  }));
 
   // Middle mouse drag for rotation
   useEffect(() => {
@@ -352,6 +365,6 @@ const IsometricCamera = ({
   });
 
   return null;
-};
+});
 
 export default IsometricCamera;

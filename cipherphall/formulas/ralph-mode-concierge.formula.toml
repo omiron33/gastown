@@ -1,0 +1,40 @@
+# Ralph Mode for Concierge Formula
+# Autonomous continuous operation pattern
+
+[formula]
+name = "ralph-mode-concierge"
+status = "backlog"
+priority = "p2"
+rig = "cipherphall"
+created = "2026-01-24"
+
+[formula.plan]
+path = "plans/ralph-mode-concierge-plan.md"
+phases = 5
+
+[formula.context]
+problem = "Concierge requires human prompting between actions; GUPP violations when work sits on hook"
+solution = "Ralph Wiggum pattern - autonomous loop until queue empty or cancelled"
+prior_art = ["reposeed-ralph-loop", "witness-cycle"]
+
+[formula.molecules]
+phase_1 = { name = "research-design", status = "ready", autonomy = "autonomous" }
+phase_2 = { name = "core-implementation", status = "blocked", blocked_by = "phase_1" }
+phase_3 = { name = "auto-intersperse", status = "blocked", blocked_by = "phase_2" }
+phase_4 = { name = "tui-integration", status = "blocked", blocked_by = "phase_2" }
+phase_5 = { name = "testing-polish", status = "blocked", blocked_by = ["phase_3", "phase_4"] }
+
+[formula.outputs]
+primary = [
+    "Concierge /ralph command",
+    "Auto-intersperse mode",
+    "TUI ralph indicator"
+]
+secondary = [
+    "Telemetry ralph metrics",
+    "Updated skill docs"
+]
+
+[formula.routing]
+default = "mayor"
+escalate_to = "overseer"

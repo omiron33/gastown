@@ -1,6 +1,6 @@
 export type ImageGenerationSettings = {
-  backend: "openai" | "comfyui";
-  model: "gpt-image-1.5" | "flux1-schnell";
+  backend: "openai" | "comfyui" | "gemini";
+  model: "gpt-image-1.5" | "flux1-schnell" | "gemini-3-pro-image-preview";
   size: "1024x1024" | "1536x1024" | "1024x1536" | "auto";
   quality: "low" | "medium" | "high" | "auto";
   background: "opaque" | "transparent" | "auto";

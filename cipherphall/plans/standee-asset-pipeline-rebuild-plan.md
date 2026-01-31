@@ -251,7 +251,7 @@ type SizeClass = "small" | "standard" | "large" | "huge";
 
 ---
 
-## Phase 3: Pipeline Data Model Updates
+## ✅ Phase 3: Pipeline Data Model Updates
 
 ### New Status Types
 

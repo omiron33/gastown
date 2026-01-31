@@ -319,6 +319,7 @@ export function DioramaBoard({
     });
 
     // Apply hex overrides from board definition
+    // IMPORTANT: Overrides can add NEW hexes beyond the base grid (for walls)
     board.hexOverrides.forEach((override) => {
       const key = boardHexKey(override.coord);
       grid.set(key, override);

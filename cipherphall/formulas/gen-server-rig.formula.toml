@@ -1,0 +1,137 @@
+# Gaming Rig → Dedicated Gen Server Formula
+# Convert 3080ti gaming rig to headless Linux generation server
+
+[meta]
+name = "gen-server-rig"
+title = "Gaming Rig to Gen Server Conversion"
+version = "1.0.0"
+priority = 30
+status = "backlog"
+created = "2026-01-24"
+
+[convoy]
+name = "Gen Server Rig Setup"
+description = "Convert gaming rig to headless Linux AI generation server"
+
+# Phase 1: Dual Boot Setup
+[[phases]]
+id = "phase-1"
+name = "Dual Boot Setup"
+status = "pending"
+
+[[phases.tasks]]
+id = "1.1"
+name = "Backup Windows"
+description = "Create recovery image of current Windows install"
+
+[[phases.tasks]]
+id = "1.2"
+name = "Partition drive"
+description = "Shrink Windows, create Linux partition"
+
+[[phases.tasks]]
+id = "1.3"
+name = "Install Ubuntu Server"
+description = "Minimal headless Ubuntu Server 22.04 LTS"
+
+[[phases.tasks]]
+id = "1.4"
+name = "Install NVIDIA drivers"
+description = "Headless NVIDIA drivers + CUDA toolkit"
+
+[[phases.tasks]]
+id = "1.5"
+name = "Setup Tailscale"
+description = "Network access via Tailscale"
+
+# Phase 2: Service Installation
+[[phases]]
+id = "phase-2"
+name = "Service Installation"
+status = "pending"
+needs = ["phase-1"]
+
+[[phases.tasks]]
+id = "2.1"
+name = "Install ComfyUI"
+description = "ComfyUI in venv with systemd service"
+
+[[phases.tasks]]
+id = "2.2"
+name = "Install Ollama"
+description = "Ollama for local LLM inference"
+
+[[phases.tasks]]
+id = "2.3"
+name = "Install Blender headless"
+description = "Blender with MCP addon for remote mesh gen"
+
+[[phases.tasks]]
+id = "2.4"
+name = "Install Queue Service"
+description = "FastAPI queue service for job management"
+
+[[phases.tasks]]
+id = "2.5"
+name = "Setup systemd services"
+description = "Auto-start all services on boot"
+
+# Phase 3: Migration
+[[phases]]
+id = "phase-3"
+name = "Migration"
+status = "pending"
+needs = ["phase-2"]
+
+[[phases.tasks]]
+id = "3.1"
+name = "Update perbot endpoints"
+description = "Point perbot to new gen server"
+
+[[phases.tasks]]
+id = "3.2"
+name = "Update cipherphall config"
+description = "Update asset pipeline endpoints"
+
+[[phases.tasks]]
+id = "3.3"
+name = "Test all workflows"
+description = "Verify image gen, mesh gen, LLM all working"
+
+[[phases.tasks]]
+id = "3.4"
+name = "Migrate models"
+description = "Move checkpoints, LoRAs, LLM models to new server"
+
+# Phase 4: Optimization
+[[phases]]
+id = "phase-4"
+name = "Optimization"
+status = "pending"
+needs = ["phase-3"]
+
+[[phases.tasks]]
+id = "4.1"
+name = "VRAM optimization"
+description = "Tune model loading, unloading"
+
+[[phases.tasks]]
+id = "4.2"
+name = "Service isolation"
+description = "Prevent resource contention between services"
+
+[[phases.tasks]]
+id = "4.3"
+name = "Monitoring setup"
+description = "GPU monitoring, service health checks"
+
+[[phases.tasks]]
+id = "4.4"
+name = "Performance benchmarks"
+description = "Compare to current setup"
+
+[notes]
+gpu = "NVIDIA RTX 3080ti (12GB VRAM)"
+target_os = "Ubuntu Server 22.04 LTS (headless)"
+services = ["ComfyUI", "Ollama", "Blender MCP", "Queue Service"]
+network = "Tailscale"

@@ -27,4 +27,7 @@ export * from './asyncThinking';
 export * from './memoryTracker';
 export * from './preferenceEngine';
 export * from './factionConstraints';
+export * from './evolutionAgent';
+export * from './backstoryGenerator';
+export * from './sculptingInterpreter';
 export type * from '../../types/persona';

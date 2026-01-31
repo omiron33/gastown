@@ -30,7 +30,7 @@ gates:
 
 # Hex World Rebuild Plan
 
-> Status: In Progress
+> Status: Complete (all 6 phases done)
 > Priority: P0 - Core system replacement
 > Approach: Logic-first, tests early, rendering last
 
@@ -80,12 +80,12 @@ Tear down the Tripo mesh-based world and rebuild on hex grid system. Prioritize 
 - [x] ~~Define critical hex asset list~~ SKIPPED - using placeholder token
 - [x] ~~Manually create/kitbash MVP hex assets~~ SKIPPED - using placeholder token
 - [x] ~~Register critical hex assets in manifest~~ SKIPPED - using placeholder token
-- [ ] Audit existing `src/app/combat/grid/hexGrid.ts` - document what exists
-- [ ] Add missing utilities: `hexRing()`, `hexSpiral()`, `hexLine()`
-- [ ] Create `src/app/world/hex/` directory for world-specific hex code
-- [ ] Write unit tests for all hex math functions
-- [ ] Test edge cases: negative coords, large distances, boundary conditions
-- [ ] Export unified hex API from `src/app/world/hex/index.ts`
+- [x] Audit existing `src/app/combat/grid/hexGrid.ts` - document what exists
+- [x] Add missing utilities: `hexRing()`, `hexSpiral()`, `hexLine()`
+- [x] Create `src/app/world/hex/` directory for world-specific hex code
+- [x] Write unit tests for all hex math functions
+- [x] Test edge cases: negative coords, large distances, boundary conditions
+- [x] Export unified hex API from `src/app/world/hex/index.ts`
 
 **Deliverables:**
 - `src/app/world/hex/hexMath.ts` - Core coordinate math
@@ -100,14 +100,14 @@ Tear down the Tripo mesh-based world and rebuild on hex grid system. Prioritize 
 
 **Goal:** Map all POIs to hex coordinates with validation.
 
-- [ ] Define hub hex bounds (12x10 grid, which hexes are walkable)
-- [ ] Create `HexPOI` type extending current POI with hex coords
-- [ ] Map existing 5 terminals to hex positions
-- [ ] Map existing 4 NPCs to hex positions
-- [ ] Map existing gates/portals to hex positions
-- [ ] Create `poiToHex()` and `hexToPoi()` lookup functions
-- [ ] Write tests for POI placement (no overlaps, within bounds)
-- [ ] Validate approach radius in hex terms (adjacent hexes)
+- [x] Define hub hex bounds (12x10 grid, which hexes are walkable)
+- [x] Create `HexPOI` type extending current POI with hex coords
+- [x] Map existing 5 terminals to hex positions
+- [x] Map existing 4 NPCs to hex positions
+- [x] Map existing gates/portals to hex positions
+- [x] Create `poiToHex()` and `hexToPoi()` lookup functions
+- [x] Write tests for POI placement (no overlaps, within bounds)
+- [x] Validate approach radius in hex terms (adjacent hexes)
 
 **Deliverables:**
 - `src/app/world/hex/hexPoi.ts` - POI mapping
@@ -122,14 +122,14 @@ Tear down the Tripo mesh-based world and rebuild on hex grid system. Prioritize 
 
 **Goal:** Solidify hex movement with comprehensive tests.
 
-- [ ] Audit existing `HexMovementController.tsx` - extract pure logic
-- [ ] Create `src/app/world/hex/hexMovement.ts` - Pure functions (no React)
-- [ ] Implement `findPath(from, to, obstacles)` with A*
-- [ ] Implement `getValidMoves(from, obstacles)` - adjacent walkable hexes
-- [ ] Implement `wasdToHexDirection(key, cameraRotation)`
-- [ ] Handle blocked hexes, hazards, occupied spaces
-- [ ] Write pathfinding tests: direct path, obstacle avoidance, no path
-- [ ] Write movement validation tests: bounds, collision, queuing
+- [x] Audit existing `HexMovementController.tsx` - extract pure logic
+- [x] Create `src/app/world/hex/hexMovement.ts` - Pure functions (no React)
+- [x] Implement `findPath(from, to, obstacles)` with A*
+- [x] Implement `getValidMoves(from, obstacles)` - adjacent walkable hexes
+- [x] Implement `wasdToHexDirection(key, cameraRotation)`
+- [x] Handle blocked hexes, hazards, occupied spaces
+- [x] Write pathfinding tests: direct path, obstacle avoidance, no path
+- [x] Write movement validation tests: bounds, collision, queuing
 
 **Deliverables:**
 - `src/app/world/hex/hexMovement.ts` - Pure movement logic
@@ -146,15 +146,15 @@ Tear down the Tripo mesh-based world and rebuild on hex grid system. Prioritize 
 
 **Goal:** Create testable state management for hex board.
 
-- [ ] Define `HexBoardState` type (entities, terrain, fog, etc.)
-- [ ] Create `src/app/world/hex/hexBoardState.ts` - State operations
-- [ ] Implement `placeEntity(state, entityId, hex)`
-- [ ] Implement `moveEntity(state, entityId, path)`
-- [ ] Implement `removeEntity(state, entityId)`
-- [ ] Implement `getEntitiesAt(state, hex)` and `getEntityHex(state, entityId)`
-- [ ] Handle turn-based state snapshots (for undo/replay)
-- [ ] Write state transition tests
-- [ ] Create Zustand store wrapping pure state functions
+- [x] Define `HexBoardState` type (entities, terrain, fog, etc.)
+- [x] Create `src/app/world/hex/hexBoardState.ts` - State operations
+- [x] Implement `placeEntity(state, entityId, hex)`
+- [x] Implement `moveEntity(state, entityId, path)`
+- [x] Implement `removeEntity(state, entityId)`
+- [x] Implement `getEntitiesAt(state, hex)` and `getEntityHex(state, entityId)`
+- [x] Handle turn-based state snapshots (for undo/replay)
+- [x] Write state transition tests
+- [x] Create Zustand store wrapping pure state functions
 
 **Deliverables:**
 - `src/app/world/hex/hexBoardState.ts` - Pure state logic
@@ -169,13 +169,13 @@ Tear down the Tripo mesh-based world and rebuild on hex grid system. Prioritize 
 
 **Goal:** Wire hex systems into WorldScene without rendering changes yet.
 
-- [ ] Create `useHexWorld()` hook combining movement + state + POIs
-- [ ] Wire keyboard input (WASD) to hex movement system
-- [ ] Wire click events to hex pathfinding
-- [ ] Wire POI interactions to existing terminal/dialog systems
-- [ ] Handle scene transitions (portal hexes)
-- [ ] Add event emitters for rendering layer to subscribe to
-- [ ] Integration test: input → state change → event emitted
+- [x] Create `useHexWorld()` hook combining movement + state + POIs
+- [x] Wire keyboard input (WASD) to hex movement system
+- [x] Wire click events to hex pathfinding
+- [x] Wire POI interactions to existing terminal/dialog systems
+- [x] Handle scene transitions (portal hexes)
+- [x] Add event emitters for rendering layer to subscribe to
+- [x] Integration test: input → state change → event emitted
 
 **Deliverables:**
 - `src/app/world/hex/useHexWorld.ts` - Main integration hook
@@ -190,20 +190,20 @@ Tear down the Tripo mesh-based world and rebuild on hex grid system. Prioritize 
 
 **Goal:** Activate visual hex rendering, remove old systems, ground all tokens.
 
-- [ ] Flip `USE_DIORAMA_BOARD = true` in WorldScene.tsx (already done via session)
-- [ ] Remove `HubGridFloor` component and references
-- [ ] Remove `HubCityGeometry` component and references
-- [ ] Remove `WorldFrameDriver` (old movement)
-- [ ] Remove free-roam collision code
-- [ ] Remove old sceneEntities, interactables, SceneDressing when diorama active
-- [ ] Adjust `IsometricCamera` for board view (distance, bounds)
-- [ ] Wire `DioramaBoard` to `hexBoardStore` terrain
-- [ ] Wire `StandeeEntity` positions to entity hex coords
-- [ ] **Ground all tokens on board surface** - Y = tile elevation only, no hover/bob
-- [ ] Use placeholder token GLB for ALL entities (player, NPCs, portals)
-- [ ] Add hop animation triggers from movement events
-- [ ] Visual polish: hex highlights, path preview, selection rings
-- [ ] Remove dead GLB imports and asset references
+- [x] Flip `USE_DIORAMA_BOARD = true` in WorldScene.tsx (already done via session)
+- [x] Remove `HubGridFloor` component and references
+- [x] Remove `HubCityGeometry` component and references
+- [x] Remove `WorldFrameDriver` (old movement)
+- [x] Remove free-roam collision code
+- [x] Remove old sceneEntities, interactables, SceneDressing when diorama active
+- [x] Adjust `IsometricCamera` for board view (distance, bounds)
+- [x] Wire `DioramaBoard` to `hexBoardStore` terrain
+- [x] Wire `StandeeEntity` positions to entity hex coords
+- [x] **Ground all tokens on board surface** - Y = tile elevation only, no hover/bob
+- [x] Use placeholder token GLB for ALL entities (player, NPCs, portals)
+- [x] Add hop animation triggers from movement events
+- [x] Visual polish: hex highlights, path preview, selection rings
+- [x] Remove dead GLB imports and asset references
 
 **Grounding Rule:**
 Tokens must sit flush on hex tile like D&D miniatures:

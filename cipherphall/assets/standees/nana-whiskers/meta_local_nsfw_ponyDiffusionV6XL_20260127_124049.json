@@ -1,0 +1,10 @@
+{
+  "characterId": "nana-whiskers",
+  "generatedAt": "2026-01-27T12:41:14.007672+00:00",
+  "promptLength": 2714,
+  "method": "comfyui",
+  "model": "ponyDiffusionV6XL",
+  "tier": "local_nsfw",
+  "size": "1024x1024",
+  "requestId": "f658ed8d-9bf2-4e53-9201-ad439549da62"
+}

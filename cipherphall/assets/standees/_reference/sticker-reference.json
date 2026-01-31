@@ -1,0 +1,84 @@
+{
+  "_description": "Golden references for correct standee sticker generation. Two canonical styles: (A) empty-center with gradient (Rook Vance), (B) portrait-center with character image (Junkyard Prophet). The UI supports switching between these two styles.",
+  "_created": "2026-01-30",
+
+  "styles": {
+    "empty_center": {
+      "description": "Hex badge frame with empty gradient center reserved for portrait insert. Character name at bottom. No face/portrait in the center area.",
+      "golden_image": "golden-sticker-rook-vance.png",
+      "source_character": "rook-vance",
+      "use_case": "Default sticker style - clean frame for compositing or standalone display"
+    },
+    "portrait_center": {
+      "description": "Hex badge frame with character portrait/image composited into the center. Character name at bottom. Full character visible in center.",
+      "golden_image": "golden-sticker-junkyard-prophet-portrait-center.png",
+      "source_character": "junkyard-prophet",
+      "use_case": "Character token with portrait - used when full identification is needed"
+    }
+  },
+
+  "generation_pipeline": {
+    "step_1_orchestrate": {
+      "command": "orchestrate_sticker_prompt (Tauri command)",
+      "description": "Calls Codex CLI with GPT-5.2 to produce a structured JSON sticker design spec",
+      "input": "Character profile (name, archetype, colors, props, pose)",
+      "output": "Structured JSON with: theme, palette, font_style, font_treatment, frame_style, background, variation, motifs, effects, composition, negative"
+    },
+    "step_2_prompt_assembly": {
+      "function": "stickerPromptToText() in AssetImageGenScreen.tsx",
+      "description": "Converts structured JSON to natural-language prompt for OpenAI Images API"
+    },
+    "step_3_image_generation": {
+      "command": "generate_sticker_image (Tauri command)",
+      "api": "OpenAI Images API (POST https://api.openai.com/v1/images/generations)",
+      "model": "gpt-image-1.5",
+      "size": "1024x1024",
+      "quality_mini": "low",
+      "quality_final": "high",
+      "background": "opaque",
+      "output_format": "png"
+    },
+    "step_4_hex_mask": {
+      "script": "scripts/token_sticker_prep.py",
+      "args": "--input {sticker} --output {sticker} --hex-output {hex_path} --no-crop --size 1024 --hex-rotation -30 --background none",
+      "description": "Applies pointy-top hexagon alpha mask (-30° rotation = vertex at 12 o'clock)"
+    }
+  },
+
+  "design_rules": {
+    "shape": "Strict regular hexagon (6 sides only), pointy-top orientation (vertex at 12/6 o'clock)",
+    "center": "EMPTY - center reserved for portrait insert. Use dark gradient or subtle texture, NOT a character portrait.",
+    "nameplate": "Character name in cyberpunk font at bottom, inside hex silhouette. Must be readable at thumbnail size.",
+    "frame": "Layered metallic frame with cyberpunk/Shadowrun detailing (circuit traces, rune glyphs, bolt heads, etc.)",
+    "palette": "Character's accent colors for glow/highlights, dark neutral base (graphite, gunmetal, matte black)",
+    "avoid": "Octagon, circle, shield, rounded badge, flat-top hex, portraits/faces in center, photorealism, real logos"
+  },
+
+  "reference_prompts": {
+    "empty_center_rook_vance": "Hexagon badge sticker (strict 6-sided) for ROOK VANCE. Theme: Cyberpunk street fixer token; Shadowrun mysticism; utilitarian grit; hex badge sticker with center portrait insert reserved; small-size readability. Palette: Gunmetal gray base (#2B2F36), graphite (#1A1D22), matte black (#0B0D10), amber glow accents (#FFB000 / #FF8A00), muted teal rune highlights (#2BC7C9), subtle rust/brown wear (#6A4A32). Frame: Strict regular pointy-top hexagon (vertex at 12/6 o'clock; bottom is a vertex); layered gunmetal frame with angular notches at the six corners; inner bezel ring with tiny circuit etching; no rounding. Nameplate: Bottom-attached trapezoid nameplate integrated into the hex border (still inside the hex silhouette); riveted industrial panel with amber backlight slit; centered text with extra tracking. Font: Condensed techno-gothic caps with sharp terminals; high legibility; minimal ornament; slightly brutalist with Thick outer stroke in near-black + inner light stroke; faint amber edge glow; micro-bevel emboss for depth (no chrome). Background: Dark matte graphite with subtle diagonal micro-texture; faint circuit traces radiating toward the center cutout; low-contrast so portrait and nameplate stay dominant. Gender presentation: masculine. Variation: Corner-notch hex frame + amber-underlit nameplate with teal rune micro-etching; worn industrial finish (scuffed, chipped paint) to match a late-50s fixer vibe.",
+    "portrait_center_junkyard_prophet": "Hexagon badge sticker (strict 6-sided) for JUNKYARD PROPHET. Theme: cyberpunk salvager mystic, Shadowrun-tinged techno-shaman, miracle-maker from scrap, urban junk halo, street prophet inventor. Palette: matte gunmetal + dirty steel base, rust orange primary accents (#C85A2A), acid green energy accents (#A8FF2A), soot black shadows (#0B0D10), warning yellow micro-highlights (#F6D24A), subtle violet void glow (#7A3CFF) used sparingly. Frame: strict regular hexagon badge, pointy-top orientation (vertex at 12 and 6 o'clock), double-frame with chamfered inner rim; outer rim looks like welded scrap metal plates with small bolt heads; thin circuit-trace inlay running along inner rim. Nameplate: integrated bottom vertex nameplate: a narrow trapezoid panel that follows the lower hex edges, riveted corners, rust-orange enamel fill with acid-green tick marks; centered text, high contrast, no tiny subtext. Font: condensed techno-sans with slight rune-like cuts, high legibility, sharp terminals with 2-layer outline: off-white inner stroke + soot-black outer stroke, tiny acid-green edge glow, light emboss for depth. Background: dark brushed metal gradient with faint diagonal grind marks; subtle trash-stencil pattern at 10% opacity; center portrait window reserved as clean cutout area with a thin inner glow. Composition: center reserved for portrait insert; frame weight slightly heavier at bottom vertex to anchor nameplate; keep interior negative space clean so portrait reads."
+  },
+
+  "meta": {
+    "empty_center": {
+      "model": "gpt-image-1.5",
+      "quality": "low",
+      "size": "1024x1024",
+      "tier": "mini",
+      "variantTag": "base1-ml0zhnwa",
+      "generatedAt": "2026-01-30T14:34:36.571319+00:00",
+      "promptLength": 2776,
+      "hex_rotation": -30
+    },
+    "portrait_center": {
+      "model": "gpt-image-1.5",
+      "quality": "low",
+      "size": "1024x1024",
+      "tier": "mini",
+      "variantTag": "base1-ml118eyn",
+      "generatedAt": "2026-01-30T09:22:00.000Z",
+      "promptLength": 2891,
+      "hex_rotation": -30
+    }
+  }
+}

@@ -1,0 +1,37 @@
+description = """
+Clawdbot Install (Phase 1 Only) - Auto-generated from plans/clawdbot-install-phase1-plan.md
+"""
+formula = "clawdbot-install-phase1"
+type = "plan-walkthrough"
+version = 1
+source_plan = "plans/clawdbot-install-phase1-plan.md"
+
+[convoy]
+name = "Clawdbot Install Phase 1"
+threat_level = "elevated"
+
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Install & Verify"
+description = """
+Execute all tasks in Phase 1:
+- [ ] Review Clawdbot README/install docs for requirements
+- [ ] Install dependencies + Clawdbot on Mac mini
+- [ ] Configure env/config and verify clean launch
+
+Acceptance Criteria:
+- All checkboxes marked complete
+- DoD satisfied (launchable)
+- Install notes saved in docs/clawdbot-install-notes.md
+"""
+
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-1"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move plan to plans/archived/
+- Update plans/master-plan-planner.md
+"""

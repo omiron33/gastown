@@ -8,8 +8,8 @@ import type { HexCoord, HexPosition } from "../../combat/types";
 // ============================================================================
 
 export const MOVEMENT_CONFIG = {
-  // Hop animation
-  hopHeight: 0.28,
+  // Hop animation disabled - standees slide smoothly like board-game tokens
+  hopHeight: 0,
   hopDuration: 0.18, // seconds per hop
   hopEasing: "easeOutQuad" as const,
 

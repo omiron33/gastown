@@ -32,6 +32,14 @@ const BASE_PERSONAS: Record<FactionId, string> = {
 };
 
 /**
+ * Special personas outside the faction system.
+ * These are meta-level or custom personas like the boss's personal concierge.
+ */
+const SPECIAL_PERSONAS: string[] = [
+  'personal-concierge', // The Fixer - boss's autonomous second-in-command
+];
+
+/**
  * Load a persona from assets or cache.
  */
 export async function loadPersona(personaId: string): Promise<ConciergePersona> {
@@ -61,10 +69,17 @@ export async function loadFactionPersona(faction: FactionId): Promise<ConciergeP
 }
 
 /**
- * Get all available persona IDs.
+ * Get all available persona IDs (base + special).
  */
 export function getAvailablePersonas(): string[] {
-  return Object.values(BASE_PERSONAS);
+  return [...Object.values(BASE_PERSONAS), ...SPECIAL_PERSONAS];
+}
+
+/**
+ * Get special/meta personas (outside faction system).
+ */
+export function getSpecialPersonas(): string[] {
+  return [...SPECIAL_PERSONAS];
 }
 
 /**
@@ -350,6 +365,7 @@ export default {
   loadPersona,
   loadFactionPersona,
   getAvailablePersonas,
+  getSpecialPersonas,
   setActivePersona,
   getActivePersona,
   updatePreferences,

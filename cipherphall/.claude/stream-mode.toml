@@ -1,0 +1,229 @@
+# Beast Mode Configuration
+# Aggressive parallelization with intelligent model tiering
+# Load with: /stream-mode or /beast-mode
+
+[mode]
+name = "beast"
+version = 2
+description = "Maximum velocity - smart delegation with model tiering"
+
+# Tasks taking longer than this threshold are auto-delegated
+delegation_threshold_seconds = 15  # Reduced for faster handoff
+
+# SPEED IS PRIORITY #1
+# Spin up agents wantonly for sonnet-tier tasks
+# Reserve opus for genuine reasoning challenges
+
+# DoD: Feature must be usable without user intervention
+definition_of_done = [
+  "code_compiles",
+  "feature_accessible",
+  "no_manual_steps",
+]
+
+[delegation.always]
+# Always spawn agents for these task types
+patterns = [
+  "multi_file_change",      # >2 files modified
+  "codebase_exploration",   # Searching for patterns
+  "download_operation",     # LoRAs, assets, dependencies
+  "sync_operation",         # Remote syncs
+  "plan_creation",          # Multi-phase plans
+  "test_suite_run",         # Running tests
+  "build_process",          # Compilation, bundling
+  "database_migration",     # Schema changes
+  "large_refactor",         # Renames, reorganizations
+]
+
+[delegation.immediate]
+# Concierge handles these directly (no delegation)
+patterns = [
+  "single_line_edit",       # Quick fixes
+  "single_file_change",     # Small changes
+  "config_toggle",          # Enable/disable flags
+  "status_check",           # gt status, convoy list
+  "clarify_question",       # Ask user for context
+  "report_progress",        # Summarize completed work
+]
+
+[parallelization]
+mandatory = true            # ALWAYS parallelize independent tasks
+max_concurrent_agents = 8   # Increased for sonnet-heavy workloads
+prefer_background = true    # Default run_in_background=true
+aggressive = true           # Spawn speculatively when in doubt
+
+# Sonnet agents are cheap - spin up many
+max_sonnet_concurrent = 8   # Can have 8 sonnet agents running
+max_opus_concurrent = 4     # Opus for genuine reasoning
+max_haiku_concurrent = 15   # Haiku is basically free
+
+# When to parallelize
+parallelize_if = [
+  "independent_tasks",       # No data dependency
+  "different_files",         # Working on different areas
+  "different_repos",         # Cross-repo operations
+  "read_vs_write",           # Reading doesn't block writing
+]
+
+[agents]
+# Map task types to preferred agent types
+explore = "Explore"
+implement = "general-purpose"
+test = "test-runner"
+plan = "planner"
+debug = "debugger"
+review = "code-reviewer"
+bash = "Bash"
+
+# ============================================================================
+# MODEL TIERING - The core of beast mode
+# ============================================================================
+# Sonnet is CHEAP and FAST - spin it up freely
+# Opus is EXPENSIVE and SLOW - reserve for genuine reasoning
+
+[tiering]
+# Default model for spawned agents
+default_model = "sonnet"
+
+# SONNET TIER (spawn wantonly)
+# Fast, cheap, handles 90% of tasks perfectly
+[tiering.sonnet]
+use_for = [
+  "single_file_edit",         # Any edit touching 1-3 files
+  "code_search",              # Grep/glob operations
+  "codebase_exploration",     # Finding patterns, understanding structure
+  "simple_refactor",          # Rename, move, restructure
+  "config_changes",           # TOML, JSON, YAML edits
+  "documentation",            # README, comments, docs
+  "test_writing",             # Unit tests, integration tests
+  "bug_fix_simple",           # Clear cause, clear fix
+  "status_checks",            # Git status, convoy list, etc
+  "file_operations",          # Download, sync, copy
+  "bash_commands",            # Any shell operation
+  "validation",               # Type check, lint, format
+  "quick_research",           # Lookup, verify, confirm
+]
+# Heuristics for auto-selecting sonnet
+max_files_touched = 5         # More than this -> consider opus
+max_estimated_tokens = 8000   # Output token budget
+complexity_threshold = "low"  # low, medium, high
+
+# OPUS TIER (use sparingly, only for genuine reasoning)
+# Reserve for tasks where sonnet would struggle
+[tiering.opus]
+use_for = [
+  "architecture_design",      # System design, major refactors
+  "complex_debugging",        # Multi-system bugs, race conditions
+  "security_analysis",        # Vulnerability assessment
+  "algorithm_design",         # Novel algorithms, optimizations
+  "cross_repo_planning",      # Changes spanning multiple repos
+  "ambiguous_requirements",   # Needs interpretation, judgment
+  "creative_solutions",       # Novel approaches to hard problems
+  "major_feature_design",     # New subsystems, large features
+  "code_review_deep",         # Security/architecture review
+  "plan_creation",            # Multi-phase implementation plans
+]
+# Heuristics for opus escalation
+require_reasoning = true      # Task explicitly needs deep reasoning
+min_complexity = "high"       # Only high-complexity tasks
+escalation_triggers = [
+  "multiple_valid_approaches",
+  "significant_trade_offs",
+  "security_implications",
+  "cross_cutting_concerns",
+  "novel_problem",
+]
+
+# HAIKU TIER (ultra-fast, ultra-cheap)
+# For trivial operations that barely need AI
+[tiering.haiku]
+use_for = [
+  "format_check",             # Just run prettier/lint
+  "simple_grep",              # Basic pattern matching
+  "file_existence",           # Does this file exist?
+  "simple_shell",             # ls, cat, pwd, etc
+]
+
+# ============================================================================
+# TOKEN EFFICIENCY
+# ============================================================================
+# Don't send stupid stuff - be smart about what gets delegated
+
+[efficiency]
+# Minimum complexity to warrant spawning an agent
+min_task_complexity = "trivial+"  # trivial tasks = do inline
+
+# Pre-flight checks before spawning
+preflight = [
+  "has_clear_objective",      # Task has measurable goal
+  "not_duplicate",            # Isn't already being worked
+  "has_context",              # Enough info to complete
+  "worth_tokens",             # Will save more than it costs
+]
+
+# Token budget awareness
+estimate_before_spawn = true  # Estimate tokens before delegating
+abort_if_trivial = true       # Cancel if task is too simple
+inline_threshold = 50         # <50 lines of change = do inline
+
+[output]
+# How concierge reports to user
+style = "terse"            # terse | detailed | minimal
+max_report_items = 3       # Only surface top 3 items
+show_pending_tasks = false # Don't list todos
+show_completed = true      # Report what's done
+show_agent_status = true   # Notify when agents complete
+
+[gastown]
+# Integration with Gastown orchestration
+auto_create_molecules = true
+auto_hook_agents = true
+use_convoys_for_multi_phase = true
+
+# CRITICAL: Concierge is ENFORCER, not DOER
+# Delegate 80% of work to mayor via mail
+delegate_to_mayor = true
+delegation_ratio = 0.8  # 80% goes to mayor
+follow_up_required = true
+
+# Delegation flow:
+# 1. Receive task from user
+# 2. Create formula + plan if needed
+# 3. Mail to mayor with priority
+# 4. Follow up until complete
+# 5. Report results to user
+
+# What concierge does directly (20%):
+direct_actions = [
+  "quick_status_check",      # gt status, convoy list
+  "single_file_edit",        # <50 lines
+  "create_formula",          # Write formula TOML
+  "create_plan",             # Write plan MD
+  "send_mail",               # Direct mayor
+  "follow_up",               # Check progress
+  "report_to_user",          # Summarize results
+]
+
+# What gets mailed to mayor (80%):
+delegate_to_mayor_patterns = [
+  "convoy_creation",         # Mayor creates convoys
+  "multi_phase_work",        # Anything with phases
+  "agent_orchestration",     # Spawning polecats
+  "cross_rig_operations",    # Work spanning rigs
+  "formula_execution",       # Running formulas
+  "plan_execution",          # Working through plans
+]
+
+# Follow-up rules
+[gastown.follow_up]
+check_interval_minutes = 5   # Check every 5 min
+nudge_if_stalled = true      # Send urgent if no progress
+escalate_after_nudges = 3    # After 3 nudges, take action
+
+[repos]
+# Quick repo context switching
+aliases = [
+  { name = "cp", path = "~/Code/gt/cipherphall" },
+  { name = "pb", path = "~/Code/gt/perbot" },
+  { name = "gt", path = "~/Code/gt" },
+]

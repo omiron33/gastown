@@ -1,8 +1,8 @@
 # Master Plan Planner
 
 > **Status:** IN PROGRESS
-> **Last Updated:** 2026-01-22
-> **Active Plans:** 29 | **Archived:** 28
+> **Last Updated:** 2026-01-30
+> **Active Plans:** 32 | **Archived:** 28
 
 ## Project Overview
 
@@ -42,24 +42,41 @@ Cipherphall is a 3D diegetic vibe-coding RPG. Players explore a low-poly repo-ci
 | `cyberpunk-atmosphere-plan.md` | ✅ Complete |
 | `questlines-and-walkthrough-tutorials-plan.md` | ✅ Complete |
 
-### Agent Orchestration (Complete)
+### Agent Orchestration
 
-| Plan | Status |
-|------|--------|
-| `cipherphall-engine-plan.md` | ✅ Complete (10 phases) |
-| `agent-orchestration-gastown-plan.md` | ✅ Complete |
-| `gastown-native-planning-spec.md` | Reference doc |
-| `gastown-plan-convoy-walkthrough.md` | Reference doc |
-| `fleet-daemon-patrol-integration.md` | In Progress |
+| Priority | Plan | Status |
+|----------|------|--------|
+| 25 | `deck-telemetry-and-refresh-plan.md` | ✅ Complete |
+| 28 | `tui-telemetry-fix-plan.md` | Active |
+| 27 | `clawdbot-integration-brief-plan.md` | Planned |
+| 10 | `clawdbot-install-phase1-plan.md` | Planned |
+| - | `cipherphall-engine-plan.md` | ✅ Complete (10 phases) |
+| - | `agent-orchestration-gastown-plan.md` | ✅ Complete |
+| - | `gastown-native-planning-spec.md` | Reference doc |
+| - | `gastown-plan-convoy-walkthrough.md` | Reference doc |
+| - | `fleet-daemon-patrol-integration.md` | In Progress |
+
+### World Polish
+
+| Priority | Plan | Status |
+|----------|------|--------|
+| 90 | `hub-world-map-scale-plan.md` | Planned |
+
+### External Showcase
+
+| Priority | Plan | Status |
+|----------|------|--------|
+| 50 | `cipherphall-landing-page.md` | Planned |
+| 70 | `portfolio-website.md` | Planned |
 
 ### Future Features (Backlog)
 
 | Priority | Plan | Status |
 |----------|------|--------|
+| 12 | `backlog/sonnet-agent-tiering-plan.md` | Backlog (high urgency) |
 | 22 | `asset-database-tracking-plan.md` | Backlog (default sticker UI done) |
 | 40 | `clinic-stylized-blender-backlog-plan.md` | Backlog |
 | 50 | `day-night-cycle-plan.md` | Backlog |
-| 50 | `deck-telemetry-and-refresh-plan.md` | Complete |
 | 95 | `hex-world-rebuild-plan.md` | Planned |
 | - | `collectible-upgrade-loop-plan.md` | Planned |
 | - | `vibe-work-integration-plan.md` | Complete |

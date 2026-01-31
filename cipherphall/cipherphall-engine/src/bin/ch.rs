@@ -30,6 +30,10 @@ struct Args {
     #[arg(short, long, default_value = ".grid")]
     grid_dir: PathBuf,
 
+    /// Default provider (claude or codex)
+    #[arg(long)]
+    provider: Option<String>,
+
     #[command(subcommand)]
     command: Option<Commands>,
 }
@@ -201,6 +205,9 @@ fn main() -> Result<()> {
     let _ = dotenvy::dotenv();
 
     let args = Args::parse();
+    if let Some(provider) = args.provider.as_deref() {
+        std::env::set_var("AGENT_PROVIDER", provider);
+    }
 
     match args.command {
         Some(Commands::Init) => {

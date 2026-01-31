@@ -77,4 +77,7 @@ export {
   EquipmentPanel,
   StatsPanel,
   PaperDoll,
+  GearAttachment,
+  SLOT_ATTACHMENT_OFFSETS,
+  SLOT_DEFAULT_SCALES,
 } from "./components";

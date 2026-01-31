@@ -14,6 +14,7 @@ import AdminAtmosphereScreen from "./app/screens/AdminAtmosphereScreen";
 import AdminDialogScreen from "./app/screens/AdminDialogScreen";
 import AdminOpsScreen from "./app/screens/AdminOpsScreen";
 import DeckScreen from "./app/screens/DeckScreen";
+import ImageCompareScreen from "./app/screens/ImageCompareScreen";
 import AdminLayout from "./app/screens/AdminLayout";
 
 const App = () => {
@@ -36,6 +37,7 @@ const App = () => {
                   <Route path="dialog" element={<AdminDialogScreen />} />
                   <Route path="ops" element={<AdminOpsScreen />} />
                   <Route path="deck" element={<DeckScreen />} />
+                  <Route path="image-compare" element={<ImageCompareScreen />} />
                   <Route path="world" element={<WorldScreen />} />
                 </Route>
                 <Route path="/world" element={<Navigate to="/admin/world" replace />} />

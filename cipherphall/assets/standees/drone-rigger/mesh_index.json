@@ -1,5 +1,13 @@
 {
   "characterId": "drone-rigger",
-  "defaultMeshId": null,
-  "entries": []
+  "defaultMeshId": "mesh-1769850000002",
+  "entries": [
+    {
+      "id": "mesh-1769850000002",
+      "imagePath": "/Users/shanefisher/Code/gt/cipherphall/assets/standees/drone-rigger/albedo_final_gpt_image_1_5_20260130_114206.png",
+      "meshPath": "/Users/shanefisher/Code/gt/cipherphall/assets/exported/glb/standees/standee_drone-rigger.glb",
+      "createdAt": "2026-01-30T18:00:00.000Z",
+      "isDefault": true
+    }
+  ]
 }

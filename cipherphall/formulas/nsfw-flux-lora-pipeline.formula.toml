@@ -1,0 +1,66 @@
+# NSFW Flux LoRA Pipeline Formula
+# End-to-end uncensored image generation + persona training via perbot → ComfyUI
+
+[formula]
+name = "nsfw-flux-lora-pipeline"
+status = "ready"
+priority = "p0"
+rig = "perbot"
+created = "2026-01-24"
+
+[formula.plan]
+path = "plans/nsfw-flux-lora-pipeline-plan.md"
+milestones = 3
+
+[formula.context]
+problem = "No LoRAs on omipc ComfyUI, can't generate uncensored content or train persona consistency"
+solution = "Download top LoRA, wire workflow, test e2e, then add persona training pipeline"
+
+[formula.dod]
+milestone1 = "First successful uncensored image generated with Flux + NSFW Master Flux LoRA"
+milestone2 = "Kick off persona generation workflow to completion - train custom LoRA, generate with persona"
+milestone3 = "Full UI integration for LoRA selection and persona management"
+
+[formula.dependencies]
+civitai_token = "CIVITAI_API_TOKEN in perbot .env.local"
+comfyui = "omipc 100.116.109.96:8188"
+checkpoint = "fluxed_up_7.1_fp16.safetensors (already installed)"
+lora_target = "NSFW Master Flux (746602)"
+trainer = "ComfyUI Flux Trainer or Kohya_ss"
+
+[formula.milestone1_phases]
+phase1_1 = "Download LoRA to omipc"
+phase1_2 = "Create Flux + LoRA workflow"
+phase1_3 = "Wire perbot → ComfyUI"
+phase1_4 = "End-to-end test"
+
+[formula.milestone2_phases]
+phase2_1 = "Install Flux Trainer on omipc"
+phase2_2 = "Prepare persona dataset (10-50 images)"
+phase2_3 = "Train persona LoRA (30-60 mins on 3080 Ti)"
+phase2_4 = "Test persona consistency (90%+ likeness)"
+phase2_5 = "Wire persona training to perbot"
+
+[formula.milestone3_phases]
+phase3_1 = "LoRA selection UI"
+phase3_2 = "Persona management UI"
+
+[formula.training_params]
+base_model = "fluxed_up_7.1_fp16.safetensors"
+resolution = 512
+batch_size = 1
+epochs = "5-10"
+steps = "2000-3000"
+learning_rate = "1e-4"
+optimizer = "AdamW8bit"
+expected_time = "30-60 minutes"
+output_size = "100-500MB"
+
+[formula.validation]
+milestone1 = "Generated image is uncensored, triggered via perbot"
+milestone2 = "Persona LoRA trained, 90%+ consistency across 5+ scenes"
+milestone3 = "UI fully integrated"
+
+[formula.routing]
+default = "mayor"
+execution = "immediate"

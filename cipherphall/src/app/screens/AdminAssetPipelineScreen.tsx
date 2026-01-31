@@ -23,6 +23,7 @@ import {
   ensureCacheLoaded,
   invalidateCache,
   updateAssetEntry,
+  syncAssetIntegrated as syncAssetIntegratedDirect,
 } from "../assetPipeline/stateManager";
 import {
   queueCatalogAssetImage,
@@ -473,15 +474,27 @@ const AdminAssetPipelineScreen = () => {
       }
     }
 
+    // Also sync catalog assets marked existsInManifest that aren't yet integrated
+    // (catches assets generated outside the UI workflow, e.g. via scripts or agents)
+    for (const req of catalog) {
+      if (req.existsInManifest) {
+        const entry = pipelineState.entries[req.id];
+        if (!entry || entry.status !== "integrated") {
+          syncAssetIntegratedDirect(req.id, req.id, "");
+          synced++;
+        }
+      }
+    }
+
     setHasSyncedIntegrated(true);
 
     if (synced > 0) {
       Promise.all(syncPromises).then(() => {
-        console.log(`[AdminAssetPipelineScreen] Synced ${synced} integrated runs to pipeline state`);
+        console.log(`[AdminAssetPipelineScreen] Synced ${synced} integrated assets to pipeline state`);
         refreshState();
       });
     }
-  }, [isStoreInitialized, imageRuns, pipelineState, hasSyncedIntegrated, refreshState]);
+  }, [isStoreInitialized, imageRuns, pipelineState, hasSyncedIntegrated, refreshState, catalog]);
 
   // Combine catalog with state and image runs
   const assets: CatalogAsset[] = useMemo(() => {

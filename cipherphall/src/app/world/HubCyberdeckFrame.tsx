@@ -79,11 +79,13 @@ const HubCyberdeckFrame = ({
             <span>GRID LINK ACTIVE</span>
           </div>
           <div className="hub-frame__controls-hint">
-            <span>WASD</span> Move
+            <span>Arrows</span> Move
+            <span className="hub-frame__controls-sep">|</span>
+            <span>WASD</span> Camera
             <span className="hub-frame__controls-sep">|</span>
             <span>Click</span> Interact
             <span className="hub-frame__controls-sep">|</span>
-            <span>C</span> Camera
+            <span>M</span> Map
           </div>
         </div>
 

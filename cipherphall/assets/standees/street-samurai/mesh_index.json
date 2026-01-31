@@ -1,5 +1,13 @@
 {
   "characterId": "street-samurai",
-  "defaultMeshId": null,
-  "entries": []
+  "defaultMeshId": "mesh-1769850000006",
+  "entries": [
+    {
+      "id": "mesh-1769850000006",
+      "imagePath": "/Users/shanefisher/Code/gt/cipherphall/assets/standees/street-samurai/albedo_final_gpt_image_1_5_20260130_114642.png",
+      "meshPath": "/Users/shanefisher/Code/gt/cipherphall/assets/exported/glb/standees/standee_street-samurai.glb",
+      "createdAt": "2026-01-30T18:00:00.000Z",
+      "isDefault": true
+    }
+  ]
 }

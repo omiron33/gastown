@@ -300,16 +300,18 @@ impl Swarm {
         let callsigns = ["RAZOR", "GHOST", "SPIKE", "BLADE", "NOVA", "CHROME", "ZERO", "FLUX"];
         let metatypes = [Metatype::Human, Metatype::Elf, Metatype::Dwarf, Metatype::Ork, Metatype::Troll];
 
+        let provider_type = ProviderType::detect_default();
+
         let mut runner_ids = Vec::new();
 
         for i in 0..count.min(callsigns.len()) {
             let callsign = Callsign::new(callsigns[i]);
             let metatype = metatypes[i % metatypes.len()].clone();
 
-            let runner = Runner::new(callsign, ProviderType::Claude, vec![])
+            let runner = Runner::new(callsign, provider_type.clone(), vec![])
                 .with_metatype(metatype);
 
-            let provider = create_provider(ProviderType::Claude, working_dir.clone());
+            let provider = create_provider(provider_type.clone(), working_dir.clone());
 
             let runner_id = runner.id.clone();
             self.add_runner(runner, provider).await?;

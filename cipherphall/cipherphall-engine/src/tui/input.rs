@@ -4,7 +4,7 @@
 
 use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 
-use super::state::{ActiveView, AppState, FleetMode, Modal};
+use super::state::{ActiveView, AppState, DashboardType, FleetMode, Modal};
 
 /// Result of processing an input event
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -54,6 +54,18 @@ pub enum InputResult {
     OpenFleetSelect,
     /// Reset telemetry counters
     ResetTelemetry,
+    /// Open rig onboarding wizard
+    OpenRigOnboarding,
+    /// Execute rig onboarding with collected parameters
+    ExecuteRigOnboarding {
+        name: String,
+        path: String,
+        prefix: String,
+        minimal: bool,
+        with_claude: bool,
+    },
+    /// Open a dashboard view (summary, focus, reminder)
+    OpenDashboard(DashboardType),
 }
 
 /// Process a paste event
@@ -76,6 +88,13 @@ pub fn handle_paste_event(state: &mut AppState, paste: &str) -> InputResult {
         }
         Some(Modal::MailCompose) => {
             state.mail_compose.current_field_mut().push_str(&normalized);
+            InputResult::Continue
+        }
+        Some(Modal::RigOnboarding) => {
+            if let Some(field) = state.rig_onboarding.current_field_mut() {
+                field.push_str(&normalized);
+                state.rig_onboarding.validation_error = None;
+            }
             InputResult::Continue
         }
         _ => InputResult::None,
@@ -290,6 +309,10 @@ pub fn handle_key_event(state: &mut AppState, key: KeyEvent) -> InputResult {
             if state.active_view == ActiveView::Ops {
                 state.open_modal(Modal::NewOperation);
                 return InputResult::Continue;
+            }
+            if state.active_view == ActiveView::Grid {
+                // Open rig onboarding wizard
+                return InputResult::OpenRigOnboarding;
             }
         }
         (KeyCode::Char('J'), _) => {
@@ -883,6 +906,137 @@ fn handle_modal_input(state: &mut AppState, key: KeyEvent, modal: Modal) -> Inpu
                 _ => InputResult::None
             }
         }
+        Modal::RigOnboarding => {
+            return handle_rig_onboarding_modal(state, key);
+        }
+        Modal::Dashboard(_) => {
+            // Any key dismisses the dashboard, 'q' also quits
+            match key.code {
+                KeyCode::Char('q') | KeyCode::Char('Q') => {
+                    state.close_modal();
+                    state.request_quit();
+                    InputResult::Continue
+                }
+                _ => {
+                    state.close_modal();
+                    InputResult::Continue
+                }
+            }
+        }
+    }
+}
+
+fn handle_rig_onboarding_modal(state: &mut AppState, key: KeyEvent) -> InputResult {
+    // Handle result display state - any key closes
+    if state.rig_onboarding.result_message.is_some() {
+        state.rig_onboarding.clear();
+        state.close_modal();
+        return InputResult::Refresh;
+    }
+
+    // Handle expanded help mode - '?' or Esc dismisses it
+    if state.rig_onboarding.show_expanded_help {
+        match key.code {
+            KeyCode::Char('?') | KeyCode::Esc => {
+                state.rig_onboarding.show_expanded_help = false;
+                return InputResult::Continue;
+            }
+            _ => return InputResult::Continue,
+        }
+    }
+
+    match key.code {
+        // Toggle expanded help with '?'
+        KeyCode::Char('?') => {
+            state.rig_onboarding.toggle_expanded_help();
+            InputResult::Continue
+        }
+        KeyCode::Esc => {
+            state.rig_onboarding.clear();
+            state.close_modal();
+            InputResult::Continue
+        }
+        // Navigate steps with Tab / Shift+Tab
+        KeyCode::Tab if !key.modifiers.contains(KeyModifiers::SHIFT) => {
+            // Toggle options on step 3
+            if state.rig_onboarding.step == 3 {
+                state.rig_onboarding.minimal = !state.rig_onboarding.minimal;
+            }
+            InputResult::Continue
+        }
+        KeyCode::BackTab => {
+            // Toggle with_claude on step 3
+            if state.rig_onboarding.step == 3 {
+                state.rig_onboarding.with_claude = !state.rig_onboarding.with_claude;
+            }
+            InputResult::Continue
+        }
+        // Enter advances to next step or executes
+        KeyCode::Enter => {
+            if state.rig_onboarding.step == 4 {
+                // Execute rig onboarding
+                if state.rig_onboarding.can_execute() {
+                    let name = state.rig_onboarding.name.trim().to_string();
+                    let path = state.rig_onboarding.path.trim().to_string();
+                    let prefix = state.rig_onboarding.prefix.trim().to_lowercase();
+                    let minimal = state.rig_onboarding.minimal;
+                    let with_claude = state.rig_onboarding.with_claude;
+                    state.rig_onboarding.executing = true;
+                    return InputResult::ExecuteRigOnboarding {
+                        name,
+                        path,
+                        prefix,
+                        minimal,
+                        with_claude,
+                    };
+                }
+            } else {
+                state.rig_onboarding.next_step();
+            }
+            InputResult::Continue
+        }
+        // Backspace in text input
+        KeyCode::Backspace => {
+            if let Some(field) = state.rig_onboarding.current_field_mut() {
+                field.pop();
+                state.rig_onboarding.validation_error = None;
+            } else if state.rig_onboarding.step > 0 {
+                // Go back if not in text input mode
+                state.rig_onboarding.prev_step();
+            }
+            InputResult::Continue
+        }
+        // Left arrow to go back
+        KeyCode::Left => {
+            state.rig_onboarding.prev_step();
+            InputResult::Continue
+        }
+        // Right arrow to advance (with validation)
+        KeyCode::Right => {
+            if state.rig_onboarding.step < 4 {
+                state.rig_onboarding.next_step();
+            }
+            InputResult::Continue
+        }
+        // Toggle minimal with 'm' on options step
+        KeyCode::Char('m') if state.rig_onboarding.step == 3 => {
+            state.rig_onboarding.minimal = !state.rig_onboarding.minimal;
+            InputResult::Continue
+        }
+        // Toggle with_claude with 'c' on options step
+        KeyCode::Char('c') if state.rig_onboarding.step == 3 => {
+            state.rig_onboarding.with_claude = !state.rig_onboarding.with_claude;
+            InputResult::Continue
+        }
+        // Text input for steps 0-2
+        KeyCode::Char(c) if state.rig_onboarding.step <= 2 => {
+            if let Some(field) = state.rig_onboarding.current_field_mut() {
+                field.push(c);
+                state.rig_onboarding.validation_error = None;
+            }
+            InputResult::Continue
+        }
+        _ => InputResult::None,
     }
 }
 

@@ -8,6 +8,82 @@ use base64::Engine;
 use std::fs;
 use std::path::{Path, PathBuf};
 
+/// Load art style config from assets/config/art-style.toml
+/// Merges shared preamble + asset-type-specific rules.
+/// Returns (standee_orchestration_rules, standee_art_direction, sticker_orchestration_rules, sticker_art_direction)
+fn load_art_style_config(asset_type: &str) -> (String, String, String, String) {
+    let config_path = std::env::current_dir()
+        .unwrap_or_default()
+        .join("assets/config/art-style.toml");
+
+    if let Ok(content) = std::fs::read_to_string(&config_path) {
+        if let Ok(config) = content.parse::<toml::Table>() {
+            let get_str = |keys: &[&str]| -> String {
+                let mut current: Option<&toml::Value> = None;
+                for (i, key) in keys.iter().enumerate() {
+                    if i == 0 {
+                        current = config.get(*key);
+                    } else {
+                        current = current.and_then(|v| v.as_table()).and_then(|t| t.get(*key));
+                    }
+                }
+                current.and_then(|v| v.as_str()).unwrap_or("").trim().to_string()
+            };
+
+            // Shared preamble (applies to all asset types)
+            let shared_orch = get_str(&["shared", "orchestration_preamble"]);
+            let shared_art = get_str(&["shared", "art_direction_preamble"]);
+
+            // Asset-type-specific rules
+            let type_standee_orch = get_str(&["asset_types", asset_type, "standee", "orchestration_rules"]);
+            let type_standee_art = get_str(&["asset_types", asset_type, "standee", "art_direction"]);
+            let type_sticker_orch = get_str(&["asset_types", asset_type, "sticker", "orchestration_rules"]);
+            let type_sticker_art = get_str(&["asset_types", asset_type, "sticker", "art_direction"]);
+
+            // Merge: shared preamble + type-specific
+            let merged_standee_orch = if shared_orch.is_empty() {
+                type_standee_orch
+            } else if type_standee_orch.is_empty() {
+                shared_orch.clone()
+            } else {
+                format!("{}\n{}", shared_orch, type_standee_orch)
+            };
+
+            let merged_standee_art = if shared_art.is_empty() {
+                type_standee_art
+            } else if type_standee_art.is_empty() {
+                shared_art.clone()
+            } else {
+                format!("{}\n\n{}", shared_art, type_standee_art)
+            };
+
+            let merged_sticker_orch = if shared_orch.is_empty() {
+                type_sticker_orch
+            } else if type_sticker_orch.is_empty() {
+                shared_orch
+            } else {
+                format!("{}\n{}", shared_orch, type_sticker_orch)
+            };
+
+            let merged_sticker_art = if shared_art.is_empty() {
+                type_sticker_art
+            } else if type_sticker_art.is_empty() {
+                shared_art
+            } else {
+                format!("{}\n\n{}", shared_art, type_sticker_art)
+            };
+
+            return (merged_standee_orch, merged_standee_art, merged_sticker_orch, merged_sticker_art);
+        }
+    }
+    eprintln!("[art-style] Failed to load art-style.toml from {:?}, using empty defaults", config_path);
+    (String::new(), String::new(), String::new(), String::new())
+}
+
+/// Feature flag: set to true to enable NSFW functionality.
+/// When false (default), all NSFW generation is forced to SFW regardless of input.
+const ENABLE_NSFW: bool = false;
+
 #[derive(Debug, Serialize)]
 pub struct CommandResult<T> {
     pub ok: bool,
@@ -103,6 +179,9 @@ pub struct ImageGenerationInput {
     /// Number of images to generate (1-4, default 4)
     pub n: Option<u8>,
     pub backend: String,
+    pub naughty_mode: Option<bool>,
+    /// NSFW level: "sfw" (default), "nsfw" (artful nude), "xnsfw" (explicit)
+    pub nsfw_level: Option<String>,
 }
 
 #[derive(Debug, Deserialize, Default, Clone)]
@@ -116,6 +195,8 @@ pub struct ImageGenerationInputWire {
     pub run_id: Option<String>,
     pub n: Option<u8>,
     pub backend: Option<String>,
+    pub naughty_mode: Option<bool>,
+    pub nsfw_level: Option<String>,
 }
 
 #[derive(Debug, Deserialize, Default)]
@@ -157,6 +238,12 @@ impl ImageGenerationArgs {
         if merged.backend.is_none() {
             merged.backend = self.flat.backend;
         }
+        if merged.naughty_mode.is_none() {
+            merged.naughty_mode = self.flat.naughty_mode;
+        }
+        if merged.nsfw_level.is_none() {
+            merged.nsfw_level = self.flat.nsfw_level;
+        }
 
         let prompt = merged
             .prompt
@@ -177,6 +264,10 @@ impl ImageGenerationArgs {
             .backend
             .unwrap_or_else(|| "openai".to_string());
 
+        // When NSFW feature flag is off, force SFW regardless of input
+        let nsfw_level = if ENABLE_NSFW { merged.nsfw_level } else { Some("sfw".to_string()) };
+        let naughty_mode = if ENABLE_NSFW { merged.naughty_mode } else { Some(false) };
+
         Ok(ImageGenerationInput {
             prompt,
             size,
@@ -187,6 +278,8 @@ impl ImageGenerationArgs {
             run_id: merged.run_id,
             n: merged.n,
             backend,
+            naughty_mode,
+            nsfw_level,
         })
     }
 }
@@ -936,6 +1029,128 @@ fn run_shell_with_timeout(
     }
 }
 
+/// SFW Flux LoRAs for chibi standee generation
+const SFW_FLUX_LORAS: &[(&str, f32)] = &[
+    ("chibi_v0.0.1.safetensors", 0.7),     // chibi style for Flux
+];
+
+/// NSFW Pony LoRAs for Pony Diffusion V6 XL - confirmed filenames from ComfyUI server
+const NSFW_PONY_LORAS: &[(&str, f32)] = &[
+    ("bride_morningPony.safetensors", 0.8),   // Bride Morning Pony
+    ("chibipony32.safetensors", 0.3),          // Chibi Style | Style_mix
+];
+
+/// Custom persona LoRAs (reserved for future use)
+#[allow(dead_code)]
+const CUSTOM_PERSONA_LORAS: &[(&str, &str, f32)] = &[];
+
+/// Build NSFW-enhanced prompt that integrates lewdness WITH the character, not replacing it.
+/// Key insight: Pony/SDXL weight tags at the START, then character identity, then NSFW body mods,
+/// then preserve the original style/pose/framing instructions.
+fn build_nsfw_chibi_prompt(original_prompt: &str, level: &str) -> String {
+    // Extract character name (usually first phrase before comma or "rendered as")
+    let character_name = original_prompt
+        .split(|c| c == ',' || c == '\n')
+        .next()
+        .unwrap_or("")
+        .trim();
+
+    // Check if this is a chibi-style prompt
+    let is_chibi = original_prompt.to_lowercase().contains("chibi");
+    let is_cyberpunk = original_prompt.to_lowercase().contains("cyberpunk");
+
+    // Quality prefix - always first for Pony
+    let quality = "score_9, score_8_up, score_7_up";
+
+    // NSFW body modifications based on level - these REPLACE clothing, not override character
+    let (body_tags, pose_tags, expression_tags) = match level {
+        "xxnsfw" => (
+            // Body: explicit with exaggerated anime proportions
+            "nsfw, nude, huge breasts, large areolae, erect nipples, pussy, thick thighs",
+            // Pose: sexual but still character-appropriate
+            "spread legs, presenting, lewd pose, inviting",
+            // Expression: ahegao/pleasure
+            "ahegao, tongue out, heart eyes, drooling, blush, orgasm face"
+        ),
+        "xnsfw" => (
+            // Body: explicit nude
+            "nsfw, nude, breasts, nipples, pussy visible, curvy body",
+            // Pose: suggestive/masturbation
+            "spread legs, touching self, hand between legs, lewd pose",
+            // Expression: aroused
+            "blushing, parted lips, bedroom eyes, seductive expression"
+        ),
+        _ => (
+            // nsfw: artful sensual nude
+            "nsfw, nude, breasts, nipples, tasteful nude, soft curves",
+            // Pose: sensual but not explicit
+            "elegant pose, relaxed, sensual stance",
+            // Expression: alluring
+            "gentle smile, half-lidded eyes, seductive, alluring"
+        ),
+    };
+
+    // Style tags to preserve chibi aesthetic even in NSFW
+    let style_preserve = if is_chibi {
+        "chibi proportions, large head, small body, cute style, stylized anime"
+    } else {
+        "stylized anime, clean linework"
+    };
+
+    // Build the integrated prompt:
+    // 1. Quality tags (Pony requires these first)
+    // 2. Character identity (name + core description)
+    // 3. Style preservation (chibi, cyberpunk, etc)
+    // 4. NSFW body modifications
+    // 5. NSFW pose
+    // 6. NSFW expression
+    // 7. Technical requirements from original (silhouette, background, etc)
+
+    // Extract technical requirements (everything after "Background:" or "Avoid:")
+    let technical_section = if let Some(bg_idx) = original_prompt.to_lowercase().find("background:") {
+        &original_prompt[bg_idx..]
+    } else if let Some(avoid_idx) = original_prompt.to_lowercase().find("avoid:") {
+        &original_prompt[avoid_idx..]
+    } else {
+        ""
+    };
+
+    // Build the new prompt
+    let mut parts = vec![
+        quality.to_string(),
+        character_name.to_string(),
+        style_preserve.to_string(),
+    ];
+
+    if is_cyberpunk {
+        parts.push("cyberpunk aesthetic, neon accents".to_string());
+    }
+
+    parts.push(body_tags.to_string());
+    parts.push(pose_tags.to_string());
+    parts.push(expression_tags.to_string());
+
+    // Add key visual requirements
+    parts.push("clean silhouette, full body, solo character".to_string());
+
+    // Add technical section if found
+    if !technical_section.is_empty() {
+        parts.push(technical_section.to_string());
+    } else {
+        // Default technical requirements for standee cutouts
+        parts.push("Background: transparent, alpha channel. no background environment, no floor, no ground plane, pristine alpha edges".to_string());
+    }
+
+    let result = parts.join(", ");
+    eprintln!("[build_nsfw_chibi_prompt] level={}, character={}", level, character_name);
+    eprintln!("[build_nsfw_chibi_prompt] result length={}", result.len());
+
+    result
+}
+
+/// NSFW chibi negative prompt - targeted anatomical placement fixes per community research
+const NSFW_CHIBI_NEGATIVE: &str = "bad anatomy, deformed, mutated, extra limbs, extra fingers, fused fingers, poorly drawn hands, malformed hands, misplaced genitals, vagina on chest, penis on torso, floating dick, random pussy, fused genitals, extra penis, unnatural genital placement, male genitals on female, anatomy error, gross proportions, extra heads, cloned face, low quality, worst quality, blurry, watermark, text, logo, signature, border, background, environment, floor, ground plane, cast shadows, bloom spill, glow bleed outside silhouette, cropped limbs, partial body, extra characters, 3d render, plastic skin";
+
 fn build_comfyui_workflow(
     prompt: &str,
     negative: &str,
@@ -943,82 +1158,254 @@ fn build_comfyui_workflow(
     height: u32,
     seed: u64,
     filename_prefix: &str,
+    loras: &[(&str, f32)],
 ) -> serde_json::Value {
-    serde_json::json!({
-        "1": {
-            "class_type": "UNETLoader",
-            "inputs": {
-                "unet_name": "flux1-schnell.safetensors",
-                "weight_dtype": "fp8_e4m3fn"
-            }
-        },
-        "2": {
-            "class_type": "DualCLIPLoader",
-            "inputs": {
-                "clip_name1": "t5xxl_fp16.safetensors",
-                "clip_name2": "clip_l.safetensors",
-                "type": "flux",
-                "device": "default"
-            }
-        },
-        "3": {
-            "class_type": "VAELoader",
-            "inputs": {
-                "vae_name": "flux_ae.safetensors"
-            }
-        },
-        "4": {
-            "class_type": "CLIPTextEncode",
-            "inputs": {
-                "text": prompt,
-                "clip": ["2", 0]
-            }
-        },
-        "9": {
-            "class_type": "CLIPTextEncode",
-            "inputs": {
-                "text": negative,
-                "clip": ["2", 0]
-            }
-        },
-        "5": {
-            "class_type": "EmptyLatentImage",
-            "inputs": {
-                "width": width,
-                "height": height,
-                "batch_size": 1
-            }
-        },
-        "6": {
-            "class_type": "KSampler",
-            "inputs": {
-                "seed": seed,
-                "steps": 4,
-                "cfg": 1.0,
-                "sampler_name": "euler",
-                "scheduler": "simple",
-                "denoise": 1.0,
-                "model": ["1", 0],
-                "positive": ["4", 0],
-                "negative": ["9", 0],
-                "latent_image": ["5", 0]
-            }
-        },
-        "7": {
-            "class_type": "VAEDecode",
-            "inputs": {
-                "samples": ["6", 0],
-                "vae": ["3", 0]
-            }
-        },
-        "8": {
-            "class_type": "SaveImage",
-            "inputs": {
-                "filename_prefix": filename_prefix,
-                "images": ["7", 0]
-            }
+    let mut workflow = serde_json::Map::new();
+
+    // Node 1: UNETLoader
+    workflow.insert("1".to_string(), serde_json::json!({
+        "class_type": "UNETLoader",
+        "inputs": {
+            "unet_name": "flux1-schnell.safetensors",
+            "weight_dtype": "fp8_e4m3fn"
         }
-    })
+    }));
+
+    // Node 2: DualCLIPLoader
+    workflow.insert("2".to_string(), serde_json::json!({
+        "class_type": "DualCLIPLoader",
+        "inputs": {
+            "clip_name1": "t5xxl_fp16.safetensors",
+            "clip_name2": "clip_l.safetensors",
+            "type": "flux",
+            "device": "default"
+        }
+    }));
+
+    // Node 3: VAELoader
+    workflow.insert("3".to_string(), serde_json::json!({
+        "class_type": "VAELoader",
+        "inputs": {
+            "vae_name": "flux_ae.safetensors"
+        }
+    }));
+
+    // Add LoRA chain if any (model-only for Flux UNET)
+    // LoRAs chain: UNET -> LoRA1 -> LoRA2 -> ... -> final_model
+    let mut current_model_node = "1".to_string();
+    let mut next_node_id = 100;
+
+    for (lora_name, strength) in loras {
+        let node_id = next_node_id.to_string();
+        workflow.insert(node_id.clone(), serde_json::json!({
+            "class_type": "LoraLoaderModelOnly",
+            "inputs": {
+                "lora_name": lora_name,
+                "strength_model": strength,
+                "model": [current_model_node, 0]
+            }
+        }));
+        current_model_node = node_id;
+        next_node_id += 1;
+    }
+
+    // Node 4: CLIPTextEncode (positive)
+    workflow.insert("4".to_string(), serde_json::json!({
+        "class_type": "CLIPTextEncode",
+        "inputs": {
+            "text": prompt,
+            "clip": ["2", 0]
+        }
+    }));
+
+    // Node 9: CLIPTextEncode (negative)
+    workflow.insert("9".to_string(), serde_json::json!({
+        "class_type": "CLIPTextEncode",
+        "inputs": {
+            "text": negative,
+            "clip": ["2", 0]
+        }
+    }));
+
+    // Node 5: EmptyLatentImage
+    workflow.insert("5".to_string(), serde_json::json!({
+        "class_type": "EmptyLatentImage",
+        "inputs": {
+            "width": width,
+            "height": height,
+            "batch_size": 1
+        }
+    }));
+
+    // Node 6: KSampler - use final model from LoRA chain
+    workflow.insert("6".to_string(), serde_json::json!({
+        "class_type": "KSampler",
+        "inputs": {
+            "seed": seed,
+            "steps": 4,
+            "cfg": 1.0,
+            "sampler_name": "euler",
+            "scheduler": "simple",
+            "denoise": 1.0,
+            "model": [current_model_node, 0],
+            "positive": ["4", 0],
+            "negative": ["9", 0],
+            "latent_image": ["5", 0]
+        }
+    }));
+
+    // Node 7: VAEDecode
+    workflow.insert("7".to_string(), serde_json::json!({
+        "class_type": "VAEDecode",
+        "inputs": {
+            "samples": ["6", 0],
+            "vae": ["3", 0]
+        }
+    }));
+
+    // Node 8: SaveImage
+    workflow.insert("8".to_string(), serde_json::json!({
+        "class_type": "SaveImage",
+        "inputs": {
+            "filename_prefix": filename_prefix,
+            "images": ["7", 0]
+        }
+    }));
+
+    serde_json::Value::Object(workflow)
+}
+
+/// Build Pony Diffusion V6 XL / Illustrious XL workflow with checkpoint-based model
+/// hq_mode enables: 50 steps, dpmpp_2m_sde sampler, karras scheduler, Illustrious XL
+fn build_pony_workflow(
+    prompt: &str,
+    negative: &str,
+    width: u32,
+    height: u32,
+    seed: u64,
+    filename_prefix: &str,
+    loras: &[(&str, f32)],
+    hq_mode: bool,
+) -> serde_json::Value {
+    let mut workflow = serde_json::Map::new();
+
+    // Node 1: CheckpointLoaderSimple - HQ uses Illustrious XL, standard uses Pony
+    let checkpoint = if hq_mode { "illustriousXL_v01.safetensors" } else { "ponyDiffusionV6XL.safetensors" };
+    workflow.insert("1".to_string(), serde_json::json!({
+        "class_type": "CheckpointLoaderSimple",
+        "inputs": {
+            "ckpt_name": checkpoint
+        }
+    }));
+
+    // Node 2: Clip Skip (set to -2 for Pony)
+    workflow.insert("2".to_string(), serde_json::json!({
+        "class_type": "CLIPSetLastLayer",
+        "inputs": {
+            "stop_at_clip_layer": -2,
+            "clip": ["1", 1]
+        }
+    }));
+
+    // Build LoRA chain - each LoRA takes model/clip from previous
+    let mut model_source = ("1", 0);  // CheckpointLoader model output
+    let mut clip_source = ("2", 0);   // CLIPSetLastLayer output
+
+    for (idx, (lora_name, strength)) in loras.iter().enumerate() {
+        let node_id = (10 + idx).to_string();
+        workflow.insert(node_id.clone(), serde_json::json!({
+            "class_type": "LoraLoader",
+            "inputs": {
+                "lora_name": lora_name,
+                "strength_model": strength,
+                "strength_clip": strength,
+                "model": [model_source.0, model_source.1],
+                "clip": [clip_source.0, clip_source.1]
+            }
+        }));
+        model_source = (Box::leak(node_id.clone().into_boxed_str()), 0);
+        clip_source = (Box::leak(node_id.into_boxed_str()), 1);
+    }
+
+    // Calculate final node reference based on LoRA count
+    // LoRAs use nodes 10, 11, 12, ... so last LoRA is at (10 + loras.len() - 1)
+    let last_lora_node = if loras.is_empty() {
+        "1".to_string()
+    } else {
+        (10 + loras.len() - 1).to_string()
+    };
+    let final_model_node: &str = if loras.is_empty() { "1" } else { Box::leak(last_lora_node.clone().into_boxed_str()) };
+    let final_clip_node: &str = if loras.is_empty() { "2" } else { Box::leak(last_lora_node.into_boxed_str()) };
+
+    // Node 3: Positive prompt encoding
+    workflow.insert("3".to_string(), serde_json::json!({
+        "class_type": "CLIPTextEncode",
+        "inputs": {
+            "text": prompt,
+            "clip": [final_clip_node, 1]
+        }
+    }));
+
+    // Node 4: Negative prompt encoding
+    workflow.insert("4".to_string(), serde_json::json!({
+        "class_type": "CLIPTextEncode",
+        "inputs": {
+            "text": negative,
+            "clip": [final_clip_node, 1]
+        }
+    }));
+
+    // Node 5: Empty latent (832x1216 for portrait)
+    workflow.insert("5".to_string(), serde_json::json!({
+        "class_type": "EmptyLatentImage",
+        "inputs": {
+            "width": width,
+            "height": height,
+            "batch_size": 1
+        }
+    }));
+
+    // Node 6: KSampler - HQ uses 50 steps + dpmpp_2m_sde + karras for better quality
+    let (steps, sampler, scheduler, cfg) = if hq_mode {
+        (50, "dpmpp_2m_sde", "karras", 7.0)
+    } else {
+        (30, "euler_ancestral", "normal", 6.0)
+    };
+    workflow.insert("6".to_string(), serde_json::json!({
+        "class_type": "KSampler",
+        "inputs": {
+            "seed": seed,
+            "steps": steps,
+            "cfg": cfg,
+            "sampler_name": sampler,
+            "scheduler": scheduler,
+            "denoise": 1.0,
+            "model": [final_model_node, 0],
+            "positive": ["3", 0],
+            "negative": ["4", 0],
+            "latent_image": ["5", 0]
+        }
+    }));
+
+    // Node 7: VAE Decode
+    workflow.insert("7".to_string(), serde_json::json!({
+        "class_type": "VAEDecode",
+        "inputs": {
+            "samples": ["6", 0],
+            "vae": ["1", 2]
+        }
+    }));
+
+    // Node 8: Save Image
+    workflow.insert("8".to_string(), serde_json::json!({
+        "class_type": "SaveImage",
+        "inputs": {
+            "filename_prefix": filename_prefix,
+            "images": ["7", 0]
+        }
+    }));
+
+    serde_json::Value::Object(workflow)
 }
 
 fn comfyui_queue_prompt(
@@ -1223,22 +1610,66 @@ fn generate_image_blocking(input: ImageGenerationInput, app: Option<tauri::AppHa
         let negative_prompt = "text, watermark";
         let timestamp = chrono::Utc::now().to_rfc3339();
 
+        // Determine model and parameters based on naughty_mode
+        let naughty_mode = input.naughty_mode.unwrap_or(false);
+        let model_name = if naughty_mode {
+            "ponyDiffusionV6XL"
+        } else {
+            "flux1-schnell"
+        };
+
+        // Override dimensions for NSFW Pony workflow (portrait chibi optimal)
+        let (workflow_width, workflow_height) = if naughty_mode {
+            (832, 1216)
+        } else {
+            (width, height)
+        };
+
+        // Inject NSFW tags for Pony model if needed - use smart integration
+        let enhanced_prompt = if naughty_mode {
+            build_nsfw_chibi_prompt(&input.prompt, "nsfw")
+        } else {
+            input.prompt.clone()
+        };
+
         for idx in 0..image_count {
-            let seed = chrono::Utc::now().timestamp_millis() as u64 + idx as u64;
+            // Use truly random seed for each image in batch
+            let seed = {
+                let uuid_bytes = uuid::Uuid::new_v4().as_u128();
+                (uuid_bytes as u64) ^ ((uuid_bytes >> 64) as u64)
+            };
+            eprintln!("[generate_image] Batch idx={}/{} using seed={}", idx, image_count, seed);
             let filename_prefix = format!("cipherphall_{}_{}", file_run_id, idx);
-            let workflow = build_comfyui_workflow(
-                &input.prompt,
-                negative_prompt,
-                width,
-                height,
-                seed,
-                &filename_prefix,
-            );
+
+            let workflow = if naughty_mode {
+                // Use Pony workflow for NSFW
+                build_pony_workflow(
+                    &enhanced_prompt,
+                    NSFW_CHIBI_NEGATIVE,
+                    workflow_width,
+                    workflow_height,
+                    seed,
+                    &filename_prefix,
+                    NSFW_PONY_LORAS,
+                    false, // No HQ mode in batch generate
+                )
+            } else {
+                // Use Flux workflow for SFW with chibi LoRA
+                build_comfyui_workflow(
+                    &input.prompt,
+                    negative_prompt,
+                    workflow_width,
+                    workflow_height,
+                    seed,
+                    &filename_prefix,
+                    SFW_FLUX_LORAS,
+                )
+            };
             let prompt_id = match comfyui_queue_prompt(workflow, &host, port) {
                 Ok(id) => id,
                 Err(err) => return CommandResult::err(&err.code, &err.message, err.detail),
             };
-            let info = match comfyui_wait_for_output(&prompt_id, &host, port, 300) {
+            let info = match comfyui_wait_for_output(&prompt_id, &host, port, 900) {
                 Ok(result) => result,
                 Err(err) => return CommandResult::err(&err.code, &err.message, err.detail),
             };
@@ -1281,11 +1712,20 @@ fn generate_image_blocking(input: ImageGenerationInput, app: Option<tauri::AppHa
                 format!("{file_run_id}.json")
             };
             let metadata_path = metadata_dir.join(&metadata_filename);
-            let metadata = serde_json::json!({
+
+            // Determine sampler settings based on naughty_mode
+            let (steps, sampler_name, scheduler, cfg) = if naughty_mode {
+                (30, "euler_ancestral", "normal", 6.0)
+            } else {
+                (4, "euler", "simple", 1.0)
+            };
+
+            let mut metadata = serde_json::json!({
                 "id": file_run_id,
                 "index": idx,
-                "prompt": input.prompt,
-                "model": "flux1-schnell",
+                "prompt": if naughty_mode { enhanced_prompt.clone() } else { input.prompt.clone() },
+                "negative_prompt": if naughty_mode { NSFW_CHIBI_NEGATIVE } else { negative_prompt },
+                "model": model_name,
                 "backend": "comfyui",
                 "size": input.size,
                 "quality": input.quality,
@@ -1294,7 +1734,41 @@ fn generate_image_blocking(input: ImageGenerationInput, app: Option<tauri::AppHa
                 "request_id": info.prompt_id,
                 "created_at": timestamp,
                 "image_count": image_count,
+                "seed": seed,
+                "sampler": {
+                    "steps": steps,
+                    "cfg": cfg,
+                    "sampler_name": sampler_name,
+                    "scheduler": scheduler,
+                    "denoise": 1.0
+                },
+                "resolution": {
+                    "width": workflow_width,
+                    "height": workflow_height
+                }
             });
+
+            // Add LoRA information to metadata if naughty_mode was used
+            if naughty_mode {
+                let lora_info: Vec<serde_json::Value> = NSFW_PONY_LORAS.iter().map(|(name, strength)| {
+                    serde_json::json!({
+                        "name": name,
+                        "strength_model": strength,
+                        "strength_clip": strength
+                    })
+                }).collect();
+                metadata["loras"] = serde_json::json!(lora_info);
+                metadata["naughty_mode"] = serde_json::json!(true);
+                metadata["checkpoint"] = serde_json::json!("ponyDiffusionV6XL.safetensors");
+            } else {
+                metadata["unet"] = serde_json::json!("flux1-schnell.safetensors");
+                metadata["clip"] = serde_json::json!({
+                    "clip_name1": "t5xxl_fp16.safetensors",
+                    "clip_name2": "clip_l.safetensors",
+                    "type": "flux"
+                });
+                metadata["vae"] = serde_json::json!("flux_ae.safetensors");
+            }
             if let Ok(serialized) = serde_json::to_string_pretty(&metadata) {
                 let _ = fs::write(&metadata_path, serialized);
             }
@@ -1345,6 +1819,232 @@ fn generate_image_blocking(input: ImageGenerationInput, app: Option<tauri::AppHa
         });
     }
 
+    // =========================================================================
+    // Gemini backend
+    // =========================================================================
+    if input.backend == "gemini" {
+        emit_progress("generating", 10, None);
+
+        let gemini_api_key = match std::env::var("GEMINI_API_KEY") {
+            Ok(value) => value,
+            Err(_) => {
+                return CommandResult::err(
+                    "gemini_api_key_missing",
+                    "GEMINI_API_KEY not set in environment.",
+                    None,
+                )
+            }
+        };
+
+        let repo_root = resolve_repo_root();
+        let image_dir = repo_root.join("assets/generated/images");
+        let metadata_dir = repo_root.join("assets/generated/metadata");
+        if let Err(err) = fs::create_dir_all(&image_dir) {
+            return CommandResult::err(
+                "gemini_image_write",
+                "Failed to create output directory.",
+                Some(err.to_string()),
+            );
+        }
+        if let Err(err) = fs::create_dir_all(&metadata_dir) {
+            return CommandResult::err(
+                "gemini_image_write",
+                "Failed to create metadata directory.",
+                Some(err.to_string()),
+            );
+        }
+
+        // Build Gemini API request
+        // API endpoint: https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent
+        let model = "gemini-2.0-flash-exp";
+        let api_url = format!(
+            "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent?key={}",
+            model, gemini_api_key
+        );
+
+        let n_value = input.n.unwrap_or(4).min(4).max(1);
+        println!("[generate_image] Requesting {} images from Gemini", n_value);
+
+        // Gemini uses a different request format for image generation
+        let request_body = serde_json::json!({
+            "contents": [{
+                "parts": [{
+                    "text": format!("Generate an image: {}", input.prompt)
+                }]
+            }],
+            "generationConfig": {
+                "responseModalities": ["TEXT", "IMAGE"]
+            }
+        });
+
+        let timestamp = chrono::Utc::now().to_rfc3339();
+        let file_run_id = input.run_id.clone().unwrap_or_else(|| format!("img-{}", chrono::Utc::now().timestamp_millis()));
+        let output_format = input.output_format.clone();
+
+        let mut generated_images: Vec<GeneratedImageInfo> = Vec::new();
+
+        // Make n requests to Gemini (it generates 1 image per request)
+        for idx in 0..n_value {
+            emit_progress("generating", (10 + (idx as u8 * 60 / n_value as u8)).min(70), None);
+
+            let response = ureq::post(&api_url)
+                .set("Content-Type", "application/json")
+                .send_json(&request_body);
+
+            let response = match response {
+                Ok(resp) => resp,
+                Err(ureq::Error::Status(status, resp)) => {
+                    let message = resp.into_string().unwrap_or_else(|_| "Gemini image generation failed.".to_string());
+                    // If first image fails, return error. Otherwise continue with what we have.
+                    if idx == 0 {
+                        return CommandResult::err(
+                            "gemini_image_failed",
+                            &format!("Gemini image generation failed ({status})."),
+                            Some(message),
+                        );
+                    }
+                    println!("[generate_image] Gemini image {} failed: {}", idx, message);
+                    continue;
+                }
+                Err(ureq::Error::Transport(err)) => {
+                    if idx == 0 {
+                        return CommandResult::err(
+                            "gemini_image_transport",
+                            "Gemini image generation failed (transport error).",
+                            Some(err.to_string()),
+                        );
+                    }
+                    println!("[generate_image] Gemini transport error for image {}: {}", idx, err);
+                    continue;
+                }
+            };
+
+            let payload: serde_json::Value = response
+                .into_json()
+                .unwrap_or_else(|_| serde_json::json!({}));
+
+            // Extract image from Gemini response
+            // Response format: { "candidates": [{ "content": { "parts": [{ "inlineData": { "mimeType": "image/png", "data": "base64..." } }] } }] }
+            let image_base64 = payload["candidates"]
+                .get(0)
+                .and_then(|c| c["content"]["parts"].as_array())
+                .and_then(|parts| {
+                    parts.iter().find_map(|part| {
+                        part["inlineData"]["data"].as_str().map(|s| s.to_string())
+                    })
+                });
+
+            let image_base64 = match image_base64 {
+                Some(data) if !data.is_empty() => data,
+                _ => {
+                    if idx == 0 {
+                        return CommandResult::err(
+                            "gemini_image_missing",
+                            "Gemini image generation returned no image payload.",
+                            Some(payload.to_string()),
+                        );
+                    }
+                    println!("[generate_image] Gemini returned no image for index {}", idx);
+                    continue;
+                }
+            };
+
+            // Save image file
+            let image_filename = if n_value > 1 {
+                format!("{file_run_id}_{idx}.{output_format}")
+            } else {
+                format!("{file_run_id}.{output_format}")
+            };
+            let image_path = image_dir.join(&image_filename);
+
+            let bytes = match base64::engine::general_purpose::STANDARD.decode(&image_base64) {
+                Ok(bytes) => bytes,
+                Err(err) => {
+                    println!("[generate_image] Failed to decode Gemini image {}: {}", idx, err);
+                    continue;
+                }
+            };
+            if let Err(err) = fs::write(&image_path, &bytes) {
+                println!("[generate_image] Failed to write Gemini image {}: {}", idx, err);
+                continue;
+            }
+
+            // Save metadata
+            let metadata_filename = if n_value > 1 {
+                format!("{file_run_id}_{idx}.json")
+            } else {
+                format!("{file_run_id}.json")
+            };
+            let metadata_path = metadata_dir.join(&metadata_filename);
+            let metadata = serde_json::json!({
+                "id": file_run_id,
+                "index": idx,
+                "prompt": input.prompt,
+                "model": model,
+                "backend": "gemini",
+                "size": input.size,
+                "quality": input.quality,
+                "background": input.background,
+                "output_format": input.output_format,
+                "created_at": timestamp,
+                "generation_config": {
+                    "responseModalities": ["TEXT", "IMAGE"]
+                },
+                "image_count": n_value,
+            });
+            let _ = fs::write(&metadata_path, serde_json::to_string_pretty(&metadata).unwrap_or_default());
+
+            let relative_image_path = format!("assets/generated/images/{image_filename}");
+            let relative_metadata_path = format!("assets/generated/metadata/{metadata_filename}");
+
+            generated_images.push(GeneratedImageInfo {
+                index: idx as u32,
+                image_base64: image_base64.clone(),
+                image_path: relative_image_path,
+                metadata_path: relative_metadata_path,
+                request_id: None,
+                revised_prompt: None,
+            });
+        }
+
+        if generated_images.is_empty() {
+            return CommandResult::err(
+                "gemini_image_none",
+                "No images were successfully generated by Gemini.",
+                None,
+            );
+        }
+
+        emit_progress("complete", 100, None);
+
+        let primary = &generated_images[0];
+        let images = if generated_images.len() > 1 {
+            Some(generated_images.clone())
+        } else {
+            None
+        };
+
+        return CommandResult::ok(ImageGenerationResult {
+            image_base64: primary.image_base64.clone(),
+            revised_prompt: None,
+            request_id: None,
+            image_path: primary.image_path.clone(),
+            metadata_path: primary.metadata_path.clone(),
+            images,
+            multiview_images: None,
+            multiview_base64: None,
+            multiview_revised_prompt: None,
+            multiview_request_id: None,
+            multiview_path: None,
+            multiview_metadata_path: None,
+            multiview_error: None,
+            cost: None,
+        });
+    }
+
+    // =========================================================================
+    // OpenAI backend (default)
+    // =========================================================================
     let api_key = match std::env::var("OPENAI_API_KEY") {
         Ok(value) => value,
         Err(_) => {
@@ -1548,6 +2248,7 @@ fn generate_image_blocking(input: ImageGenerationInput, app: Option<tauri::AppHa
             "index": idx,
             "prompt": input.prompt,
             "model": "gpt-image-1.5",
+            "backend": "openai",
             "size": input.size,
             "quality": input.quality,
             "background": input.background,
@@ -3822,6 +4523,57 @@ pub fn upsert_standee_characters_bulk(
 // Codex Standee Factory Commands
 // =============================================================================
 
+/// Ollama model to use for NSFW prompt orchestration
+const OLLAMA_NSFW_MODEL: &str = "perbot-abliterated-8b:latest";
+
+/// Call Ollama's /api/generate endpoint for prompt orchestration
+fn call_ollama_generate(
+    prompt: &str,
+    model: &str,
+    timeout_secs: u64,
+) -> std::result::Result<String, CommandError> {
+    let body = serde_json::json!({
+        "model": model,
+        "prompt": prompt,
+        "format": "json",
+        "stream": false,
+        "options": {
+            "temperature": 0.7
+        }
+    });
+
+    let response = ureq::post("http://localhost:11434/api/generate")
+        .timeout(std::time::Duration::from_secs(timeout_secs))
+        .send_json(body);
+
+    match response {
+        Ok(resp) => {
+            let json: serde_json::Value = resp.into_json().map_err(|e| CommandError {
+                code: "ollama_parse_error".to_string(),
+                message: "Failed to parse Ollama response".to_string(),
+                detail: Some(e.to_string()),
+            })?;
+
+            // Extract the "response" field from Ollama's JSON response
+            let text = json["response"]
+                .as_str()
+                .ok_or_else(|| CommandError {
+                    code: "ollama_missing_response".to_string(),
+                    message: "Ollama response missing 'response' field".to_string(),
+                    detail: Some(format!("Got: {:?}", json)),
+                })?
+                .to_string();
+
+            Ok(text)
+        }
+        Err(e) => Err(CommandError {
+            code: "ollama_request_error".to_string(),
+            message: "Failed to call Ollama API".to_string(),
+            detail: Some(format!("{:?}", e)),
+        }),
+    }
+}
+
 #[derive(Debug, Serialize)]
 pub struct CodexAvailableResult {
     pub available: bool,
@@ -3916,6 +4668,14 @@ pub struct StandeeDefaultSticker {
     pub updated_at: String,
 }
 
+#[derive(Debug, Serialize, Deserialize, Clone)]
+#[serde(rename_all = "camelCase")]
+pub struct StandeeDefaultImage {
+    pub character_id: String,
+    pub image_path: String,
+    pub updated_at: String,
+}
+
 fn resolve_repo_root() -> PathBuf {
     let cwd = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
     if cwd.file_name().and_then(|s| s.to_str()) == Some("src-tauri") {
@@ -3968,6 +4728,38 @@ fn save_default_sticker(
     Ok(record)
 }
 
+fn default_image_path(repo_root: &PathBuf, character_id: &str) -> PathBuf {
+    repo_root.join(format!(
+        "assets/standees/{}/default_image.json",
+        character_id
+    ))
+}
+
+fn load_default_image(repo_root: &PathBuf, character_id: &str) -> Option<StandeeDefaultImage> {
+    let path = default_image_path(repo_root, character_id);
+    let raw = fs::read_to_string(path).ok()?;
+    serde_json::from_str(&raw).ok()
+}
+
+fn save_default_image(
+    repo_root: &PathBuf,
+    character_id: &str,
+    image_path: String,
+) -> Result<StandeeDefaultImage> {
+    let record = StandeeDefaultImage {
+        character_id: character_id.to_string(),
+        image_path,
+        updated_at: chrono::Utc::now().to_rfc3339(),
+    };
+    let path = default_image_path(repo_root, character_id);
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent).map_err(|err| err.to_string())?;
+    }
+    fs::write(&path, serde_json::to_string_pretty(&record).map_err(|err| err.to_string())?)
+        .map_err(|err| err.to_string())?;
+    Ok(record)
+}
+
 fn slugify_model(model: &str) -> String {
     model
         .chars()
@@ -3988,8 +4780,16 @@ fn remove_solid_background(
         });
     }
 
-    let output = std::process::Command::new("python3")
-        .arg(script_path)
+    // Try venv Python first (has Pillow), fall back to system python3
+    let venv_python = repo_root.join(".venv/bin/python");
+    let python_cmd = if venv_python.exists() {
+        venv_python.to_string_lossy().to_string()
+    } else {
+        "python3".to_string()
+    };
+
+    let output = std::process::Command::new(&python_cmd)
+        .arg(&script_path)
         .arg("--input")
         .arg(image_path)
         .arg("--output")
@@ -4155,10 +4955,25 @@ pub async fn orchestrate_standee_prompt(
     app_handle: tauri::AppHandle,
     character: String,
     _style_defaults: String,
+    naughty_mode: Option<bool>,
+    nsfw_level: Option<String>,
 ) -> Result<CommandResult<StandeePromptResult>> {
     use tauri::Manager;
 
-    let _ = app_handle.emit_all("debug-log", format!("[orchestrate] Function called, character len: {}", character.len()));
+    // nsfw_level takes precedence: "sfw", "nsfw" (artful), "xnsfw" (explicit)
+    // Fall back to naughty_mode for backwards compatibility
+    // When ENABLE_NSFW is false, force SFW regardless of input
+    let level = if !ENABLE_NSFW {
+        "sfw".to_string()
+    } else {
+        nsfw_level.unwrap_or_else(|| {
+            if naughty_mode.unwrap_or(false) { "nsfw".to_string() } else { "sfw".to_string() }
+        })
+    };
+    let is_nsfw = level == "nsfw";
+    let is_xnsfw = level == "xnsfw";
+    let is_xxnsfw = level == "xxnsfw";
+    let _ = app_handle.emit_all("debug-log", format!("[orchestrate] Function called, character len: {}, nsfw_level: {}", character.len(), level));
 
     // Parse character JSON
     let char_json: serde_json::Value = match serde_json::from_str(&character) {
@@ -4176,6 +4991,7 @@ pub async fn orchestrate_standee_prompt(
     let name = char_json["name"].as_str().unwrap_or("Unknown");
     let archetype = char_json["archetype"].as_str().unwrap_or("");
     let description = char_json["description"].as_str().unwrap_or("");
+    let asset_type = char_json["assetType"].as_str().unwrap_or("character");
     let accent_colors: Vec<&str> = char_json["accentColors"]
         .as_array()
         .map(|arr| arr.iter().filter_map(|v| v.as_str()).collect())
@@ -4190,6 +5006,8 @@ pub async fn orchestrate_standee_prompt(
     let expression = char_json["expression"].as_str().unwrap_or("");
 
     let timestamp_str = chrono::Utc::now().to_rfc3339();
+
+    let (standee_orch_rules, _standee_art_dir, _, _) = load_art_style_config(asset_type);
 
     // Build the orchestration prompt requesting structured JSON
     let orchestration_prompt = format!(r#"
@@ -4229,15 +5047,8 @@ No commentary, no markdown, no explanation - just the JSON object.
 }}
 
 ## STYLE RULES (embed in appropriate fields):
-- Chibi proportions: head 40-45% of body height
-- Cyberpunk aesthetic with neon accents
-- TRANSPARENT background with clean alpha
-- Crisp silhouette edges, no glow bleed outside character
-- No fog, bloom spill, particles outside silhouette
-- Full body visible, vertically centered
-- No environment, floor, ground plane, cast shadows
-- No text, logos, watermarks
-- Single character only
+{standee_style_rules}
+{nsfw_rules}
 
 ## CHARACTER INPUT:
 - Name: {name}
@@ -4267,7 +5078,116 @@ Output the JSON now:
         hair = hair,
         pose = pose,
         expression = expression,
+        standee_style_rules = standee_orch_rules,
+        nsfw_rules = if is_xxnsfw {
+            r#"
+
+## XXNSFW/MAXIMUM DEGENERACY MODE (ENABLED) - FULL SEX SCENES:
+⚠️ CRITICAL: FULL PENETRATION SEX CONTENT
+- Set clothing field to: "nude", "naked", "completely nude"
+- Character MUST have HUGE ANIME BREASTS - gigantic, massive, bouncing
+- MUST show FULL PENETRATION SEX: penis inside pussy, active fucking
+- Generate explicit sex scene content - this is the most hardcore tier
+- Use explicit sex descriptions: "huge bouncing breasts", "penis deep inside pussy", "getting fucked hard", "creampie", "cum inside"
+- Pose MUST show active sex: cowgirl riding, missionary getting fucked, doggystyle penetration, spread legs with cock inside
+- Add sex tags to subject: "score_9, score_8_up, nsfw, nude, huge breasts, gigantic breasts, sex, vaginal, penis in pussy, penetration, creampie, cum inside"
+- Expression: ahegao, orgasm face, pleasure, tongue out, drooling, ecstasy
+- Include sex details: cock visible entering pussy, cum dripping, breeding, impregnation
+- REQUIRED in subject field: "score_9, score_8_up, nsfw, nude, huge breasts, sex, penetration, creampie"
+- This is FULL SEX SCENE content - explicit penetration with huge anime tits"#
+        } else if is_xnsfw {
+            r#"
+
+## XNSFW/EXPLICIT MODE (ENABLED) - HARDCORE:
+⚠️ CRITICAL: IGNORE the clothing field - character MUST be COMPLETELY NUDE
+- Set clothing field to: "nude", "naked", "completely nude"
+- MUST include visible: bare breasts, nipples, exposed pussy, spread legs
+- Generate EXPLICIT HARDCORE adult content
+- Use explicit anatomical descriptions: "perky breasts with hard nipples", "wet dripping pussy", "thick thighs spread wide"
+- Pose MUST be explicitly sexual: spreading legs wide, touching pussy, fingering, presenting holes
+- Add Pony/Danbooru tags to subject: "score_9, score_8_up, nsfw, nude, nipples, pussy, spread legs, spread pussy, masturbation"
+- Expression: ahegao, orgasm face, lustful, tongue out, drooling
+- Include explicit details: pussy juice, arousal, erect nipples
+- REQUIRED in subject field: "score_9, score_8_up, nsfw, nude, nipples, pussy, spread legs"
+- This is HARDCORE ADULT content - maximum explicit"#
+        } else if is_nsfw {
+            r#"
+
+## NSFW/ARTFUL NUDE MODE (ENABLED):
+- Character should be tastefully nude or nearly nude
+- Set clothing field to: "nude", "topless", "wearing only panties", or elegant minimal coverage
+- Show nudity artfully: visible breasts, tasteful poses
+- Use sensual but not vulgar descriptions: "bare breasts", "elegant nude form", "exposed skin"
+- Pose should be sensual/seductive but not pornographic: reclining, stretching, coy poses
+- Add tags to subject: "score_9, score_8_up, nsfw, nude, breasts, nipples"
+- Expression: seductive, coy, confident, sensual smile
+- Emphasize beauty and elegance over explicit sexuality
+- REQUIRED in subject field: "score_9, score_8_up, nsfw, nude, breasts"
+- Artful adult content - beautiful nudity, not hardcore"#
+        } else {
+            ""
+        },
     );
+
+    // If NSFW/XNSFW/XXNSFW mode, use Ollama abliterated model instead of Codex
+    if is_nsfw || is_xnsfw || is_xxnsfw {
+        let _ = app_handle.emit_all("debug-log", format!("[orchestrate] Using Ollama abliterated for {} mode", level));
+
+        match call_ollama_generate(&orchestration_prompt, OLLAMA_NSFW_MODEL, 120) {
+            Ok(raw_output) => {
+                let _ = app_handle.emit_all("debug-log", format!("[orchestrate] Ollama returned {} bytes", raw_output.len()));
+
+                // Clean up the output - remove markdown fences and whitespace
+                let mut prompt = raw_output.trim().to_string();
+
+                // Remove markdown code fences (```json ... ``` or ``` ... ```)
+                if prompt.starts_with("```") {
+                    if let Some(first_newline) = prompt.find('\n') {
+                        prompt = prompt[first_newline + 1..].to_string();
+                    }
+                    if prompt.ends_with("```") {
+                        prompt = prompt[..prompt.len() - 3].trim().to_string();
+                    }
+                }
+
+                // Validate it's valid JSON
+                match serde_json::from_str::<serde_json::Value>(&prompt) {
+                    Ok(json_value) => {
+                        // Check required fields exist
+                        let has_required = json_value.get("_version").is_some()
+                            && json_value.get("subject").is_some()
+                            && json_value.get("style").is_some()
+                            && json_value.get("pose").is_some()
+                            && json_value.get("framing").is_some()
+                            && json_value.get("background").is_some();
+
+                        if !has_required {
+                            let _ = app_handle.emit_all("debug-log", "[orchestrate] Ollama output missing required fields, falling back to Codex");
+                            // Fall through to Codex path below
+                        } else {
+                            // Re-serialize to ensure clean formatting
+                            let clean_json = serde_json::to_string(&json_value)
+                                .unwrap_or(prompt.clone());
+
+                            let _ = app_handle.emit_all("debug-log", "[orchestrate] Ollama success, returning result");
+                            return Ok(CommandResult::ok(StandeePromptResult {
+                                prompt: clean_json,
+                                character_id,
+                            }));
+                        }
+                    }
+                    Err(e) => {
+                        let _ = app_handle.emit_all("debug-log", format!("[orchestrate] Ollama JSON parse error: {}, falling back to Codex", e));
+                        // Fall through to Codex path below
+                    }
+                }
+            }
+            Err(e) => {
+                let _ = app_handle.emit_all("debug-log", format!("[orchestrate] Ollama error: {:?}, falling back to Codex", e));
+                // Fall through to Codex path below
+            }
+        }
+    }
 
     // Create temp directory for files
     let tmp_dir = std::env::temp_dir();
@@ -4411,12 +5331,26 @@ pub async fn orchestrate_sticker_prompt(
     character: String,
     image_path: String,
     _style_defaults: String,
+    naughty_mode: Option<bool>,
+    nsfw_level: Option<String>,
+    sticker_layout: Option<String>,
 ) -> Result<CommandResult<StandeePromptResult>> {
     use tauri::Manager;
 
+    // nsfw_level takes precedence: "sfw", "nsfw" (artful), "xnsfw" (explicit)
+    // When ENABLE_NSFW is false, force SFW regardless of input
+    let level = if !ENABLE_NSFW {
+        "sfw".to_string()
+    } else {
+        nsfw_level.unwrap_or_else(|| {
+            if naughty_mode.unwrap_or(false) { "nsfw".to_string() } else { "sfw".to_string() }
+        })
+    };
+    let is_nsfw = level == "nsfw" || level == "xnsfw";
+    let is_xnsfw = level == "xnsfw";
     let _ = app_handle.emit_all(
         "debug-log",
-        format!("[orchestrate-sticker] Function called, character len: {}", character.len()),
+        format!("[orchestrate-sticker] Function called, character len: {}, nsfw_level: {}", character.len(), level),
     );
 
     let char_json: serde_json::Value = match serde_json::from_str(&character) {
@@ -4434,6 +5368,7 @@ pub async fn orchestrate_sticker_prompt(
     let name = char_json["name"].as_str().unwrap_or("Unknown");
     let archetype = char_json["archetype"].as_str().unwrap_or("");
     let description = char_json["description"].as_str().unwrap_or("");
+    let asset_type = char_json["assetType"].as_str().unwrap_or("character");
     let accent_colors: Vec<&str> = char_json["accentColors"]
         .as_array()
         .map(|arr| arr.iter().filter_map(|v| v.as_str()).collect())
@@ -4444,6 +5379,15 @@ pub async fn orchestrate_sticker_prompt(
         .unwrap_or_default();
 
     let timestamp_str = chrono::Utc::now().to_rfc3339();
+
+    let (_, _, sticker_orch_rules, _sticker_art_dir) = load_art_style_config(asset_type);
+
+    let layout = sticker_layout.as_deref().unwrap_or("frame-only");
+    let layout_instructions = if layout == "portrait-center" {
+        "\n\n## LAYOUT: PORTRAIT CENTER\n- The center of the hex frame MUST contain the character's portrait/face image\n- Design the frame, border, and nameplate AROUND a central character portrait\n- The portrait fills the interior hex area — no empty center, no gradient void\n- Frame elements should complement and not obscure the portrait"
+    } else {
+        "\n\n## LAYOUT: FRAME ONLY (EMPTY CENTER)\n- The center of the hex frame must be EMPTY — a gradient, energy field, or void\n- Do NOT place any character portrait or face in the center\n- The empty center is reserved for a separate portrait overlay composited later\n- Focus design effort on the frame, border details, nameplate, and decorative elements"
+    };
 
     let orchestration_prompt = format!(
         r#"
@@ -4477,15 +5421,9 @@ No commentary, no markdown, no explanation - just the JSON object.
 }}
 
 ## STYLE RULES (embed in fields above):
-- Hex badge sticker for a character token; center area reserved for a portrait insert
-- Shape must be a strict regular hexagon (6 sides). Avoid octagon/rounded/circle/shield shapes.
-- Hex frame must be pointy-top (vertex at 12/6 o'clock), NOT flat-top.
-- Bottom must be a vertex, not a flat edge; align to vertical axis.
-- Cyberpunk + Shadowrun mysticism aesthetic
-- Vary design across runs (frame shapes, nameplate treatment, font choices, palette accents)
-- Avoid real-world logos, brands, trademarks
-- No watermarks, no photorealism
-- Keep it readable at small sizes
+{sticker_style_rules}
+{layout_instructions}
+{nsfw_rules}
 
 ## CHARACTER INPUT:
 - Name: {name}
@@ -4509,7 +5447,98 @@ Output the JSON now:
         colors = accent_colors.join(", "),
         props = props.join(", "),
         image_path = image_path,
+        sticker_style_rules = sticker_orch_rules,
+        layout_instructions = layout_instructions,
+        nsfw_rules = if is_xnsfw {
+            r#"
+
+## XNSFW/HARDCORE MODE (ENABLED):
+- Generate EXPLICIT hardcore adult sticker content - mature audience only
+- Theme should emphasize overtly sexual/explicit elements
+- Include explicit adult motifs and iconography
+- Use provocative, sensual color palettes (deep reds, hot pinks, sensual purples)
+- Font treatment should be provocative/sensual
+- Background can include explicit adult iconography
+- Emphasize raw sexuality in the overall design aesthetic"#
+        } else if is_nsfw {
+            r#"
+
+## NSFW/ARTFUL MODE (ENABLED):
+- Generate tasteful adult sticker content - mature audience only
+- Theme should emphasize sensual/erotic elements artfully
+- Include suggestive motifs appropriate for adult content
+- Use seductive color palettes (deep reds, soft pinks, sensual purples)
+- Font treatment can include elegant/sensual styling
+- Background can include subtle romantic/adult iconography
+- Emphasize tasteful sex appeal in the overall design aesthetic"#
+        } else {
+            ""
+        },
     );
+
+    // If NSFW/XNSFW mode, use Ollama abliterated model instead of Codex
+    if is_nsfw {
+        let _ = app_handle.emit_all("debug-log", format!("[orchestrate-sticker] Using Ollama abliterated for {} mode", level));
+
+        match call_ollama_generate(&orchestration_prompt, OLLAMA_NSFW_MODEL, 120) {
+            Ok(raw_output) => {
+                let _ = app_handle.emit_all("debug-log", format!("[orchestrate-sticker] Ollama returned {} bytes", raw_output.len()));
+
+                // Clean up the output - remove markdown fences and whitespace
+                let mut prompt = raw_output.trim().to_string();
+
+                // Remove markdown code fences (```json ... ``` or ``` ... ```)
+                if prompt.starts_with("```") {
+                    if let Some(first_newline) = prompt.find('\n') {
+                        prompt = prompt[first_newline + 1..].to_string();
+                    }
+                    if prompt.ends_with("```") {
+                        prompt = prompt[..prompt.len() - 3].trim().to_string();
+                    }
+                }
+
+                // Validate it's valid JSON
+                match serde_json::from_str::<serde_json::Value>(&prompt) {
+                    Ok(json_value) => {
+                        // Check required fields exist for sticker
+                        let has_required = json_value.get("_version").is_some()
+                            && json_value.get("nameplate_text").is_some()
+                            && json_value.get("theme").is_some()
+                            && json_value.get("palette").is_some()
+                            && json_value.get("font_style").is_some()
+                            && json_value.get("font_treatment").is_some()
+                            && json_value.get("frame_style").is_some()
+                            && json_value.get("background").is_some()
+                            && json_value.get("gender_presentation").is_some()
+                            && json_value.get("variation").is_some();
+
+                        if !has_required {
+                            let _ = app_handle.emit_all("debug-log", "[orchestrate-sticker] Ollama output missing required fields, falling back to Codex");
+                            // Fall through to Codex path below
+                        } else {
+                            // Re-serialize to ensure clean formatting
+                            let clean_json = serde_json::to_string(&json_value)
+                                .unwrap_or(prompt.clone());
+
+                            let _ = app_handle.emit_all("debug-log", "[orchestrate-sticker] Ollama success, returning result");
+                            return Ok(CommandResult::ok(StandeePromptResult {
+                                prompt: clean_json,
+                                character_id,
+                            }));
+                        }
+                    }
+                    Err(e) => {
+                        let _ = app_handle.emit_all("debug-log", format!("[orchestrate-sticker] Ollama JSON parse error: {}, falling back to Codex", e));
+                        // Fall through to Codex path below
+                    }
+                }
+            }
+            Err(e) => {
+                let _ = app_handle.emit_all("debug-log", format!("[orchestrate-sticker] Ollama error: {:?}, falling back to Codex", e));
+                // Fall through to Codex path below
+            }
+        }
+    }
 
     let tmp_dir = std::env::temp_dir();
     let timestamp = chrono::Utc::now().timestamp_millis();
@@ -4799,20 +5828,37 @@ pub async fn generate_standee_image(
     prompt: String,
     size: String,
     backend: Option<String>,
+    naughty_mode: Option<bool>,
+    nsfw_level: Option<String>,
+    hq_mode: Option<bool>,
+    openai_quality: Option<String>,
 ) -> Result<CommandResult<StandeeImageResult>> {
     use base64::Engine;
 
+    // nsfw_level takes precedence: "sfw", "nsfw" (artful), "xnsfw" (explicit)
+    // When ENABLE_NSFW is false, force SFW regardless of input
+    let level = if !ENABLE_NSFW {
+        "sfw".to_string()
+    } else {
+        nsfw_level.unwrap_or_else(|| {
+            if naughty_mode.unwrap_or(false) { "nsfw".to_string() } else { "sfw".to_string() }
+        })
+    };
+    let is_nsfw = level == "nsfw" || level == "xnsfw" || level == "xxnsfw";
+
     // Simple logging to terminal
-    eprintln!("[gen_image] Function called: character_id={}, prompt_len={}, size={}", character_id, prompt.len(), size);
+    eprintln!("[gen_image] Function called: character_id={}, prompt_len={}, size={}, nsfw_level={}", character_id, prompt.len(), size, level);
 
     let backend = backend.unwrap_or_else(|| "openai".to_string());
     let model = if backend == "comfyui" {
-        "flux1-schnell".to_string()
+        if is_nsfw { "ponyDiffusionV6XL".to_string() } else { "flux1-schnell".to_string() }
+    } else if backend == "gemini" {
+        "gemini-2.0-flash-exp".to_string()
     } else {
         "gpt-image-1.5".to_string()
     };
     let tier = if backend == "comfyui" {
-        "local".to_string()
+        if is_nsfw { format!("local_{}", level) } else { "local".to_string() }
     } else {
         "final".to_string()
     };
@@ -4861,17 +5907,56 @@ pub async fn generate_standee_image(
 
     if backend == "comfyui" {
         let (host, port) = comfyui_host_port();
-        let (width, height) = parse_size(&size);
-        let seed = chrono::Utc::now().timestamp_millis() as u64;
+        let (width, height) = if is_nsfw {
+            // NSFW Pony uses 832x1216 portrait for chibi
+            (832, 1216)
+        } else {
+            parse_size(&size)
+        };
+        // Use truly random seed to ensure different images when generating batches
+        let seed = {
+            let uuid_bytes = uuid::Uuid::new_v4().as_u128();
+            (uuid_bytes as u64) ^ ((uuid_bytes >> 64) as u64)
+        };
+        eprintln!("[gen_standee] Using seed={} for character={}", seed, character_id);
         let filename_prefix = format!("standee_{}_{}", character_id, timestamp);
-        let workflow = build_comfyui_workflow(
-            &prompt,
-            "text, watermark",
-            width,
-            height,
-            seed,
-            &filename_prefix,
-        );
+
+        // Build NSFW-enhanced prompt that integrates with character description
+        let enhanced_prompt = if is_nsfw {
+            build_nsfw_chibi_prompt(&prompt, &level)
+        } else {
+            prompt.clone()
+        };
+
+        let is_hq = hq_mode.unwrap_or(false);
+
+        let workflow = if is_nsfw {
+            let combined_loras: Vec<(&str, f32)> = NSFW_PONY_LORAS.to_vec();
+            eprintln!("[gen_image] Using Pony {} workflow with {} LoRAs, seed={}, hq={}", level, combined_loras.len(), seed, is_hq);
+            build_pony_workflow(
+                &enhanced_prompt,
+                NSFW_CHIBI_NEGATIVE,
+                width,
+                height,
+                seed,
+                &filename_prefix,
+                &combined_loras,
+                is_hq,
+            )
+        } else {
+            // Use standard Flux workflow with chibi LoRA (no persona LoRAs in SFW)
+            let combined_loras: Vec<(&str, f32)> = SFW_FLUX_LORAS.to_vec();
+            eprintln!("[gen_image] Using Flux workflow with {} LoRAs, seed={}", combined_loras.len(), seed);
+            build_comfyui_workflow(
+                &prompt,
+                "text, watermark",
+                width,
+                height,
+                seed,
+                &filename_prefix,
+                &combined_loras,
+            )
+        };
 
         let prompt_id = match comfyui_queue_prompt(workflow, &host, port) {
             Ok(id) => id,
@@ -4879,7 +5964,7 @@ pub async fn generate_standee_image(
                 return Ok(CommandResult::err(&err.code, &err.message, err.detail));
             }
         };
-        let info = match comfyui_wait_for_output(&prompt_id, &host, port, 300) {
+        let info = match comfyui_wait_for_output(&prompt_id, &host, port, 900) {
             Ok(result) => result,
             Err(err) => {
                 return Ok(CommandResult::err(&err.code, &err.message, err.detail));
@@ -4908,16 +5993,63 @@ pub async fn generate_standee_image(
             return Ok(CommandResult::err(&err.code, &err.message, err.detail));
         }
 
-        let meta = serde_json::json!({
+        // Determine sampler settings based on hq_mode and nsfw
+        let (steps, sampler_name, scheduler, cfg) = if is_hq {
+            (50, "dpmpp_2m_sde", "karras", 7.0)
+        } else if is_nsfw {
+            (30, "euler_ancestral", "normal", 6.0)
+        } else {
+            (4, "euler", "simple", 1.0)
+        };
+
+        let mut meta = serde_json::json!({
             "characterId": character_id,
             "generatedAt": chrono::Utc::now().to_rfc3339(),
+            "prompt": if is_nsfw { enhanced_prompt.clone() } else { prompt.clone() },
+            "negative_prompt": if is_nsfw { NSFW_CHIBI_NEGATIVE } else { "text, watermark" },
             "promptLength": prompt.len(),
             "method": "comfyui",
-            "model": model,
-            "tier": tier,
-            "size": size,
-            "requestId": info.prompt_id,
+            "backend": "comfyui",
+            "model": model.clone(),
+            "tier": tier.clone(),
+            "size": size.clone(),
+            "requestId": info.prompt_id.clone(),
+            "seed": seed,
+            "sampler": {
+                "steps": steps,
+                "cfg": cfg,
+                "sampler_name": sampler_name,
+                "scheduler": scheduler,
+                "denoise": 1.0
+            },
+            "resolution": {
+                "width": width,
+                "height": height
+            },
+            "nsfw_level": level,
+            "hq_mode": is_hq
         });
+
+        // Add model-specific details
+        if is_nsfw {
+            let lora_info: Vec<serde_json::Value> = NSFW_PONY_LORAS.iter().map(|(name, strength)| {
+                serde_json::json!({
+                    "name": name,
+                    "strength_model": strength,
+                    "strength_clip": strength
+                })
+            }).collect();
+            meta["loras"] = serde_json::json!(lora_info);
+            meta["checkpoint"] = serde_json::json!(if is_hq { "illustriousXL_v01.safetensors" } else { "ponyDiffusionV6XL.safetensors" });
+        } else {
+            meta["unet"] = serde_json::json!("flux1-schnell.safetensors");
+            meta["clip"] = serde_json::json!({
+                "clip_name1": "t5xxl_fp16.safetensors",
+                "clip_name2": "clip_l.safetensors",
+                "type": "flux"
+            });
+            meta["vae"] = serde_json::json!("flux_ae.safetensors");
+        }
         if let Err(e) = fs::write(&meta_path, serde_json::to_string_pretty(&meta).unwrap_or_default()) {
             eprintln!("[gen_image] Warning: Failed to write meta file: {}", e);
         }
@@ -4934,6 +6066,156 @@ pub async fn generate_standee_image(
         }));
     }
 
+    // =========================================================================
+    // Gemini backend
+    // =========================================================================
+    if backend == "gemini" {
+        eprintln!("[gen_image] Using Gemini backend");
+
+        let gemini_api_key = match std::env::var("GEMINI_API_KEY") {
+            Ok(value) => value,
+            Err(_) => {
+                eprintln!("[gen_image] ERROR: GEMINI_API_KEY not set!");
+                return Ok(CommandResult::err(
+                    "gemini_api_key_missing",
+                    "GEMINI_API_KEY not set in environment",
+                    None,
+                ));
+            }
+        };
+
+        // Build Gemini API request
+        let api_url = format!(
+            "https://generativelanguage.googleapis.com/v1beta/models/{}:generateContent?key={}",
+            model, gemini_api_key
+        );
+
+        let request_body = serde_json::json!({
+            "contents": [{
+                "parts": [{
+                    "text": format!("Generate an image: {}", prompt)
+                }]
+            }],
+            "generationConfig": {
+                "responseModalities": ["TEXT", "IMAGE"]
+            }
+        });
+
+        eprintln!("[gen_image] Making Gemini API request...");
+        let response = ureq::post(&api_url)
+            .set("Content-Type", "application/json")
+            .send_json(&request_body);
+
+        let response = match response {
+            Ok(resp) => resp,
+            Err(ureq::Error::Status(status, resp)) => {
+                let message = resp.into_string().unwrap_or_else(|_| "Gemini image generation failed.".to_string());
+                eprintln!("[gen_image] ERROR: Gemini API status {} - {}", status, &message);
+                return Ok(CommandResult::err(
+                    "gemini_image_failed",
+                    &format!("Gemini image generation failed ({})", status),
+                    Some(message),
+                ));
+            }
+            Err(ureq::Error::Transport(err)) => {
+                eprintln!("[gen_image] ERROR: Gemini transport error - {}", err);
+                return Ok(CommandResult::err(
+                    "gemini_image_transport",
+                    "Gemini image generation failed (transport error)",
+                    Some(err.to_string()),
+                ));
+            }
+        };
+
+        let payload: serde_json::Value = response
+            .into_json()
+            .unwrap_or_else(|_| serde_json::json!({}));
+
+        // Extract image from Gemini response
+        // Response format: { "candidates": [{ "content": { "parts": [{ "inlineData": { "mimeType": "image/png", "data": "base64..." } }] } }] }
+        let image_base64 = payload["candidates"]
+            .get(0)
+            .and_then(|c| c["content"]["parts"].as_array())
+            .and_then(|parts| {
+                parts.iter().find_map(|part| {
+                    part["inlineData"]["data"].as_str().map(|s| s.to_string())
+                })
+            });
+
+        let image_base64 = match image_base64 {
+            Some(data) if !data.is_empty() => data,
+            _ => {
+                eprintln!("[gen_image] ERROR: Gemini returned no image data");
+                return Ok(CommandResult::err(
+                    "gemini_image_missing",
+                    "Gemini image generation returned no image payload",
+                    Some(payload.to_string()),
+                ));
+            }
+        };
+
+        // Decode and save image
+        eprintln!("[gen_image] Decoding Gemini image...");
+        let image_bytes = match base64::engine::general_purpose::STANDARD.decode(&image_base64) {
+            Ok(bytes) => {
+                eprintln!("[gen_image] Decoded {} bytes", bytes.len());
+                bytes
+            }
+            Err(e) => {
+                eprintln!("[gen_image] ERROR: Base64 decode failed - {}", e);
+                return Ok(CommandResult::err(
+                    "base64_decode_error",
+                    "Failed to decode Gemini image data",
+                    Some(e.to_string()),
+                ));
+            }
+        };
+
+        eprintln!("[gen_image] Writing Gemini image file...");
+        if let Err(e) = fs::write(&image_path, &image_bytes) {
+            eprintln!("[gen_image] ERROR writing image: {}", e);
+            return Ok(CommandResult::err(
+                "write_image_error",
+                "Failed to write Gemini image file",
+                Some(e.to_string()),
+            ));
+        }
+        eprintln!("[gen_image] Image file saved OK");
+
+        // Save metadata
+        let meta = serde_json::json!({
+            "characterId": character_id,
+            "generatedAt": chrono::Utc::now().to_rfc3339(),
+            "prompt": prompt,
+            "promptLength": prompt.len(),
+            "method": "gemini",
+            "backend": "gemini",
+            "model": model,
+            "tier": tier,
+            "size": size,
+            "generation_config": {
+                "responseModalities": ["TEXT", "IMAGE"]
+            }
+        });
+        if let Err(e) = fs::write(&meta_path, serde_json::to_string_pretty(&meta).unwrap_or_default()) {
+            eprintln!("[gen_image] Warning: Failed to write meta file: {}", e);
+        }
+
+        eprintln!("[gen_image] === GENERATE_STANDEE_IMAGE COMPLETE (Gemini) ===");
+        eprintln!("[gen_image] Image: {}", image_path.display());
+
+        return Ok(CommandResult::ok(StandeeImageResult {
+            image_path: image_path.to_string_lossy().to_string(),
+            meta_path: meta_path.to_string_lossy().to_string(),
+            prompt_path: prompt_path.to_string_lossy().to_string(),
+            model,
+            tier,
+        }));
+    }
+
+    // =========================================================================
+    // OpenAI backend (default)
+    // =========================================================================
     // Get API key
     eprintln!("[gen_image] Step 1: Getting OPENAI_API_KEY...");
     let api_key = match std::env::var("OPENAI_API_KEY") {
@@ -4953,6 +6235,9 @@ pub async fn generate_standee_image(
 
     // Build request body for OpenAI Images API (gpt-image-1.5)
     eprintln!("[gen_image] Step 4: Building request body...");
+    let resolved_openai_quality = openai_quality
+        .as_deref()
+        .unwrap_or("high");
     let request_body = serde_json::json!({
         "model": model,
         "prompt": prompt,
@@ -4960,9 +6245,9 @@ pub async fn generate_standee_image(
         "size": size,
         "output_format": "png",
         "background": "transparent",
-        "quality": "high"
+        "quality": resolved_openai_quality
     });
-    eprintln!("[gen_image] Request body built");
+    eprintln!("[gen_image] Request body built (quality: {})", resolved_openai_quality);
 
     // Make API request
     eprintln!("[gen_image] Step 5: Making OpenAI API request...");
@@ -5071,11 +6356,16 @@ pub async fn generate_standee_image(
     let meta = serde_json::json!({
         "characterId": character_id,
         "generatedAt": chrono::Utc::now().to_rfc3339(),
+        "prompt": prompt,
         "promptLength": prompt.len(),
         "method": "openai-api",
+        "backend": "openai",
         "model": model,
         "tier": tier,
         "size": size,
+        "quality": resolved_openai_quality,
+        "background": "transparent",
+        "output_format": "png",
         "revisedPrompt": revised_prompt,
     });
 
@@ -5108,6 +6398,7 @@ pub async fn generate_sticker_image(
     model: Option<String>,
     quality: Option<String>,
     variant_tag: Option<String>,
+    nsfw_level: Option<String>,
 ) -> Result<CommandResult<StandeeStickerResult>> {
     use base64::Engine;
     use tauri::Manager;
@@ -5117,13 +6408,25 @@ pub async fn generate_sticker_image(
         eprintln!("[gen_sticker] {}", msg);
     };
 
+    // When ENABLE_NSFW is false, force SFW regardless of input
+    let level = if !ENABLE_NSFW { "sfw" } else { nsfw_level.as_deref().unwrap_or("sfw") };
+    let is_nsfw = level == "nsfw" || level == "xnsfw" || level == "xxnsfw";
+
     log(&format!(
-        "start character_id={}, image_path={}, prompt_len={}, size={}",
+        "start character_id={}, image_path={}, prompt_len={}, size={}, nsfw_level={}",
         character_id,
         image_path,
         prompt.len(),
-        size
+        size,
+        level
     ));
+
+    // Apply NSFW tag injection for ComfyUI Pony-based models - use smart integration
+    let enhanced_prompt = if is_nsfw {
+        build_nsfw_chibi_prompt(&prompt, level)
+    } else {
+        prompt.clone()
+    };
 
     let backend = backend.unwrap_or_else(|| "openai".to_string());
     let repo_root = resolve_repo_root();
@@ -5170,7 +6473,8 @@ pub async fn generate_sticker_image(
     let prompt_path = output_dir.join(&prompt_filename);
     let hex_path = output_dir.join(&hex_filename);
 
-    if let Err(e) = fs::write(&prompt_path, &prompt) {
+    // Save the enhanced prompt (with NSFW tags if applicable)
+    if let Err(e) = fs::write(&prompt_path, &enhanced_prompt) {
         log(&format!("Failed to write prompt file: {}", e));
         return Ok(CommandResult::err(
             "write_prompt_error",
@@ -5179,18 +6483,25 @@ pub async fn generate_sticker_image(
         ));
     }
 
+    // Generate seed for ComfyUI (will be used in metadata)
+    let seed = {
+        let uuid_bytes = uuid::Uuid::new_v4().as_u128();
+        (uuid_bytes as u64) ^ ((uuid_bytes >> 64) as u64)
+    };
+    log(&format!("Using seed={} for sticker", seed));
+
     let (image_bytes, revised_prompt) = if backend == "comfyui" {
         let (host, port) = comfyui_host_port();
         let (width, height) = parse_size(&size);
-        let seed = chrono::Utc::now().timestamp_millis() as u64;
         let filename_prefix = format!("sticker_{}_{}{}", character_id, tier, variant_suffix);
         let workflow = build_comfyui_workflow(
-            &prompt,
+            &enhanced_prompt,
             "text, watermark, logo",
             width,
             height,
             seed,
             &filename_prefix,
+            SFW_FLUX_LORAS,
         );
 
         let prompt_id = match comfyui_queue_prompt(workflow, &host, port) {
@@ -5199,7 +6510,7 @@ pub async fn generate_sticker_image(
                 return Ok(CommandResult::err(&err.code, &err.message, err.detail));
             }
         };
-        let info = match comfyui_wait_for_output(&prompt_id, &host, port, 300) {
+        let info = match comfyui_wait_for_output(&prompt_id, &host, port, 900) {
             Ok(result) => result,
             Err(err) => {
                 return Ok(CommandResult::err(&err.code, &err.message, err.detail));
@@ -5228,7 +6539,7 @@ pub async fn generate_sticker_image(
         log("Sending request to OpenAI Images API...");
         let request_body = serde_json::json!({
             "model": resolved_model,
-            "prompt": prompt,
+            "prompt": enhanced_prompt,
             "n": 1,
             "size": size,
             "output_format": "png",
@@ -5315,11 +6626,13 @@ pub async fn generate_sticker_image(
     }
     log(&format!("Sticker image saved: {}", sticker_path.display()));
 
-    let meta = serde_json::json!({
+    let mut meta = serde_json::json!({
         "characterId": character_id,
         "generatedAt": chrono::Utc::now().to_rfc3339(),
+        "prompt": enhanced_prompt,
         "promptLength": prompt.len(),
         "method": if backend == "comfyui" { "comfyui" } else { "openai-api" },
+        "backend": backend,
         "model": resolved_model,
         "quality": resolved_quality,
         "size": size,
@@ -5327,7 +6640,36 @@ pub async fn generate_sticker_image(
         "sourceImagePath": image_path,
         "variantTag": variant_tag,
         "tier": tier,
+        "nsfw_level": level,
     });
+
+    // Add backend-specific reproducibility details
+    if backend == "comfyui" {
+        let (width, height) = parse_size(&size);
+        meta["negative_prompt"] = serde_json::json!("text, watermark, logo");
+        meta["seed"] = serde_json::json!(seed);
+        meta["sampler"] = serde_json::json!({
+            "steps": 4,
+            "cfg": 1.0,
+            "sampler_name": "euler",
+            "scheduler": "simple",
+            "denoise": 1.0
+        });
+        meta["resolution"] = serde_json::json!({
+            "width": width,
+            "height": height
+        });
+        meta["unet"] = serde_json::json!("flux1-schnell.safetensors");
+        meta["clip"] = serde_json::json!({
+            "clip_name1": "t5xxl_fp16.safetensors",
+            "clip_name2": "clip_l.safetensors",
+            "type": "flux"
+        });
+        meta["vae"] = serde_json::json!("flux_ae.safetensors");
+    } else {
+        meta["background"] = serde_json::json!("opaque");
+        meta["output_format"] = serde_json::json!("png");
+    }
     let _ = fs::write(&meta_path, serde_json::to_string_pretty(&meta).unwrap_or_default());
 
     let script_path = repo_root.join("scripts/token_sticker_prep.py");
@@ -6187,6 +7529,25 @@ pub fn set_default_standee_sticker(
     Ok(CommandResult::ok(record))
 }
 
+#[tauri::command]
+pub fn get_default_standee_image(
+    character_id: String,
+) -> Result<CommandResult<Option<StandeeDefaultImage>>> {
+    let repo_root = resolve_repo_root();
+    let record = load_default_image(&repo_root, &character_id);
+    Ok(CommandResult::ok(record))
+}
+
+#[tauri::command]
+pub fn set_default_standee_image(
+    character_id: String,
+    image_path: String,
+) -> Result<CommandResult<StandeeDefaultImage>> {
+    let repo_root = resolve_repo_root();
+    let record = save_default_image(&repo_root, &character_id, image_path)?;
+    Ok(CommandResult::ok(record))
+}
+
 // =============================================================================
 // Gas Town Mail Commands
 // =============================================================================
@@ -6336,6 +7697,196 @@ pub fn get_cutout_job(job_id: String) -> Result<CommandResult<Option<db::standee
         Err(e) => Ok(CommandResult::err(
             "get_cutout_job_failed",
             "Failed to get cutout job",
+            Some(e),
+        )),
+    }
+}
+
+// =============================================================================
+// Persona Memory System Commands
+// =============================================================================
+
+/// Save a memory to the database
+#[tauri::command]
+pub fn save_persona_memory(
+    persona_id: String,
+    memory_type: String,
+    content: String,
+    weight: Option<f64>,
+    session_id: Option<String>,
+    metadata: Option<serde_json::Value>,
+) -> Result<CommandResult<db::persona::PersonaMemory>> {
+    let memory_type_enum = match db::persona::MemoryType::from_str(&memory_type) {
+        Some(mt) => mt,
+        None => {
+            return Ok(CommandResult::err(
+                "invalid_memory_type",
+                &format!("Invalid memory type: {}", memory_type),
+                None,
+            ));
+        }
+    };
+
+    let input = db::persona::CreateMemoryInput {
+        persona_id,
+        memory_type: memory_type_enum,
+        content,
+        weight: weight.unwrap_or(1.0),
+        session_id,
+        metadata: metadata.unwrap_or_else(|| serde_json::json!({})),
+    };
+
+    match db::persona::save_memory(input) {
+        Ok(memory) => Ok(CommandResult::ok(memory)),
+        Err(e) => Ok(CommandResult::err(
+            "save_memory_failed",
+            "Failed to save memory",
+            Some(e),
+        )),
+    }
+}
+
+/// Get memories for a persona
+#[tauri::command]
+pub fn get_persona_memories(
+    persona_id: String,
+    memory_type: Option<String>,
+    limit: Option<i32>,
+) -> Result<CommandResult<Vec<db::persona::PersonaMemory>>> {
+    let memory_type_enum = if let Some(mt) = memory_type {
+        match db::persona::MemoryType::from_str(&mt) {
+            Some(mte) => Some(mte),
+            None => {
+                return Ok(CommandResult::err(
+                    "invalid_memory_type",
+                    &format!("Invalid memory type: {}", mt),
+                    None,
+                ));
+            }
+        }
+    } else {
+        None
+    };
+
+    match db::persona::get_memories(&persona_id, memory_type_enum, limit) {
+        Ok(memories) => Ok(CommandResult::ok(memories)),
+        Err(e) => Ok(CommandResult::err(
+            "get_memories_failed",
+            "Failed to fetch memories",
+            Some(e),
+        )),
+    }
+}
+
+/// Get memories by session ID
+#[tauri::command]
+pub fn get_session_memories(
+    session_id: String,
+) -> Result<CommandResult<Vec<db::persona::PersonaMemory>>> {
+    match db::persona::get_session_memories(&session_id) {
+        Ok(memories) => Ok(CommandResult::ok(memories)),
+        Err(e) => Ok(CommandResult::err(
+            "get_session_memories_failed",
+            "Failed to fetch session memories",
+            Some(e),
+        )),
+    }
+}
+
+/// Get the most relevant memories (highest weighted)
+#[tauri::command]
+pub fn get_relevant_memories(
+    persona_id: String,
+    limit: Option<i32>,
+) -> Result<CommandResult<Vec<db::persona::PersonaMemory>>> {
+    let lim = limit.unwrap_or(10);
+    match db::persona::get_relevant_memories(&persona_id, lim) {
+        Ok(memories) => Ok(CommandResult::ok(memories)),
+        Err(e) => Ok(CommandResult::err(
+            "get_relevant_memories_failed",
+            "Failed to fetch relevant memories",
+            Some(e),
+        )),
+    }
+}
+
+/// Delete a memory
+#[tauri::command]
+pub fn delete_persona_memory(memory_id: String) -> Result<CommandResult<bool>> {
+    match db::persona::delete_memory(&memory_id) {
+        Ok(()) => Ok(CommandResult::ok(true)),
+        Err(e) => Ok(CommandResult::err(
+            "delete_memory_failed",
+            "Failed to delete memory",
+            Some(e),
+        )),
+    }
+}
+
+/// Clear all memories for a persona
+#[tauri::command]
+pub fn clear_persona_memories(persona_id: String) -> Result<CommandResult<usize>> {
+    match db::persona::clear_persona_memories(&persona_id) {
+        Ok(count) => Ok(CommandResult::ok(count)),
+        Err(e) => Ok(CommandResult::err(
+            "clear_memories_failed",
+            "Failed to clear memories",
+            Some(e),
+        )),
+    }
+}
+
+/// Save or update a preference
+#[tauri::command]
+pub fn save_persona_preference(
+    persona_id: String,
+    preference_key: String,
+    preference_value: String,
+    confidence: Option<f64>,
+) -> Result<CommandResult<db::persona::PersonaPreference>> {
+    let input = db::persona::SavePreferenceInput {
+        persona_id,
+        preference_key,
+        preference_value,
+        confidence: confidence.unwrap_or(0.5),
+    };
+
+    match db::persona::save_preference(input) {
+        Ok(pref) => Ok(CommandResult::ok(pref)),
+        Err(e) => Ok(CommandResult::err(
+            "save_preference_failed",
+            "Failed to save preference",
+            Some(e),
+        )),
+    }
+}
+
+/// Get a single preference
+#[tauri::command]
+pub fn get_persona_preference(
+    persona_id: String,
+    preference_key: String,
+) -> Result<CommandResult<db::persona::PersonaPreference>> {
+    match db::persona::get_preference(&persona_id, &preference_key) {
+        Ok(pref) => Ok(CommandResult::ok(pref)),
+        Err(e) => Ok(CommandResult::err(
+            "get_preference_failed",
+            "Failed to fetch preference",
+            Some(e),
+        )),
+    }
+}
+
+/// Get all preferences for a persona
+#[tauri::command]
+pub fn get_persona_preferences(
+    persona_id: String,
+) -> Result<CommandResult<Vec<db::persona::PersonaPreference>>> {
+    match db::persona::get_preferences(&persona_id) {
+        Ok(prefs) => Ok(CommandResult::ok(prefs)),
+        Err(e) => Ok(CommandResult::err(
+            "get_preferences_failed",
+            "Failed to fetch preferences",
             Some(e),
         )),
     }

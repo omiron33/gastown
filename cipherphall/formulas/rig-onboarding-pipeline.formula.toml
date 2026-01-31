@@ -1,0 +1,101 @@
+# Rig Onboarding Pipeline Formula
+# Auto-generated from plan: plans/rig-onboarding-pipeline-plan.md
+
+description = "Build pipeline to onboard any git repo as a Gastown-controlled rig"
+formula = "rig-onboarding-pipeline"
+type = "workflow"
+version = 1
+priority = 85
+
+[convoy]
+name = "Rig Onboarding"
+threat_level = "standard"
+
+[[phases]]
+id = "phase-1"
+title = "Core Validation & Scaffolding Library"
+description = "Build the foundation library for validation and scaffolding"
+
+[[phases]]
+id = "phase-2"
+title = "CLI Tool (gt rig create)"
+description = "Expose library through gt CLI"
+needs = ["phase-1"]
+
+[[phases]]
+id = "phase-3"
+title = "TUI Wizard Integration"
+description = "Add rig onboarding wizard to cipherphall-engine"
+needs = ["phase-2"]
+
+[[phases]]
+id = "phase-4"
+title = "Polish & Documentation"
+description = "Additional commands, repair tools, and docs"
+needs = ["phase-3"]
+
+[[steps]]
+id = "validate-path"
+phase = "phase-1"
+title = "Implement validateRigPath"
+description = "Check git repo exists, not already a rig"
+
+[[steps]]
+id = "validate-prefix"
+phase = "phase-1"
+title = "Implement validatePrefix"
+description = "2-3 chars, no clashes with existing rigs"
+
+[[steps]]
+id = "scaffold-rig"
+phase = "phase-1"
+title = "Implement scaffoldRig"
+description = "Create required directories and config files"
+
+[[steps]]
+id = "register-rig"
+phase = "phase-1"
+title = "Implement registerRig"
+description = "Update rigs.json with new rig entry"
+
+[[steps]]
+id = "cli-create"
+phase = "phase-2"
+title = "Add rig create subcommand"
+description = "Interactive and non-interactive modes"
+
+[[steps]]
+id = "cli-flags"
+phase = "phase-2"
+title = "Add CLI flags"
+description = "--dry-run, --minimal, --with-claude"
+
+[[steps]]
+id = "tui-modal"
+phase = "phase-3"
+title = "Add RigOnboarding modal"
+description = "Multi-step wizard in TUI"
+
+[[steps]]
+id = "tui-grid"
+phase = "phase-3"
+title = "Grid view integration"
+description = "Keyboard shortcut to launch wizard"
+
+[[steps]]
+id = "rig-validate-cmd"
+phase = "phase-4"
+title = "Add gt rig validate"
+description = "Check existing rig structure"
+
+[[steps]]
+id = "rig-repair-cmd"
+phase = "phase-4"
+title = "Add gt rig repair"
+description = "Fix common rig issues"
+
+[[steps]]
+id = "docs"
+phase = "phase-4"
+title = "Write documentation"
+description = "User docs and contextual help"

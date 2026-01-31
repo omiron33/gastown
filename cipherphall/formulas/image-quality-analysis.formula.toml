@@ -1,0 +1,197 @@
+# Image Quality Analysis Pipeline Formula
+# Research + design for automated image quality gates in the asset pipeline
+# Phases 1-3 parallelizable, 4-8 sequential
+
+description = """
+Image Quality Analysis Pipeline - Research open-source image analysis models
+for automated quality gating in cipherphall's asset generation pipeline.
+Covers: IQA models, aesthetic scoring, artifact detection, style consistency.
+Deep research via web + X (Twitter/OpenClaw). Produces a full report before implementation.
+"""
+formula = "image-quality-analysis"
+type = "workflow"
+version = 1
+created = "2026-01-30"
+source_plan = "plans/image-quality-analysis-pipeline.md"
+
+[convoy]
+name = "Image Quality Analysis Research"
+threat_level = "standard"
+
+# ============================================================================
+# Phase 1: Research - Open Source Image Analysis Models (PARALLELIZABLE)
+# ============================================================================
+
+[[steps]]
+id = "phase-1-models"
+title = "Phase 1: Research Open Source Image Analysis Models"
+description = """
+Deep research via web and X (Twitter) for open-source image analysis models:
+
+- Survey IQA (Image Quality Assessment) models: Q-Align, LIQE, MUSIQ, TOPIQ, NIMA
+- CLIP-based aesthetic scorers (LAION aesthetic predictor, improved-aesthetic-predictor)
+- Multi-modal vision models that can assess composition and style
+- AI-generated image detectors and artifact detectors
+- Any new 2025-2026 models discussed on X for image quality scoring
+- Hardware requirements (must run on Apple Silicon M-series or consumer GPU)
+- Comparison benchmarks where available
+
+Research channels:
+- Web search: HuggingFace, GitHub, arxiv papers
+- X/Twitter: Search for "image quality assessment", "IQA model", "aesthetic scoring open source"
+- OpenClaw has full X access for searching discussions
+
+Output: Ranked list of candidate models with:
+- Model name, source, license
+- What it scores (quality, aesthetics, artifacts, style)
+- Hardware requirements
+- Accuracy benchmarks
+- Whether it runs on Apple Silicon
+"""
+
+# ============================================================================
+# Phase 2: Research - Free Vision API Benchmarking (PARALLELIZABLE)
+# ============================================================================
+
+[[steps]]
+id = "phase-2-apis"
+title = "Phase 2: Benchmark Existing Vision APIs"
+description = """
+Benchmark what we already have access to for quality assessment:
+
+- Claude vision (via CLI): Can assess composition, style, artifacts
+- Gemini vision (via CLI/API): Image understanding capabilities
+- GPT-4V/Codex (via CLI): Visual analysis
+- ComfyUI built-in quality nodes (if any exist)
+
+For each:
+- Test with 5-10 sample cipherphall assets (good and bad)
+- Measure: accuracy of quality detection, response time, cost
+- Document prompt templates that work well for quality assessment
+- Evaluate: Can this replace a dedicated local model?
+
+This benchmarks what we can do TODAY without new infrastructure.
+"""
+
+# ============================================================================
+# Phase 3: Research - perbot Analysis (PARALLELIZABLE)
+# ============================================================================
+
+[[steps]]
+id = "phase-3-perbot"
+title = "Phase 3: Analyze perbot Image Analysis Implementation"
+description = """
+Research the perbot project's image analysis implementation:
+
+- What models/techniques did perbot use?
+- What quality signals did it detect? (blur, noise, composition, lighting)
+- What worked well vs. what failed?
+- How was it integrated into the pipeline?
+- Key differences: perbot = real photos, cipherphall = AI-generated art
+- What can be directly reused vs. needs adaptation?
+
+Output: Lessons learned document with reusable components identified.
+"""
+
+# ============================================================================
+# Phase 4: Design - Quality Gate Architecture
+# ============================================================================
+
+[[steps]]
+id = "phase-4-architecture"
+title = "Phase 4: Design Quality Gate Architecture"
+needs = ["phase-1-models", "phase-2-apis", "phase-3-perbot"]
+description = """
+Based on research findings, design the quality gate architecture:
+
+- Integration points in the asset pipeline (after each generation step)
+- Scoring system: what metrics, what thresholds trigger regeneration
+- Free-tier perfection workflow: generate locally -> analyze -> iterate -> approve for HQ
+- Pipeline state integration (draft -> analyzed -> approved -> generating -> integrated)
+- Gastown integration for autonomous batch quality checking
+- Tauri command integration for UI-driven analysis
+
+Produce architecture diagram and data flow documentation.
+"""
+
+# ============================================================================
+# Phase 5: Design - Implementation Options Comparison
+# ============================================================================
+
+[[steps]]
+id = "phase-5-options"
+title = "Phase 5: Compare Implementation Options"
+needs = ["phase-4-architecture"]
+description = """
+Compare implementation approaches:
+
+Option A: Local open-source model (CLIP + aesthetic scorer)
+- Pros: Free, fast, no API dependency
+- Cons: Setup complexity, model accuracy limits
+
+Option B: Existing Claude/Gemini vision via CLI
+- Pros: Already available, high accuracy, rich analysis
+- Cons: API calls (though CLI access may be free tier)
+
+Option C: Hybrid - local model for fast screening, Claude/Gemini for detailed
+- Pros: Best of both, cost-efficient
+- Cons: More complex integration
+
+Option D: ComfyUI node-based analysis
+- Pros: Integrates with existing ComfyUI workflow
+- Cons: Limited to ComfyUI ecosystem
+
+Produce comparison matrix with recommendation.
+"""
+
+# ============================================================================
+# Phase 6: Research Report Generation
+# ============================================================================
+
+[[steps]]
+id = "phase-6-report"
+title = "Phase 6: Generate Full Research Report"
+needs = ["phase-5-options"]
+description = """
+Consolidate all research into a comprehensive report:
+
+1. Executive summary with recommendation
+2. Model survey results (ranked candidates)
+3. API benchmark results
+4. perbot lessons learned
+5. Architecture design
+6. Options comparison with recommendation
+7. Implementation roadmap with effort estimates
+8. Hardware/infrastructure requirements
+
+Save to: docs/image-quality-analysis-research-report.md
+This report is the GATE - user reviews and approves before implementation proceeds.
+"""
+
+# ============================================================================
+# Phase 7: Implementation (blocked on approval)
+# ============================================================================
+
+[[steps]]
+id = "phase-7-implement"
+title = "Phase 7: Implementation"
+needs = ["phase-6-report"]
+description = """
+BLOCKED: Requires user approval of research report before proceeding.
+
+After approval:
+- Install chosen model(s) and dependencies
+- Create quality analysis Python script
+- Integrate with Tauri commands
+- Add to asset pipeline state machine
+- Create Gastown formula for autonomous runs
+- Test with existing cipherphall assets
+- Document usage and configuration
+"""
+
+[notes]
+research_channels = ["web", "x/twitter", "huggingface", "github", "arxiv"]
+openclaw_access = "full X account access"
+key_models = ["Q-Align", "LIQE", "MUSIQ", "TOPIQ", "NIMA", "CLIP-aesthetic", "LAION-aesthetic"]
+must_be_local = true
+apple_silicon_required = true

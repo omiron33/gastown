@@ -147,7 +147,7 @@ fn process_next_pending_cutout(app: &tauri::AppHandle) -> crate::Result<bool> {
 ///
 /// This function invokes Blender in headless mode to:
 /// 1. Load the input image
-/// 2. Apply the standee cutout template/script
+/// 2. Apply the standee cutout template/script (blender_standee_headless.py)
 /// 3. Export the resulting .blend file
 pub fn run_blender_cutout(job: &standee_cutout::StandeeCutoutJob) -> crate::Result<CutoutOutput> {
     // Determine Blender executable path
@@ -173,84 +173,49 @@ pub fn run_blender_cutout(job: &standee_cutout::StandeeCutoutJob) -> crate::Resu
         return Err(format!("Input image not found: {}", job.image_path));
     }
 
+    // Find the script path relative to the current executable
+    // In development, the script should be at scripts/blender_standee_headless.py
+    // relative to the project root
+    let script_path = {
+        // Try to find the script relative to the current working directory
+        let cwd_relative = std::path::PathBuf::from("scripts/blender_standee_headless.py");
+        if cwd_relative.exists() {
+            cwd_relative
+        } else {
+            // Try relative to the executable (for production)
+            let exe_path = std::env::current_exe()
+                .map_err(|e| format!("Failed to get executable path: {}", e))?;
+            let exe_dir = exe_path.parent().unwrap_or(std::path::Path::new("."));
+            let exe_relative = exe_dir.join("../scripts/blender_standee_headless.py");
+            if exe_relative.exists() {
+                exe_relative
+            } else {
+                return Err(format!("Blender script not found at: {:?}", cwd_relative));
+            }
+        }
+    };
+
     // Generate output path
     let output_dir = std::path::Path::new(&job.image_path)
         .parent()
         .unwrap_or(std::path::Path::new("."));
-    let output_blend = output_dir
-        .join(format!("{}_standee.blend", job.character_id));
+    let output_blend = output_dir.join(format!("{}_standee.blend", job.character_id));
 
     // Build the Blender command
-    // This uses a Python script to perform the cutout operation
-    let script = format!(r#"
-import bpy
-import os
-
-# Clear default scene
-bpy.ops.wm.read_factory_settings(use_empty=True)
-
-# Create a new scene
-scene = bpy.context.scene
-
-# Import image as plane (requires addon)
-# For now, create a simple plane with image texture
-bpy.ops.mesh.primitive_plane_add(size=2, location=(0, 0, 0))
-plane = bpy.context.active_object
-plane.name = "StandeeCutout"
-
-# Create material with image texture
-mat = bpy.data.materials.new(name="StandeeMaterial")
-mat.use_nodes = True
-nodes = mat.node_tree.nodes
-links = mat.node_tree.links
-
-# Clear default nodes
-nodes.clear()
-
-# Create nodes
-output = nodes.new('ShaderNodeOutputMaterial')
-principled = nodes.new('ShaderNodeBsdfPrincipled')
-tex_image = nodes.new('ShaderNodeTexImage')
-
-# Load image
-image_path = r"{image_path}"
-if os.path.exists(image_path):
-    tex_image.image = bpy.data.images.load(image_path)
-    tex_image.image.alpha_mode = 'STRAIGHT'
-
-# Connect nodes
-links.new(tex_image.outputs['Color'], principled.inputs['Base Color'])
-links.new(tex_image.outputs['Alpha'], principled.inputs['Alpha'])
-links.new(principled.outputs['BSDF'], output.inputs['Surface'])
-
-# Enable transparency
-mat.blend_method = 'HASHED'
-mat.shadow_method = 'HASHED'
-
-# Assign material to plane
-plane.data.materials.append(mat)
-
-# Set up UV coordinates
-bpy.ops.object.mode_set(mode='EDIT')
-bpy.ops.uv.unwrap()
-bpy.ops.object.mode_set(mode='OBJECT')
-
-# Save the file
-output_path = r"{output_path}"
-bpy.ops.wm.save_as_mainfile(filepath=output_path)
-
-print("CUTOUT_SUCCESS:" + output_path)
-"#,
-        image_path = job.image_path.replace('\\', "\\\\").replace('"', r#"\""#),
-        output_path = output_blend.to_string_lossy().replace('\\', "\\\\").replace('"', r#"\""#)
-    );
-
-    // Run Blender with the script
+    // Use the headless pipeline script with command-line arguments
     let output = Command::new(&blender_path)
         .args(&[
             "--background",
-            "--python-expr",
-            &script,
+            "--factory-startup",
+            "--python",
+            script_path.to_str().unwrap(),
+            "--",
+            "--image",
+            &job.image_path,
+            "--character",
+            &job.character_id,
+            "--output-blend",
+            output_blend.to_str().unwrap(),
         ])
         .output()
         .map_err(|e| format!("Failed to execute Blender: {}", e))?;
@@ -259,12 +224,19 @@ print("CUTOUT_SUCCESS:" + output_path)
     let stderr = String::from_utf8_lossy(&output.stderr);
 
     // Check for success marker in output
-    if stdout.contains("CUTOUT_SUCCESS:") || output.status.success() {
+    if stdout.contains("SUCCESS: Standee cutout saved to") && output.status.success() {
         // Verify output file exists
         if output_blend.exists() {
+            println!("[cutout_queue] Blender completed successfully");
+            println!("[cutout_queue] Output: {}", output_blend.display());
             return Ok(CutoutOutput {
                 blend_path: output_blend.to_string_lossy().to_string(),
             });
+        } else {
+            return Err(format!(
+                "Blender reported success but output file not found: {}",
+                output_blend.display()
+            ));
         }
     }
 

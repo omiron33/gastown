@@ -59,3 +59,11 @@ Status duration defaults to 1-2 turns; guard or a cleanse item can remove one st
 - Success: XP/creds/items + stabilize district.
 - Failure: cred/rep loss + corruption modifier + boosted future rewards.
 
+## Scale Reference
+
+All distances and ranges use hex units. See `docs/world-scale.md` for the canonical scale mapping.
+
+- 1 hex = 4 feet diameter
+- Movement: 1 hex costs 1 AP
+- Melee: 1 hex range, Short: 2-3, Medium: 4-6, Long: 7-10
+

@@ -16,6 +16,7 @@ pub mod deck_images;
 pub mod standee_prompts;
 pub mod standee_characters;
 pub mod standee_cutout;
+pub mod persona;
 
 pub fn health_check() -> Result<()> {
     connection::ping()?;

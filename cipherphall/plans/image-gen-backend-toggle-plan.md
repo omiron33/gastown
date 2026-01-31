@@ -17,7 +17,7 @@ phases:
 
 # Image Gen Backend Toggle (OpenAI vs ComfyUI)
 
-> Status: In Progress
+> Status: Phase 1-2 Complete, Phase 3 Blocked (Pending Live Testing)
 > Goal: Add a UI toggle that switches image generation between OpenAI (gpt-image-1.5) and local ComfyUI, and route all image-generation flows through the selected backend.
 
 ## Goals
@@ -49,9 +49,11 @@ phases:
 - [x] Load latest prompt from history when character selected.
 - [x] Add mesh delete command + UI action.
 
-## Phase 3: Validation {#phase-3}
+## Phase 3: Validation 🔄 {#phase-3}
 - [ ] Run a local ComfyUI generation from the UI with the chibi prompt.
 - [ ] Verify OpenAI path still works via toggle.
+
+**Note:** Phase 3 requires a live ComfyUI instance. Validation blocked pending environment setup. Backend wiring and frontend routing complete and ready for end-to-end testing.
 
 ## Outcomes
 - Toggle switches between OpenAI and ComfyUI without changing prompts.

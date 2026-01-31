@@ -147,6 +147,8 @@ export type AssetRequirement = {
 
   // Pipeline flags
   needs3DMesh: boolean;    // True for props needing full 3D (Tripo)
+  existsInManifest?: boolean;  // True if already present in assets.json manifest
+  legacyId?: string;           // Legacy asset ID for cross-referencing
 
   // Budget overrides (uses theme defaults if not specified)
   triangleBudget?: number;

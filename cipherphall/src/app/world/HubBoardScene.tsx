@@ -1,7 +1,7 @@
 // src/app/world/HubBoardScene.tsx
 // Hub Board Scene - Card Hunter-style diorama board for hub exploration
 
-import { useRef, useMemo, useCallback, forwardRef, useImperativeHandle } from "react";
+import { useRef, useMemo, useCallback, useEffect, forwardRef, useImperativeHandle } from "react";
 import * as THREE from "three";
 
 import { DioramaBoard, type DioramaBoardProps } from "./boards";
@@ -16,6 +16,8 @@ import {
 import { PlayerStandee, NPCStandee, type StandeeEntityRef } from "./StandeeEntity";
 import { hexToWorld } from "../combat/grid/hexGrid";
 import type { HexCoord } from "../combat/types";
+import { useHexBoardStore } from "./stores/hexBoardStore";
+import { hexWorldEvents } from "./hex/hexEvents";
 
 // ============================================================================
 // Types
@@ -72,6 +74,18 @@ type NPCStandeesProps = {
   onNPCClick?: (npcId: string) => void;
 };
 
+/**
+ * Maps NPC IDs to character IDs for dynamic mesh loading.
+ * Character meshes are expected at: /assets/exported/glb/standees/standee_{characterId}.glb
+ * Only include NPCs that have a GLB on disk — others fall back to placeholder token.
+ */
+const NPC_CHARACTER_IDS: Partial<Record<string, string>> = {
+  "npc-fixer": "rook-vance",
+  // "npc-merchant": "chrome-dealer",  // No GLB yet
+  // "npc-quest": "mr-codex",          // No GLB yet
+  // "npc-lore": "the-watcher",        // No GLB yet
+};
+
 function NPCStandees({ interactive, onNPCClick }: NPCStandeesProps) {
   // NPC color based on role
   const getRoleColor = (role: typeof HUB_NPC_SPAWNS[number]["role"]): string => {
@@ -93,6 +107,13 @@ function NPCStandees({ interactive, onNPCClick }: NPCStandeesProps) {
     <>
       {HUB_NPC_SPAWNS.map((npc) => {
         const worldPos = hexToWorld(npc.coord);
+
+        // Dynamically resolve mesh path from character ID
+        const characterId = NPC_CHARACTER_IDS[npc.id];
+        const meshPath = characterId
+          ? `/assets/exported/glb/standees/standee_${characterId}.glb`
+          : undefined;
+
         return (
           <NPCStandee
             key={npc.id}
@@ -101,6 +122,7 @@ function NPCStandees({ interactive, onNPCClick }: NPCStandeesProps) {
             facing={0}
             animationState="idle"
             tintColor={getRoleColor(npc.role)}
+            meshPath={meshPath}
             onClick={
               interactive
                 ? () => onNPCClick?.(npc.id)
@@ -175,6 +197,41 @@ function PortalMarkers({ onPortalClick }: PortalMarkersProps) {
 }
 
 // ============================================================================
+// Hex Highlights Component (path preview, selection rings)
+// ============================================================================
+
+type HexHighlightsProps = {
+  hexes: HexCoord[];
+  color?: string;
+  opacity?: number;
+};
+
+function HexHighlights({ hexes, color = "#00ff88", opacity = 0.35 }: HexHighlightsProps) {
+  return (
+    <>
+      {hexes.map((hex, i) => {
+        const pos = hexToWorld(hex);
+        return (
+          <mesh
+            key={`highlight-${hex.q}-${hex.r}`}
+            position={[pos.x, 0.03, pos.z]}
+            rotation={[-Math.PI / 2, 0, 0]}
+          >
+            <circleGeometry args={[0.75, 6]} />
+            <meshBasicMaterial
+              color={color}
+              transparent
+              opacity={opacity * (1 - i * 0.03)} // Fade along path
+              depthWrite={false}
+            />
+          </mesh>
+        );
+      })}
+    </>
+  );
+}
+
+// ============================================================================
 // Main Component
 // ============================================================================
 
@@ -196,6 +253,19 @@ export const HubBoardScene = forwardRef<HubBoardSceneRef, HubBoardSceneProps>(
     ref
   ) {
     const playerStandeeRef = useRef<StandeeEntityRef>(null);
+
+    // Read highlighted hexes from board store (for path preview, selection rings)
+    const highlightedHexes = useHexBoardStore((s: { highlightedHexes: HexCoord[] }) => s.highlightedHexes);
+
+    // Subscribe to movement events for hop animation triggers
+    useEffect(() => {
+      const unsub = hexWorldEvents.onType("hex:movement", (event) => {
+        if (event.inner.type === "hop-start") {
+          playerStandeeRef.current?.triggerHop();
+        }
+      });
+      return unsub;
+    }, []);
 
     // Expose ref methods
     useImperativeHandle(ref, () => ({
@@ -252,6 +322,11 @@ export const HubBoardScene = forwardRef<HubBoardSceneRef, HubBoardSceneProps>(
 
         {/* Combat portal markers */}
         <PortalMarkers onPortalClick={onPortalClick} />
+
+        {/* Hex highlights (path preview, selection rings from board store) */}
+        {highlightedHexes.length > 0 && (
+          <HexHighlights hexes={highlightedHexes} />
+        )}
       </DioramaBoard>
     );
   }

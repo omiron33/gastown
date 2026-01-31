@@ -1,0 +1,30 @@
+{
+  "planFile": "plans/tui-telemetry-fix-plan.md",
+  "taskIndex": 0,
+  "taskText": "Telemetry Gap Analysis and Investigation",
+  "taskId": "phase-1",
+  "status": "ready",
+  "worktree": null,
+  "parallelTasks": [
+    {
+      "taskId": "phase-3",
+      "taskText": "Automated Test Suite (can start after Phase 1 findings)",
+      "status": "blocked",
+      "worktree": {
+        "branch": "feature/telemetry-tests",
+        "path": "../cipherphall-telemetry-tests"
+      },
+      "note": "Test suite can be developed in parallel after Phase 1 investigation completes. No shared code dependencies with Phase 2 fixes."
+    }
+  ],
+  "activeWorktrees": [],
+  "summary": {
+    "planName": "TUI Telemetry Fix and Test Coverage",
+    "totalPhases": 4,
+    "currentPhase": 1,
+    "phaseName": "Telemetry Gap Analysis and Investigation",
+    "tasksInPhase": 10
+  },
+  "updatedBy": "claude",
+  "updatedAt": "2026-01-24T00:00:00Z"
+}

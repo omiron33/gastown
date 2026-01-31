@@ -1,13 +1,5 @@
 {
   "characterId": "ghost-decker",
   "defaultMeshId": null,
-  "entries": [
-    {
-      "id": "mesh-1769217846067",
-      "imagePath": "/Users/shanefisher/Code/cipherphall/assets/standees/ghost-decker/albedo_final_gpt_image_1_5_20260124_011133.png",
-      "meshPath": "/Users/shanefisher/Code/cipherphall/assets/exported/glb/standees/ghost-decker/albedo_final_gpt_image_1_5_20260124_011133.glb",
-      "createdAt": "2026-01-24T02:18:06.081571+00:00",
-      "isDefault": false
-    }
-  ]
+  "entries": []
 }

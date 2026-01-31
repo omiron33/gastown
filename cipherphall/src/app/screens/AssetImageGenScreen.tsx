@@ -4,7 +4,7 @@
 import { useState, useCallback, useMemo, useEffect, useRef, ReactNode } from "react";
 import { invoke, convertFileSrc } from "@tauri-apps/api/tauri";
 import GLBViewer from "../components/GLBViewer";
-import { loadImageGenBackend, saveImageGenBackend, ImageGenBackend } from "../imageTo3d/backend";
+import { loadImageGenBackend, saveImageGenBackend, loadNsfwLevel, saveNsfwLevel, ImageGenBackend, NsfwLevel, ENABLE_NSFW } from "../imageTo3d/backend";
 
 // =============================================================================
 // JSON Tree Viewer Component (with inline editing)
@@ -419,7 +419,51 @@ function validateStructuredPrompt(data: unknown): StructuredImagePrompt | null {
   return obj as unknown as StructuredImagePrompt;
 }
 
-function structuredPromptToText(prompt: StructuredImagePrompt): string {
+// Art direction anchors from assets/config/art-style.toml (v2 per-asset-type)
+// Shared preamble is prepended to all types; type-specific rules follow.
+// To customize for a different game theme, update art-style.toml and these constants.
+
+const SHARED_ART_PREAMBLE = 'SHADING: Deep cel-shading with at minimum 3 value levels per surface (highlight, mid, deep shadow). Crisp shadow edges, no soft gradients or airbrush feel. Neon emissive glow strictly contained within silhouette — bright core, controlled falloff, no bloom bleed. AVOID: No soft watercolor style, no storybook illustration feel, no pastel shading, no flat even lighting, no thin wispy lines, no photorealism. No bloom spill, no text/logos/watermarks.';
+
+const ART_DIRECTION: Record<string, { standee: string; sticker: string }> = {
+  character: {
+    standee: [
+      SHARED_ART_PREAMBLE,
+      'ART STYLE — CRITICAL: Thick bold ink outlines (2–3px weight at print scale). Heavy linework defining every shape — clothing folds, buckle edges, pouch flaps, boot treads, device panels. High-contrast anime cel-shading with deep shadows in clothing creases and under layered garments; dramatic rim lighting separating dark layers from light. Sharp angular shape language — no soft edges, no rounded blob shapes. Crisp hard-edged highlights on metal and plastic surfaces. Style reference: detailed anime gacha character art, Arknights/Girls\' Frontline chibi quality, NOT soft storybook illustration, NOT flat vector art, NOT watercolor.',
+      'GEAR DENSITY — CRITICAL: Visible tactical details — buckles, individual pouch flaps with snap closures, seam lines on suits, structured shoulder panels, reinforced toe caps, wrist comms. Every accessory individually articulated, not smoothed into blobs.',
+      'COMPOSITION: Single character only. Full body visible head-to-toe, centered with padding. No background, no environment, no floor, no fog, no particles outside silhouette, no extra characters, no cropped body parts.',
+    ].join(' '),
+    sticker: [
+      SHARED_ART_PREAMBLE,
+      'FRAME STYLE — CRITICAL: Bold industrial cyberpunk hex frame with visible panel construction, rivets, circuit trace patterns, and neon edge lighting. Frame should have depth and layering — not a flat outline. Interior gradient or energy field in the center void area.',
+      'NAMEPLATE — CRITICAL: Character name must be clearly legible at small sizes. Use bold, wide sci-fi font with neon glow or chrome treatment. Nameplate integrated into the bottom edge of the hex frame.',
+      'QUALITY: High detail, crisp edges, production-ready game token asset. No blur, no artifacts, no misshapen hexagons.',
+    ].join(' '),
+  },
+  building: {
+    standee: [
+      SHARED_ART_PREAMBLE,
+      'MATERIALS: dark gunmetal + graphite panels, brushed metal trims, tempered glass, rubber seals, exposed cables, vents, bolts, small greebles. Add tech props appropriate to building type (holographic sign, service terminal, canisters, antenna, utility conduit).',
+      'COLOR PALETTE: neutral dark body + neon cyan/teal primary glow + neon magenta secondary accents, occasional small warning yellow/green indicators. Keep glow localized (thin emissive strips, screen UI, small LEDs).',
+      'COMPOSITION: centered die-cut silhouette with thick white border, slight shadow inside cut edge only. Keep center clear of clutter. Major silhouette instantly identifiable. No environment background, no watermark, no labels.',
+      'NEGATIVE: no characters, no vehicles, no full city scene, no photorealism, no messy perspective distortion, no heavy motion blur.',
+    ].join(' '),
+    sticker: [
+      SHARED_ART_PREAMBLE,
+      'FRAME STYLE: Industrial cyberpunk hex frame with heavier construction than character stickers — thicker borders, more rivets, conduit-style edge details. Building silhouette or icon in center void.',
+      'NAMEPLATE: Building name in blocky industrial font, chrome or backlit treatment. Integrated into bottom hex edge.',
+      'QUALITY: High detail, crisp edges, production-ready game token. No blur, no artifacts, no misshapen hexagons.',
+    ].join(' '),
+  },
+};
+
+/** Get art direction for a given asset type and generation mode. Falls back to character if type unknown. */
+function getArtDirection(assetType: string, mode: 'standee' | 'sticker'): string {
+  const entry = ART_DIRECTION[assetType] ?? ART_DIRECTION['character'];
+  return entry?.[mode] ?? '';
+}
+
+function structuredPromptToText(prompt: StructuredImagePrompt, assetType: string = "character"): string {
   const lines: string[] = [];
 
   // Primary attributes first
@@ -447,6 +491,9 @@ function structuredPromptToText(prompt: StructuredImagePrompt): string {
 
   // Negative at the end
   if (prompt.negative) lines.push(`Avoid: ${prompt.negative}`);
+
+  // Append art direction anchors for visual consistency
+  lines.push(getArtDirection(assetType, 'standee'));
 
   return lines.join(". ");
 }
@@ -511,7 +558,7 @@ function validateStickerPrompt(data: unknown): StructuredStickerPrompt | null {
   return obj as unknown as StructuredStickerPrompt;
 }
 
-function stickerPromptToText(prompt: StructuredStickerPrompt): string {
+function stickerPromptToText(prompt: StructuredStickerPrompt, assetType: string = "character"): string {
   const lines: string[] = [];
   lines.push(`Hexagon badge sticker (strict 6-sided) for ${prompt.nameplate_text}`);
   lines.push(`Theme: ${prompt.theme}`);
@@ -541,6 +588,10 @@ function stickerPromptToText(prompt: StructuredStickerPrompt): string {
       "Avoid: octagon, rounded corners, extra edges, circle, shield, flat-top hex, mis-rotation"
     );
   }
+
+  // Append art direction anchors for visual consistency
+  lines.push(getArtDirection(assetType, 'sticker'));
+
   return lines.join(". ");
 }
 
@@ -556,6 +607,10 @@ interface BatchConfig {
 }
 
 const SELECTED_STORAGE_KEY = "standee_selected_character_id";
+const RESULTS_STORAGE_KEY = "standee_gen_results";
+const RESULTS_CACHE_VERSION = 2; // Increment to invalidate stale localStorage cache
+const JOB_QUEUE_STORAGE_KEY = "standee_job_queue";
+const JOB_QUEUE_CACHE_VERSION = 2; // Increment to invalidate stale job queue cache
 
 const loadSelectedCharacterId = (batch: BatchConfig): string | null => {
   if (typeof window === "undefined") return batch.characters[0]?.id ?? null;
@@ -596,6 +651,36 @@ interface GenerationStatus {
   prompt?: string;
   error?: string;
 }
+
+// =============================================================================
+// ComfyUI Queue System Types
+// =============================================================================
+
+type QueueJobType = "image" | "sticker" | "variant";
+
+interface QueueJob {
+  id: string;
+  characterId: string;
+  characterName: string;
+  type: QueueJobType;
+  status: "pending" | "queued" | "generating" | "complete" | "error";
+  progress: number;
+  queuePosition: number | null;
+  elapsed: number;
+  startTime: number;
+  promptId?: string;
+  error?: string;
+  rawPrompt?: string;
+  promptText?: string;
+  imagePath?: string;
+  backendOverride?: ImageGenBackend;
+}
+
+const COMFYUI_WS_URL = "ws://100.116.109.96:8188/ws";
+const COMFYUI_BASE_URL = "http://100.116.109.96:8188";
+
+// Generate unique client ID for this session
+const generateClientId = () => `cipherphall-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
 interface StandeeMeshEntry {
   id: string;
@@ -667,6 +752,12 @@ interface DefaultStickerRecord {
   stickerPath: string;
   stickerHexPath?: string | null;
   imagePath?: string | null;
+  updatedAt: string;
+}
+
+interface DefaultImageRecord {
+  characterId: string;
+  imagePath: string;
   updatedAt: string;
 }
 
@@ -865,6 +956,18 @@ const DEFAULT_BATCH: BatchConfig = {
       expression: "mischievous grin, wide excited eyes",
     },
     {
+      id: "rook-vance",
+      name: "Rook Vance",
+      archetype: "grizzled street fixer",
+      description: "A grizzled human male fixer in his late-50s. Salt-and-pepper hair, heavy stubble, weathered face, tired eyes. Cyberpunk street wear, worn and utilitarian. Confident posture with a slight smirk. Visible cybernetic forearm implant, industrial and functional.",
+      accentColors: ["gunmetal gray", "amber"],
+      props: ["holo-slate data pad in hand", "industrial cybernetic forearm with exposed servos"],
+      clothing: "worn utilitarian jacket, tactical cargo pants, scuffed boots",
+      hair: "salt-and-pepper, cropped short, heavy stubble",
+      pose: "composed stance, holo-slate in hand",
+      expression: "slight smirk, tired but sharp eyes",
+    },
+    {
       id: "tech-clinic",
       name: "Tech Clinic",
       archetype: "clinic",
@@ -891,16 +994,7 @@ const STICKER_FINAL_QUALITY = "high";
 const STICKER_BASE_COUNT = 1;
 const formatSizeLabel = (size: string) => (size === "auto" ? "Auto" : size.replace("x", "×"));
 
-const MOCK_DEFAULT_IDS = new Set([
-  "neon-medic",
-  "chrome-fixer",
-  "ghost-decker",
-  "street-samurai",
-  "drone-rigger",
-  "tech-shaman",
-  "corpo-assassin",
-  "junkyard-prophet",
-]);
+const MOCK_DEFAULT_IDS = new Set<string>([]);
 
 // =============================================================================
 // Component
@@ -919,11 +1013,29 @@ function AssetImageGenScreen() {
   const [batchSelection, setBatchSelection] = useState<Set<string>>(new Set());
   const [meshBatchMode, setMeshBatchMode] = useState<"remote" | "local">("remote");
   const [imageBackend, setImageBackend] = useState<ImageGenBackend>(() => loadImageGenBackend());
+  const [hqMode, setHqMode] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    return localStorage.getItem("image_gen_hq_mode") === "true";
+  });
+  const [openaiQuality, setOpenaiQuality] = useState<"low" | "medium" | "high">(() => {
+    if (typeof window === "undefined") return "high";
+    return (localStorage.getItem("openai_quality") as "low" | "medium" | "high") || "high";
+  });
+  const [nsfwLevel, setNsfwLevel] = useState<NsfwLevel>(() => loadNsfwLevel());
   // Initialize results from localStorage for persistence across tab changes
+  // Uses versioning to invalidate stale cache that may have corrupted paths
   const [results, setResults] = useState<GenerationResult[]>(() => {
     try {
-      const saved = localStorage.getItem("standee_gen_results");
-      return saved ? JSON.parse(saved) : [];
+      const saved = localStorage.getItem(RESULTS_STORAGE_KEY);
+      if (!saved) return [];
+      const parsed = JSON.parse(saved);
+      // Check cache version - clear if outdated
+      if (parsed._cacheVersion !== RESULTS_CACHE_VERSION) {
+        console.log("[AssetImageGen] Clearing stale localStorage cache (version mismatch)");
+        localStorage.removeItem(RESULTS_STORAGE_KEY);
+        return [];
+      }
+      return parsed.data ?? [];
     } catch {
       return [];
     }
@@ -953,6 +1065,10 @@ function AssetImageGenScreen() {
     saveImageGenBackend(imageBackend);
   }, [imageBackend]);
 
+  useEffect(() => {
+    saveNsfwLevel(nsfwLevel);
+  }, [nsfwLevel]);
+
   // Prompt history state
   const [promptHistory, setPromptHistory] = useState<PromptHistoryEntry[]>([]);
   const [showHistory, setShowHistory] = useState(false);
@@ -967,20 +1083,67 @@ function AssetImageGenScreen() {
   const [defaultStickerByCharacter, setDefaultStickerByCharacter] = useState<
     Map<string, DefaultStickerRecord>
   >(new Map());
+  const [defaultImageByCharacter, setDefaultImageByCharacter] = useState<
+    Map<string, DefaultImageRecord>
+  >(new Map());
+  // Sticker layout: frame-only (empty center) vs portrait-center (character image in center)
+  const [stickerLayout, setStickerLayout] = useState<"frame-only" | "portrait-center">(() => {
+    if (typeof window === "undefined") return "frame-only";
+    return (localStorage.getItem("sticker_layout") as "frame-only" | "portrait-center") || "frame-only";
+  });
+
   // Track preview mode per character (image | sticker | mesh)
   const [previewModeByCharacter, setPreviewModeByCharacter] = useState<
     Map<string, "image" | "sticker" | "mesh">
   >(new Map());
 
   const [stickerTestCount, setStickerTestCount] = useState<number>(1);
+  const [imageGenCount, setImageGenCount] = useState<number>(1);
   const [showStickerGallery, setShowStickerGallery] = useState(false);
   const [stickerGalleryImagePath, setStickerGalleryImagePath] = useState<string | null>(null);
   const [pipelineConfirm, setPipelineConfirm] = useState<PipelineConfirmState | null>(null);
+  const [requestInFlight, setRequestInFlight] = useState(false);
   const [deleteModal, setDeleteModal] = useState<{
     kind: "image" | "sticker" | "mesh";
     target: GenerationResult;
     downgradeOptions?: Array<"silver" | "none">;
   } | null>(null);
+
+  // Queue-based generation system
+  // Initialize job queue from localStorage for persistence across tab changes
+  const [jobQueue, setJobQueue] = useState<QueueJob[]>(() => {
+    try {
+      const saved = localStorage.getItem(JOB_QUEUE_STORAGE_KEY);
+      if (!saved) return [];
+
+      const parsed = JSON.parse(saved);
+      if (parsed._cacheVersion !== JOB_QUEUE_CACHE_VERSION) {
+        localStorage.removeItem(JOB_QUEUE_STORAGE_KEY);
+        return [];
+      }
+
+      // Filter out stale jobs on reload
+      const now = Date.now();
+      const STALE_ACTIVE_MS = 5 * 60 * 1000; // 5 min — active jobs older than this are dead
+      const activeJobs = (parsed.jobs || []).filter((job: QueueJob) => {
+        const age = now - job.startTime;
+        if (job.status === "complete" || job.status === "error") {
+          return age < 10000; // Keep for 10 seconds
+        }
+        // Kill stuck pending/queued/generating jobs older than 5 minutes
+        return age < STALE_ACTIVE_MS;
+      });
+
+      return activeJobs;
+    } catch (err) {
+      console.error("[AssetImageGenScreen] Failed to load job queue from localStorage:", err);
+      return [];
+    }
+  });
+  const wsMapRef = useRef<Map<string, WebSocket>>(new Map());
+  const timerMapRef = useRef<Map<string, NodeJS.Timeout>>(new Map());
+  const sessionClientId = useRef<string>(generateClientId());
+  const hasReconnectedRef = useRef(false);
 
   const showMeshToast = useCallback((title: string, detail: string, tone: "critical" | "info" = "critical") => {
     setMeshToast({
@@ -1004,10 +1167,196 @@ function AssetImageGenScreen() {
     };
   }, [meshToast]);
 
+  // Persist job queue to localStorage for tab change survival
+  useEffect(() => {
+    try {
+      const cacheData = {
+        _cacheVersion: JOB_QUEUE_CACHE_VERSION,
+        jobs: jobQueue,
+      };
+      localStorage.setItem(JOB_QUEUE_STORAGE_KEY, JSON.stringify(cacheData));
+    } catch (err) {
+      console.error("[AssetImageGenScreen] Failed to persist job queue:", err);
+    }
+  }, [jobQueue]);
+
   // Load history on mount
   useEffect(() => {
     loadPromptHistory().then(setPromptHistory);
   }, []);
+
+  // NOTE: Intentionally NOT cleaning up WebSockets/timers on unmount
+  // This allows jobs to continue running when user switches tabs
+  // WebSockets and timers are cleaned up when jobs complete (see removeJobAfterDelay)
+
+  // Update job in queue
+  const updateJob = useCallback((jobId: string, updates: Partial<QueueJob>) => {
+    setJobQueue((prev) =>
+      prev.map((job) => (job.id === jobId ? { ...job, ...updates } : job))
+    );
+  }, []);
+
+  // Remove completed/error jobs after delay
+  const removeJobAfterDelay = useCallback((jobId: string, delayMs: number = 5000) => {
+    setTimeout(() => {
+      setJobQueue((prev) => prev.filter((job) => job.id !== jobId));
+
+      // Clean up WebSocket and timer for this job
+      const ws = wsMapRef.current.get(jobId);
+      if (ws) {
+        ws.close();
+        wsMapRef.current.delete(jobId);
+      }
+      const timer = timerMapRef.current.get(jobId);
+      if (timer) {
+        clearInterval(timer);
+        timerMapRef.current.delete(jobId);
+      }
+    }, delayMs);
+  }, []);
+
+  // ComfyUI WebSocket connection for a specific job
+  const connectComfyWebSocketForJob = useCallback((jobId: string, clientId: string) => {
+    const wsUrl = `${COMFYUI_WS_URL}?clientId=${clientId}`;
+    const ws = new WebSocket(wsUrl);
+    wsMapRef.current.set(jobId, ws);
+
+    // Start elapsed timer for this job
+    const timer = setInterval(() => {
+      setJobQueue((prev) =>
+        prev.map((job) =>
+          job.id === jobId && job.status !== "complete" && job.status !== "error"
+            ? { ...job, elapsed: Math.floor((Date.now() - job.startTime) / 1000) }
+            : job
+        )
+      );
+    }, 1000);
+    timerMapRef.current.set(jobId, timer);
+
+    ws.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+
+        if (data.type === "status") {
+          const queueRemaining = data.data?.status?.exec_info?.queue_remaining;
+          if (queueRemaining !== undefined) {
+            updateJob(jobId, {
+              queuePosition: queueRemaining,
+              status: queueRemaining > 0 ? "queued" : "generating",
+            });
+          }
+        }
+
+        if (data.type === "progress") {
+          const progress = Math.min(95, (data.data.value / data.data.max) * 100);
+          updateJob(jobId, { progress, status: "generating" });
+        }
+
+        if (data.type === "executed") {
+          updateJob(jobId, { progress: 100, status: "complete" });
+        }
+      } catch (e) {
+        console.error("WebSocket parse error:", e);
+      }
+    };
+
+    ws.onerror = () => {
+      // WebSocket error is not fatal - the actual invoke call handles success/failure
+      // Just log a warning, don't mark job as error (the image may still complete via polling)
+      console.warn(`[WebSocket] Connection error for job ${jobId} - progress updates unavailable`);
+    };
+
+    ws.onclose = () => {
+      // Cleanup timer when WebSocket closes
+      const timer = timerMapRef.current.get(jobId);
+      if (timer) {
+        clearInterval(timer);
+        timerMapRef.current.delete(jobId);
+      }
+      wsMapRef.current.delete(jobId);
+    };
+
+    return ws;
+  }, [updateJob]);
+
+  // Disconnect WebSocket for a specific job
+  const disconnectJobWebSocket = useCallback((jobId: string) => {
+    const ws = wsMapRef.current.get(jobId);
+    if (ws) {
+      ws.close();
+      wsMapRef.current.delete(jobId);
+    }
+    const timer = timerMapRef.current.get(jobId);
+    if (timer) {
+      clearInterval(timer);
+      timerMapRef.current.delete(jobId);
+    }
+  }, []);
+
+  // Poll ComfyUI history for completion (fallback from WebSocket)
+  const pollForCompletion = useCallback(async (
+    promptId: string,
+    timeoutSeconds: number = 600
+  ): Promise<{ outputs?: Record<string, { images?: Array<{ filename: string; subfolder?: string; type?: string }> }>; error?: string } | null> => {
+    const start = Date.now();
+    while (Date.now() - start < timeoutSeconds * 1000) {
+      try {
+        const res = await fetch(`${COMFYUI_BASE_URL}/history/${promptId}`);
+        const data = await res.json();
+        const entry = data?.[promptId];
+
+        if (entry?.status?.status_str === "error") {
+          return { error: entry?.status?.status_message ?? "Unknown error" };
+        }
+        if (entry?.error) {
+          return { error: entry.error };
+        }
+        if (entry?.outputs && Object.keys(entry.outputs).length > 0) {
+          return { outputs: entry.outputs };
+        }
+      } catch (e) {
+        console.error("Poll error:", e);
+      }
+      await new Promise(resolve => setTimeout(resolve, 1000));
+    }
+    return null;
+  }, []);
+
+  // Get active jobs count for UI feedback
+  const activeJobsCount = useMemo(() =>
+    jobQueue.filter((j) => j.status === "pending" || j.status === "queued" || j.status === "generating").length,
+    [jobQueue]
+  );
+
+  // Check if any jobs are running for a specific character
+  const hasActiveJobsForCharacter = useCallback((characterId: string) =>
+    jobQueue.some(
+      (j) => j.characterId === characterId &&
+        (j.status === "pending" || j.status === "queued" || j.status === "generating")
+    ),
+    [jobQueue]
+  );
+
+  // Reconnect WebSockets for active jobs on mount (after navigating back to this tab)
+  useEffect(() => {
+    if (hasReconnectedRef.current) return;
+    hasReconnectedRef.current = true;
+
+    // Reconnect WebSockets for any active jobs (pending/queued/generating)
+    const activeJobs = jobQueue.filter(
+      (job) => job.status === "pending" || job.status === "queued" || job.status === "generating"
+    );
+
+    if (activeJobs.length > 0) {
+      console.log(`[AssetImageGenScreen] Reconnecting ${activeJobs.length} active jobs after tab change`);
+      activeJobs.forEach((job) => {
+        // Only reconnect if WebSocket doesn't already exist
+        if (!wsMapRef.current.has(job.id)) {
+          connectComfyWebSocketForJob(job.id, sessionClientId.current);
+        }
+      });
+    }
+  }, [jobQueue, connectComfyWebSocketForJob]);
 
   const loadCharactersFromDb = useCallback(async () => {
     try {
@@ -1125,6 +1474,28 @@ function AssetImageGenScreen() {
     }
   }, []);
 
+  const refreshDefaultImage = useCallback(async (characterId: string) => {
+    try {
+      const result = await invoke<CommandResult<DefaultImageRecord | null>>(
+        "get_default_standee_image",
+        { characterId }
+      );
+      if (result.ok) {
+        setDefaultImageByCharacter((prev) => {
+          const next = new Map(prev);
+          if (result.data) {
+            next.set(characterId, result.data);
+          } else {
+            next.delete(characterId);
+          }
+          return next;
+        });
+      }
+    } catch {
+      // ignore missing default
+    }
+  }, []);
+
   const checkMeshExists = useCallback(
     async (characterId: string, imagePath?: string | null): Promise<boolean> => {
       const index = meshIndexByCharacter.get(characterId);
@@ -1149,12 +1520,46 @@ function AssetImageGenScreen() {
   useEffect(() => {
     if (!selectedCharacterId) return;
     refreshDefaultSticker(selectedCharacterId);
-  }, [refreshDefaultSticker, selectedCharacterId]);
+    refreshDefaultImage(selectedCharacterId);
+  }, [refreshDefaultSticker, refreshDefaultImage, selectedCharacterId]);
 
-  // Persist results to localStorage for tab change survival
+  // Seed results from existing on-disk assets (mesh_index entries with no matching results)
+  // This catches characters generated outside the UI (e.g. via scripts or agents)
+  useEffect(() => {
+    if (meshIndexByCharacter.size === 0) return;
+    const seeded: GenerationResult[] = [];
+    for (const [characterId, index] of meshIndexByCharacter.entries()) {
+      for (const entry of index.entries) {
+        if (!entry.imagePath) continue;
+        // Check if this image already has a result
+        const hasResult = results.some(
+          (r) => r.characterId === characterId && r.imagePath === entry.imagePath
+        );
+        if (!hasResult) {
+          seeded.push({
+            characterId,
+            success: true,
+            imagePath: entry.imagePath,
+            imageModel: "external",
+            timestamp: entry.createdAt || new Date().toISOString(),
+          });
+        }
+      }
+    }
+    if (seeded.length > 0) {
+      console.log(`[AssetImageGen] Seeded ${seeded.length} results from on-disk mesh index`);
+      setResults((prev) => [...seeded, ...prev]);
+    }
+  }, [meshIndexByCharacter]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Persist results to localStorage for tab change survival (with version for cache invalidation)
   useEffect(() => {
     try {
-      localStorage.setItem("standee_gen_results", JSON.stringify(results));
+      const cacheData = {
+        _cacheVersion: RESULTS_CACHE_VERSION,
+        data: results,
+      };
+      localStorage.setItem(RESULTS_STORAGE_KEY, JSON.stringify(cacheData));
     } catch (e) {
       console.warn("Failed to persist results:", e);
     }
@@ -1208,7 +1613,7 @@ function AssetImageGenScreen() {
   );
 
   useEffect(() => {
-    if (!sizeOptions.includes(batch.defaults.size)) {
+    if (!(sizeOptions as readonly string[]).includes(batch.defaults.size)) {
       setBatch((prev) => ({
         ...prev,
         defaults: { ...prev.defaults, size: sizeOptions[0] },
@@ -1397,6 +1802,9 @@ function AssetImageGenScreen() {
       "NEGATIVE: no characters, no vehicles, no full city scene, no photorealism, no messy perspective distortion, no heavy motion blur.",
     ].filter(Boolean);
 
+    // Append building-specific art direction
+    lines.push(getArtDirection('building', 'standee'));
+
     return lines.join(" ");
   }, [batch.defaults.size]);
 
@@ -1458,7 +1866,7 @@ function AssetImageGenScreen() {
         return next;
       });
 
-      addLog(`Orchestrating prompt for ${character.name}...`);
+      addLog(`Orchestrating prompt for ${character.name}${nsfwLevel !== "sfw" ? ` (${nsfwLevel.toUpperCase()})` : ""}...`);
       if (isBuildingAsset(character)) {
         const rawPrompt = buildBuildingPrompt(character);
         return { rawPrompt, promptText: promptToText(rawPrompt) };
@@ -1471,6 +1879,7 @@ function AssetImageGenScreen() {
       }>("orchestrate_standee_prompt", {
         character: JSON.stringify(character),
         styleDefaults: JSON.stringify(batch.defaults),
+        nsfwLevel,
       });
 
       if (!orchestrateResult.ok || !orchestrateResult.data?.prompt) {
@@ -1485,13 +1894,13 @@ function AssetImageGenScreen() {
       const rawPrompt = orchestrateResult.data.prompt;
       return { rawPrompt, promptText: promptToText(rawPrompt) };
     },
-    [addLog, batch.defaults, buildBuildingPrompt, editedPrompts, latestPromptFromHistory, promptToText]
+    [addLog, batch.defaults, buildBuildingPrompt, editedPrompts, latestPromptFromHistory, nsfwLevel, promptToText]
   );
 
   const resolveStickerPrompt = useCallback(
     async (character: CharacterSpec, imagePath: string) => {
       const characterId = character.id;
-      addLog(`Orchestrating sticker prompt for ${character.name}...`);
+      addLog(`Orchestrating sticker prompt for ${character.name}${nsfwLevel !== "sfw" ? ` (${nsfwLevel.toUpperCase()})` : ""}...`);
 
       const orchestrateResult = await invoke<{
         ok: boolean;
@@ -1501,6 +1910,8 @@ function AssetImageGenScreen() {
         character: JSON.stringify(character),
         imagePath,
         styleDefaults: JSON.stringify(batch.defaults),
+        nsfwLevel,
+        stickerLayout,
       });
 
       if (!orchestrateResult.ok || !orchestrateResult.data?.prompt) {
@@ -1519,7 +1930,7 @@ function AssetImageGenScreen() {
       }
       return { rawPrompt, promptText };
     },
-    [addLog, batch.defaults, stickerPromptToTextFromRaw]
+    [addLog, batch.defaults, nsfwLevel, stickerLayout, stickerPromptToTextFromRaw]
   );
 
   const runStickerBatch = useCallback(
@@ -1615,7 +2026,7 @@ function AssetImageGenScreen() {
         return next;
       });
 
-      addLog(`Orchestrating prompt for ${character.name}...`);
+      addLog(`Orchestrating prompt for ${character.name}${nsfwLevel !== "sfw" ? ` (${nsfwLevel.toUpperCase()})` : ""}...`);
       if (isBuildingAsset(character)) {
         const rawPrompt = buildBuildingPrompt(character);
         const promptText = promptToText(rawPrompt);
@@ -1651,6 +2062,7 @@ function AssetImageGenScreen() {
       }>("orchestrate_standee_prompt", {
         character: JSON.stringify(character),
         styleDefaults: JSON.stringify(batch.defaults),
+        nsfwLevel,
       });
 
       if (!orchestrateResult.ok || !orchestrateResult.data?.prompt) {
@@ -1688,7 +2100,7 @@ function AssetImageGenScreen() {
 
       return { rawPrompt, promptText };
     },
-    [addLog, batch.defaults, buildBuildingPrompt, promptToText, recordPromptHistory]
+    [addLog, batch.defaults, buildBuildingPrompt, nsfwLevel, promptToText, recordPromptHistory]
   );
 
   const ensurePromptForCharacter = useCallback(
@@ -1728,6 +2140,9 @@ function AssetImageGenScreen() {
         prompt: promptText,
         size,
         backend: backendOverride ?? imageBackend,
+        nsfwLevel,
+        hqMode,
+        openaiQuality: (backendOverride ?? imageBackend) === "openai" ? openaiQuality : undefined,
       });
 
       if (!generateResult.ok || !generateResult.data?.image_path) {
@@ -1778,6 +2193,282 @@ function AssetImageGenScreen() {
     [addLog, batch.defaults.size, editedPrompts, imageBackend, recordPromptHistory]
   );
 
+  // Queue-based image generation (non-blocking)
+  const queueImageGeneration = useCallback(
+    async (character: CharacterSpec, rawPrompt: string, promptText: string, backendOverride?: ImageGenBackend) => {
+      const characterId = character.id;
+      const backend = backendOverride ?? imageBackend;
+      const isComfyUI = backend === "comfyui";
+      const jobId = `img-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      const clientId = `${sessionClientId.current}-${jobId}`;
+
+      // Create job entry
+      const newJob: QueueJob = {
+        id: jobId,
+        characterId,
+        characterName: character.name,
+        type: "image",
+        status: "pending",
+        progress: 0,
+        queuePosition: null,
+        elapsed: 0,
+        startTime: Date.now(),
+        rawPrompt,
+        promptText,
+        backendOverride: backend,
+      };
+
+      setJobQueue((prev) => [...prev, newJob]);
+      addLog(`[Queue] Added image job for ${character.name} (${jobId})`);
+
+      // Start elapsed timer for ALL backends (not just ComfyUI)
+      const elapsedTimer = setInterval(() => {
+        setJobQueue((prev) =>
+          prev.map((job) =>
+            job.id === jobId && job.status !== "complete" && job.status !== "error"
+              ? { ...job, elapsed: Math.floor((Date.now() - job.startTime) / 1000) }
+              : job
+          )
+        );
+      }, 1000);
+      timerMapRef.current.set(jobId, elapsedTimer);
+
+      // Start WebSocket connection for ComfyUI progress tracking
+      if (isComfyUI) {
+        connectComfyWebSocketForJob(jobId, clientId);
+      }
+
+      // Run generation asynchronously (don't await - fire and forget)
+      (async () => {
+        try {
+          updateJob(jobId, { status: "generating" });
+          addLog(`[Queue] Job ${jobId} started generating (backend: ${backend})`);
+
+          const generateResult = await invoke<{
+            ok: boolean;
+            data?: { image_path: string; meta_path: string; prompt_path: string; model: string; tier: string };
+            error?: { code: string; message: string; detail?: string };
+          }>("generate_standee_image", {
+            characterId,
+            prompt: promptText,
+            size: batch.defaults.size,
+            backend,
+            nsfwLevel,
+            hqMode,
+          });
+
+          if (!generateResult.ok || !generateResult.data?.image_path) {
+            const errMsg = generateResult.error?.message || "Image generation failed";
+            updateJob(jobId, { status: "error", error: errMsg });
+            addLog(`[Queue] Job ${jobId} failed: ${errMsg}`);
+            removeJobAfterDelay(jobId, 10000);
+            return;
+          }
+
+          // Success - update job and add result
+          const imagePath = generateResult.data.image_path;
+          addLog(`[Queue] Job ${jobId} invoke returned success, updating status to complete`);
+          updateJob(jobId, { status: "complete", progress: 100, imagePath });
+          addLog(`[Queue] Job ${jobId} complete: ${imagePath}`);
+
+          // Save to history and results
+          await recordPromptHistory({
+            characterId,
+            characterName: character.name,
+            prompt: rawPrompt,
+            wasEdited: editedPrompts.has(characterId),
+            imagePath: generateResult.data.image_path,
+          });
+
+          setEditedPrompts((prev) => {
+            const next = new Map(prev);
+            next.delete(characterId);
+            return next;
+          });
+
+          setResults((prev) => [
+            {
+              characterId,
+              success: true,
+              prompt: rawPrompt,
+              imagePath: generateResult.data!.image_path,
+              imageModel: generateResult.data?.model,
+              imageTier: generateResult.data?.tier,
+              timestamp: new Date().toISOString(),
+            },
+            ...prev,
+          ]);
+
+          setGenerationStatuses((prev) => {
+            const next = new Map(prev);
+            next.set(characterId, { characterId, stage: "complete", prompt: rawPrompt });
+            return next;
+          });
+
+          removeJobAfterDelay(jobId, 3000);
+        } catch (error) {
+          const errMsg = error instanceof Error ? error.message : String(error);
+          updateJob(jobId, { status: "error", error: errMsg });
+          addLog(`[Queue] Job ${jobId} error: ${errMsg}`);
+          removeJobAfterDelay(jobId, 10000);
+        } finally {
+          if (isComfyUI) {
+            disconnectJobWebSocket(jobId);
+          }
+        }
+      })();
+
+      return jobId;
+    },
+    [
+      addLog,
+      batch.defaults.size,
+      connectComfyWebSocketForJob,
+      disconnectJobWebSocket,
+      editedPrompts,
+      imageBackend,
+      nsfwLevel,
+      recordPromptHistory,
+      removeJobAfterDelay,
+      updateJob,
+    ]
+  );
+
+  // Queue-based sticker generation (non-blocking)
+  const queueStickerGeneration = useCallback(
+    async (
+      character: CharacterSpec,
+      imagePath: string,
+      stickerPromptText: string,
+      rawPrompt: string,
+      options: { model: string; quality: string; variantPrefix: string; backend: ImageGenBackend; nsfwLevel?: NsfwLevel }
+    ) => {
+      const characterId = character.id;
+      const { model, quality, variantPrefix, backend, nsfwLevel: optNsfwLevel } = options;
+      const jobId = `sticker-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      const variantTag = `${variantPrefix}${Date.now().toString(36)}`;
+
+      // Create job entry
+      const newJob: QueueJob = {
+        id: jobId,
+        characterId,
+        characterName: character.name,
+        type: "sticker",
+        status: "pending",
+        progress: 0,
+        queuePosition: null,
+        elapsed: 0,
+        startTime: Date.now(),
+        rawPrompt,
+        promptText: stickerPromptText,
+        backendOverride: backend,
+      };
+
+      setJobQueue((prev) => [...prev, newJob]);
+      addLog(`[Queue] Added sticker job for ${character.name} (${jobId})`);
+
+      // Run generation asynchronously (don't await - fire and forget)
+      (async () => {
+        try {
+          updateJob(jobId, { status: "generating" });
+
+          const stickerResult = await invoke<CommandResult<{
+            sticker_path: string;
+            sticker_hex_path?: string | null;
+            meta_path: string;
+            prompt_path: string;
+            model?: string;
+            tier?: string;
+            variant_tag?: string | null;
+            source_sticker_path?: string | null;
+          }>>("generate_sticker_image", {
+            characterId,
+            imagePath,
+            prompt: stickerPromptText,
+            size: STICKER_SIZE,
+            backend,
+            model,
+            quality,
+            variantTag,
+            nsfwLevel: optNsfwLevel,
+          });
+
+          if (!stickerResult.ok || !stickerResult.data?.sticker_path) {
+            const errMsg = stickerResult.error?.message || "Sticker generation failed";
+            updateJob(jobId, { status: "error", error: errMsg });
+            addLog(`[Queue] Sticker job ${jobId} failed: ${errMsg}`);
+            removeJobAfterDelay(jobId, 10000);
+            return;
+          }
+
+          // Success - update job
+          updateJob(jobId, { status: "complete", progress: 100 });
+          addLog(`[Queue] Sticker job ${jobId} complete: ${stickerResult.data.sticker_path}`);
+
+          // Add to results
+          const newEntry: GenerationResult = {
+            characterId,
+            success: true,
+            imagePath,
+            imageMissing: true,
+            stickerPath: stickerResult.data.sticker_path,
+            stickerHexPath: stickerResult.data.sticker_hex_path ?? undefined,
+            stickerPrompt: rawPrompt,
+            stickerModel: stickerResult.data.model,
+            stickerTier: stickerResult.data.tier,
+            stickerVariantTag: stickerResult.data.variant_tag ?? variantTag,
+            stickerSourcePath: stickerResult.data.source_sticker_path ?? undefined,
+            timestamp: new Date().toISOString(),
+          };
+
+          setResults((prev) => [newEntry, ...prev]);
+          removeJobAfterDelay(jobId, 3000);
+        } catch (error) {
+          const errMsg = error instanceof Error ? error.message : String(error);
+          updateJob(jobId, { status: "error", error: errMsg });
+          addLog(`[Queue] Sticker job ${jobId} error: ${errMsg}`);
+          removeJobAfterDelay(jobId, 10000);
+        }
+      })();
+
+      return jobId;
+    },
+    [addLog, removeJobAfterDelay, updateJob]
+  );
+
+  // Queue multiple stickers (non-blocking batch)
+  const queueStickerBatch = useCallback(
+    async (
+      character: CharacterSpec,
+      imagePath: string,
+      count: number,
+      options: { model: string; quality: string; variantPrefix: string; backend: ImageGenBackend; nsfwLevel?: NsfwLevel }
+    ) => {
+      // Get prompt first (this is quick)
+      const stickerPromptResult = await resolveStickerPrompt(character, imagePath);
+      const stickerPromptText = stickerPromptResult.promptText;
+      if (!stickerPromptText) {
+        throw new Error("Sticker prompt is undefined - cannot generate sticker");
+      }
+
+      // Queue all stickers in parallel
+      const jobIds: string[] = [];
+      for (let i = 0; i < count; i++) {
+        const jobId = await queueStickerGeneration(
+          character,
+          imagePath,
+          stickerPromptText,
+          stickerPromptResult.rawPrompt,
+          { ...options, variantPrefix: `${options.variantPrefix}${i + 1}-` }
+        );
+        jobIds.push(jobId);
+      }
+
+      return jobIds;
+    },
+    [queueStickerGeneration, resolveStickerPrompt]
+  );
+
   const generateBaseStickersForImage = useCallback(
     async (character: CharacterSpec, imagePath: string, backendOverride?: ImageGenBackend) => {
       if (isBuildingAsset(character)) {
@@ -1791,20 +2482,15 @@ function AssetImageGenScreen() {
         return next;
       });
 
-      addLog(`Generating ${STICKER_BASE_COUNT} base stickers...`);
-      const stickerBatch = await runStickerBatch({
-        character,
-        imagePath,
-        count: STICKER_BASE_COUNT,
+      addLog(`Queuing ${STICKER_BASE_COUNT} base stickers (non-blocking)...`);
+      // Queue stickers - they'll run async and results arrive via queue callbacks
+      await queueStickerBatch(character, imagePath, STICKER_BASE_COUNT, {
         model: STICKER_TEST_MODEL,
-        quality: STICKER_TEST_QUALITY,
+        quality: openaiQuality,
         variantPrefix: "base",
         backend: backendOverride ?? imageBackend,
+        nsfwLevel,
       });
-
-      if (stickerBatch.entries.length > 0) {
-        setResults((prev) => [...stickerBatch.entries.reverse(), ...prev]);
-      }
 
       setPreviewModeByCharacter((prev) => {
         const next = new Map(prev);
@@ -1812,6 +2498,7 @@ function AssetImageGenScreen() {
         return next;
       });
 
+      // Mark complete immediately - stickers will arrive asynchronously
       setGenerationStatuses((prev) => {
         const next = new Map(prev);
         const prevStatus = next.get(characterId);
@@ -1819,7 +2506,7 @@ function AssetImageGenScreen() {
         return next;
       });
     },
-    [addLog, imageBackend, runStickerBatch]
+    [addLog, imageBackend, nsfwLevel, queueStickerBatch, openaiQuality]
   );
 
   const generateVariantStickersForImage = useCallback(
@@ -1835,20 +2522,15 @@ function AssetImageGenScreen() {
         return next;
       });
 
-      addLog(`Generating ${stickerTestCount} sticker variants...`);
-      const stickerBatch = await runStickerBatch({
-        character,
-        imagePath,
-        count: stickerTestCount,
+      addLog(`Queuing ${stickerTestCount} sticker variants (non-blocking)...`);
+      // Queue stickers - they'll run async and results arrive via queue callbacks
+      await queueStickerBatch(character, imagePath, stickerTestCount, {
         model: STICKER_TEST_MODEL,
-        quality: STICKER_TEST_QUALITY,
+        quality: openaiQuality,
         variantPrefix: "v",
         backend: backendOverride ?? imageBackend,
+        nsfwLevel,
       });
-
-      if (stickerBatch.entries.length > 0) {
-        setResults((prev) => [...stickerBatch.entries.reverse(), ...prev]);
-      }
 
       setPreviewModeByCharacter((prev) => {
         const next = new Map(prev);
@@ -1856,6 +2538,7 @@ function AssetImageGenScreen() {
         return next;
       });
 
+      // Mark complete immediately - stickers will arrive asynchronously
       setGenerationStatuses((prev) => {
         const next = new Map(prev);
         const prevStatus = next.get(characterId);
@@ -1863,7 +2546,7 @@ function AssetImageGenScreen() {
         return next;
       });
     },
-    [addLog, imageBackend, runStickerBatch, stickerTestCount]
+    [addLog, imageBackend, nsfwLevel, queueStickerBatch, stickerTestCount, openaiQuality]
   );
 
   const ensureImageForCharacter = useCallback(
@@ -1902,6 +2585,8 @@ function AssetImageGenScreen() {
         prompt: promptText,
         size,
         backend: imageBackend,
+        nsfwLevel,
+        hqMode,
       });
 
       if (!generateResult.ok || !generateResult.data?.image_path) {
@@ -2077,7 +2762,7 @@ function AssetImageGenScreen() {
               return next;
             });
 
-            addLog(`Stage 1: Orchestrating prompt via GPT-5.2 thinking...`);
+            addLog(`Stage 1: Orchestrating prompt via GPT-5.2 thinking${nsfwLevel !== "sfw" ? ` (${nsfwLevel.toUpperCase()})` : ""}...`);
 
             let orchestrateResult;
             try {
@@ -2088,6 +2773,7 @@ function AssetImageGenScreen() {
               }>("orchestrate_standee_prompt", {
                 character: JSON.stringify(character),
                 styleDefaults: JSON.stringify(batch.defaults),
+                nsfwLevel,
               });
             } catch (invokeError) {
               addLog(`INVOKE ERROR: ${invokeError}`);
@@ -2197,6 +2883,8 @@ function AssetImageGenScreen() {
             prompt: promptText, // Use the text version for image generation
             size: batch.defaults.size,
             backend: imageBackend,
+            nsfwLevel,
+            hqMode,
           });
 
           addLog(`Generate response: ok=${generateResult.ok}`);
@@ -2285,23 +2973,19 @@ function AssetImageGenScreen() {
               return next;
             });
 
-            addLog(`Stage 3: Generating ${STICKER_BASE_COUNT} base stickers...`);
-            const stickerBatch = await runStickerBatch({
-              character,
-              imagePath,
-              count: STICKER_BASE_COUNT,
+            addLog(`Stage 3: Queuing ${STICKER_BASE_COUNT} base stickers (non-blocking)...`);
+            // Queue stickers - they'll run async and add results via queue callbacks
+            await queueStickerBatch(character, imagePath, STICKER_BASE_COUNT, {
               model: STICKER_TEST_MODEL,
               quality: STICKER_TEST_QUALITY,
               variantPrefix: "base",
               backend: imageBackend,
+              nsfwLevel,
             });
 
-            if (pendingImageEntry || stickerBatch.entries.length > 0) {
-              setResults((prev) => [
-                ...stickerBatch.entries.reverse(),
-                ...(pendingImageEntry ? [pendingImageEntry] : []),
-                ...prev,
-              ]);
+            // Add pending image entry immediately (stickers arrive async)
+            if (pendingImageEntry) {
+              setResults((prev) => [pendingImageEntry!, ...prev]);
             }
 
             setPreviewModeByCharacter((prev) => {
@@ -2378,9 +3062,10 @@ function AssetImageGenScreen() {
       getLatestImagePath,
       imageBackend,
       loadPromptHistory,
+      nsfwLevel,
+      queueStickerBatch,
       resolveStickerPrompt,
       results,
-      runStickerBatch,
       setPromptHistory,
     ]
   );
@@ -2395,9 +3080,10 @@ function AssetImageGenScreen() {
   );
 
   const handleGeneratePrompt = useCallback(async () => {
-    if (!selectedCharacter || isGenerating) {
+    if (!selectedCharacter || isGenerating || requestInFlight) {
       return;
     }
+    setRequestInFlight(true);
     setIsGenerating(true);
     try {
       const result = await orchestrateNewPrompt(selectedCharacter, true);
@@ -2424,8 +3110,9 @@ function AssetImageGenScreen() {
       });
     } finally {
       setIsGenerating(false);
+      setRequestInFlight(false);
     }
-  }, [addLog, isGenerating, orchestrateNewPrompt, selectedCharacter]);
+  }, [addLog, isGenerating, requestInFlight, orchestrateNewPrompt, selectedCharacter]);
 
   const generateMeshForImage = useCallback(
     async (character: CharacterSpec, imagePath: string) => {
@@ -2497,10 +3184,11 @@ function AssetImageGenScreen() {
   );
 
   const handlePipelineOnlyStep = useCallback(
-    async (step: PipelineStep, backendOverride?: ImageGenBackend) => {
-      if (!selectedCharacter || isGenerating) {
+    async (step: PipelineStep, backendOverride?: ImageGenBackend, batchCount: number = 1) => {
+      if (!selectedCharacter || isGenerating || requestInFlight) {
         return;
       }
+      setRequestInFlight(true);
       setIsGenerating(true);
       const character = selectedCharacter;
       const characterId = character.id;
@@ -2511,7 +3199,15 @@ function AssetImageGenScreen() {
             throw new Error("No prompt available. Generate a prompt first.");
           }
           const promptText = promptToText(rawPrompt);
-          await generateImageFromPrompt(character, rawPrompt, promptText, backendOverride);
+
+          // Generate batch of images
+          for (let i = 0; i < batchCount; i++) {
+            if (i > 0) {
+              // Add small delay between batch requests
+              await new Promise(resolve => setTimeout(resolve, 100));
+            }
+            await generateImageFromPrompt(character, rawPrompt, promptText, backendOverride);
+          }
         } else if (step === "stickers") {
           const imagePath = await getExistingImagePathForCharacter(characterId);
           if (!imagePath) {
@@ -2544,6 +3240,7 @@ function AssetImageGenScreen() {
         }
       } finally {
         setIsGenerating(false);
+        setRequestInFlight(false);
       }
     },
     [
@@ -2555,10 +3252,47 @@ function AssetImageGenScreen() {
       getExistingImagePathForCharacter,
       getExistingPrompt,
       isGenerating,
+      requestInFlight,
       promptToText,
       selectedCharacter,
       showMeshToast,
     ]
+  );
+
+  // Non-blocking queued image generation handler
+  const handleQueueImageGeneration = useCallback(
+    async (backendOverride?: ImageGenBackend, batchCount: number = 1) => {
+      if (!selectedCharacter) {
+        return;
+      }
+      const character = selectedCharacter;
+      const characterId = character.id;
+
+      // Get existing prompt or auto-orchestrate one
+      let rawPrompt = getExistingPrompt(characterId);
+      if (!rawPrompt) {
+        addLog("No prompt found — auto-orchestrating...");
+        try {
+          const orchestrated = await orchestrateNewPrompt(character, false);
+          rawPrompt = orchestrated.rawPrompt;
+        } catch (err) {
+          const message = err instanceof Error ? err.message : String(err);
+          addLog(`Prompt orchestration failed: ${message}`);
+          return;
+        }
+      }
+      const promptTextValue = promptToText(rawPrompt);
+
+      // Queue multiple jobs if batch > 1
+      for (let i = 0; i < batchCount; i++) {
+        queueImageGeneration(character, rawPrompt, promptTextValue, backendOverride);
+        if (i < batchCount - 1) {
+          // Small delay between queuing to ensure unique IDs
+          await new Promise((resolve) => setTimeout(resolve, 50));
+        }
+      }
+    },
+    [addLog, getExistingPrompt, orchestrateNewPrompt, promptToText, queueImageGeneration, selectedCharacter]
   );
 
   const runPipelineToStep = useCallback(
@@ -2569,9 +3303,10 @@ function AssetImageGenScreen() {
       characterOverride?: CharacterSpec
     ) => {
       const character = characterOverride ?? selectedCharacter;
-      if (!character || isGenerating) {
+      if (!character || isGenerating || requestInFlight) {
         return;
       }
+      setRequestInFlight(true);
       setIsGenerating(true);
       const characterId = character.id;
       try {
@@ -2611,6 +3346,7 @@ function AssetImageGenScreen() {
         }
       } finally {
         setIsGenerating(false);
+        setRequestInFlight(false);
       }
     },
     [
@@ -2621,6 +3357,7 @@ function AssetImageGenScreen() {
       generateMeshForImage,
       generateVariantStickersForImage,
       isGenerating,
+      requestInFlight,
       selectedCharacter,
       showMeshToast,
     ]
@@ -2635,9 +3372,10 @@ function AssetImageGenScreen() {
 
   const runBasePipelineForCharacter = useCallback(
     async (character: CharacterSpec, backendOverride?: ImageGenBackend) => {
-      if (isGenerating) {
+      if (isGenerating || requestInFlight) {
         return;
       }
+      setRequestInFlight(true);
       setIsGenerating(true);
       const characterId = character.id;
       try {
@@ -2661,6 +3399,7 @@ function AssetImageGenScreen() {
         showMeshToast("Pipeline failed", message, "critical");
       } finally {
         setIsGenerating(false);
+        setRequestInFlight(false);
       }
     },
     [
@@ -2670,6 +3409,7 @@ function AssetImageGenScreen() {
       generateImageFromPrompt,
       generateMeshForImage,
       isGenerating,
+      requestInFlight,
       showMeshToast,
     ]
   );
@@ -3548,9 +4288,43 @@ function AssetImageGenScreen() {
                       onChange={(e) => setImageBackend(e.target.value as ImageGenBackend)}
                       title="Image generation backend"
                     >
-                      <option value="openai">OpenAI (gpt-image-1.5)</option>
-                      <option value="comfyui">Local (ComfyUI)</option>
+                      <option value="openai">OpenAI</option>
+                      <option value="comfyui">ComfyUI</option>
+                      <option value="gemini">Gemini</option>
                     </select>
+                    {imageBackend === "comfyui" && (
+                      <button
+                        className={`asset-image-gen__btn ${
+                          hqMode
+                            ? "bg-purple-600 shadow-[0_0_10px_rgba(147,51,234,0.5)] border-purple-500 text-black font-bold"
+                            : "bg-black/40 border-border"
+                        }`}
+                        onClick={() => {
+                          const newVal = !hqMode;
+                          setHqMode(newVal);
+                          localStorage.setItem("image_gen_hq_mode", String(newVal));
+                        }}
+                        title="HQ Mode: 50 steps, dpmpp_2m_sde sampler, Illustrious XL, hires fix"
+                      >
+                        {hqMode ? "HQ ✓" : "HQ"}
+                      </button>
+                    )}
+                    {imageBackend === "openai" && (
+                      <select
+                        className="asset-image-gen__select"
+                        value={openaiQuality}
+                        onChange={(e) => {
+                          const val = e.target.value as "low" | "medium" | "high";
+                          setOpenaiQuality(val);
+                          localStorage.setItem("openai_quality", val);
+                        }}
+                        title="OpenAI quality: low (~$0.01), medium (~$0.04), high (~$0.17) per image"
+                      >
+                        <option value="low">Low ($0.01)</option>
+                        <option value="medium">Med ($0.04)</option>
+                        <option value="high">High ($0.17)</option>
+                      </select>
+                    )}
                     <select
                       className="asset-image-gen__select"
                       value={selectedSizeValue}
@@ -3567,6 +4341,20 @@ function AssetImageGenScreen() {
                         </option>
                       ))}
                     </select>
+                    {ENABLE_NSFW && (
+                    <select
+                      className="asset-image-gen__select"
+                      value={nsfwLevel}
+                      onChange={(e) => setNsfwLevel(e.target.value as NsfwLevel)}
+                      title="Content level: SFW (safe), NSFW (artful nude), XNSFW (explicit), XXNSFW (maximum degeneracy)"
+                      style={{ width: "100px" }}
+                    >
+                      <option value="sfw">SFW</option>
+                      <option value="nsfw">NSFW</option>
+                      <option value="xnsfw">XNSFW</option>
+                      <option value="xxnsfw">XXNSFW</option>
+                    </select>
+                    )}
                     <button
                       className="asset-image-gen__btn"
                       onClick={() => {
@@ -3583,30 +4371,42 @@ function AssetImageGenScreen() {
                       <button
                         className="asset-image-gen__btn"
                         onClick={handleGeneratePrompt}
-                        disabled={isGenerating || (!codexAvailable && !selectedIsBuilding)}
+                        disabled={isGenerating || requestInFlight || (!codexAvailable && !selectedIsBuilding)}
                       >
                         Prompt
                       </button>
                       <button
                         className="asset-image-gen__btn"
                         onClick={() => setPipelineConfirm({ step: "image" })}
-                        disabled={isGenerating}
+                        disabled={isGenerating || requestInFlight}
                       >
                         Image
                       </button>
+                      <select
+                        className="asset-image-gen__select asset-image-gen__select--sm"
+                        value={imageGenCount}
+                        onChange={(e) => setImageGenCount(Number(e.target.value))}
+                        title="Number of images to generate"
+                        disabled={isGenerating || requestInFlight}
+                      >
+                        <option value={1}>1x</option>
+                        <option value={2}>2x</option>
+                        <option value={3}>3x</option>
+                        <option value={4}>4x</option>
+                      </select>
                       {allowStickers && (
                         <>
                           <button
                             className="asset-image-gen__btn"
                             onClick={() => setPipelineConfirm({ step: "stickers" })}
-                            disabled={isGenerating}
+                            disabled={isGenerating || requestInFlight}
                           >
                             Stickers
                           </button>
                           <button
                             className="asset-image-gen__btn"
                             onClick={() => setPipelineConfirm({ step: "variants" })}
-                            disabled={isGenerating}
+                            disabled={isGenerating || requestInFlight}
                           >
                             Variants
                           </button>
@@ -3622,19 +4422,32 @@ function AssetImageGenScreen() {
                               </option>
                             ))}
                           </select>
+                          <select
+                            className="asset-image-gen__select asset-image-gen__select--sm"
+                            value={stickerLayout}
+                            onChange={(e) => {
+                              const val = e.target.value as "frame-only" | "portrait-center";
+                              setStickerLayout(val);
+                              localStorage.setItem("sticker_layout", val);
+                            }}
+                            title="Sticker layout: Frame Only (empty center) or Portrait Center (character image in center)"
+                          >
+                            <option value="frame-only">Frame Only</option>
+                            <option value="portrait-center">Portrait</option>
+                          </select>
                         </>
                       )}
                       <button
                         className="asset-image-gen__btn"
                         onClick={() => setPipelineConfirm({ step: "mesh" })}
-                        disabled={isGenerating}
+                        disabled={isGenerating || requestInFlight}
                       >
                         Mesh
                       </button>
                       <button
                         className="asset-image-gen__btn asset-image-gen__btn--primary"
                         onClick={() => handleFullPipeline()}
-                        disabled={isGenerating}
+                        disabled={isGenerating || requestInFlight}
                       >
                         Full Pipeline
                       </button>
@@ -3644,6 +4457,66 @@ function AssetImageGenScreen() {
                 {getStatus(selectedCharacter.id).error && (
                   <div className="asset-image-gen__error-banner">
                     {getStatus(selectedCharacter.id).error}
+                  </div>
+                )}
+
+                {/* Queue Status Panel */}
+                {jobQueue.length > 0 && (
+                  <div className="asset-image-gen__queue-panel">
+                    <div className="asset-image-gen__queue-header">
+                      <span className="asset-image-gen__queue-title">
+                        Generation Queue ({activeJobsCount} active)
+                      </span>
+                      {activeJobsCount > 0 && (
+                        <span className="asset-image-gen__queue-indicator" />
+                      )}
+                    </div>
+                    <div className="asset-image-gen__queue-list">
+                      {jobQueue.map((job) => (
+                        <div
+                          key={job.id}
+                          className={`asset-image-gen__queue-item asset-image-gen__queue-item--${job.status}`}
+                        >
+                          <div className="asset-image-gen__queue-item-info">
+                            <span className="asset-image-gen__queue-item-name">
+                              {job.characterName}
+                            </span>
+                            <span className="asset-image-gen__queue-item-type">
+                              {job.type}
+                            </span>
+                            <span className="asset-image-gen__queue-item-status">
+                              {job.status === "queued" && job.queuePosition !== null
+                                ? `Queue #${job.queuePosition}`
+                                : job.status === "generating"
+                                ? `${Math.round(job.progress)}%`
+                                : job.status === "complete"
+                                ? "Done"
+                                : job.status === "error"
+                                ? "Error"
+                                : "Pending"}
+                            </span>
+                            {job.elapsed > 0 && job.status !== "complete" && (
+                              <span className="asset-image-gen__queue-item-elapsed">
+                                {job.elapsed}s
+                              </span>
+                            )}
+                          </div>
+                          {(job.status === "generating" || job.status === "queued") && (
+                            <div className="asset-image-gen__queue-progress">
+                              <div
+                                className="asset-image-gen__queue-progress-bar"
+                                style={{ width: `${job.progress}%` }}
+                              />
+                            </div>
+                          )}
+                          {job.status === "error" && job.error && (
+                            <div className="asset-image-gen__queue-item-error">
+                              {job.error.slice(0, 60)}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 )}
               </div>
@@ -4008,15 +4881,57 @@ function AssetImageGenScreen() {
                           </div>
                         </div>
                       ) : hasImage && selectedResult?.imagePath ? (
-                        <div className="asset-image-gen__preview-image">
-                          <img src={convertFileSrc(selectedResult.imagePath)} alt={selectedCharacter.name} />
-                          <div className="asset-image-gen__preview-meta">
-                            Generated {new Date(selectedResult.timestamp).toLocaleTimeString()}
-                            {characterResults.length > 1 && ` • ${currentIndex + 1} of ${characterResults.length}`}
-                            {selectedResult.imageModel && ` • ${selectedResult.imageModel}`}
-                            {selectedResult.imageTier && ` • ${selectedResult.imageTier.toUpperCase()}`}
+                        <>
+                          <div className="asset-image-gen__preview-image">
+                            <img src={convertFileSrc(selectedResult.imagePath)} alt={selectedCharacter.name} />
+                            <div className="asset-image-gen__preview-meta">
+                              Generated {new Date(selectedResult.timestamp).toLocaleTimeString()}
+                              {characterResults.length > 1 && ` • ${currentIndex + 1} of ${characterResults.length}`}
+                              {selectedResult.imageModel && ` • ${selectedResult.imageModel}`}
+                              {selectedResult.imageTier && ` • ${selectedResult.imageTier.toUpperCase()}`}
+                              {(() => {
+                                const defaultImage = defaultImageByCharacter.get(selectedCharacter.id);
+                                const isDefault = defaultImage?.imagePath === selectedResult.imagePath;
+                                return isDefault ? (
+                                  <span className="asset-image-gen__mesh-badge default" style={{ marginLeft: 8 }}>
+                                    Default
+                                  </span>
+                                ) : null;
+                              })()}
+                            </div>
                           </div>
-                        </div>
+                          {(() => {
+                            const defaultImage = defaultImageByCharacter.get(selectedCharacter.id);
+                            const isDefault = defaultImage?.imagePath === selectedResult.imagePath;
+                            return !isDefault ? (
+                              <button
+                                className="asset-image-gen__btn asset-image-gen__btn--primary"
+                                onClick={async () => {
+                                  try {
+                                    const result = await invoke<CommandResult<DefaultImageRecord>>(
+                                      "set_default_standee_image",
+                                      {
+                                        characterId: selectedCharacter.id,
+                                        imagePath: selectedResult.imagePath,
+                                      }
+                                    );
+                                    if (result.ok && result.data) {
+                                      setDefaultImageByCharacter((prev) => {
+                                        const next = new Map(prev);
+                                        next.set(selectedCharacter.id, result.data!);
+                                        return next;
+                                      });
+                                    }
+                                  } catch (err) {
+                                    console.error("Failed to set default image:", err);
+                                  }
+                                }}
+                              >
+                                Set Default Image
+                              </button>
+                            ) : null;
+                          })()}
+                        </>
                       ) : status.stage === "generating" ||
                         status.stage === "orchestrating" ||
                         status.stage === "sticker" ? (
@@ -4135,13 +5050,18 @@ function AssetImageGenScreen() {
                                     : "FINAL"}
                                 </span>
                               )}
-                              {meshIndex?.entries?.some(
-                                (entry) => entry.imagePath === result.imagePath && entry.isDefault
-                              ) && (
-                                <span className="asset-image-gen__mesh-badge default" style={{ position: "absolute", top: 32, right: 8 }}>
-                                  Default
-                                </span>
-                              )}
+                              {(() => {
+                                const hasDefaultMesh = meshIndex?.entries?.some(
+                                  (entry) => entry.imagePath === result.imagePath && entry.isDefault
+                                );
+                                const defaultImage = defaultImageByCharacter.get(selectedCharacter.id);
+                                const isDefaultImage = defaultImage?.imagePath === result.imagePath;
+                                return (hasDefaultMesh || isDefaultImage) ? (
+                                  <span className="asset-image-gen__mesh-badge default" style={{ position: "absolute", top: 32, right: 8 }}>
+                                    Default
+                                  </span>
+                                ) : null;
+                              })()}
                               <div className="asset-image-gen__image-card-time">
                                 {new Date(result.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                               </div>
@@ -4553,11 +5473,18 @@ function AssetImageGenScreen() {
                 className="asset-image-gen__btn"
                 onClick={async () => {
                   const step = pipelineConfirm.step;
+                  const count = step === "image" ? imageGenCount : 1;
                   setPipelineConfirm(null);
-                  await handlePipelineOnlyStep(step, imageBackend);
+                  // Use queue system for image generation (non-blocking)
+                  if (step === "image") {
+                    await handleQueueImageGeneration(imageBackend, count);
+                  } else {
+                    await handlePipelineOnlyStep(step, imageBackend, count);
+                  }
                 }}
               >
                 Only {PIPELINE_STEP_LABELS[pipelineConfirm.step]}
+                {pipelineConfirm.step === "image" && imageGenCount > 1 && ` (${imageGenCount}x)`}
               </button>
               <button
                 className="asset-image-gen__btn asset-image-gen__btn--primary"

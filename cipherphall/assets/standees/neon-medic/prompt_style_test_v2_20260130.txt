@@ -1,0 +1,17 @@
+Single chibi cyberpunk character, Neon Medic — compassionate street medic netrunner. Chibi proportions: oversized head (40–45% of body height), compact sturdy body, NOT elongated. Full-body clean cutout on transparent alpha background.
+
+CHARACTER: Youthful stylized features, short silver-white hair swept back with slight undercut, alert determined expression with calm compassionate eyes, slight furrowed brow. White medical coat with structured shoulders and short tails over fitted dark tactical under-suit; neon cyan/lime piping along lapels, cuffs, and hem. Utility belt with small med pouches, reinforced tactical boots with neon edge detail. Carries a compact glowing injector tool (cyan core, lime indicator) in one raised hand as if about to administer; other hand holds a small holo tablet showing abstract vitals UI shapes.
+
+ART STYLE — CRITICAL: Thick bold ink outlines (2-3px weight at print scale). Heavy linework defining every shape — clothing folds, buckle edges, pouch flaps, boot treads, device panels. High-contrast anime cel-shading with deep shadows in clothing creases and under the coat; dramatic rim lighting separating dark layers from light. Sharp angular shape language — no soft edges, no rounded blob shapes. Crisp hard-edged highlights on metal and plastic surfaces. Style reference: detailed anime gacha character art, Arknights/Girls' Frontline chibi quality, NOT soft storybook illustration, NOT flat vector art, NOT watercolor.
+
+GEAR DENSITY — CRITICAL: Visible tactical details — buckles on the utility belt, individual pouch flaps with snap closures, seam lines on the tactical suit, structured shoulder panels on the coat, reinforced toe caps on boots, small wrist comm band. The coat should have visible panel construction and stitching detail at the hem. Every accessory should be individually articulated, not smoothed into blobs.
+
+SHADING: Deep cel-shading with at minimum 3 value levels per surface (highlight, mid, deep shadow). Strong cast shadows from the coat onto legs, from the raised arm onto torso. Crisp shadow edges, no soft gradients or airbrush feel. Neon emissive glow from injector and holo tablet strictly contained within silhouette — cyan and lime glow with small bright core, controlled falloff, no bloom bleed.
+
+POSE: Standing ready, weight balanced, feet planted. One hand raised presenting the glowing injector tool. Other hand holding holo tablet angled toward camera. Slight 3/4 turn for depth.
+
+COMPOSITION: Vertical character sheet, full body visible head-to-toe, centered with padding. Single character only. No environment, no floor, no ground plane, no cast shadows on ground, no background elements.
+
+PALETTE: Primary clean white coat; secondary cool grays/charcoal tactical layers; accent cyan (#00E5FF) and lime (#76FF03) neon trim and device glow; warm skin tones for contrast.
+
+AVOID: No soft watercolor style, no storybook illustration feel, no pastel shading, no flat even lighting, no thin wispy lines, no simplified blob shapes, no low-detail gear, no smooth featureless surfaces. No background, no environment, no floor, no fog, no particles outside silhouette, no bloom spill, no text/logos/watermarks, no extra characters, no cropped body parts.

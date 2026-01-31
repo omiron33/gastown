@@ -47,8 +47,9 @@ export type InteractableDefinition = {
   scene?: SceneId;
 };
 
-// City grid spawn - matching Blender layout
-export const HUB_SPAWN: [number, number, number] = [-16, 0.5, -16];
+// City grid spawn - matching HUB_PLAYER_SPAWN hex { q: -4, r: -3 }
+// Calculated via hexToWorld with HEX_SIZE=1.0
+export const HUB_SPAWN: [number, number, number] = [-9.526279441628825, 0.5, -4.5];
 export const DISTRICT_SPAWN: [number, number, number] = [0, 0.5, 15];
 
 export const HUB_POIS: InteractableDefinition[] = [

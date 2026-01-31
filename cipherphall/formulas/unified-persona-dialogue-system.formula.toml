@@ -1,0 +1,95 @@
+name = "unified-persona-dialogue-system"
+type = "workflow"
+status = "planned"
+
+[meta]
+owner = "mayor"
+origin = "boss-directed"
+merge_policy = "merge-ok"
+plan_ref = "plans/unified-persona-dialogue-system-plan.md"
+priority = 2
+supersedes = ["dialog-system", "agent-chatter-water-cooler", "agent-council-consensus", "agent-persona-system"]
+
+[[phase]]
+name = "Phase 1: Unified Persona Schema"
+description = "One persona format for agents + NPCs. Extend ConciergePersona, create agent/NPC JSON files, update loader."
+
+[[phase.step]]
+name = "Extend persona types with UnifiedPersona"
+run = "Add agentRole, hierarchyLevel, canChatterWith, NPC fields to src/types/persona.ts"
+
+[[phase.step]]
+name = "Create agent persona JSON files"
+run = "mayor.json, deacon.json, witness-cipherphall.json, polecat-template.json in assets/personas/agents/"
+
+[[phase.step]]
+name = "Create NPC persona JSON files"
+run = "rook-vance.json (dual role), lira-voss.json, jax-chrome.json, etc. in assets/personas/npcs/"
+
+[[phase.step]]
+name = "Update personaLoader.ts"
+run = "loadAgentPersona(), loadNpcPersona(), bridge NpcData to UnifiedPersona"
+
+[[phase]]
+name = "Phase 2: Complete Dialog System (parallel with Phase 3)"
+description = "Finish partially-built dialog system: content, styling, quest integration, persistence, NPC routing."
+
+[[phase.step]]
+name = "Author dialog trees + persona-driven generation"
+run = "5+ NPCs with branching content in assets/dialogs/"
+
+[[phase.step]]
+name = "Complete UI styling + NPC dialog routing"
+run = "Cyberpunk theme, dialogRouter.ts, wire StandeeEntity POI to dialog"
+
+[[phase.step]]
+name = "Quest integration + persistence"
+run = "DialogEffect -> quest system, save/load via Tauri to omi-db"
+
+[[phase]]
+name = "Phase 3: Agent Chatter Engine (parallel with Phase 2)"
+description = "Idle-time agent dialogue. Hierarchy-aware, cheap model, mail-stored, Discord-posted."
+
+[[phase.step]]
+name = "Build chatter engine + topic seeding"
+run = "chatter_engine.py, topic_seeds.py in ~/clawd/scripts/agent_chatter/"
+
+[[phase.step]]
+name = "Build storage + Discord routing"
+run = "chatter_store.py, mail threads tagged #chatter, post to #the-bar"
+
+[[phase.step]]
+name = "Create cron + rate limiting"
+run = "agent-chatter-idle cron, every 3h 8am-11pm CT, daily cap 5-10 exchanges"
+
+[[phase]]
+name = "Phase 4: Agent Intercepts Terminal"
+description = "Diegetic bridge — agent chatter readable as hacked comms in-game."
+
+[[phase.step]]
+name = "Create AgentInterceptsScreen + Rust backend"
+run = "Terminal app, scanline aesthetic, load_chatter_archive command, quest hooks"
+
+[[phase]]
+name = "Phase 5: Council Consensus"
+description = "Advisory warnings from agents. Never blocks. Casual override."
+
+[[phase.step]]
+name = "Concern schema + raising + routing"
+run = "Structured CONCERN output, parse, route through Rook, post to #signal-wire"
+
+[[phase]]
+name = "Phase 6: Memory Unification"
+description = "One persistence layer for persona memory, chatter, dialog state, concerns."
+
+[[phase.step]]
+name = "Extend memoryTracker + beads integration + cross-system sharing"
+run = "Dialog choices feed chatter, concerns feed NPC dialog, chatter feeds dialog options"
+
+[[phase]]
+name = "Phase 7: Integration Testing"
+description = "E2E validation across all systems."
+
+[[phase.step]]
+name = "Walk-through, hierarchy, token budget, persistence, performance tests"
+run = "Full test suite across dialog, chatter, intercepts, council, memory"

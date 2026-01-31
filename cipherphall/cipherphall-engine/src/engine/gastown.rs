@@ -115,6 +115,16 @@ impl GastownBackend {
     }
 
     pub fn rig_name(&self) -> Option<String> {
+        // Only return a rig name if we're actually in a rig (has .beads/)
+        if !self.config.rig_root.join(".beads").is_dir() {
+            return None;
+        }
+        // Don't treat the town root itself as a rig
+        if let Some(town_root) = &self.config.town_root {
+            if self.config.rig_root == *town_root {
+                return None;
+            }
+        }
         self.config
             .rig_root
             .file_name()
@@ -945,6 +955,47 @@ impl GastownBackend {
         Ok(Some(parse_witness_status(&value)))
     }
 
+    /// Get the operational status for a specific rig (parked/docked/operational).
+    /// Parses text output from `gt rig status <rig>`.
+    pub fn rig_operational_status(&self, rig_name: &str) -> RigOperationalStatus {
+        let output = self.run_gt_json(&["rig", "status", rig_name]);
+        match output {
+            Ok(raw) => parse_rig_operational_status(&raw),
+            Err(_) => RigOperationalStatus::Operational, // Default to operational on error
+        }
+    }
+
+    /// Get operational statuses for all rigs in the town.
+    /// Returns a map from rig name to status.
+    pub fn all_rig_statuses(&self) -> std::collections::HashMap<String, RigOperationalStatus> {
+        let mut statuses = std::collections::HashMap::new();
+
+        // Get list of rigs from rigs.json
+        if let Some(root) = &self.config.town_root {
+            let rigs_path = root.join("mayor").join("rigs.json");
+            if let Ok(contents) = fs::read_to_string(&rigs_path) {
+                if let Ok(value) = serde_json::from_str::<Value>(&contents) {
+                    if let Some(rigs) = value.get("rigs").and_then(|v| v.as_object()) {
+                        for rig_name in rigs.keys() {
+                            let status = self.rig_operational_status(rig_name);
+                            statuses.insert(rig_name.clone(), status);
+                        }
+                    }
+                }
+            }
+        }
+
+        // Also check current rig if not already in list
+        if let Some(rig_name) = self.rig_name() {
+            if !statuses.contains_key(&rig_name) {
+                let status = self.rig_operational_status(&rig_name);
+                statuses.insert(rig_name, status);
+            }
+        }
+
+        statuses
+    }
+
     pub fn town_log(&self, limit: usize) -> Result<Vec<String>> {
         let limit = limit.max(1);
         let limit_string = limit.to_string();
@@ -1586,6 +1637,26 @@ impl GastownBackend {
     }
 }
 
+/// Parse the operational status from `gt rig status <rig>` text output.
+/// Looks for lines like "Status: OPERATIONAL" or "Status: PARKED (local)" or "Status: DOCKED".
+fn parse_rig_operational_status(raw: &str) -> RigOperationalStatus {
+    for line in raw.lines() {
+        let trimmed = line.trim();
+        if let Some(value) = trimmed.strip_prefix("Status:") {
+            let status_str = value.trim().to_uppercase();
+            if status_str.starts_with("PARKED") {
+                return RigOperationalStatus::Parked;
+            } else if status_str.starts_with("DOCKED") {
+                return RigOperationalStatus::Docked;
+            }
+            // OPERATIONAL or anything else defaults to operational
+            return RigOperationalStatus::Operational;
+        }
+    }
+    // Default to operational if no status line found
+    RigOperationalStatus::Operational
+}
+
 fn parse_boot_status(raw: &str) -> BootStatus {
     let mut status = BootStatus::default();
 
@@ -1967,6 +2038,53 @@ impl TownRoster {
     pub fn total_agents(&self) -> usize {
         self.town_agents.len() + self.rig_agents.len()
     }
+
+    /// Update rig statuses from a map of rig name to operational status.
+    pub fn update_rig_statuses(&mut self, statuses: &std::collections::HashMap<String, RigOperationalStatus>) {
+        for rig in &mut self.rig_summaries {
+            if let Some(status) = statuses.get(&rig.name) {
+                rig.status = *status;
+            }
+        }
+    }
+
+    /// Get active (non-paused) rig summaries.
+    pub fn active_rigs(&self) -> Vec<&RigSummary> {
+        self.rig_summaries.iter().filter(|r| !r.status.is_paused()).collect()
+    }
+
+    /// Get paused (parked or docked) rig summaries.
+    pub fn paused_rigs(&self) -> Vec<&RigSummary> {
+        self.rig_summaries.iter().filter(|r| r.status.is_paused()).collect()
+    }
+}
+
+/// Rig operational status
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum RigOperationalStatus {
+    /// Rig is operational (running or ready to run)
+    #[default]
+    Operational,
+    /// Rig is parked (local/ephemeral, daemon won't auto-restart)
+    Parked,
+    /// Rig is docked (global/persistent across clones)
+    Docked,
+}
+
+impl RigOperationalStatus {
+    /// Check if rig is paused (parked or docked)
+    pub fn is_paused(&self) -> bool {
+        matches!(self, RigOperationalStatus::Parked | RigOperationalStatus::Docked)
+    }
+
+    /// Get display label
+    pub fn label(&self) -> &'static str {
+        match self {
+            RigOperationalStatus::Operational => "operational",
+            RigOperationalStatus::Parked => "parked",
+            RigOperationalStatus::Docked => "docked",
+        }
+    }
 }
 
 #[derive(Debug, Clone)]
@@ -1976,6 +2094,7 @@ pub struct RigSummary {
     pub crew_count: u32,
     pub has_witness: bool,
     pub has_refinery: bool,
+    pub status: RigOperationalStatus,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -2078,6 +2197,7 @@ impl From<TownStatus> for TownRoster {
                 crew_count: rig.crew_count,
                 has_witness: rig.has_witness,
                 has_refinery: rig.has_refinery,
+                status: RigOperationalStatus::Operational, // Default, will be updated later
             });
         }
 

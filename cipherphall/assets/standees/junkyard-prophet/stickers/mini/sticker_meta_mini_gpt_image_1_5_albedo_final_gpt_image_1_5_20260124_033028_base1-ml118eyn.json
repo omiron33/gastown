@@ -1,0 +1,18 @@
+{
+  "characterId": "junkyard-prophet",
+  "generatedAt": "2026-01-30T15:23:13.081915+00:00",
+  "prompt": "Hexagon badge sticker (strict 6-sided) for JUNKYARD PROPHET. Theme: cyberpunk salvager mystic, Shadowrun-tinged techno-shaman, miracle-maker from scrap, urban junk halo, street prophet inventor. Palette: matte gunmetal + dirty steel base, rust orange primary accents (#C85A2A), acid green energy accents (#A8FF2A), soot black shadows (#0B0D10), warning yellow micro-highlights (#F6D24A), subtle violet void glow (#7A3CFF) used sparingly. Frame: strict regular hexagon badge, pointy-top orientation (vertex at 12 and 6 o'clock), double-frame with chamfered inner rim; outer rim looks like welded scrap metal plates with small bolt heads; thin circuit-trace inlay running along inner rim. Nameplate: integrated bottom vertex nameplate: a narrow trapezoid panel that follows the lower hex edges, riveted corners, rust-orange enamel fill with acid-green tick marks; centered text, high contrast, no tiny subtext. Font: condensed techno-sans with slight rune-like cuts, high legibility, sharp terminals with 2-layer outline: off-white inner stroke + soot-black outer stroke, tiny acid-green edge glow, light emboss for depth. Background: dark brushed metal gradient with faint diagonal grind marks; subtle trash-stencil pattern at 10% opacity; center portrait window reserved as clean cutout area with a thin inner glow. Gender presentation: mixed. Variation: welded-scrap double-rim with circuit inlay + rune-cut techno condensed type + rust/acid energy sparks. Shape constraint: strict regular hexagon only (6 sides), no octagon, no rounded badge, no circle, no shield. Orientation: pointy-top hexagon, single vertex at 12 and 6 o'clock (point at bottom), aligned to vertical axis; no flat top/bottom. Keep all art inside the hex frame with a clean margin. Motifs: augmented-reality sigils projected from the gadget, tiny holographic hex-grid fragments, hazard glyphs, micro circuit traces, junkyard talisman beads. Effects: acid-green electrical sparks from a cobbled gadget; subtle violet edge aura behind the top vertex like a mystical halo; small ember flecks in rust orange along the frame welds. Composition: center reserved for portrait insert; frame weight slightly heavier at bottom vertex to anchor nameplate; keep interior negative space clean so portrait reads; place sparks and AR sigils away from the nameplate for readability at small sizes. Avoid: blurry or pixelated text, illegible nameplate, low-contrast lettering, tiny microtext, clutter crossing the nameplate, octagon/rounded badge/circle/shield shapes, flat-top hex, mis-rotated hex (must be pointy-top with vertices at 12/6), bottom edge flattened, warped or irregular hex sides, photorealism, real-world logos/brands/trademarks, watermark, overly busy background, excessive glow that hides edges; also avoid octagon, rounded corners, extra edges, circle, shield, flat-top hex, mis-rotation",
+  "promptLength": 2862,
+  "method": "openai-api",
+  "backend": "openai",
+  "model": "gpt-image-1.5",
+  "quality": "low",
+  "size": "1024x1024",
+  "revisedPrompt": null,
+  "sourceImagePath": "/Users/shanefisher/Code/gt/cipherphall/assets/standees/junkyard-prophet/albedo_final_gpt_image_1_5_20260124_033028.png",
+  "variantTag": "base1-ml118eyn",
+  "tier": "mini",
+  "nsfw_level": "sfw",
+  "background": "opaque",
+  "output_format": "png"
+}

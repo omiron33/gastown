@@ -125,11 +125,70 @@ GitHub Action automatically creates issues from plans in the fork.
 - [Welcome to Gas Town (Medium)](https://steve-yegge.medium.com/welcome-to-gas-town-4f25ee16dd04)
 - [Fork CLAUDE.md](../../gt-cli-source/CLAUDE.md)
 
+## Rig Management
+
+Rigs are project containers that manage repositories and their agents.
+
+### Creating a Rig
+
+```bash
+# From existing local repo
+gt rig create my-project /path/to/repo --prefix mp
+
+# With Claude support files
+gt rig create my-project /path/to/repo --prefix mp --with-claude
+
+# Preview without creating
+gt rig create my-project /path/to/repo --prefix mp --dry-run
+```
+
+### Health & Maintenance
+
+```bash
+# List rigs with health status
+gt rig list
+
+# Validate rig structure
+gt rig validate my-project
+
+# Repair broken rig
+gt rig repair my-project --dry-run  # Preview
+gt rig repair my-project --force    # Auto-fix
+```
+
+### Rig Lifecycle
+
+```bash
+gt rig boot my-project      # Start witness + refinery
+gt rig shutdown my-project  # Stop all agents
+gt rig restart my-project   # Reboot agents
+```
+
+See `docs/rig-onboarding.md` for complete documentation.
+
 ## Concierge Mode
 
 **If you are spawned as a concierge, activate `/concierge` immediately.**
 
-**Claude is the primary platform.** Gastown, agents, and concierge operations run on Claude. Codex support is beta.
+**Both Claude and Codex are supported.** See `docs/concierge-parity.md` for switching between them.
+
+### Codex Beta Support
+
+Codex can run as concierge with full parity. Known differences and troubleshooting: `docs/codex-beta-issues.md`
+
+**Quick switch:**
+```bash
+# Claude
+claude && /concierge
+
+# Codex
+codex && /concierge
+```
+
+**Validate Codex setup:**
+```bash
+./scripts/validate-codex-concierge.sh
+```
 
 ### What Concierge Mode Means
 

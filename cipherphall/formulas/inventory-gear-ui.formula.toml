@@ -174,8 +174,8 @@ Acceptance Criteria:
 - Phase header updated with checkmark
 """
 [[steps]]
-id = "gate-build"
-title = "Gate: Build Check"
+id = "gate-build-final"
+title = "Gate: Final Build Check"
 needs = ["phase-9"]
 description = "Verify build passes before continuing"
 

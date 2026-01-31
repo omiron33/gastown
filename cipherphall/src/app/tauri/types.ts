@@ -143,7 +143,7 @@ export type ImageGenerationInput = {
   background: string;
   output_format: string;
   output_compression?: number | null;
-  backend?: "openai" | "comfyui" | null;
+  backend?: "openai" | "comfyui" | "gemini" | null;
   /** Number of images to generate (1-4, default 1) */
   n?: number | null;
 };

@@ -66,6 +66,35 @@ class StandeeConfig:
     EDGE_PBR_NAME = "PBR_Cardboard_Edge_Realistic"
     EDGE_PBR_ASSET = "Cardboard_Edge_Realistic"
     EDGE_PBR_SCALE = 0.5
+
+    # ─── World Scale Constants ─────────────────────────────────────
+    # Canonical: 1 hex = 4 feet diameter (flat-to-flat)
+    # These mirror src/app/world/worldScale.ts
+    HEX_SIZE_WU = 1.0
+    HEX_WIDTH_WU = math.sqrt(3) * HEX_SIZE_WU  # ~1.732
+    HEX_DIAMETER_FEET = 4.0
+    WU_PER_FOOT = HEX_WIDTH_WU / HEX_DIAMETER_FEET  # ~0.433
+
+    # Per-asset-type target dimensions (world units)
+    ASSET_TARGET_HEIGHTS = {
+        'character_small':  3.5 * WU_PER_FOOT,   # ~1.52 WU
+        'character_medium': 5.5 * WU_PER_FOOT,   # ~2.38 WU
+        'character_large':  8.0 * WU_PER_FOOT,   # ~3.46 WU
+        'building_small':   10.0 * WU_PER_FOOT,  # ~4.33 WU
+        'building_medium':  20.0 * WU_PER_FOOT,  # ~8.66 WU
+        'building_large':   30.0 * WU_PER_FOOT,  # ~13.0 WU
+    }
+
+    ASSET_TARGET_WIDTHS = {
+        'character_small':  HEX_WIDTH_WU * 0.6,   # ~1.04 WU
+        'character_medium': HEX_WIDTH_WU * 0.85,  # ~1.47 WU
+        'character_large':  HEX_WIDTH_WU,          # ~1.73 WU
+        'building_small':   HEX_WIDTH_WU,          # ~1.73 WU
+        'building_medium':  HEX_WIDTH_WU * 2,      # ~3.46 WU
+        'building_large':   HEX_WIDTH_WU * 3,      # ~5.20 WU
+    }
+
+    # Legacy dimensions (kept for backward compatibility with existing GLBs)
     DEFAULT_HEIGHT = 1.0
     # Default slab thickness matches Card_Slab (and tech-shaman) GLB thickness.
     DEFAULT_THICKNESS = 0.0502

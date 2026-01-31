@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "generated_at": "2026-01-21T05:30:00Z",
   "schema_version": "standee-v1",
-  "total_assets": 57,
+  "total_assets": 58,
   "size_classes": {
     "XS": { "world_size_m": 0.5, "hex_footprint": "1x", "examples": "small props, drones" },
     "S": { "world_size_m": 1.0, "hex_footprint": "1x", "examples": "kiosks, terminals" },
@@ -765,6 +765,19 @@
       "variants": 2,
       "variant_notes": "threat level",
       "interaction_tags": ["marker"],
+      "hex_footprint": "1x",
+      "edge_style": "honeycomb"
+    },
+    {
+      "id": "rook-vance",
+      "display_name": "Rook Vance",
+      "category": "character",
+      "size_class": "M",
+      "pose_silhouette": "composed stance, holo-slate in hand",
+      "prompt_core": "grizzled human male fixer, late-50s, salt-and-pepper hair, worn utilitarian jacket, cybernetic forearm, slight smirk",
+      "variants": 1,
+      "variant_notes": "canonical version — generated 2026-01-30",
+      "interaction_tags": ["quest", "vendor"],
       "hex_footprint": "1x",
       "edge_style": "honeycomb"
     }

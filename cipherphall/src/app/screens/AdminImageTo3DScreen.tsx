@@ -1515,6 +1515,7 @@ const AdminImageTo3DScreen = () => {
                 >
                   <option value="openai">OpenAI (gpt-image-1.5)</option>
                   <option value="comfyui">Local (ComfyUI)</option>
+                  <option value="gemini">Gemini (gemini-3-pro)</option>
                 </select>
                 <select
                   value={generateCategory}

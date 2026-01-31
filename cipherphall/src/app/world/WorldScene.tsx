@@ -18,11 +18,12 @@ import { AssetEntry } from "../assets/manifest";
 import { loadAssetManifest, loadAssetsWithPoiMapping } from "../assets/assetLoader";
 import { LootCrateView, ProgressionView, WorldEntityView, WorldLayoutView } from "../state/types";
 import FallbackMesh, { type FallbackKind } from "./FallbackMesh";
-import IsometricCamera from "./IsometricCamera";
+import IsometricCamera, { type IsometricCameraRef } from "./IsometricCamera";
 import FirstPersonCamera from "./FirstPersonCamera";
 import CyberdeckScreen from "./CyberdeckScreen";
 import HubCyberdeckFrame from "./HubCyberdeckFrame";
-import { HubBoardScene, type HubBoardSceneRef } from "./HubBoardScene";
+import { HubBoardScene, type HubBoardSceneRef, HUB_NPC_SPAWNS } from "./HubBoardScene";
+import { HUB_PLAYER_SPAWN } from "./boards/hubBoardDefinition";
 import HubBoardHUD from "./HubBoardHUD";
 import {
   StandeeEntity,
@@ -33,6 +34,7 @@ import {
   type StandeeEntityRef,
   type EntityAnimationState,
 } from "./StandeeEntity";
+import { PlayerWithGear } from "./PlayerWithGear";
 import {
   HexMovementController,
   type HexMovementControllerRef,
@@ -46,16 +48,11 @@ import {
 } from "./movement/types";
 import { worldToHex, hexToWorld } from "../combat/grid/hexGrid";
 import type { HexCoord, HexPosition } from "../combat/types";
+import { useHexWorld } from "./hex/useHexWorld";
 
-// Feature flag for Card Hunter standee rendering (set to true to enable)
-const USE_STANDEE_RENDERING = true;
-
-// Feature flag for hex-based movement (only applies when USE_STANDEE_RENDERING is true)
-const USE_HEX_MOVEMENT = true;
-
-// Feature flag for Card Hunter-style diorama board (Phase 7)
-// When true, uses DioramaBoard with hex grid instead of HubGridFloor/HubCityGeometry
-const USE_DIORAMA_BOARD = true; // Set to true to enable Phase 7 hub board
+// Hex rendering is now the only path (Phase 6 complete)
+// Old feature flags removed: USE_STANDEE_RENDERING, USE_HEX_MOVEMENT, USE_DIORAMA_BOARD
+// All were true and old code paths have been removed.
 import {
   HUB_GATES,
   HUB_NPCS,
@@ -433,48 +430,6 @@ const FollowCamera = ({
   return null;
 };
 
-const MissionBoardBeacon = ({
-  enabled,
-  position,
-}: {
-  enabled: boolean;
-  position: [number, number, number];
-}) => {
-  const groupRef = useRef<Group | null>(null);
-  const lightRef = useRef<PointLight | null>(null);
-
-  useFrame(({ clock }) => {
-    if (!groupRef.current) {
-      return;
-    }
-    const t = clock.getElapsedTime();
-    const bounce = Math.sin(t * 2.1) * 0.35;
-    groupRef.current.position.set(position[0], 2.6 + bounce, position[2]);
-    if (lightRef.current) {
-      lightRef.current.intensity = enabled ? 1.4 : 0.8;
-    }
-  });
-
-  return (
-    <group ref={groupRef}>
-      <pointLight
-        ref={lightRef}
-        color={enabled ? "#9be6ff" : "#6fb9d0"}
-        intensity={enabled ? 1.4 : 0.8}
-        distance={8}
-        decay={2}
-      />
-      <mesh>
-        <sphereGeometry args={[0.08, 16, 16]} />
-        <meshStandardMaterial
-          emissive={enabled ? "#9be6ff" : "#6fb9d0"}
-          emissiveIntensity={1.6}
-          color={enabled ? "#9be6ff" : "#6fb9d0"}
-        />
-      </mesh>
-    </group>
-  );
-};
 
 const markerColor = (entity: WorldEntityView) => {
   const markerType =
@@ -534,7 +489,7 @@ const ASSET_ALIASES: Record<string, string> = {
   term_vendor: "ast_096f8e4d",
   term_agent_ops: "ast_096f8e4d",
   npc_runner: "ast_672c77d7", // npc_yard_runner_a
-  npc_rook: "ast_fd06d351", // npc_rook_vance_a
+  npc_rook: "ast_5d66af4f", // standee_rook-vance (pipeline standee)
   npc_lira: "ast_d24367d2", // npc_lira (from Tripo)
   npc_nullavatar: "ast_165d2551", // npc_null_avatar (from Tripo)
   gate_repo: "ast_c6bea7e9", // qtr_cyberpunk_door_a
@@ -1430,9 +1385,9 @@ const HubCityGeometry = ({
         return (
         <group key={`streetlight-${i}`} position={lightPos}>
           <pointLight
-            color={i % 2 === 0 ? "#00ffff" : "#ff00ff"}
-            intensity={0.8}
-            distance={12}
+            color="#ffe8cc"
+            intensity={0.5}
+            distance={10}
             position={[0, 3, 0]}
           />
           <Suspense fallback={null}>
@@ -1980,7 +1935,7 @@ const SceneDressing = ({ scene }: { scene: SceneId }) => {
             </group>
           ))}
           {/* Central area ambient light */}
-          <pointLight position={[0, 10, 0]} color="#9be6ff" intensity={1.5} distance={40} />
+          <pointLight position={[0, 10, 0]} color="#ffffff" intensity={0.8} distance={40} />
         </>
       ) : (
         <>
@@ -2076,7 +2031,9 @@ const WorldScene = ({
   // Store refs to editable objects for TransformControls
   const editableRefs = useRef<Map<string, Group>>(new Map());
   const playerRef = useRef<Object3D | null>(null);
-  const playerPosition = useRef(new Vector3(0, 0.6, 0));
+  // Initialize player position to match HUB_PLAYER_SPAWN hex
+  const initialSpawnWorld = hexToWorld(HUB_PLAYER_SPAWN);
+  const playerPosition = useRef(new Vector3(initialSpawnWorld.x, 0.6, initialSpawnWorld.z));
   const playerTarget = useRef<Vector3 | null>(null);
   const lastMoveDir = useRef(new Vector3(0, 0, 1));
   const positionDirty = useRef(false);
@@ -2084,10 +2041,12 @@ const WorldScene = ({
   const [cameraMode, setCameraMode] = useState<CameraMode>("follow");
   // Camera-relative movement: arrow keys move relative to camera view (default: on)
   const [cameraRelativeMovement, setCameraRelativeMovement] = useState(true);
+  // Hub map overlay toggle (M key)
+  const [showHubMap, setShowHubMap] = useState(false);
   // Force isometric for diorama board hub view
   const effectiveCameraMode: CameraMode =
     mode === "terminal" ? "firstperson"
-    : (USE_DIORAMA_BOARD && activeScene === "hub") ? "isometric"
+    : activeScene === "hub" ? "isometric"
     : cameraMode;
   const returnPositionRef = useRef<Vector3 | null>(null);
   const playerAnimState = useRef<CharacterAnimState>("idle");
@@ -2106,16 +2065,35 @@ const WorldScene = ({
   const jumpQueued = useRef(false);
   const verticalVelocity = useRef(0);
 
+  // Camera ref for imperative focus control
+  const isoCameraRef = useRef<IsometricCameraRef>(null);
+
   // Hex movement system refs (Card Hunter style)
   const hexMovementRef = useRef<HexMovementControllerRef>(null);
-  const playerHex = useRef<HexCoord>({ q: 0, r: 0 });
+  const playerHex = useRef<HexCoord>(HUB_PLAYER_SPAWN);
   const hexFacing = useRef<number>(0);
 
   // Hub bounds for hex movement (size 25 = 51x51 hex grid)
-  const hubBounds = useMemo<HubGridBounds>(() => createHubBounds(25), []);
+  const hubBounds = useMemo<HubGridBounds>(() => createHubBounds(12), []);
 
-  // Whether to use hex-based movement
-  const useHexMovement = USE_STANDEE_RENDERING && USE_HEX_MOVEMENT;
+  // Hex world integration hook (Phase 5) - wires movement, state, POIs, events
+  const hexWorld = useHexWorld({
+    enabled: mode === "world" && !editMode.enabled,
+    scene: activeScene,
+    movementRef: hexMovementRef,
+    cameraYawRef: cameraRelativeMovement ? cameraYaw : undefined,
+    onActivatePoi: (poi) => {
+      // Notify of nearby POI for interaction prompt (not auto-activate)
+      // Player must press E/Enter or click to activate
+    },
+    onSceneTransition: (targetScene, spawnHex) => {
+      if (targetScene === "hub") {
+        setActiveScene("hub");
+      } else {
+        setActiveScene(targetScene);
+      }
+    },
+  });
 
   useEffect(() => {
     let mounted = true;
@@ -2297,25 +2275,8 @@ const WorldScene = ({
     return buildInteriorColliders(activeScene);
   }, [activeScene]);
 
-  const cameraBounds = useMemo(() => {
-    // Use tighter bounds for diorama board view (9x7 hex grid)
-    if (USE_DIORAMA_BOARD && activeScene === "hub") {
-      return {
-        minX: -8,
-        maxX: 8,
-        minZ: -6,
-        maxZ: 6,
-      };
-    }
-    const bounds = sceneBounds[activeScene];
-    const padding = activeScene === "hub" ? 1.5 : 1.0;
-    return {
-      minX: bounds.minX + padding,
-      maxX: bounds.maxX - padding,
-      minZ: bounds.minZ + padding,
-      maxZ: bounds.maxZ - padding,
-    };
-  }, [activeScene]);
+  // Camera is unbounded — free pan in all directions
+  const cameraBounds = null;
 
   const allowPositionPersist = activeScene === "hub";
 
@@ -2605,8 +2566,8 @@ const WorldScene = ({
         return;
       }
 
-      // Hex-based movement with arrow keys (Card Hunter style)
-      if (useHexMovement && !editMode.enabled) {
+      // Hex-based movement with arrow keys ONLY (WASD reserved for camera panning)
+      if (!editMode.enabled) {
         let hexDirection: WASDDirection | null = null;
         switch (event.code) {
           case "ArrowUp":
@@ -2624,31 +2585,14 @@ const WorldScene = ({
         }
         if (hexDirection) {
           event.preventDefault();
-          hexMovementRef.current?.moveInDirection(hexDirection);
+          hexWorld.handleWASD(hexDirection);
           return;
         }
       }
 
-      // Traditional continuous movement (fallback)
+      // WASD/QE reserved for camera (handled by IsometricCamera)
+      // Only handle non-camera keys here
       switch (event.code) {
-        case "KeyW":
-          inputState.current.forward = true;
-          break;
-        case "KeyS":
-          inputState.current.back = true;
-          break;
-        case "KeyA":
-          inputState.current.left = true;
-          break;
-        case "KeyD":
-          inputState.current.right = true;
-          break;
-        case "KeyQ":
-          inputState.current.rotateLeft = true;
-          break;
-        case "KeyE":
-          inputState.current.rotateRight = true;
-          break;
         case "Space":
           event.preventDefault();
           jumpQueued.current = true;
@@ -2659,9 +2603,16 @@ const WorldScene = ({
           break;
         case "KeyR":
           // Toggle camera-relative movement
-          if (USE_DIORAMA_BOARD && activeScene === "hub") {
+          if (activeScene === "hub") {
             event.preventDefault();
             setCameraRelativeMovement(prev => !prev);
+          }
+          break;
+        case "KeyM":
+          // Toggle hub map overlay
+          if (activeScene === "hub") {
+            event.preventDefault();
+            setShowHubMap(prev => !prev);
           }
           break;
         default:
@@ -2674,24 +2625,6 @@ const WorldScene = ({
         return;
       }
       switch (event.code) {
-        case "KeyW":
-          inputState.current.forward = false;
-          break;
-        case "KeyS":
-          inputState.current.back = false;
-          break;
-        case "KeyA":
-          inputState.current.left = false;
-          break;
-        case "KeyD":
-          inputState.current.right = false;
-          break;
-        case "KeyQ":
-          inputState.current.rotateLeft = false;
-          break;
-        case "KeyE":
-          inputState.current.rotateRight = false;
-          break;
         case "ShiftLeft":
         case "ShiftRight":
           inputState.current.sprint = false;
@@ -2805,15 +2738,9 @@ const WorldScene = ({
     }
     pendingActivation.current = null;
 
-    // Hex-based click-to-move (Card Hunter style)
-    if (useHexMovement) {
-      const targetHex = worldToHex({ x: point.x, y: point.y, z: point.z });
-      hexMovementRef.current?.moveToHex(targetHex);
-      return;
-    }
-
-    // Traditional continuous click-to-move (fallback)
-    playerTarget.current = clampToSceneBounds(point.clone().setY(baseHeight));
+    // Hex-based click-to-move
+    const targetHex = worldToHex({ x: point.x, y: point.y, z: point.z });
+    hexMovementRef.current?.moveToHex(targetHex);
   };
 
   // Hex movement callbacks
@@ -2840,7 +2767,10 @@ const WorldScene = ({
         z: worldPos.z,
       });
     }
-  }, [onPlayerPositionChange, baseHeight]);
+
+    // Forward to hex world integration (board state sync, POI check, events)
+    hexWorld.handleHexChange(hex);
+  }, [onPlayerPositionChange, baseHeight, hexWorld]);
 
   const handleHexMovementEvent = useCallback((event: MovementEvent) => {
     if (event.type === "path-start") {
@@ -2848,7 +2778,10 @@ const WorldScene = ({
     } else if (event.type === "path-end" || event.type === "path-cancelled") {
       playerAnimState.current = "idle";
     }
-  }, []);
+
+    // Forward to hex world event system
+    hexWorld.handleMovementEvent(event);
+  }, [hexWorld]);
 
   const handleInteractableClick = (entry: InteractableDefinition) => {
     if (mode !== "world" || editMode.enabled) {
@@ -2887,17 +2820,18 @@ const WorldScene = ({
       >
         <color attach="background" args={["#0f1216"]} />
         <fog attach="fog" args={["#0f1216", 15, 60]} />
-        <ambientLight intensity={isInterior ? 0.9 : 0.7} />
+        <ambientLight intensity={isInterior ? 1.0 : 1.1} color="#ffffff" />
         <directionalLight
           position={[12, 18, 6]}
-          intensity={isInterior ? 0.7 : 1.2}
+          intensity={isInterior ? 0.6 : 0.9}
+          color="#fff8f0"
           castShadow={false}
         />
-        {/* Secondary fill light for better ambient feel */}
+        {/* Secondary fill light - neutral for natural color rendering */}
         <directionalLight
           position={[-8, 10, -4]}
-          intensity={0.3}
-          color="#6080a0"
+          intensity={0.4}
+          color="#f0f0ff"
         />
         {isInterior && interiorConfig ? (
           <pointLight
@@ -2908,15 +2842,7 @@ const WorldScene = ({
             color={interiorConfig.light}
           />
         ) : null}
-        {activeScene === "hub" && missionBoard ? (
-          <MissionBoardBeacon
-            enabled={restrictToMissionBoard}
-            position={missionBoard.position}
-          />
-        ) : null}
         {activeScene === "hub" ? (
-          USE_DIORAMA_BOARD ? (
-            /* Card Hunter-style diorama board (Phase 7) */
             <HubBoardScene
               playerHex={playerHex.current}
               playerPosition={{
@@ -2924,16 +2850,24 @@ const WorldScene = ({
                 y: playerPosition.current.y,
                 z: playerPosition.current.z,
               }}
-              playerFacing={useHexMovement ? hexFacing.current : facingFromDirection({ x: lastMoveDir.current.x, z: lastMoveDir.current.z })}
+              playerFacing={hexFacing.current}
               playerAnimState={toEntityAnimState(playerAnimState.current)}
               playerVisible={effectiveCameraMode !== "firstperson"}
               onHexClick={(coord) => {
                 if (mode !== "world" || editMode.enabled) return;
-                hexMovementRef.current?.moveToHex(coord);
+                hexWorld.handleHexClick(coord);
+                // Center camera on clicked hex destination
+                const wp = hexToWorld(coord);
+                isoCameraRef.current?.focusOnPosition(wp);
               }}
               onNPCClick={(npcId) => {
                 if (mode !== "world" || editMode.enabled) return;
-                // Find NPC interactable and trigger interaction
+                // Focus camera on clicked NPC
+                const npcSpawn = HUB_NPC_SPAWNS.find((n) => n.id === npcId);
+                if (npcSpawn) {
+                  const wp = hexToWorld(npcSpawn.coord);
+                  isoCameraRef.current?.focusOnPosition(wp);
+                }
                 const npcEntry = interactables.find((e) => e.id === npcId);
                 if (npcEntry) {
                   handleInteractableClick(npcEntry);
@@ -2941,47 +2875,11 @@ const WorldScene = ({
               }}
               onPortalClick={(portalId, targetBoardId) => {
                 if (mode !== "world" || editMode.enabled) return;
-                // TODO: Implement combat board transition in Phase 8
                 console.log(`[HubBoard] Combat portal clicked: ${portalId} -> ${targetBoardId}`);
               }}
               showGrid={true}
               npcsInteractive={mode === "world" && !editMode.enabled}
             />
-          ) : (
-            /* Original hub rendering */
-            <>
-              <HubGridFloor />
-              <Suspense fallback={null}>
-                <HubProps />
-              </Suspense>
-              <HubCityGeometry
-                editMode={editMode}
-                editableRefs={editableRefs}
-                onEditSelect={handleEditSelect}
-                savedOverrides={savedOverrides}
-                onBuildingActivate={handleBuildingActivate}
-                interactionEnabled={mode === "world"}
-              />
-              {/* Invisible ground plane for click detection */}
-              <mesh
-                rotation={[-Math.PI / 2, 0, 0]}
-                position={[0, -0.01, 0]}
-                onPointerUp={(event) => {
-                  if (mode !== "world") {
-                    return;
-                  }
-                  if (event.button !== 0) {
-                    return;
-                  }
-                  event.stopPropagation();
-                  handleGroundClick(event.point);
-                }}
-              >
-                <planeGeometry args={[200, 200]} />
-                <meshStandardMaterial color="#0a0e12" transparent opacity={0} />
-              </mesh>
-            </>
-          )
         ) : (
           <>
             {INTERIOR_GLBS[activeScene] ? (
@@ -3029,13 +2927,13 @@ const WorldScene = ({
           </>
         )}
 
-        {/* Skip scene dressing when diorama board is active for hub */}
-        {!(USE_DIORAMA_BOARD && activeScene === "hub") && (
+        {/* Scene dressing for non-hub scenes (hub uses DioramaBoard) */}
+        {activeScene !== "hub" && (
           <SceneDressing scene={activeScene} />
         )}
 
-        {/* Skip old entity rendering when diorama board is active for hub */}
-        {!(USE_DIORAMA_BOARD && activeScene === "hub") && sceneEntities.map((entity) => {
+        {/* Entity rendering for non-hub scenes */}
+        {activeScene !== "hub" && sceneEntities.map((entity) => {
           const fallbackKind: FallbackKind =
             entity.type === "marker"
               ? "marker"
@@ -3071,8 +2969,8 @@ const WorldScene = ({
           );
         })}
 
-        {/* Skip old interactables when diorama board is active for hub */}
-        {!(USE_DIORAMA_BOARD && activeScene === "hub") && interactables.map((entry) => {
+        {/* Interactables for non-hub scenes */}
+        {activeScene !== "hub" && interactables.map((entry) => {
           const isHovered = hoveredId === entry.id;
           const isSelected = selectedId === entry.id;
           const isEditSelected = editMode.enabled && editMode.selectedId === entry.id;
@@ -3101,8 +2999,8 @@ const WorldScene = ({
           const override = savedOverrides.get(entry.id);
           const entryPosition = override?.position ?? entry.position;
 
-          // Use standee rendering for NPCs when enabled
-          const useStandeeForNPC = USE_STANDEE_RENDERING && entry.kind === "npc";
+          // Use standee rendering for NPCs
+          const useStandeeForNPC = entry.kind === "npc";
 
           return (
             <group
@@ -3214,48 +3112,18 @@ const WorldScene = ({
           />
         )}
 
-        {/* Hex-based movement controller (Card Hunter style) */}
-        {useHexMovement && (
-          <HexMovementController
-            ref={hexMovementRef}
-            initialHex={playerHex.current}
-            bounds={hubBounds}
-            enabled={mode === "world" && !editMode.enabled}
-            cameraYawRef={cameraRelativeMovement ? cameraYaw : undefined}
-            cameraMode={effectiveCameraMode === "isometric" ? "isometric" : "thirdperson"}
-            onPositionUpdate={handleHexPositionUpdate}
-            onHexChange={handleHexChange}
-            onEvent={handleHexMovementEvent}
-          />
-        )}
-
-        {/* Traditional continuous movement frame driver */}
-        {!useHexMovement && (
-          <WorldFrameDriver
-            mode={mode}
-            editModeEnabled={editMode.enabled}
-            playerRef={playerRef}
-            playerPosition={playerPosition}
-            playerTarget={playerTarget}
-            lastMoveDir={lastMoveDir}
-            animationState={playerAnimState}
-            interactPulse={playerInteractPulse}
-            inputState={inputState}
-            cameraYaw={cameraYaw}
-            jumpQueued={jumpQueued}
-            verticalVelocity={verticalVelocity}
-            baseHeight={baseHeight}
-            positionDirty={positionDirty}
-            pendingActivation={pendingActivation}
-            interactableMap={interactableMap}
-            colliders={colliders}
-            playerRadius={playerRadius}
-            clampToBounds={clampToSceneBounds}
-            allowPositionPersist={allowPositionPersist}
-            onPlayerPositionChange={onPlayerPositionChange}
-            onActivate={activate}
-          />
-        )}
+        {/* Hex-based movement controller */}
+        <HexMovementController
+          ref={hexMovementRef}
+          initialHex={playerHex.current}
+          bounds={hubBounds}
+          enabled={mode === "world" && !editMode.enabled}
+          cameraYawRef={cameraRelativeMovement ? cameraYaw : undefined}
+          cameraMode={effectiveCameraMode === "isometric" ? "isometric" : "thirdperson"}
+          onPositionUpdate={handleHexPositionUpdate}
+          onHexChange={handleHexChange}
+          onEvent={handleHexMovementEvent}
+        />
         {effectiveCameraMode === "firstperson" ? (
           <FirstPersonCamera
             mode={mode}
@@ -3273,6 +3141,7 @@ const WorldScene = ({
           />
         ) : (
           <IsometricCamera
+            ref={isoCameraRef}
             mode={mode}
             focusTarget={playerPosition}
             cameraBounds={cameraBounds}
@@ -3289,8 +3158,8 @@ const WorldScene = ({
           />
         ) : null}
 
-        {/* Cyberdeck frame for hub board view (Phase 7.5) */}
-        {USE_DIORAMA_BOARD && mode === "world" && activeScene === "hub" && (
+        {/* Cyberdeck frame for hub board view — toggled with M key */}
+        {mode === "world" && activeScene === "hub" && showHubMap && (
           <HubCyberdeckFrame
             locationName="Hub Plaza"
             locationSubtitle="Urban District"
@@ -3298,35 +3167,15 @@ const WorldScene = ({
           />
         )}
 
-        {/* Player rendering - toggle between 3D mesh and 2D standee */}
-        {/* Skip when using DioramaBoard for hub - player rendered inside HubBoardScene */}
-        {!(USE_DIORAMA_BOARD && activeScene === "hub") && (
-          USE_STANDEE_RENDERING ? (
-            <PlayerStandee
-              position={playerPosition.current}
-              facing={useHexMovement ? hexFacing.current : facingFromDirection({ x: lastMoveDir.current.x, z: lastMoveDir.current.z })}
-              animationState={toEntityAnimState(playerAnimState.current)}
-              visible={effectiveCameraMode !== "firstperson"}
-              tintColor="#7dd6d1"
-            />
-          ) : (
-            <>
-              <AssetMesh
-                ref={playerRef}
-                asset={playerAsset}
-                fallbackKind="player"
-                position={[playerPosition.current.x, playerPosition.current.y, playerPosition.current.z]}
-                scale={1}
-                color="#7dd6d1"
-                visible={effectiveCameraMode !== "firstperson"}
-              />
-              <CharacterAnimator
-                meshRef={playerRef}
-                stateRef={playerAnimState}
-                anchorPosition={playerPosition}
-              />
-            </>
-          )
+        {/* Player standee (non-hub scenes - hub player is inside HubBoardScene) */}
+        {activeScene !== "hub" && (
+          <PlayerWithGear
+            position={playerPosition.current}
+            facing={hexFacing.current}
+            animationState={toEntityAnimState(playerAnimState.current)}
+            visible={effectiveCameraMode !== "firstperson"}
+            tintColor="#7dd6d1"
+          />
         )}
 
         {import.meta.env.DEV ? <Stats /> : null}
@@ -3335,7 +3184,7 @@ const WorldScene = ({
       {mode === "world" && (
         <div className="world-scene__top-controls">
           {/* Hide camera toggle when diorama board is active - forced isometric */}
-          {!(USE_DIORAMA_BOARD && activeScene === "hub") && (
+          {activeScene !== "hub" && (
             <div className="world-scene__camera-toggle">
               <button
                 className={`camera-toggle-btn ${cameraMode === "follow" ? "camera-toggle-btn--active" : ""}`}
@@ -3361,7 +3210,7 @@ const WorldScene = ({
             </div>
           )}
           {/* Hide edit mode when diorama board is active */}
-          {!(USE_DIORAMA_BOARD && activeScene === "hub") && (
+          {activeScene !== "hub" && (
             <EditModeUI
               editMode={editMode}
               onToggleEdit={handleEditToggle}
@@ -3372,8 +3221,8 @@ const WorldScene = ({
           )}
         </div>
       )}
-      {/* Hub Board HUD - shown when diorama board is active */}
-      {USE_DIORAMA_BOARD && activeScene === "hub" && mode === "world" && (
+      {/* Hub Board HUD — toggled with M key, bottom-right minimap overlay */}
+      {activeScene === "hub" && mode === "world" && showHubMap && (
         <HubBoardHUD
           playerPosition={{
             x: playerPosition.current.x,

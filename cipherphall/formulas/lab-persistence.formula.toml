@@ -1,0 +1,45 @@
+[formula]
+name = "lab-persistence"
+version = "1.0.0"
+status = "now"
+priority = 100
+
+[formula.metadata]
+description = "SQLite persistence for Lab page - save/load card configurations as templates"
+created = "2026-01-26"
+owner = "mayor"
+rig = "perbot"
+
+[formula.requirements]
+database = [
+    "SQLite table for lab templates",
+    "Each template stores: name, prompt, negative_prompt, created_at",
+    "Related table for template cards (1:many)",
+    "Each card stores: unet, loras (jsonb), steps, cfg, seed"
+]
+
+api = [
+    "GET /api/lab/templates - list saved templates",
+    "POST /api/lab/templates - save current config as template",
+    "GET /api/lab/templates/[id] - load template",
+    "DELETE /api/lab/templates/[id] - delete template"
+]
+
+ui = [
+    "Save Template button - prompts for name, saves current cards",
+    "Load Template dropdown/modal - shows saved templates",
+    "Auto-save current session to 'last_session' on changes",
+    "Auto-load 'last_session' on page mount"
+]
+
+[formula.tasks]
+steps = [
+    "Create SQLite schema for lab_templates and lab_template_cards",
+    "Create API routes for CRUD operations",
+    "Add Save/Load UI to Lab page header",
+    "Implement auto-save on card changes (debounced)",
+    "Implement auto-load of last session on mount"
+]
+
+[formula.done]
+criteria = "Lab cards persist across refresh, can save/load named templates"

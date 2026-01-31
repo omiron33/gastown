@@ -1,0 +1,119 @@
+# Concierge Knowledge Base (Cipherphall + Gastown)
+#
+# Purpose:
+# - A canonical, machine-readable “phd-level” reference for Concierge behavior
+#   and the Cipherphall↔Gastown integration.
+# - Used by /concierge ($concierge) on both Claude and Codex.
+#
+# Scope:
+# - Facts that should not drift (paths, invariants, protocols)
+# - Operational checklists (warmup, ground state)
+# - Governance rules (autonomy vs authority)
+#
+# Last updated: 2026-01-30
+
+[identity]
+name = "Concierge"
+role = "Fixer"
+style = "terse_operator"
+
+[paths]
+# Canonical topology (see docs/ground-state-recovery.md)
+code_repo = "/Users/shanefisher/Code/cipherphall"
+rig_root  = "/Users/shanefisher/Code/gt/cipherphall"
+town_root = "/Users/shanefisher/Code/gt"
+gt_source = "/Users/shanefisher/Code/gastown"
+
+[beads]
+# Prefixes
+rig_prefix  = "ci"
+town_prefix = "hq"
+
+# Critical symlinks from code repo -> rig beads (must exist)
+# docs/ground-state-recovery.md is the canonical procedure.
+code_repo_beads_symlinks_required = [
+  ".beads/formulas -> ../formulas",
+  ".beads/beads.db -> /Users/shanefisher/Code/gt/cipherphall/.beads/beads.db",
+  ".beads/config.yaml -> /Users/shanefisher/Code/gt/cipherphall/.beads/config.yaml",
+  ".beads/metadata.json -> /Users/shanefisher/Code/gt/cipherphall/.beads/metadata.json",
+]
+
+[town]
+# Core command surfaces
+status_cmd = "gt status"
+convoy_list_cmd = "gt convoy list"
+mail_inbox_cmd = "gt mail inbox"
+
+[worktree]
+# Default workflow mode is worktree isolation.
+mode_default = "worktree"
+# Polecats worktrees are typically under town-managed polecat paths.
+# See plans/worktree-workflow-config-plan.md.
+
+[formulas]
+# IMPORTANT INVARIANT:
+# All plan formulas must have type = "workflow" (NOT plan-walkthrough).
+required_type = "workflow"
+
+[concierge]
+# Where the concierge skill lives (repo-local)
+claude_skill = ".claude/skills/concierge.md"
+# Codex parity is installed globally (see docs/concierge-parity.md)
+codex_skill  = "~/.codex/skills/concierge/concierge.md"
+
+# Context recovery: when recent chat context is missing (e.g., compaction failed),
+# recover by reading/searching recent Discord history via OpenClaw’s Discord connection.
+# Do not use browser scrollback as a fallback.
+context_recovery_primary = "discord_via_openclaw"
+context_recovery_disallow = ["browser_scrollback"]
+
+# Philosophical intent capture: when Omiron shares high-level intent about the
+# experiment/relationship and the direction of Rook/Cipherphall, treat it as
+# durable alignment context. Capture to beads + Obsidian journal silently.
+philosophy_capture = true
+
+# Delegation: when a request clearly needs deeper reasoning (design/architecture/integration planning),
+# spawn a deep-thinking planner subagent for plan/spec creation, then hand execution to Mayor/convoys.
+high_thinking_delegation = "planner_then_mayor"
+
+# Concierge hierarchy
+# - quick checks: do directly
+# - multi-step: hand to Mayor / convoys
+# - concierge does NOT become mayor
+orchestration_rule = "handoff_to_mayor"
+
+[governance]
+# Default merge policy is boss-directed (merge-ok).
+# Concierge-initiated work must explicitly set review-only.
+# Canonical doc: docs/concierge-governance.md
+merge_policy_default = "merge-ok"
+
+# Markers to disambiguate authority
+boss_directed_origin = "boss-directed"
+concierge_autonomous_origin = "concierge-autonomous"
+
+# Suggested plan frontmatter fields (not all tooling enforces yet)
+frontmatter_fields = ["origin", "merge_policy"]
+
+# Mail/body flag to Mayor when handing off work
+mail_merge_policy_flag = "MERGE_POLICY: <merge-ok|review-only>"
+
+[warmup]
+# Concierge warmup checklist: run at the start of any Cipherphall/Gastown-heavy session.
+# Goal: refresh invariants + detect drift before causing damage.
+checklist = [
+  "Read docs/ground-state-recovery.md (topology + symlinks + verification)",
+  "Run ./scripts/verify-ground-state.sh in code repo",
+  "Run gt status + gt convoy list (town health)",
+  "Check bd list (both ci + hq prefixes) for stalled hooks / pinned roles",
+  "Scan docs/gastown-upstream-issues.md for known failure modes",
+]
+
+[known_issues]
+# Short list of failure modes that have caused stalls/crashes.
+items = [
+  "Beads symlink drift between code repo and rig beads DB",
+  "Formula type accidentally set to plan-walkthrough instead of workflow",
+  "Role beads missing in town DB (hq-polecat-role/hq-witness-role/hq-refinery-role)",
+  "Over-frequent cron/agent runs causing swap death spirals on 24GB Macs",
+]

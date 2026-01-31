@@ -1,0 +1,45 @@
+[formula]
+name = "perbot-lab-redesign"
+version = "1.0.0"
+status = "now"
+priority = 100
+
+[formula.metadata]
+description = "Redesign Lab + LoRA pages with unified styling and expanded comparison grid"
+created = "2026-01-26"
+owner = "mayor"
+rig = "perbot"
+
+[formula.context]
+current_issue = "Lab/LoRA pages too simple, not matching old app styling"
+target = "Unified styling, expanded comparison workflow"
+
+[formula.requirements]
+styling = [
+    "Match LoRA library styling to old app (dark theme, consistent components)",
+    "Match Lab page styling to old app",
+    "Add both pages to main navigation like other options"
+]
+
+comparison_ui = [
+    "LoRA selector dropdown/picker",
+    "Model/checkpoint selector dropdown",
+    "Create comparison cards from LoRA + model combos",
+    "Support up to 8 cards (was 4)",
+    "Single prompt input at top",
+    "Queue all combos with same prompt in one action"
+]
+
+[formula.tasks]
+steps = [
+    "Apply old app styling to /lora page",
+    "Apply old app styling to /lab page",
+    "Add /lora and /lab to main nav (like existing menu items)",
+    "Replace Lab 2x2 grid with 8-card comparison grid",
+    "Add unified LoRA + model selector for creating comparison cards",
+    "Single prompt -> queue all selected combos",
+    "Test at 1440p widescreen"
+]
+
+[formula.done]
+criteria = "Lab supports 8 model+LoRA combos, unified styling, generates same prompt across all"

@@ -452,6 +452,19 @@ const MAX_TRANSCRIPTS: usize = 50;
 
 const MAYOR_PROMPT_SNOOZE: Duration = Duration::from_secs(90);
 
+/// Dashboard display types for concierge commands
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DashboardType {
+    /// Summary dashboard - pipeline status, convoys, blockers
+    Summary,
+    /// Focus dashboard - top priorities, deferred items, rabbithole warning
+    Focus,
+    /// Reminder dashboard - context recovery, main thread
+    Reminder,
+    /// Beast mode dashboard - max parallelization, agent spawning guidance
+    BeastMode,
+}
+
 /// Modal dialogs
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Modal {
@@ -487,6 +500,10 @@ pub enum Modal {
     FleetSelect,
     /// Confirm telemetry reset
     ConfirmTelemetryReset,
+    /// Rig onboarding wizard
+    RigOnboarding,
+    /// Dashboard display (summary, focus, reminder)
+    Dashboard(DashboardType),
 }
 
 /// Fleet scheduler mode
@@ -648,6 +665,322 @@ impl MailComposeState {
     }
 }
 
+/// Rig onboarding wizard state
+#[derive(Debug, Clone, Default)]
+pub struct RigOnboardingState {
+    /// Path to the local git repository
+    pub path: String,
+    /// Name for the rig (auto-suggested from folder name)
+    pub name: String,
+    /// Beads prefix (2-3 chars)
+    pub prefix: String,
+    /// Skip optional directories (formulas/, plans/)
+    pub minimal: bool,
+    /// Create .claude/ directory and CLAUDE.md/AGENTS.md
+    pub with_claude: bool,
+    /// Current wizard step: 0=path, 1=name, 2=prefix, 3=options, 4=confirm
+    pub step: usize,
+    /// Validation error message (if any)
+    pub validation_error: Option<String>,
+    /// Existing prefixes (for uniqueness check)
+    pub existing_prefixes: Vec<String>,
+    /// Existing rig names (for uniqueness check)
+    pub existing_rigs: Vec<String>,
+    /// Whether the operation is in progress
+    pub executing: bool,
+    /// Execution result message
+    pub result_message: Option<String>,
+    /// Whether to show expanded help for current step
+    pub show_expanded_help: bool,
+}
+
+impl RigOnboardingState {
+    pub fn new() -> Self {
+        Self::default()
+    }
+
+    pub fn clear(&mut self) {
+        self.path.clear();
+        self.name.clear();
+        self.prefix.clear();
+        self.minimal = false;
+        self.with_claude = false;
+        self.step = 0;
+        self.validation_error = None;
+        self.existing_prefixes.clear();
+        self.existing_rigs.clear();
+        self.executing = false;
+        self.result_message = None;
+        self.show_expanded_help = false;
+    }
+
+    /// Toggle expanded help display
+    pub fn toggle_expanded_help(&mut self) {
+        self.show_expanded_help = !self.show_expanded_help;
+    }
+
+    /// Get contextual help text for current step
+    pub fn get_help_text(&self) -> &'static str {
+        match self.step {
+            0 => "Enter the path to an existing git repository. The directory must contain a .git folder.",
+            1 => "Rig name used in commands. Use lowercase, no spaces or hyphens. Example: myproject",
+            2 => "2-3 character prefix for issue IDs. Must be unique across all rigs. Example: mp",
+            3 => "Minimal: only required dirs. With-Claude: adds CLAUDE.md and .claude/ dirs.",
+            4 => "Review settings and press Enter to create, or Esc to cancel.",
+            _ => "",
+        }
+    }
+
+    /// Get expanded help text for current step
+    pub fn get_expanded_help(&self) -> Vec<&'static str> {
+        match self.step {
+            0 => vec![
+                "REPOSITORY PATH",
+                "",
+                "Enter the full absolute path to your git repository.",
+                "",
+                "Requirements:",
+                "  - Must be an existing directory",
+                "  - Must contain a .git folder (initialized git repo)",
+                "  - Path should be absolute, not relative",
+                "",
+                "Common mistakes:",
+                "  - Forgetting to run 'git init' first",
+                "  - Using a relative path like './myproject'",
+                "  - Path with trailing slash",
+                "",
+                "Example: /Users/you/Code/my-project",
+            ],
+            1 => vec![
+                "RIG NAME",
+                "",
+                "Choose a unique identifier for this rig.",
+                "",
+                "Requirements:",
+                "  - Lowercase letters and underscores only",
+                "  - No spaces, hyphens, or special characters",
+                "  - Must be unique across all rigs in the town",
+                "",
+                "Common mistakes:",
+                "  - Using hyphens (use underscores instead)",
+                "  - Using uppercase letters",
+                "  - Name conflicts with existing rigs",
+                "",
+                "Good: myproject, my_project, api_server",
+                "Bad: my-project, MyProject, my project",
+            ],
+            2 => vec![
+                "BEADS PREFIX",
+                "",
+                "A short identifier used for issue/bead IDs.",
+                "",
+                "Requirements:",
+                "  - 2-3 alphanumeric characters",
+                "  - Must be unique across all rigs",
+                "  - Used in bead IDs like: mp-abc123",
+                "",
+                "Common mistakes:",
+                "  - Using an already-taken prefix",
+                "  - Using special characters",
+                "  - Making it too long (max 3 chars)",
+                "",
+                "Good: mp, api, ci, srv",
+                "Bad: myproj, a-p, 1!@",
+            ],
+            3 => vec![
+                "OPTIONS",
+                "",
+                "[m] Minimal setup:",
+                "  - Skips creating optional directories",
+                "  - formulas/ and plans/ not created",
+                "  - Use for simple projects or testing",
+                "",
+                "[c] Generate Claude docs:",
+                "  - Creates .claude/ directory",
+                "  - Generates CLAUDE.md and AGENTS.md",
+                "  - Recommended for Claude-assisted development",
+                "",
+                "Toggle with [Tab] for minimal, [Shift+Tab] for Claude,",
+                "or press [m] or [c] directly.",
+            ],
+            4 => vec![
+                "CONFIRM",
+                "",
+                "Review your configuration before creating the rig.",
+                "",
+                "What will be created:",
+                "  - .beads/ directory for issue tracking",
+                "  - .gt-rig.toml configuration file",
+                "  - Rig registration in town roster",
+                "",
+                "Optional (if selected):",
+                "  - formulas/ directory (unless minimal)",
+                "  - plans/ directory (unless minimal)",
+                "  - .claude/ directory (if with-claude)",
+                "  - CLAUDE.md, AGENTS.md (if with-claude)",
+                "",
+                "[Enter] Create the rig",
+                "[Backspace] Go back to make changes",
+                "[Esc] Cancel and exit wizard",
+            ],
+            _ => vec![],
+        }
+    }
+
+    /// Get the current input field value
+    pub fn current_field(&self) -> &str {
+        match self.step {
+            0 => &self.path,
+            1 => &self.name,
+            2 => &self.prefix,
+            _ => "",
+        }
+    }
+
+    /// Get mutable reference to the current input field
+    pub fn current_field_mut(&mut self) -> Option<&mut String> {
+        match self.step {
+            0 => Some(&mut self.path),
+            1 => Some(&mut self.name),
+            2 => Some(&mut self.prefix),
+            _ => None,
+        }
+    }
+
+    /// Advance to next step (with validation)
+    pub fn next_step(&mut self) -> bool {
+        self.validation_error = None;
+
+        match self.step {
+            0 => {
+                // Validate path
+                if self.path.trim().is_empty() {
+                    self.validation_error = Some("Path cannot be empty".to_string());
+                    return false;
+                }
+                // Auto-suggest name from path
+                if self.name.is_empty() {
+                    if let Some(folder) = std::path::Path::new(&self.path)
+                        .file_name()
+                        .and_then(|n| n.to_str())
+                    {
+                        self.name = folder.to_lowercase().replace(['-', '.', ' '], "_");
+                    }
+                }
+                self.step = 1;
+                true
+            }
+            1 => {
+                // Validate name
+                let name = self.name.trim();
+                if name.is_empty() {
+                    self.validation_error = Some("Rig name cannot be empty".to_string());
+                    return false;
+                }
+                if self.existing_rigs.contains(&name.to_string()) {
+                    self.validation_error = Some(format!("Rig '{}' already exists", name));
+                    return false;
+                }
+                // Auto-suggest prefix
+                if self.prefix.is_empty() {
+                    self.prefix = self.suggest_prefix();
+                }
+                self.step = 2;
+                true
+            }
+            2 => {
+                // Validate prefix
+                let prefix = self.prefix.trim().to_lowercase();
+                if prefix.len() < 2 || prefix.len() > 3 {
+                    self.validation_error = Some("Prefix must be 2-3 characters".to_string());
+                    return false;
+                }
+                if !prefix.chars().all(|c| c.is_ascii_alphanumeric()) {
+                    self.validation_error = Some("Prefix must be alphanumeric".to_string());
+                    return false;
+                }
+                if self.existing_prefixes.contains(&prefix) {
+                    self.validation_error = Some(format!("Prefix '{}' already in use", prefix));
+                    return false;
+                }
+                self.prefix = prefix;
+                self.step = 3;
+                true
+            }
+            3 => {
+                // Options step - no validation needed
+                self.step = 4;
+                true
+            }
+            _ => false,
+        }
+    }
+
+    /// Go back to previous step
+    pub fn prev_step(&mut self) {
+        self.validation_error = None;
+        if self.step > 0 {
+            self.step -= 1;
+        }
+    }
+
+    /// Suggest a prefix based on rig name
+    fn suggest_prefix(&self) -> String {
+        let name = self.name.trim().to_lowercase();
+
+        // Try first 2 chars
+        let two_char: String = name.chars().filter(|c| c.is_ascii_alphanumeric()).take(2).collect();
+        if two_char.len() == 2 && !self.existing_prefixes.contains(&two_char) {
+            return two_char;
+        }
+
+        // Try first 3 chars
+        let three_char: String = name.chars().filter(|c| c.is_ascii_alphanumeric()).take(3).collect();
+        if three_char.len() >= 2 && !self.existing_prefixes.contains(&three_char) {
+            return three_char;
+        }
+
+        // Try initials from underscore-separated parts
+        let parts: Vec<&str> = name.split('_').collect();
+        let initials: String = parts.iter().filter_map(|p| p.chars().next()).take(3).collect();
+        if initials.len() >= 2 && !self.existing_prefixes.contains(&initials) {
+            return initials;
+        }
+
+        // Add numbers
+        for i in 1..100 {
+            let numbered = format!("{}{}", &two_char.chars().take(2).collect::<String>(), i);
+            let numbered = numbered.chars().take(3).collect::<String>();
+            if !self.existing_prefixes.contains(&numbered) {
+                return numbered;
+            }
+        }
+
+        two_char
+    }
+
+    /// Check if ready to execute
+    pub fn can_execute(&self) -> bool {
+        !self.path.trim().is_empty()
+            && !self.name.trim().is_empty()
+            && self.prefix.len() >= 2
+            && self.prefix.len() <= 3
+            && !self.executing
+    }
+
+    /// Get step label
+    pub fn step_label(&self) -> &'static str {
+        match self.step {
+            0 => "Repository Path",
+            1 => "Rig Name",
+            2 => "Beads Prefix",
+            3 => "Options",
+            4 => "Confirm",
+            _ => "Unknown",
+        }
+    }
+}
+
 /// TUI Application State
 #[derive(Debug)]
 pub struct AppState {
@@ -738,6 +1071,9 @@ pub struct AppState {
 
     /// Fleet select state
     pub fleet_select: FleetSelectState,
+
+    /// Rig onboarding wizard state
+    pub rig_onboarding: RigOnboardingState,
 
     /// Merge queue entries (Gastown)
     pub merge_queue: Vec<MergeQueueItem>,
@@ -875,7 +1211,7 @@ impl Default for AppState {
             active_view: ActiveView::Deck,
             modal: None,
             running: true,
-            active_provider: Provider::Claude,
+            active_provider: Provider::detect_default(),
             job_board: Vec::new(),
             operations: Vec::new(),
             runners: Vec::new(),
@@ -903,6 +1239,7 @@ impl Default for AppState {
             formula_run_input: String::new(),
             mail_compose: MailComposeState::new(),
             fleet_select: FleetSelectState::default(),
+            rig_onboarding: RigOnboardingState::new(),
             merge_queue: Vec::new(),
             molecules: Vec::new(),
             gates: Vec::new(),
@@ -1587,7 +1924,7 @@ impl AppState {
         self.active_provider = match self.active_provider {
             Provider::Claude => Provider::Codex,
             Provider::Codex => Provider::Claude,
-            Provider::Custom(_) => Provider::Claude,
+            Provider::Custom(_) => Provider::detect_default(),
         };
     }
 

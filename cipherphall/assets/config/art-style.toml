@@ -1,0 +1,170 @@
+# Art Style Configuration for Cipherphall
+# This file defines the visual style rules injected into AI prompt generation.
+# Swap this file (or add sibling theme files) to change the game's art direction.
+#
+# Structure:
+#   [meta]                        — Theme identity
+#   [shared]                      — Rules that apply to ALL asset types
+#   [asset_types.<type>.standee]  — Per-type standee image generation rules
+#   [asset_types.<type>.sticker]  — Per-type sticker generation rules
+#
+# Adding a new asset type:
+#   1. Add [asset_types.<your_type>.standee] and [asset_types.<your_type>.sticker]
+#   2. Set orchestration_rules + art_direction for each
+#   3. The pipeline will merge shared + type-specific rules automatically
+#
+# Used by:
+#   - orchestrate_standee_prompt (Rust) — tells GPT-5.2 what style to design for
+#   - orchestrate_sticker_prompt (Rust) — tells GPT-5.2 sticker style constraints
+#   - structuredPromptToText (TypeScript) — appends art direction to final image API prompt
+#   - stickerPromptToText (TypeScript) — appends art direction to final sticker API prompt
+#   - buildBuildingPrompt (TypeScript) — building-specific prompt construction
+
+[meta]
+theme_id = "cipherphall-cyberpunk"
+theme_name = "Cipherphall Cyberpunk"
+version = "2.0"
+
+# List of all recognized asset types. Pipeline uses this for validation and UI display.
+asset_types = ["character", "building"]
+
+# ─── SHARED RULES (applied to ALL asset types) ────────────────────────────────
+
+[shared]
+
+# Theme-wide orchestration context prepended to every GPT-5.2 orchestration prompt.
+orchestration_preamble = """
+- Cyberpunk aesthetic with neon accents (cyan, magenta, lime primary glow palette)
+- TRANSPARENT background with clean alpha channel
+- No text, logos, watermarks
+- No photorealism — stylized game art only
+- Production-ready game asset quality"""
+
+# Theme-wide art direction appended to every final image API prompt.
+art_direction_preamble = """
+SHADING: Deep cel-shading with at minimum 3 value levels per surface (highlight, mid, deep shadow). Crisp shadow edges, no soft gradients or airbrush feel. Neon emissive glow strictly contained within silhouette — bright core, controlled falloff, no bloom bleed.
+
+AVOID: No soft watercolor style, no storybook illustration feel, no pastel shading, no flat even lighting, no thin wispy lines, no photorealism. No bloom spill, no text/logos/watermarks."""
+
+# ─── CHARACTER ASSET TYPE ──────────────────────────────────────────────────────
+
+[asset_types.character.standee]
+
+# Type-specific orchestration rules (merged AFTER shared preamble).
+orchestration_rules = """
+- Chibi proportions: head 40–45% of body height, compact sturdy body, NOT elongated
+- Crisp silhouette edges, no glow bleed outside character
+- No fog, bloom spill, particles outside silhouette
+- Full body visible, vertically centered
+- No environment, floor, ground plane, cast shadows
+- Single character only"""
+
+# Type-specific art direction (merged AFTER shared preamble).
+art_direction = """
+ART STYLE — CRITICAL: Thick bold ink outlines (2–3px weight at print scale). Heavy linework defining every shape — clothing folds, buckle edges, pouch flaps, boot treads, device panels. High-contrast anime cel-shading with deep shadows in clothing creases and under layered garments; dramatic rim lighting separating dark layers from light. Sharp angular shape language — no soft edges, no rounded blob shapes. Crisp hard-edged highlights on metal and plastic surfaces. Style reference: detailed anime gacha character art, Arknights/Girls' Frontline chibi quality, NOT soft storybook illustration, NOT flat vector art, NOT watercolor.
+
+GEAR DENSITY — CRITICAL: Visible tactical details — buckles, individual pouch flaps with snap closures, seam lines on suits, structured shoulder panels, reinforced toe caps, wrist comms. Every accessory individually articulated, not smoothed into blobs.
+
+COMPOSITION: Single character only. Full body visible head-to-toe, centered with padding. No background, no environment, no floor, no fog, no particles outside silhouette, no extra characters, no cropped body parts."""
+
+[asset_types.character.sticker]
+
+orchestration_rules = """
+- Hex badge sticker for a character token; center area reserved for a portrait insert
+- Shape must be a strict regular hexagon (6 sides). Avoid octagon/rounded/circle/shield shapes.
+- Hex frame must be pointy-top (vertex at 12/6 o'clock), NOT flat-top.
+- Bottom must be a vertex, not a flat edge; align to vertical axis.
+- Cyberpunk + Shadowrun mysticism aesthetic
+- Vary design across runs (frame shapes, nameplate treatment, font choices, palette accents)
+- Avoid real-world logos, brands, trademarks
+- Keep it readable at small sizes"""
+
+art_direction = """
+FRAME STYLE — CRITICAL: Bold industrial cyberpunk hex frame with visible panel construction, rivets, circuit trace patterns, and neon edge lighting. Frame should have depth and layering — not a flat outline. Interior gradient or energy field in the center void area.
+
+NAMEPLATE — CRITICAL: Character name must be clearly legible at small sizes. Use bold, wide sci-fi font with neon glow or chrome treatment. Nameplate integrated into the bottom edge of the hex frame.
+
+QUALITY: High detail, crisp edges, production-ready game token asset. No blur, no artifacts, no misshapen hexagons."""
+
+# ─── BUILDING ASSET TYPE ───────────────────────────────────────────────────────
+
+[asset_types.building.standee]
+
+orchestration_rules = """
+- 3/4 tabletop diorama view (slight top-down), NOT strict isometric
+- Base must be a clean, flat, solid platform (plinth) with crisp bottom edge
+- Above the base: irregular/hand-built shapes and asymmetry allowed
+- Chibi game asset cutout, clean bold outline, high-contrast readability at small size
+- "Toy diorama" feel, studio-lit, no harsh shadows
+- Centered die-cut silhouette with thick white border
+- No characters, no vehicles, no full city scene"""
+
+art_direction = """
+MATERIALS: dark gunmetal + graphite panels, brushed metal trims, tempered glass, rubber seals, exposed cables, vents, bolts, small greebles. Add tech props appropriate to building type (holographic sign, service terminal, canisters, antenna, utility conduit).
+
+COLOR PALETTE: neutral dark body + neon cyan/teal primary glow + neon magenta secondary accents, occasional small warning yellow/green indicators. Keep glow localized (thin emissive strips, screen UI, small LEDs).
+
+COMPOSITION: centered die-cut silhouette with thick white border, slight shadow inside cut edge only. Keep center clear of clutter. Major silhouette instantly identifiable. No environment background, no watermark, no labels.
+
+NEGATIVE: no characters, no vehicles, no full city scene, no photorealism, no messy perspective distortion, no heavy motion blur."""
+
+[asset_types.building.sticker]
+
+orchestration_rules = """
+- Hex badge sticker for a building/location token
+- Shape must be a strict regular hexagon (6 sides), pointy-top orientation
+- Center area shows building silhouette or icon representation
+- Building name on nameplate at bottom of hex frame
+- Cyberpunk industrial aesthetic — circuit traces, rivets, panel construction
+- Readable at small sizes"""
+
+art_direction = """
+FRAME STYLE: Industrial cyberpunk hex frame with heavier construction than character stickers — thicker borders, more rivets, conduit-style edge details. Building silhouette or icon in center void.
+
+NAMEPLATE: Building name in blocky industrial font, chrome or backlit treatment. Integrated into bottom hex edge.
+
+QUALITY: High detail, crisp edges, production-ready game token. No blur, no artifacts, no misshapen hexagons."""
+
+# ─── WORLD SCALE ───────────────────────────────────────────────────────────────
+# Canonical scale: 1 hex = 4 feet diameter (flat-to-flat)
+# All asset dimensions and game mechanics derive from this mapping.
+# See docs/world-scale.md for full reference.
+
+[scale]
+hex_diameter_feet = 4.0
+hex_size_world_units = 1.0
+
+[scale.character]
+small_height_feet = 3.5
+medium_height_feet = 5.5
+large_height_feet = 8.0
+
+[scale.building]
+small_height_feet = 10.0
+medium_height_feet = 20.0
+large_height_feet = 30.0
+
+[scale.scenery]
+barrel_height_feet = 3.0
+crate_height_feet = 3.0
+terminal_height_feet = 4.0
+
+# ─── EXTENDING WITH NEW ASSET TYPES ───────────────────────────────────────────
+#
+# To add a new asset type (e.g., "vehicle", "item", "npc"):
+#
+# 1. Add the type name to meta.asset_types list above
+# 2. Add sections:
+#    [asset_types.<type>.standee]
+#    orchestration_rules = """..."""
+#    art_direction = """..."""
+#
+#    [asset_types.<type>.sticker]
+#    orchestration_rules = """..."""
+#    art_direction = """..."""
+#
+# 3. In TypeScript, add the type to the AssetType union:
+#    type AssetType = "character" | "building" | "<type>";
+#
+# 4. The pipeline will automatically pick up the new type's rules.
+#    Shared rules from [shared] are always prepended.

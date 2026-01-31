@@ -1,0 +1,70 @@
+# Council Runner - Multi-Provider Prompt Runner Formula
+# Status: Backlog (Future Rig)
+
+description = "Local-first Next.js app for council-style multi-provider prompt comparison"
+formula = "council-runner"
+type = "workflow"
+version = 1
+priority = 45
+status = "backlog"
+
+[convoy]
+name = "Council Runner"
+threat_level = "standard"
+
+[blockers]
+rig_required = "council-runner"
+blocker_note = "Repo needs to be created and onboarded as rig"
+
+[[phases]]
+id = "phase-1"
+title = "Project Setup & Provider Detection"
+description = "Next.js + Prisma setup, CLI detection, Providers screen"
+
+[[phases]]
+id = "phase-2"
+title = "Text Prompt Runner"
+description = "Parallel execution, streaming, side-by-side comparison"
+needs = ["phase-1"]
+
+[[phases]]
+id = "phase-3"
+title = "Tool Execution & Image Generation"
+description = "image.generate tool, Image Compare screen, cost tracking"
+needs = ["phase-2"]
+
+[[phases]]
+id = "phase-4"
+title = "History & Persistence"
+description = "Run history, export, image ratings"
+needs = ["phase-3"]
+
+[[phases]]
+id = "phase-5"
+title = "Polish & Worktree Integration"
+description = "Diff view, benchmarks, worktree-aware council execution"
+needs = ["phase-4"]
+
+[[steps]]
+id = "provider-adapters"
+phase = "phase-1"
+title = "Create provider adapter interface"
+description = "TypeScript interface for CLI and API providers"
+
+[[steps]]
+id = "parallel-orchestration"
+phase = "phase-2"
+title = "Implement parallel execution"
+description = "Run same prompt across all enabled providers concurrently"
+
+[[steps]]
+id = "image-compare"
+phase = "phase-3"
+title = "Build Image Compare screen"
+description = "Grid view for comparing image outputs across backends"
+
+[[steps]]
+id = "worktree-integration"
+phase = "phase-5"
+title = "Worktree-aware execution"
+description = "Detect and track git worktree context for runs"

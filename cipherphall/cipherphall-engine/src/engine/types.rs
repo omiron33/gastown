@@ -133,12 +133,68 @@ impl Provider {
         }
     }
 
+    pub fn from_env() -> Option<Self> {
+        let value = std::env::var("AGENT_PROVIDER").ok()?;
+        let trimmed = value.trim();
+        if trimmed.is_empty() {
+            return None;
+        }
+        Some(Self::from_str(trimmed))
+    }
+
+    pub fn detect_default() -> Self {
+        if let Some(provider) = Self::from_env() {
+            return provider;
+        }
+        if let Some(provider) = Self::from_cli_context() {
+            return provider;
+        }
+        let claude_available = Self::command_available("claude");
+        let codex_available = Self::command_available("codex");
+        match (claude_available, codex_available) {
+            (true, false) => Provider::Claude,
+            (false, true) => Provider::Codex,
+            (true, true) => Provider::Claude,
+            (false, false) => Provider::Claude,
+        }
+    }
+
+    pub fn from_cli_context() -> Option<Self> {
+        if Self::has_env_prefix("CODEX_") {
+            return Some(Provider::Codex);
+        }
+        if Self::has_env_prefix("CLAUDE_") {
+            return Some(Provider::Claude);
+        }
+        None
+    }
+
+    pub fn from_str(value: &str) -> Self {
+        match value.trim().to_lowercase().as_str() {
+            "claude" => Provider::Claude,
+            "codex" => Provider::Codex,
+            other => Provider::Custom(other.to_string()),
+        }
+    }
+
     pub fn command(&self) -> &str {
         match self {
             Provider::Claude => "claude",
             Provider::Codex => "codex",
             Provider::Custom(cmd) => cmd,
         }
+    }
+
+    fn command_available(command: &str) -> bool {
+        std::process::Command::new(command)
+            .arg("--version")
+            .output()
+            .map(|output| output.status.success())
+            .unwrap_or(false)
+    }
+
+    fn has_env_prefix(prefix: &str) -> bool {
+        std::env::vars().any(|(key, _)| key.starts_with(prefix))
     }
 }
 

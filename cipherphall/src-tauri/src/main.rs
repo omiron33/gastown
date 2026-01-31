@@ -208,12 +208,24 @@ fn main() {
             cipherphall_core::commands::list_standee_sticker_assets,
             cipherphall_core::commands::get_default_standee_sticker,
             cipherphall_core::commands::set_default_standee_sticker,
+            cipherphall_core::commands::get_default_standee_image,
+            cipherphall_core::commands::set_default_standee_image,
             // Gas Town mail commands
             cipherphall_core::commands::gt_mail_send,
             // Standee cutout queue commands
             cipherphall_core::commands::queue_standee_cutout,
             cipherphall_core::commands::list_cutout_jobs,
             cipherphall_core::commands::get_cutout_job,
+            // Persona memory system commands
+            cipherphall_core::commands::save_persona_memory,
+            cipherphall_core::commands::get_persona_memories,
+            cipherphall_core::commands::get_session_memories,
+            cipherphall_core::commands::get_relevant_memories,
+            cipherphall_core::commands::delete_persona_memory,
+            cipherphall_core::commands::clear_persona_memories,
+            cipherphall_core::commands::save_persona_preference,
+            cipherphall_core::commands::get_persona_preference,
+            cipherphall_core::commands::get_persona_preferences,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

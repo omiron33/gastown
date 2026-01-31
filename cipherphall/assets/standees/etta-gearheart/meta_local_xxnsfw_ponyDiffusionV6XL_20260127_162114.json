@@ -1,0 +1,45 @@
+{
+  "characterId": "etta-gearheart",
+  "generatedAt": "2026-01-27T16:29:52.666296+00:00",
+  "prompt": "score_9, score_8_up, nsfw, nude, huge breasts, gigantic breasts, nipples, pussy, spread legs, sex, vaginal penetration, penis in pussy, creampie, cum inside, cowgirl position, missionary, doggystyle, fucked from behind, ahegao, tongue out, drooling, orgasm, cumming, breeding, impregnation, Etta Gearheart, a tech-savvy widow rendered as a single chibi cyberpunk character with a large head (40–45% of total height), soft but sharp-read facial features, long silver hair in a loose bun with a few wisps, wearing a worn leather trench coat etched with intricate circuitry patterns; key accent colors are purple and silver; she holds a vintage monocle (antique tech vibe) and is accompanied by one small robotic cat at her side; clean, cutout-ready silhouette with all elements fully inside the character boundary. Style: chibi cyberpunk, stylized anime proportions, crisp linework, clean cel-shading with subtle metallic highlights, neon accent detailing (purple/silver), transparent PNG cutout look with pristine alpha edges and no glow spill outside silhouette. Pose: sitting cross-legged on a small floating platform, torso upright with relaxed shoulders; one hand lightly holding or adjusting the vintage monocle near her eye, the other hand relaxed near her knee; robotic cat perched close beside her on the platform, looking up at her. Framing: full_body. Background: transparent, alpha channel. Expression: gentle smile with a hint of mischief, warm eyes, subtle raised eyebrow. Lighting: soft studio key light with cool rim light in purple to emphasize cyberpunk edges, controlled highlights on silver hair and metallic details, no bloom. Colors: primary palette of deep neutrals (charcoal/black leather) with purple neon circuitry accents and silver metallic highlights; restrained saturation, high readability on transparent background. Clothing: worn leather trench coat with embedded/etched circuit patterns and small neon-purple trace lines, slightly oversized chibi fit, layered collar and cuffs, subtle silver hardware (buckles/zips); simple dark undersuit or dress visible beneath for contrast. Hair: long silver hair gathered into a loose bun with a few stray strands framing the face; slight sheen and defined strands for readability at small size. Props: vintage monocle with antique brass/silver frame and a faint purple tech retrofit detail; one robotic cat companion with sleek segmented plating, silver body with purple accent LEDs, expressive eyes. Effects: subtle internal neon glow confined strictly to circuitry lines and robotic cat LEDs, fully contained within the silhouette (no external glow bleed). Mood: tender, clever, quietly resilient; cozy-tech nostalgia without environmental clutter. Perspective: straight-on eye-level character view, minimal tilt for clean cutout readability. Detail: stylized-high: clear shapes and readable micro-details (circuit etching, hair strands, small hardware) without noisy texture. Silhouette: strong, clean silhouette with clear separation between coat hem, crossed legs, monocle hand gesture, and robotic cat; platform shape simple and contained; no thin stray lines outside edges. Texture: smooth cel-shaded leather with subtle worn scuffs, metallic accents with clean specular highlights; no gritty noise, no photographic textures. Composition: vertically centered full-body cutout with comfortable padding around edges; robotic cat positioned to balance the silhouette on one side; monocle gesture draws focus to face. Emphasis: face and gentle mischievous smile, vintage monocle, circuitry coat patterns, silver hair, and robotic cat companion; maintain strong readability at small icon sizes. Avoid: no background environment, no apartment interior, no floor/ground plane, no horizon line, no cast shadows, no drop shadow, no reflections on ground, no fog, no haze, no smoke, no bloom spill, no particles or sparks outside silhouette, no glow bleed beyond edges, no motion blur, no depth-of-field blur, no text, no logos, no watermarks, no borders, no extra characters, no additional cats beyond the single robotic cat, no cropped limbs, no partial body, no weapons, avoid overly realistic anatomy (keep chibi proportions), avoid cluttered accessories that break silhouette",
+  "negative_prompt": "bad anatomy, deformed, mutated, extra limbs, extra fingers, fused fingers, poorly drawn hands, malformed hands, misplaced genitals, vagina on chest, penis on torso, floating dick, random pussy, fused genitals, extra penis, unnatural genital placement, male genitals on female, anatomy error, gross proportions, extra heads, cloned face, low quality, worst quality, blurry, watermark, text, logo, signature, border, background, environment, floor, ground plane, cast shadows, bloom spill, glow bleed outside silhouette, cropped limbs, partial body, extra characters, 3d render, plastic skin",
+  "promptLength": 3959,
+  "method": "comfyui",
+  "backend": "comfyui",
+  "model": "ponyDiffusionV6XL",
+  "tier": "local_xxnsfw",
+  "size": "1024x1024",
+  "requestId": "507e77c7-094a-4736-9adf-d3829184a9fe",
+  "seed": 3937225876463794604,
+  "sampler": {
+    "steps": 50,
+    "cfg": 7.0,
+    "sampler_name": "dpmpp_2m_sde",
+    "scheduler": "karras",
+    "denoise": 1.0
+  },
+  "resolution": {
+    "width": 832,
+    "height": 1216
+  },
+  "nsfw_level": "xxnsfw",
+  "hq_mode": true,
+  "loras": [
+    {
+      "name": "chibipony32.safetensors",
+      "strength_model": 0.699999988079071,
+      "strength_clip": 0.699999988079071
+    },
+    {
+      "name": "nsfw-highress.safetensors",
+      "strength_model": 0.5,
+      "strength_clip": 0.5
+    },
+    {
+      "name": "NSFW_master.safetensors",
+      "strength_model": 0.5,
+      "strength_clip": 0.5
+    }
+  ],
+  "checkpoint": "illustriousXL_v01.safetensors"
+}

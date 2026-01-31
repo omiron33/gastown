@@ -11,16 +11,12 @@ import type { HexCoord } from "../../combat/types";
 /**
  * Hub Plaza - Central spawn area with NPCs and combat portals
  *
- * Layout (roughly 12x10 hex grid):
+ * Layout (27x21 hex grid):
  *
- *        [ ][ ][ ][ ][ ][ ]
- *      [ ][N][ ][ ][ ][N][ ]
- *     [ ][ ][ ][ ][ ][ ][ ][ ]
- *   [ ][ ][ ][ ][P][ ][ ][ ][ ]
- *    [ ][ ][C][ ][ ][ ][C][ ]
- *   [ ][ ][ ][ ][ ][ ][ ][ ][ ]
- *     [ ][N][ ][ ][ ][N][ ]
- *        [ ][ ][ ][ ][ ][ ]
+ * Large cyberpunk plaza with NPCs and portals spread across the board.
+ * P = Player Spawn (center)
+ * N = NPC Spawns (spread ±6-8 range)
+ * C = Combat Portals (spread ±3-5 range)
  *
  * P = Player Spawn
  * N = NPC Spawn
@@ -34,8 +30,8 @@ const hex = (q: number, r: number): HexCoord => ({ q, r });
 // Spawn Points
 // ============================================================================
 
-/** Player spawn at center of hub */
-export const HUB_PLAYER_SPAWN: HexCoord = hex(0, 0);
+/** Player spawn near Rook Vance (fixer at -6,-5) */
+export const HUB_PLAYER_SPAWN: HexCoord = hex(-4, -3);
 
 /** NPC spawn points around the hub */
 export const HUB_NPC_SPAWNS: Array<{
@@ -44,10 +40,10 @@ export const HUB_NPC_SPAWNS: Array<{
   coord: HexCoord;
   role: "fixer" | "merchant" | "quest" | "lore";
 }> = [
-  { id: "npc-fixer", name: "Ms. Claude", coord: hex(-2, -2), role: "fixer" },
-  { id: "npc-merchant", name: "Chrome Dealer", coord: hex(3, -2), role: "merchant" },
-  { id: "npc-quest", name: "Mr. Codex", coord: hex(-2, 2), role: "quest" },
-  { id: "npc-lore", name: "The Watcher", coord: hex(3, 2), role: "lore" },
+  { id: "npc-fixer", name: "Rook Vance", coord: hex(-6, -5), role: "fixer" },
+  { id: "npc-merchant", name: "Chrome Dealer", coord: hex(7, -5), role: "merchant" },
+  { id: "npc-quest", name: "Mr. Codex", coord: hex(-6, 6), role: "quest" },
+  { id: "npc-lore", name: "The Watcher", coord: hex(7, 6), role: "lore" },
 ];
 
 /** Combat portal locations */
@@ -61,14 +57,14 @@ export const HUB_COMBAT_PORTALS: Array<{
   {
     id: "portal-alley",
     name: "Dark Alley",
-    coord: hex(-1, 1),
+    coord: hex(-4, 3),
     targetBoardId: "combat_alley",
     difficulty: "easy",
   },
   {
     id: "portal-warehouse",
     name: "Abandoned Warehouse",
-    coord: hex(2, 1),
+    coord: hex(5, 3),
     targetBoardId: "combat_warehouse",
     difficulty: "medium",
   },
@@ -82,32 +78,60 @@ export const HUB_COMBAT_PORTALS: Array<{
 function createHubHexOverrides(): BoardHex[] {
   const overrides: BoardHex[] = [];
 
-  // Blocked edges (walls around plaza perimeter)
-  const blockedCoords: HexCoord[] = [
-    // Top edge
-    hex(-3, -3), hex(-2, -3), hex(-1, -3), hex(0, -3), hex(1, -3), hex(2, -3),
-    // Bottom edge
-    hex(-3, 3), hex(-2, 3), hex(-1, 3), hex(0, 3), hex(1, 3), hex(2, 3),
-    // Left edge
-    hex(-4, -2), hex(-4, -1), hex(-4, 0), hex(-4, 1), hex(-4, 2),
-    // Right edge
-    hex(4, -2), hex(4, -1), hex(4, 0), hex(4, 1), hex(4, 2),
-  ];
+  // Blocked edges (walls around plaza perimeter for 27x21 grid)
+  // We need multiple rings to ensure all dark areas have wall hexes
+  const blockedSet = new Set<string>();
 
-  blockedCoords.forEach((coord) => {
-    overrides.push({
-      coord,
-      type: "blocked",
-      coverType: "none",
-      elevation: 0.5,
-      isDestructible: false,
-    });
-  });
+  // Helper to add blocked hex with dedup
+  const addBlocked = (q: number, r: number) => {
+    const key = `${q},${r}`;
+    if (!blockedSet.has(key)) {
+      blockedSet.add(key);
+      overrides.push({
+        coord: hex(q, r),
+        type: "blocked",
+        coverType: "none",
+        elevation: 0.5,
+        isDestructible: false,
+      });
+    }
+  };
 
-  // Cover positions (half cover for tactical interest)
+  // Add wall rings to cover all visible dark areas
+  // Each ring extends the walls outward to fill gaps
+  for (let ring = 0; ring <= 3; ring++) {
+    const rMin = -10 - ring;
+    const rMax = 10 + ring;
+    const qMin = -13 - ring;
+    const qMax = 13 + ring;
+
+    // Top edge (r = rMin)
+    for (let q = qMin; q <= qMax; q++) {
+      addBlocked(q, rMin);
+    }
+
+    // Bottom edge (r = rMax)
+    for (let q = qMin; q <= qMax; q++) {
+      addBlocked(q, rMax);
+    }
+
+    // Left edge (q = qMin)
+    for (let r = rMin + 1; r < rMax; r++) {
+      addBlocked(qMin, r);
+    }
+
+    // Right edge (q = qMax)
+    for (let r = rMin + 1; r < rMax; r++) {
+      addBlocked(qMax, r);
+    }
+  }
+
+  // Cover positions (half cover for tactical interest, spread across larger grid)
   const coverCoords: HexCoord[] = [
-    hex(-1, -1), hex(1, -1),
-    hex(-1, 2), hex(1, 2),
+    hex(-3, -3), hex(3, -3),
+    hex(-3, 4), hex(3, 4),
+    hex(-8, 0), hex(8, 0),
+    hex(0, -6), hex(0, 6),
   ];
 
   coverCoords.forEach((coord) => {
@@ -156,8 +180,8 @@ export const HUB_PLAZA_BOARD: BoardDefinition = {
   name: "Neon Plaza",
   description: "The central hub where runners gather. NPCs offer jobs and gear.",
   theme: "urban",
-  gridWidth: 9,
-  gridHeight: 7,
+  gridWidth: 27,
+  gridHeight: 21,
   hexOverrides: createHubHexOverrides(),
   playerSpawns: [HUB_PLAYER_SPAWN],
   enemySpawns: [], // No enemies in hub

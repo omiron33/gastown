@@ -1,0 +1,113 @@
+name = "discord-ops-surface-implementation"
+type = "workflow"
+status = "planned"
+
+[meta]
+owner = "concierge"
+origin = "boss-directed"
+merge_policy = "merge-ok"
+plan_ref = "plans/discord-ops-surface-implementation-plan.md"
+
+[[phase]]
+name = "Phase 0: Channel Creation + Routing Flip"
+description = "Create 5 roles (Rook/Molty/System/Alert/Digest), 4 categories (COMMAND DECK/INTEL FEEDS/SOCIAL DISTRICT/ARCHIVES), 11 new channels with topics. Record IDs. Update discord-routing.json from firehose to routed. Test post in each."
+
+[[phase.step]]
+name = "Create Discord roles with color hex values via OpenClaw"
+run = "Create roles: Rook (#00FFC8), Molty (#FF00FF), System (#39FF14), Alert (#FF3333), Digest (#FFD700)"
+
+[[phase.step]]
+name = "Create 4 categories + 11 channels with topics"
+run = "Categories: COMMAND DECK (signal-wire, convoy-tracker, sys-pulse, alert-klaxon), INTEL FEEDS (rook-journal, asset-forge, token-ledger, bead-log), SOCIAL DISTRICT (molty exists, the-bar), ARCHIVES (daily-digest, debug-trace)"
+
+[[phase.step]]
+name = "Update discord-routing.json with real channel IDs"
+run = "cd ~/clawd && python3 scripts/discord_ops_surface/apply_routed_config.py"
+
+[[phase.step]]
+name = "Test post in each channel + System Online embed in signal-wire"
+run = "Verify routing: one test post per channel lands correctly"
+
+[[phase]]
+name = "Phase 1: Themed Embeds + Emitter Upgrade"
+description = "Create embed_builder.py + discord_post.py libs. Rename/retarget 4 firehose crons. Create new emitters for convoy-tracker, bead-log, alert-klaxon, bar-drops."
+
+[[phase.step]]
+name = "Create shared embed builder and routing-aware post wrapper"
+run = "~/clawd/scripts/discord_ops_surface/lib/embed_builder.py + discord_post.py"
+
+[[phase.step]]
+name = "Rename and retarget 4 firehose crons to routed channels"
+run = "journal->ui.rook-journal, status->ui.sys-pulse, molty-delta->ui.molty, codexbar->ui.token-ledger"
+
+[[phase.step]]
+name = "Create new emitters"
+run = "convoy-tracker-emitter (5m), bead-log-emitter (15m), alert-klaxon-emitter (2m), bar-drops (10am/2pm/6pm/10pm CT)"
+
+[[phase]]
+name = "Phase 2: Graph Pipeline + Image Attachments"
+description = "Install mplcyberpunk, create synthwave graph generators (token usage, convoy throughput, sys health), JSONL data collection, wire graphs into emitters."
+
+[[phase.step]]
+name = "Install mplcyberpunk + create shared style"
+run = "pip install mplcyberpunk; create ~/clawd/scripts/discord_ops_surface/graphs/style.py"
+
+[[phase.step]]
+name = "Create graph generators"
+run = "graph_token_usage.py, graph_convoy_throughput.py, graph_sys_health.py"
+
+[[phase.step]]
+name = "Create JSONL data collection + wire into existing crons"
+run = "token_history.jsonl, convoy_history.jsonl, health_history.jsonl in ~/clawd/dashboard/data/"
+
+[[phase.step]]
+name = "Wire graph gen into emitters"
+run = "token-ledger attaches PNG, daily-digest attaches all graphs. Weekly cleanup cron for old PNGs."
+
+[[phase]]
+name = "Phase 3: Interactive Command Surface"
+description = "Create signal-wire-commands.md skill + command handler scripts (status, convoys, health, tokens, kick, asset_gen, graph). Test all commands."
+
+[[phase.step]]
+name = "Create command router skill"
+run = "~/.openclaw/skills/signal-wire-commands.md"
+
+[[phase.step]]
+name = "Create command handler scripts"
+run = "~/clawd/scripts/discord_ops_surface/commands/cmd_status.py, cmd_convoys.py, cmd_health.py, cmd_tokens.py, cmd_kick.py, cmd_asset_gen.py, cmd_graph.py"
+
+[[phase.step]]
+name = "Test all commands end-to-end"
+run = "Verify each command produces correct embed response in signal-wire"
+
+[[phase]]
+name = "Phase 4: Digest Integration"
+description = "Route morning-briefing + daily-5pm-wow-digest crons to #daily-digest as rich embeds with graph attachments."
+
+[[phase.step]]
+name = "Modify morning-briefing + 5pm-wow-digest to post to Discord"
+run = "Post to ui.daily-digest with themed embeds + convoy throughput and token usage graphs attached"
+
+[[phase]]
+name = "Phase 5: Asset Forge + Convoy Threading"
+description = "Asset gen auto-posts with image previews to #asset-forge. Convoy threading in #convoy-tracker."
+
+[[phase.step]]
+name = "Create asset forge emitter"
+run = "Monitor assets/standees/*/mesh_index.json, post embed + image to asset-forge"
+
+[[phase.step]]
+name = "Implement convoy threading"
+run = "Thread per convoy in convoy-tracker, step updates as replies, checkmark on completion. Store thread IDs in convoy_threads.json."
+
+[[phase]]
+name = "Phase 6: Polish + Hardening"
+description = "Rate limiting, dedupe, batching, error handling, consolidate molty dupes, channel permissions, pin welcome embed."
+
+[[phase.step]]
+name = "Rate limit tracking + dedupe + batching"
+run = "5/5s per-channel queue, 600s dedupe TTL, 60s convoy_step batch window"
+
+[[phase.step]]
+name = "Cleanup + permissions"
+run = "Consolidate 4x molty-hourly-musing to 1. Users type only in signal-wire/molty/the-bar. Pin welcome embed in signal-wire."

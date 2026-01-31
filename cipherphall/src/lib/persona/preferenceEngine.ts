@@ -215,7 +215,10 @@ function applyPreference(key: PreferenceKey, value: string, confidence: number):
       updates.formalityPreference = value as 'less' | 'current' | 'more';
       break;
     case 'humor':
-      updates.humorReception = value as 'less' | 'neutral' | 'more';
+      // Map values to valid humorReception types
+      if (value === 'less') updates.humorReception = 'negative';
+      else if (value === 'more') updates.humorReception = 'positive';
+      else updates.humorReception = 'neutral';
       break;
     // Add more cases as needed
   }

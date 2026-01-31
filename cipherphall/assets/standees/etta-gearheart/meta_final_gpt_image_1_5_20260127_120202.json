@@ -1,0 +1,10 @@
+{
+  "characterId": "etta-gearheart",
+  "generatedAt": "2026-01-27T12:02:41.597288+00:00",
+  "promptLength": 3959,
+  "method": "openai-api",
+  "model": "gpt-image-1.5",
+  "tier": "final",
+  "size": "1024x1024",
+  "revisedPrompt": null
+}

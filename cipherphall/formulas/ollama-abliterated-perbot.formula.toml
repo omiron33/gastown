@@ -1,0 +1,26 @@
+[formula]
+name = "ollama-abliterated-perbot"
+version = "1.0.0"
+status = "now"
+priority = 100
+
+[formula.metadata]
+description = "Wire abliterated Ollama model into PerBot for uncensored LLM calls"
+created = "2026-01-26"
+owner = "mayor"
+
+[formula.context]
+model = "mannix/llama3.1-8b-abliterated"
+rig = "perbot"
+reason = "Replace dolphin-llama3 with truly abliterated model for NSFW prompt expansion"
+
+[formula.tasks]
+steps = [
+    "Verify mannix/llama3.1-8b-abliterated is pulled in Ollama",
+    "Update PerBot LLM config to use abliterated model as default",
+    "Test NSFW prompt expansion with new model",
+    "Report completion to overseer"
+]
+
+[formula.done]
+criteria = "PerBot LLM calls use abliterated model, NSFW prompts expand without refusal"

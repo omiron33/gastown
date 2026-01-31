@@ -53,22 +53,6 @@
       "legacyId": "prop_cyberdeck_frame_a"
     },
     {
-      "id": "ast_fd06d351",
-      "path": "assets/exported/glb/npcs/npc_rook_vance_a.glb",
-      "category": "npc",
-      "scale": 0.5,
-      "pivot": "base",
-      "source": "internal",
-      "license": "internal",
-      "attribution": "Cipherphall",
-      "collider": "capsule",
-      "tags": [
-        "npc",
-        "character"
-      ],
-      "legacyId": "npc_rook_vance_a"
-    },
-    {
       "id": "ast_d6d1e140",
       "path": "assets/exported/glb/ice/ice_sentry_a.glb",
       "category": "ice",
@@ -357,9 +341,9 @@
     },
     {
       "id": "ast_5d66af4f",
-      "path": "assets/generated/meshes/img-1768351988698-ast_5d66af4f/tripo/model.glb",
+      "path": "assets/exported/glb/standees/standee_rook-vance.glb",
       "category": "npc",
-      "scale": 1.75,
+      "scale": 1.0,
       "pivot": "base",
       "source": "pipeline-generated",
       "license": "internal",
@@ -368,7 +352,8 @@
       "tags": [
         "npc",
         "character",
-        "rook-vance"
+        "rook-vance",
+        "standee"
       ],
       "legacyId": "npc_named_rook_a"
     },

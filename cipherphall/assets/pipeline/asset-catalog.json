@@ -1081,7 +1081,7 @@
       "district": "hub",
       "race": "human",
       "priority": "critical",
-      "basePrompt": "Rook Vance, a weathered human male fixer. Mid-40s. Cyberpunk street wear. Confident posture. Slight smirk. Visible cybernetic arm implant.",
+      "basePrompt": "Rook Vance, a grizzled human male fixer. Late-50s (~55). Salt-and-pepper hair, heavy stubble. Weathered face, tired eyes. Cyberpunk street wear (worn, utilitarian). Confident posture. Slight smirk. Visible cybernetic forearm implant (industrial, functional).",
       "tags": [
         "npc",
         "named",
@@ -1091,7 +1091,7 @@
       "linkedPoiIds": [
         "npc_rook_vance"
       ],
-      "notes": "Existing asset - verify style match",
+      "notes": "Standee generated 2026-01-30. Integrated.",
       "questDependencies": [],
       "pivot": "base",
       "collider": "capsule",

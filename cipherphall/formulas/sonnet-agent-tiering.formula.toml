@@ -1,0 +1,57 @@
+description = """
+Sonnet Agent Tiering - Auto-generated from plans/backlog/sonnet-agent-tiering-plan.md
+"""
+formula = "sonnet-agent-tiering"
+type = "workflow"
+version = 1
+priority = 12
+status = "backlog"
+source_plan = "plans/backlog/sonnet-agent-tiering-plan.md"
+
+[convoy]
+name = "Sonnet Agent Tiering"
+threat_level = "elevated"
+
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Discovery & Policy"
+description = """
+Execute all tasks in Phase 1: Discovery & Policy:
+- [ ] Audit current provider selection paths (CLI + UI + engine defaults)
+- [ ] Define task taxonomy: low-skill vs high-skill vs critical
+- [ ] Draft provider routing rules and env/config overrides
+- [ ] Identify candidate workflows for Sonnet (linting, file scans, formatting, basic edits)
+- [ ] Update docs with initial policy and override guidance
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Implementation & Validation"
+needs = ["phase-1"]
+description = """
+Execute all tasks in Phase 2: Implementation & Validation:
+- [ ] Implement provider routing (default Opus, allow Sonnet tier on safe tasks)
+- [ ] Add configuration flags for per-rig overrides
+- [ ] Add tests for provider selection behavior
+- [ ] Validate no regression in concierge or convoy flows
+- [ ] Update docs with final rules + examples
+
+Acceptance Criteria:
+- All checkboxes marked complete in plan file
+- Phase header updated with checkmark
+"""
+
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-2"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""

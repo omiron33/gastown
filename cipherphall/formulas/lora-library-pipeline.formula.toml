@@ -1,0 +1,36 @@
+# LoRA Library Pipeline Formula
+# Full LoRA creation, download, and integration system
+
+[formula]
+name = "lora-library-pipeline"
+status = "active"
+priority = "p0"
+rig = "perbot"
+created = "2026-01-24"
+
+[formula.plan]
+path = "perbot/plans/lora-library-pipeline-plan.md"
+phases = 6
+
+[formula.context]
+problem = "No LoRA support - can't use character consistency or style LoRAs"
+solution = "Full pipeline: download top LoRAs, create custom, route to ComfyUI"
+dod = "End-to-end working: prompt → LoRA selection → Flux generation → output"
+
+[formula.molecules]
+phase_1 = { name = "infrastructure-catalog", status = "ready", autonomy = "autonomous" }
+phase_2 = { name = "download-pipeline", status = "ready", autonomy = "autonomous" }
+phase_3 = { name = "lora-router", status = "blocked", blocked_by = "phase_1" }
+phase_4 = { name = "comfyui-integration", status = "blocked", blocked_by = "phase_2" }
+phase_5 = { name = "training-pipeline", status = "blocked", blocked_by = "phase_4" }
+phase_6 = { name = "ui-integration", status = "blocked", blocked_by = ["phase_3", "phase_4"] }
+
+[formula.resources]
+omipc = "ssh omipc"
+comfyui_loras = "/home/user/ComfyUI/models/loras/"
+checkpoint = "fluxed_up"
+civitai_api = "https://civitai.com/api/v1"
+
+[formula.routing]
+default = "mayor"
+escalate_to = "overseer"

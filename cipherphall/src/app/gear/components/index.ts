@@ -9,3 +9,4 @@ export { EquipmentSlot } from "./EquipmentSlot";
 export { EquipmentPanel } from "./EquipmentPanel";
 export { StatsPanel } from "./StatsPanel";
 export { PaperDoll } from "./PaperDoll";
+export { GearAttachment, SLOT_ATTACHMENT_OFFSETS, SLOT_DEFAULT_SCALES } from "./GearAttachment";

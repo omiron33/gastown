@@ -1,13 +1,20 @@
 {
   "characterId": "junkyard-prophet",
-  "defaultMeshId": null,
+  "defaultMeshId": "mesh-1769795270199",
   "entries": [
     {
       "id": "mesh-1769228106359",
-      "imagePath": "/Users/shanefisher/Code/cipherphall/assets/standees/junkyard-prophet/albedo_final_gpt_image_1_5_20260124_033028.png",
-      "meshPath": "/Users/shanefisher/Code/cipherphall/assets/exported/glb/standees/junkyard-prophet/albedo_final_gpt_image_1_5_20260124_033028.glb",
+      "imagePath": "/Users/shanefisher/Code/gt/cipherphall/assets/standees/junkyard-prophet/albedo_final_gpt_image_1_5_20260124_033028.png",
+      "meshPath": "/Users/shanefisher/Code/gt/cipherphall/assets/exported/glb/standees/junkyard-prophet/albedo_final_gpt_image_1_5_20260124_033028.glb",
       "createdAt": "2026-01-24T04:15:06.359476+00:00",
       "isDefault": false
+    },
+    {
+      "id": "mesh-1769795270199",
+      "imagePath": "/Users/shanefisher/Code/gt/cipherphall/assets/standees/junkyard-prophet/albedo_final_gpt_image_1_5_20260124_033028.png",
+      "meshPath": "/Users/shanefisher/Code/gt/cipherphall/assets/exported/glb/standees/junkyard-prophet/albedo_final_gpt_image_1_5_20260124_033028.glb",
+      "createdAt": "2026-01-30T17:47:50.200195+00:00",
+      "isDefault": true
     }
   ]
 }

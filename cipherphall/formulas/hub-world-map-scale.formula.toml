@@ -1,0 +1,116 @@
+description = """
+Hub World Map: Scale, Constraints, Player Mesh & Token Bases
+Auto-generated from plans/hub-world-map-scale-plan.md
+"""
+formula = "hub-world-map-scale"
+type = "plan-walkthrough"
+version = 1
+source_plan = "plans/hub-world-map-scale-plan.md"
+
+[convoy]
+name = "Hub World Map Scale"
+threat_level = "standard"
+
+[[steps]]
+id = "phase-1"
+title = "Phase 1: Expand Hub Grid to 27x21"
+description = """
+Expand the hub board from 9x7 to 27x21 hexes in hubBoardDefinition.ts:
+- [ ] Change gridWidth: 9, gridHeight: 7 → gridWidth: 27, gridHeight: 21
+- [ ] Spread NPC spawn coords from ±2-3 to ±6-8 range
+- [ ] Spread combat portal coords from ±1-2 to ±3-5 range
+- [ ] Extend blocked perimeter coords to new grid edges (q: ±12-13, r: ±10)
+- [ ] Spread cover positions across larger area
+- [ ] Update ASCII art comment
+
+Acceptance Criteria:
+- hubBoardDefinition.ts compiles with new dimensions
+- All spawn/portal/blocked coords within 27x21 bounds
+"""
+
+[[steps]]
+id = "phase-2"
+title = "Phase 2: Remove MissionBoardBeacon"
+needs = ["phase-1"]
+description = """
+Remove the floating bouncing marker from WorldScene.tsx:
+- [ ] Delete MissionBoardBeacon component definition
+- [ ] Delete <MissionBoardBeacon> JSX usage
+- [ ] Verify no dangling imports/references
+
+Acceptance Criteria:
+- No MissionBoardBeacon in codebase
+- WorldScene.tsx compiles cleanly
+"""
+
+[[steps]]
+id = "phase-3"
+title = "Phase 3: Player Mesh & Token Scale"
+needs = ["phase-1"]
+description = """
+Replace placeholder token with neon-medic GLB and fix token scale:
+- [ ] Add NEON_MEDIC_PATH constant in StandeeEntity.tsx
+- [ ] Add optional meshPath prop to PlaceholderToken, StandeeEntityProps, PlayerStandee
+- [ ] Load meshPath GLB when provided instead of PLACEHOLDER_TOKEN_PATH
+- [ ] Preload neon-medic GLB
+- [ ] Pass neon-medic path from HubBoardScene.tsx PlayerStandee
+- [ ] Change TOKEN_SCALE from HEX_SIZE * 1.8 to HEX_SIZE * 1.0
+- [ ] Fine-tune if neon-medic dimensions differ
+
+Acceptance Criteria:
+- Player renders with neon-medic standee model
+- Token base fills hex without overflow
+"""
+
+[[steps]]
+id = "gate-build"
+title = "Gate: Build Check"
+needs = ["phase-2", "phase-3"]
+gate = true
+command = "npm run build"
+
+[[steps]]
+id = "phase-4"
+title = "Phase 4: Constrain Elements to Board"
+needs = ["gate-build"]
+description = """
+Ensure all entities stay within board bounds:
+- [ ] Confirm isHexValid rejects out-of-bounds in HexMovementController
+- [ ] Add bounds check to hex click handler in HubBoardScene.tsx
+- [ ] Verify all NPC/portal coords within 27x21 grid
+- [ ] Confirm DioramaBoard only renders clickable hexes within bounds
+
+Acceptance Criteria:
+- Player cannot move outside board
+- All defined entities within grid
+"""
+
+[[steps]]
+id = "phase-5"
+title = "Phase 5: Verification"
+needs = ["phase-4"]
+description = """
+Full visual and functional verification:
+- [ ] npm run build passes
+- [ ] Hub board ~3x larger visually
+- [ ] Player is neon medic standee
+- [ ] Token bases fill hex
+- [ ] No floating beacon visible
+- [ ] NPCs/portals spread across board
+- [ ] Movement bounded to board
+- [ ] WASD + click movement works
+
+Acceptance Criteria:
+- All verification items pass
+"""
+
+[[steps]]
+id = "plan-hygiene"
+title = "Update Plan Status"
+needs = ["phase-5"]
+description = """
+- Update plan status to Complete
+- Add archive note
+- Move to plans/archived/
+- Update master-plan-planner.md
+"""
