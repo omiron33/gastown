@@ -1,37 +1,41 @@
 {
   "schema_version": 1,
   "counters": {
-    "convoys_spawned": 2,
-    "convoys_completed": 0,
+    "convoys_spawned": 67,
+    "convoys_completed": 1,
     "plans_executed": 0,
     "phases_completed": 0,
-    "jobs_completed": 0,
+    "jobs_completed": 1,
     "jobs_failed": 0,
-    "mails_sent": 3,
-    "mails_received": 3,
-    "mails_read": 0,
-    "commands_executed": 0,
+    "mails_sent": 0,
+    "mails_received": 54,
+    "mails_read": 4,
+    "commands_executed": 1,
     "polecats_spawned": 0,
     "gates_resolved": 0,
-    "manual_refreshes": 11,
-    "sessions_started": 5
+    "manual_refreshes": 21,
+    "dashboard_views": 0,
+    "sessions_started": 13
   },
   "timestamps": {
-    "last_convoy_spawned": 1769231597,
-    "last_convoy_completed": null,
-    "last_job_completed": null,
-    "last_mail_sent": 1769232250,
-    "last_mail_received": 1769238822,
-    "last_refresh": 1769236137,
-    "last_saved": 1769245102,
-    "created_at": 1769213106,
-    "last_reset": null
+    "last_convoy_spawned": 1769806573,
+    "last_convoy_completed": 1769666918,
+    "last_job_completed": 1769501587,
+    "last_mail_sent": null,
+    "last_mail_received": 1769806573,
+    "last_refresh": 1769666694,
+    "last_dashboard_view": null,
+    "last_saved": 1769825760,
+    "created_at": 1769306154,
+    "last_reset": null,
+    "last_agent_action": 1769806573
   },
   "session": {
-    "started_at": 1769238583,
+    "started_at": 1769806496,
     "session_commands": 0,
     "session_refreshes": 0,
     "session_jobs_completed": 0,
-    "session_mails_sent": 0
+    "session_mails_sent": 0,
+    "session_dashboard_views": 0
   }
 }

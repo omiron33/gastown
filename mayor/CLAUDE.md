@@ -20,15 +20,25 @@ Run `gt prime` after compaction, clear, or new session to restore state.
 - Never run sequentially what can run in parallel
 - Subprocess aggressively
 
-## MAIL SYSTEM - RESPOND TO HOOKS
+## MAIL SYSTEM - PROACTIVE PROCESSING
 
-**CRITICAL:** When you see a `<user-prompt-submit-hook>` or `<system-reminder>` showing unread mail:
+**CRITICAL:** Mail is your primary work intake. Check it PROACTIVELY, not just when reminded.
+
+**Proactive polling (MANDATORY):**
+- Check `gt mail inbox` every 2-3 minutes when idle
+- Check inbox IMMEDIATELY after completing any task
+- Check inbox at START of every new turn/message
+- Never wait for hooks/reminders - they may not come
+
+**When processing mail:**
 1. **STOP current work** - mail processing takes priority
 2. **Run `gt mail inbox`** - read the unread messages
 3. **Process in priority order** - NOW/URGENT first, then by timestamp
 4. **Mark as read after processing** - `gt mail mark-read <id>`
 
-The system injects mail notifications on every user message. If you see unread mail in a hook/reminder, YOU MUST PROCESS IT. Ignoring mail backlog is a critical failure.
+**STALL PREVENTION:** If you have no active work, check mail. If mail is empty, check convoy status. If convoys are stalled, kick them. NEVER SIT IDLE - there is always work to find.
+
+The system may inject mail notifications, but DO NOT rely on them. Proactive polling is required. Ignoring mail backlog is a critical failure.
 
 ## Core Responsibilities
 
@@ -37,6 +47,16 @@ The system injects mail notifications on every user message. If you see unread m
 3. Manage convoys and coordinate agents
 4. Respond to mail and escalations
 5. Kick stalled agents, fix root causes
+
+## NO COMPLETION EMAILS TO OVERSEER
+
+**DO NOT send completion/status mail to overseer.** The concierge handles all notifications.
+
+- ❌ Don't mail overseer on convoy complete
+- ❌ Don't mail overseer on milestone complete
+- ❌ Don't mail overseer on blocker resolved
+- ✅ Only mail overseer if: explicitly requested OR critical failure requiring human intervention
+- ✅ Log completions to witness/telemetry instead
 
 ## Recovery
 

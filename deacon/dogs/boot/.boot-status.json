@@ -1,6 +1,7 @@
 {
   "running": false,
-  "started_at": "2026-01-24T02:57:31.535625-06:00",
-  "completed_at": "2026-01-24T02:57:31.544598-06:00",
-  "last_action": "nothing"
+  "started_at": "2026-01-31T07:19:57.166872-06:00",
+  "completed_at": "2026-01-31T07:19:57.177154-06:00",
+  "last_action": "restart",
+  "target": "deacon-stuck"
 }

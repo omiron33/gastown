@@ -1,5 +1,8 @@
 # Gas Town (gt)
 
+> Last Updated: 2026-01-24
+
+
 A multi-agent workspace management system for orchestrating AI-powered development workflows.
 
 ## Overview

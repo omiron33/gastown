@@ -6,7 +6,23 @@
       "added_at": "2026-01-17T13:09:06.273422-06:00",
       "beads": {
         "repo": "",
-      "prefix": "ci"
+        "prefix": "ci"
+      }
+    },
+    "musicgenie": {
+      "git_url": "/Users/shanefisher/Code/gt/musicgenie",
+      "added_at": "2026-01-24T13:09:26-06:00",
+      "beads": {
+        "repo": "",
+        "prefix": "mg"
+      }
+    },
+    "perbot": {
+      "git_url": "/Users/shanefisher/Code/gt/perbot",
+      "added_at": "2026-01-24T12:56:23-06:00",
+      "beads": {
+        "repo": "",
+        "prefix": "pb"
       }
     }
   }

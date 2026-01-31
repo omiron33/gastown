@@ -251,6 +251,70 @@ Examples:
 	RunE: runRigRestart,
 }
 
+var rigCreateCmd = &cobra.Command{
+	Use:   "create <name> <path>",
+	Short: "Create a new rig from a local directory",
+	Long: `Create a new rig from an existing local git repository.
+
+Unlike 'rig add' which clones from a remote URL, 'create' initializes
+a rig from a local path. The path must be an existing git repository.
+
+This creates a lightweight rig structure that links to your existing repo:
+  - .beads/             Rig-level issue tracking (initialized)
+  - crew/               Crew directory with symlink to your repo
+  - formulas/           Formula directory (unless --minimal)
+  - plans/              Plans directory (unless --minimal)
+  - .claude/            Claude settings (with --with-claude)
+
+Example:
+  gt rig create my-project /path/to/repo --prefix mp
+  gt rig create my-project . --prefix mp --minimal
+  gt rig create my-project /path/to/repo --prefix mp --with-claude`,
+	Args: cobra.ExactArgs(2),
+	RunE: runRigCreate,
+}
+
+var rigValidateCmd = &cobra.Command{
+	Use:   "validate [name]",
+	Short: "Validate rig structure and configuration",
+	Long: `Check an existing rig for structural issues and configuration problems.
+
+Validates:
+  - Required directories exist (.beads/, crew/)
+  - Configuration files are valid (config.yaml, .beads/config.yaml)
+  - Prefix matches registry
+  - Optional directories if full setup was used
+
+If no rig name is specified, infers the rig from the current directory.
+
+Examples:
+  gt rig validate              # Validate rig from current directory
+  gt rig validate my-project   # Validate specific rig`,
+	Args: cobra.MaximumNArgs(1),
+	RunE: runRigValidate,
+}
+
+var rigRepairCmd = &cobra.Command{
+	Use:   "repair [name]",
+	Short: "Repair common rig structure issues",
+	Long: `Attempt to fix common rig structure issues.
+
+Repairs:
+  - Missing required directories (.beads/, crew/)
+  - Missing or invalid configuration files
+  - Permission issues (where possible)
+
+If no rig name is specified, infers the rig from the current directory.
+
+Examples:
+  gt rig repair                    # Repair rig from current directory
+  gt rig repair my-project         # Repair specific rig
+  gt rig repair my-project --dry-run  # Preview what would be repaired
+  gt rig repair my-project --force    # Repair without prompting`,
+	Args: cobra.MaximumNArgs(1),
+	RunE: runRigRepair,
+}
+
 // Flags
 var (
 	rigAddPrefix       string
@@ -267,25 +331,47 @@ var (
 	rigStopNuclear     bool
 	rigRestartForce    bool
 	rigRestartNuclear  bool
+
+	// rig create flags
+	rigCreatePrefix     string
+	rigCreateMinimal    bool
+	rigCreateWithClaude bool
+	rigCreateDryRun     bool
+
+	// rig repair flags
+	rigRepairDryRun bool
+	rigRepairForce  bool
 )
 
 func init() {
 	rootCmd.AddCommand(rigCmd)
 	rigCmd.AddCommand(rigAddCmd)
 	rigCmd.AddCommand(rigBootCmd)
+	rigCmd.AddCommand(rigCreateCmd)
 	rigCmd.AddCommand(rigListCmd)
 	rigCmd.AddCommand(rigRebootCmd)
 	rigCmd.AddCommand(rigRemoveCmd)
+	rigCmd.AddCommand(rigRepairCmd)
 	rigCmd.AddCommand(rigResetCmd)
 	rigCmd.AddCommand(rigRestartCmd)
 	rigCmd.AddCommand(rigShutdownCmd)
 	rigCmd.AddCommand(rigStartCmd)
 	rigCmd.AddCommand(rigStatusCmd)
 	rigCmd.AddCommand(rigStopCmd)
+	rigCmd.AddCommand(rigValidateCmd)
 
 	rigAddCmd.Flags().StringVar(&rigAddPrefix, "prefix", "", "Beads issue prefix (default: derived from name)")
 	rigAddCmd.Flags().StringVar(&rigAddLocalRepo, "local-repo", "", "Local repo path to share git objects (optional)")
 	rigAddCmd.Flags().StringVar(&rigAddBranch, "branch", "", "Default branch name (default: auto-detected from remote)")
+
+	rigCreateCmd.Flags().StringVar(&rigCreatePrefix, "prefix", "", "Beads issue prefix (2-3 chars, required)")
+	rigCreateCmd.Flags().BoolVar(&rigCreateMinimal, "minimal", false, "Skip creating formulas/ and plans/ directories")
+	rigCreateCmd.Flags().BoolVar(&rigCreateWithClaude, "with-claude", false, "Create .claude/commands/, .claude/skills/, CLAUDE.md, and AGENTS.md")
+	rigCreateCmd.Flags().BoolVar(&rigCreateDryRun, "dry-run", false, "Show what would be created without making changes")
+	_ = rigCreateCmd.MarkFlagRequired("prefix")
+
+	rigRepairCmd.Flags().BoolVar(&rigRepairDryRun, "dry-run", false, "Show what would be repaired without making changes")
+	rigRepairCmd.Flags().BoolVar(&rigRepairForce, "force", false, "Repair without prompting for confirmation")
 
 	rigResetCmd.Flags().BoolVar(&rigResetHandoff, "handoff", false, "Clear handoff content")
 	rigResetCmd.Flags().BoolVar(&rigResetMail, "mail", false, "Clear stale mail messages")
@@ -432,6 +518,345 @@ func runRigAdd(cmd *cobra.Command, args []string) error {
 	return nil
 }
 
+func runRigCreate(cmd *cobra.Command, args []string) error {
+	name := args[0]
+	repoPath := args[1]
+
+	// Find workspace
+	townRoot, err := workspace.FindFromCwdOrError()
+	if err != nil {
+		return fmt.Errorf("not in a Gas Town workspace: %w", err)
+	}
+
+	// Resolve the repo path to absolute
+	absRepoPath, err := filepath.Abs(repoPath)
+	if err != nil {
+		return fmt.Errorf("resolving path: %w", err)
+	}
+
+	// Validate the path exists
+	info, err := os.Stat(absRepoPath)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return fmt.Errorf("path does not exist: %s", absRepoPath)
+		}
+		return fmt.Errorf("checking path: %w", err)
+	}
+	if !info.IsDir() {
+		return fmt.Errorf("path is not a directory: %s", absRepoPath)
+	}
+
+	// Validate it's a git repository
+	repoGit := git.NewGit(absRepoPath)
+	if !repoGit.IsRepo() {
+		return fmt.Errorf("path is not a git repository: %s", absRepoPath)
+	}
+
+	// Validate rig name: reject characters that break agent ID parsing
+	if strings.ContainsAny(name, "-. ") {
+		sanitized := strings.NewReplacer("-", "_", ".", "_", " ", "_").Replace(name)
+		sanitized = strings.ToLower(sanitized)
+		return fmt.Errorf("rig name %q contains invalid characters; hyphens, dots, and spaces are reserved for agent ID parsing. Try %q instead", name, sanitized)
+	}
+
+	// Validate prefix (2-3 chars, alphanumeric)
+	prefix := rigCreatePrefix
+	if len(prefix) < 2 || len(prefix) > 3 {
+		return fmt.Errorf("prefix must be 2-3 characters, got %d: %q", len(prefix), prefix)
+	}
+	for _, c := range prefix {
+		if !((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')) {
+			return fmt.Errorf("prefix must be alphanumeric: %q", prefix)
+		}
+	}
+	prefix = strings.ToLower(prefix)
+
+	// Load rigs config to check for existing rigs
+	rigsPath := filepath.Join(townRoot, "mayor", "rigs.json")
+	rigsConfig, err := config.LoadRigsConfig(rigsPath)
+	if err != nil {
+		// Create new if doesn't exist
+		rigsConfig = &config.RigsConfig{
+			Version: 1,
+			Rigs:    make(map[string]config.RigEntry),
+		}
+	}
+
+	// Check for name clash
+	if _, exists := rigsConfig.Rigs[name]; exists {
+		return fmt.Errorf("rig %q already exists", name)
+	}
+
+	// Check for prefix clash
+	for rigName, entry := range rigsConfig.Rigs {
+		if entry.BeadsConfig != nil && entry.BeadsConfig.Prefix == prefix {
+			return fmt.Errorf("prefix %q already used by rig %q", prefix, rigName)
+		}
+	}
+
+	// Check if rig directory already exists
+	rigPath := filepath.Join(townRoot, name)
+	if _, err := os.Stat(rigPath); err == nil {
+		return fmt.Errorf("directory already exists: %s", rigPath)
+	}
+
+	// Get git remote URL if available
+	gitURL, _ := repoGit.RemoteURL("origin")
+
+	// Dry run output
+	if rigCreateDryRun {
+		fmt.Printf("%s Dry run - would create:\n\n", style.Dim.Render("[dry-run]"))
+		fmt.Printf("  %s/\n", name)
+		fmt.Printf("  ├── config.yaml       (rig metadata)\n")
+		fmt.Printf("  ├── metadata.json     (rig identity)\n")
+		fmt.Printf("  ├── .beads/           (prefix: %s)\n", prefix)
+		fmt.Printf("  ├── crew/             (symlink to %s)\n", absRepoPath)
+		if !rigCreateMinimal {
+			fmt.Printf("  ├── formulas/\n")
+			fmt.Printf("  └── plans/\n")
+		}
+		if rigCreateWithClaude {
+			fmt.Printf("  ├── .claude/commands/\n")
+			fmt.Printf("  ├── .claude/skills/\n")
+			fmt.Printf("  ├── CLAUDE.md\n")
+			fmt.Printf("  └── AGENTS.md\n")
+		}
+		fmt.Printf("\nTown-level updates:\n")
+		fmt.Printf("  .beads-wisp/config/%s.json  (wisp config)\n", name)
+		fmt.Printf("  %s                       (registry)\n", rigsPath)
+		if gitURL != "" {
+			fmt.Printf("  git_url: %s\n", gitURL)
+		}
+		fmt.Printf("  prefix: %s\n", prefix)
+		return nil
+	}
+
+	fmt.Printf("Creating rig %s from %s...\n", style.Bold.Render(name), absRepoPath)
+	startTime := time.Now()
+
+	// Create rig directory
+	if err := os.MkdirAll(rigPath, 0755); err != nil {
+		return fmt.Errorf("creating rig directory: %w", err)
+	}
+
+	// Track cleanup on failure
+	cleanup := func() { _ = os.RemoveAll(rigPath) }
+	success := false
+	defer func() {
+		if !success {
+			cleanup()
+		}
+	}()
+
+	// Create config.yaml
+	configContent := fmt.Sprintf(`# Rig Configuration
+name: %s
+prefix: %s
+local_repo: %s
+`, name, prefix, absRepoPath)
+	if gitURL != "" {
+		configContent += fmt.Sprintf("git_url: %s\n", gitURL)
+	}
+	configPath := filepath.Join(rigPath, "config.yaml")
+	if err := os.WriteFile(configPath, []byte(configContent), 0644); err != nil {
+		return fmt.Errorf("writing config.yaml: %w", err)
+	}
+	fmt.Printf("  Created config.yaml\n")
+
+	// Create metadata.json
+	metadataContent := fmt.Sprintf(`{
+  "type": "rig",
+  "version": 1,
+  "name": %q,
+  "local_repo": %q,
+  "git_url": %q,
+  "created_at": %q,
+  "beads": {
+    "prefix": %q
+  }
+}
+`, name, absRepoPath, gitURL, time.Now().Format(time.RFC3339), prefix)
+	metadataPath := filepath.Join(rigPath, "metadata.json")
+	if err := os.WriteFile(metadataPath, []byte(metadataContent), 0644); err != nil {
+		return fmt.Errorf("writing metadata.json: %w", err)
+	}
+	fmt.Printf("  Created metadata.json\n")
+
+	// Create .beads/ directory and initialize
+	beadsDir := filepath.Join(rigPath, ".beads")
+	if err := os.MkdirAll(beadsDir, 0755); err != nil {
+		return fmt.Errorf("creating .beads directory: %w", err)
+	}
+
+	// Create beads config.yaml
+	beadsConfigContent := fmt.Sprintf("prefix: %s\n", prefix)
+	beadsConfigPath := filepath.Join(beadsDir, "config.yaml")
+	if err := os.WriteFile(beadsConfigPath, []byte(beadsConfigContent), 0644); err != nil {
+		return fmt.Errorf("writing beads config.yaml: %w", err)
+	}
+
+	// Create empty issues.jsonl
+	issuesJSONL := filepath.Join(beadsDir, "issues.jsonl")
+	if err := os.WriteFile(issuesJSONL, []byte{}, 0644); err != nil {
+		return fmt.Errorf("creating issues.jsonl: %w", err)
+	}
+	fmt.Printf("  Initialized .beads/ (prefix: %s)\n", prefix)
+
+	// Create wisp config at town level (.beads-wisp/config/<rigname>.json)
+	wispConfigDir := filepath.Join(townRoot, ".beads-wisp", "config")
+	if err := os.MkdirAll(wispConfigDir, 0755); err != nil {
+		return fmt.Errorf("creating wisp config directory: %w", err)
+	}
+	wispConfigPath := filepath.Join(wispConfigDir, name+".json")
+	wispConfigContent := fmt.Sprintf(`{"rig":%q,"values":{},"blocked":[]}`, name)
+	if err := os.WriteFile(wispConfigPath, []byte(wispConfigContent+"\n"), 0644); err != nil {
+		return fmt.Errorf("creating wisp config: %w", err)
+	}
+	fmt.Printf("  Created wisp config: .beads-wisp/config/%s.json\n", name)
+
+	// Create crew/ directory with symlink to repo
+	crewDir := filepath.Join(rigPath, "crew")
+	if err := os.MkdirAll(crewDir, 0755); err != nil {
+		return fmt.Errorf("creating crew directory: %w", err)
+	}
+
+	// Create symlink: crew/main -> absRepoPath
+	symlinkPath := filepath.Join(crewDir, "main")
+	if err := os.Symlink(absRepoPath, symlinkPath); err != nil {
+		return fmt.Errorf("creating symlink to repo: %w", err)
+	}
+	fmt.Printf("  Created crew/main -> %s\n", absRepoPath)
+
+	// Create optional directories
+	if !rigCreateMinimal {
+		// Create formulas/
+		formulasDir := filepath.Join(rigPath, "formulas")
+		if err := os.MkdirAll(formulasDir, 0755); err != nil {
+			return fmt.Errorf("creating formulas directory: %w", err)
+		}
+		fmt.Printf("  Created formulas/\n")
+
+		// Create plans/
+		plansDir := filepath.Join(rigPath, "plans")
+		if err := os.MkdirAll(plansDir, 0755); err != nil {
+			return fmt.Errorf("creating plans directory: %w", err)
+		}
+		fmt.Printf("  Created plans/\n")
+	}
+
+	// Create Claude-related files if requested
+	if rigCreateWithClaude {
+		// Create .claude/commands/
+		claudeCommandsDir := filepath.Join(rigPath, ".claude", "commands")
+		if err := os.MkdirAll(claudeCommandsDir, 0755); err != nil {
+			return fmt.Errorf("creating .claude/commands: %w", err)
+		}
+		fmt.Printf("  Created .claude/commands/\n")
+
+		// Create .claude/skills/
+		claudeSkillsDir := filepath.Join(rigPath, ".claude", "skills")
+		if err := os.MkdirAll(claudeSkillsDir, 0755); err != nil {
+			return fmt.Errorf("creating .claude/skills: %w", err)
+		}
+		fmt.Printf("  Created .claude/skills/\n")
+
+		// Create CLAUDE.md
+		claudeMDContent := fmt.Sprintf(`# %s
+
+## Project Context
+
+This rig was created from a local repository at:
+%s
+
+## Beads Issue Tracking
+
+Issues use prefix: %s-
+
+To create an issue: bd create --title "Issue title"
+To list issues: bd list
+`, name, absRepoPath, prefix)
+		claudeMDPath := filepath.Join(rigPath, "CLAUDE.md")
+		if err := os.WriteFile(claudeMDPath, []byte(claudeMDContent), 0644); err != nil {
+			return fmt.Errorf("writing CLAUDE.md: %w", err)
+		}
+		fmt.Printf("  Created CLAUDE.md\n")
+
+		// Create AGENTS.md
+		agentsMDContent := fmt.Sprintf(`# %s Agent Instructions
+
+## Overview
+
+This rig manages the project at %s.
+
+## Issue Tracking
+
+- Prefix: %s-
+- Create: bd create --title "Title"
+- List: bd list
+- Update: bd update <id> --status done
+`, name, absRepoPath, prefix)
+		agentsMDPath := filepath.Join(rigPath, "AGENTS.md")
+		if err := os.WriteFile(agentsMDPath, []byte(agentsMDContent), 0644); err != nil {
+			return fmt.Errorf("writing AGENTS.md: %w", err)
+		}
+		fmt.Printf("  Created AGENTS.md\n")
+	}
+
+	// Register in rigs.json
+	rigsConfig.Rigs[name] = config.RigEntry{
+		GitURL:    gitURL,
+		LocalRepo: absRepoPath,
+		AddedAt:   time.Now(),
+		BeadsConfig: &config.BeadsConfig{
+			Prefix: prefix,
+		},
+	}
+
+	if err := config.SaveRigsConfig(rigsPath, rigsConfig); err != nil {
+		return fmt.Errorf("saving rigs config: %w", err)
+	}
+	fmt.Printf("  Registered in rigs.json\n")
+
+	// Add route to town-level routes.jsonl for prefix-based routing
+	route := beads.Route{
+		Prefix: prefix + "-",
+		Path:   name,
+	}
+	if err := beads.AppendRoute(townRoot, route); err != nil {
+		fmt.Printf("  %s Could not update routes.jsonl: %v\n", style.Warning.Render("!"), err)
+	}
+
+	success = true
+	elapsed := time.Since(startTime)
+
+	fmt.Printf("\n%s Rig created in %.1fs\n", style.Success.Render("✓"), elapsed.Seconds())
+	fmt.Printf("\nStructure:\n")
+	fmt.Printf("  %s/\n", name)
+	fmt.Printf("  ├── config.yaml\n")
+	fmt.Printf("  ├── metadata.json\n")
+	fmt.Printf("  ├── .beads/           (prefix: %s)\n", prefix)
+	fmt.Printf("  ├── crew/main         -> %s\n", absRepoPath)
+	if !rigCreateMinimal {
+		fmt.Printf("  ├── formulas/\n")
+		fmt.Printf("  └── plans/\n")
+	}
+	if rigCreateWithClaude {
+		fmt.Printf("  ├── .claude/commands/\n")
+		fmt.Printf("  ├── .claude/skills/\n")
+		fmt.Printf("  ├── CLAUDE.md\n")
+		fmt.Printf("  └── AGENTS.md\n")
+	}
+	fmt.Printf("\nTown-level:\n")
+	fmt.Printf("  .beads-wisp/config/%s.json\n", name)
+
+	fmt.Printf("\nNext steps:\n")
+	fmt.Printf("  cd %s                 # Go to rig directory\n", rigPath)
+	fmt.Printf("  cd %s/crew/main       # Go to your repo\n", rigPath)
+	fmt.Printf("  bd create --title \"...\"  # Create your first issue\n")
+
+	return nil
+}
+
 func runRigList(cmd *cobra.Command, args []string) error {
 	// Find workspace
 	townRoot, err := workspace.FindFromCwdOrError()
@@ -466,22 +891,52 @@ func runRigList(cmd *cobra.Command, args []string) error {
 			continue
 		}
 
+		// Check rig health
+		healthStatus, healthIssues := checkRigHealth(r.Path, r)
+
+		// Format health status with color
+		var healthDisplay string
+		switch healthStatus {
+		case HealthHealthy:
+			healthDisplay = style.Success.Render("[HEALTHY]")
+		case HealthWarn:
+			issueStr := strings.Join(healthIssues, ", ")
+			healthDisplay = style.Warning.Render(fmt.Sprintf("[WARN: %s]", issueStr))
+		case HealthError:
+			issueStr := strings.Join(healthIssues, ", ")
+			healthDisplay = style.Error.Render(fmt.Sprintf("[ERROR: %s]", issueStr))
+		}
+
 		summary := r.Summary()
-		fmt.Printf("  %s\n", style.Bold.Render(name))
+		fmt.Printf("  %s %s\n", style.Bold.Render(name), healthDisplay)
 		fmt.Printf("    Polecats: %d  Crew: %d\n", summary.PolecatCount, summary.CrewCount)
 
+		// Collect running agents
 		agents := []string{}
-		if summary.HasRefinery {
-			agents = append(agents, "refinery")
-		}
-		if summary.HasWitness {
+		t := tmux.NewTmux()
+
+		// Check witness running status
+		witnessSession := fmt.Sprintf("gt-%s-witness", name)
+		witnessRunning, _ := t.HasSession(witnessSession)
+		if witnessRunning {
 			agents = append(agents, "witness")
 		}
+
+		// Check refinery running status
+		refinerySession := fmt.Sprintf("gt-%s-refinery", name)
+		refineryRunning, _ := t.HasSession(refinerySession)
+		if refineryRunning {
+			agents = append(agents, "refinery")
+		}
+
 		if r.HasMayor {
 			agents = append(agents, "mayor")
 		}
+
 		if len(agents) > 0 {
-			fmt.Printf("    Agents: %v\n", agents)
+			fmt.Printf("    Agents: %s\n", strings.Join(agents, ", "))
+		} else {
+			fmt.Printf("    Agents: %s\n", style.Dim.Render("none"))
 		}
 		fmt.Println()
 	}
@@ -718,6 +1173,79 @@ func assigneeToSessionName(assignee string) (sessionName string, isPersistent bo
 func pathExists(path string) bool {
 	_, err := os.Stat(path)
 	return err == nil
+}
+
+// RigHealthStatus represents the overall health of a rig
+type RigHealthStatus string
+
+const (
+	HealthHealthy RigHealthStatus = "HEALTHY"
+	HealthWarn    RigHealthStatus = "WARN"
+	HealthError   RigHealthStatus = "ERROR"
+)
+
+// checkRigHealth checks the health of a rig and returns its status and any issues found.
+// Health levels:
+// - HEALTHY: All required components present and agents running
+// - WARN: Optional components missing or agents not running
+// - ERROR: Required components missing or config invalid
+func checkRigHealth(rigPath string, r *rig.Rig) (status RigHealthStatus, issues []string) {
+	status = HealthHealthy
+
+	// Structure health checks
+	beadsDir := filepath.Join(rigPath, ".beads")
+	beadsConfig := filepath.Join(beadsDir, "config.yaml")
+	crewDir := filepath.Join(rigPath, "crew")
+
+	// Check required: .beads/ directory
+	if !pathExists(beadsDir) {
+		issues = append(issues, "missing .beads/")
+		status = HealthError
+	} else if !pathExists(beadsConfig) {
+		// .beads/ exists but no config.yaml
+		issues = append(issues, "missing .beads/config.yaml")
+		status = HealthError
+	}
+
+	// Check required: crew/ directory
+	if !pathExists(crewDir) {
+		issues = append(issues, "missing crew/")
+		status = HealthError
+	}
+
+	// Config health: try to load rig config
+	_, err := rig.LoadRigConfig(rigPath)
+	if err != nil {
+		issues = append(issues, "invalid config")
+		if status != HealthError {
+			status = HealthError
+		}
+	}
+
+	// Agent health checks (only warn if not running, not error)
+	t := tmux.NewTmux()
+
+	// Check witness
+	witnessSession := fmt.Sprintf("gt-%s-witness", r.Name)
+	witnessRunning, _ := t.HasSession(witnessSession)
+	if !witnessRunning {
+		issues = append(issues, "witness not running")
+		if status == HealthHealthy {
+			status = HealthWarn
+		}
+	}
+
+	// Check refinery
+	refinerySession := fmt.Sprintf("gt-%s-refinery", r.Name)
+	refineryRunning, _ := t.HasSession(refinerySession)
+	if !refineryRunning {
+		issues = append(issues, "refinery not running")
+		if status == HealthHealthy {
+			status = HealthWarn
+		}
+	}
+
+	return status, issues
 }
 
 func runRigBoot(cmd *cobra.Command, args []string) error {
@@ -1518,4 +2046,317 @@ func getRigOperationalState(townRoot, rigName string) (state string, source stri
 
 	// Default: operational
 	return "OPERATIONAL", "default"
+}
+
+func runRigValidate(cmd *cobra.Command, args []string) error {
+	var rigName string
+
+	if len(args) > 0 {
+		rigName = args[0]
+	} else {
+		// Infer rig from current directory
+		roleInfo, err := GetRole()
+		if err != nil {
+			return fmt.Errorf("detecting rig from current directory: %w", err)
+		}
+		if roleInfo.Rig == "" {
+			return fmt.Errorf("could not detect rig from current directory; please specify rig name")
+		}
+		rigName = roleInfo.Rig
+	}
+
+	// Find workspace
+	townRoot, err := workspace.FindFromCwdOrError()
+	if err != nil {
+		return fmt.Errorf("not in a Gas Town workspace: %w", err)
+	}
+
+	rigPath := filepath.Join(townRoot, rigName)
+
+	fmt.Printf("Validating rig %s...\n\n", style.Bold.Render(rigName))
+
+	var hasErrors, hasWarnings bool
+
+	// Check rig directory exists
+	if _, err := os.Stat(rigPath); os.IsNotExist(err) {
+		fmt.Printf("  %s Rig directory: %s\n", style.Error.Render("[FAIL]"), "not found")
+		return fmt.Errorf("rig directory not found: %s", rigPath)
+	}
+	fmt.Printf("  %s Rig directory: %s\n", style.Success.Render("[OK]"), rigPath)
+
+	// Check registry
+	rigsJsonPath := filepath.Join(townRoot, "mayor", "rigs.json")
+	rigsConfig, err := config.LoadRigsConfig(rigsJsonPath)
+	if err != nil {
+		fmt.Printf("  %s Registry: cannot load rigs.json\n", style.Warning.Render("[WARN]"))
+		hasWarnings = true
+	} else if _, exists := rigsConfig.Rigs[rigName]; !exists {
+		fmt.Printf("  %s Registry: rig not registered in rigs.json\n", style.Warning.Render("[WARN]"))
+		hasWarnings = true
+	} else {
+		fmt.Printf("  %s Registry: registered\n", style.Success.Render("[OK]"))
+	}
+
+	// Check .beads/ directory
+	beadsDir := filepath.Join(rigPath, ".beads")
+	if _, err := os.Stat(beadsDir); os.IsNotExist(err) {
+		fmt.Printf("  %s .beads/ directory: missing\n", style.Error.Render("[FAIL]"))
+		hasErrors = true
+	} else {
+		fmt.Printf("  %s .beads/ directory: present\n", style.Success.Render("[OK]"))
+
+		// Check .beads/config.yaml
+		beadsConfig := filepath.Join(beadsDir, "config.yaml")
+		if _, err := os.Stat(beadsConfig); os.IsNotExist(err) {
+			fmt.Printf("  %s .beads/config.yaml: missing\n", style.Error.Render("[FAIL]"))
+			hasErrors = true
+		} else {
+			// Read and validate prefix
+			content, err := os.ReadFile(beadsConfig)
+			if err != nil {
+				fmt.Printf("  %s .beads/config.yaml: cannot read\n", style.Error.Render("[FAIL]"))
+				hasErrors = true
+			} else {
+				if strings.Contains(string(content), "prefix:") {
+					fmt.Printf("  %s .beads/config.yaml: valid\n", style.Success.Render("[OK]"))
+				} else {
+					fmt.Printf("  %s .beads/config.yaml: missing prefix\n", style.Warning.Render("[WARN]"))
+					hasWarnings = true
+				}
+			}
+		}
+
+		// Check .beads/issues.jsonl
+		issuesJsonl := filepath.Join(beadsDir, "issues.jsonl")
+		if _, err := os.Stat(issuesJsonl); os.IsNotExist(err) {
+			fmt.Printf("  %s .beads/issues.jsonl: missing\n", style.Warning.Render("[WARN]"))
+			hasWarnings = true
+		} else {
+			fmt.Printf("  %s .beads/issues.jsonl: present\n", style.Success.Render("[OK]"))
+		}
+	}
+
+	// Check crew/ directory
+	crewDir := filepath.Join(rigPath, "crew")
+	if _, err := os.Stat(crewDir); os.IsNotExist(err) {
+		fmt.Printf("  %s crew/ directory: missing\n", style.Warning.Render("[WARN]"))
+		hasWarnings = true
+	} else {
+		fmt.Printf("  %s crew/ directory: present\n", style.Success.Render("[OK]"))
+	}
+
+	// Check config file (config.yaml or config.json)
+	configYaml := filepath.Join(rigPath, "config.yaml")
+	configJson := filepath.Join(rigPath, "config.json")
+	hasConfigYaml := pathExists(configYaml)
+	hasConfigJson := pathExists(configJson)
+	if !hasConfigYaml && !hasConfigJson {
+		fmt.Printf("  %s Config file: missing (neither config.yaml nor config.json)\n", style.Warning.Render("[WARN]"))
+		hasWarnings = true
+	} else {
+		if hasConfigYaml {
+			fmt.Printf("  %s config.yaml: present\n", style.Success.Render("[OK]"))
+		}
+		if hasConfigJson {
+			fmt.Printf("  %s config.json: present\n", style.Success.Render("[OK]"))
+		}
+	}
+
+	// Check optional directories
+	fmt.Printf("\n  Optional components:\n")
+
+	formulasDir := filepath.Join(rigPath, "formulas")
+	if pathExists(formulasDir) {
+		fmt.Printf("  %s formulas/: present\n", style.Success.Render("[OK]"))
+	} else {
+		fmt.Printf("  %s formulas/: not present\n", style.Dim.Render("[--]"))
+	}
+
+	plansDir := filepath.Join(rigPath, "plans")
+	if pathExists(plansDir) {
+		fmt.Printf("  %s plans/: present\n", style.Success.Render("[OK]"))
+	} else {
+		fmt.Printf("  %s plans/: not present\n", style.Dim.Render("[--]"))
+	}
+
+	claudeDir := filepath.Join(rigPath, ".claude")
+	if pathExists(claudeDir) {
+		fmt.Printf("  %s .claude/: present\n", style.Success.Render("[OK]"))
+	} else {
+		fmt.Printf("  %s .claude/: not present\n", style.Dim.Render("[--]"))
+	}
+
+	claudeMd := filepath.Join(rigPath, "CLAUDE.md")
+	if pathExists(claudeMd) {
+		fmt.Printf("  %s CLAUDE.md: present\n", style.Success.Render("[OK]"))
+	} else {
+		fmt.Printf("  %s CLAUDE.md: not present\n", style.Dim.Render("[--]"))
+	}
+
+	// Summary
+	fmt.Println()
+	if hasErrors {
+		fmt.Printf("%s Validation failed - rig has structural issues\n", style.Error.Render("✗"))
+		fmt.Printf("Run %s to attempt automatic repair\n", style.Bold.Render("gt rig repair "+rigName))
+		return fmt.Errorf("validation failed")
+	} else if hasWarnings {
+		fmt.Printf("%s Validation passed with warnings\n", style.Warning.Render("⚠"))
+		return nil
+	}
+
+	fmt.Printf("%s Rig is healthy\n", style.Success.Render("✓"))
+	return nil
+}
+
+func runRigRepair(cmd *cobra.Command, args []string) error {
+	var rigName string
+
+	if len(args) > 0 {
+		rigName = args[0]
+	} else {
+		// Infer rig from current directory
+		roleInfo, err := GetRole()
+		if err != nil {
+			return fmt.Errorf("detecting rig from current directory: %w", err)
+		}
+		if roleInfo.Rig == "" {
+			return fmt.Errorf("could not detect rig from current directory; please specify rig name")
+		}
+		rigName = roleInfo.Rig
+	}
+
+	// Find workspace
+	townRoot, err := workspace.FindFromCwdOrError()
+	if err != nil {
+		return fmt.Errorf("not in a Gas Town workspace: %w", err)
+	}
+
+	rigPath := filepath.Join(townRoot, rigName)
+
+	// Check rig directory exists
+	if _, err := os.Stat(rigPath); os.IsNotExist(err) {
+		return fmt.Errorf("rig directory not found: %s", rigPath)
+	}
+
+	fmt.Printf("Checking rig %s for repairs...\n\n", style.Bold.Render(rigName))
+
+	var repairs []struct {
+		desc   string
+		action func() error
+	}
+
+	// Check .beads/ directory
+	beadsDir := filepath.Join(rigPath, ".beads")
+	if _, err := os.Stat(beadsDir); os.IsNotExist(err) {
+		repairs = append(repairs, struct {
+			desc   string
+			action func() error
+		}{
+			desc: "Create .beads/ directory",
+			action: func() error {
+				return os.MkdirAll(beadsDir, 0755)
+			},
+		})
+	}
+
+	// Check .beads/config.yaml
+	beadsConfig := filepath.Join(beadsDir, "config.yaml")
+	if !pathExists(beadsConfig) && pathExists(beadsDir) {
+		// Try to get prefix from rigs.json
+		prefix := "xx" // default
+		rigsJsonPath := filepath.Join(townRoot, "mayor", "rigs.json")
+		if rigsConfig, err := config.LoadRigsConfig(rigsJsonPath); err == nil {
+			if entry, exists := rigsConfig.Rigs[rigName]; exists && entry.BeadsConfig != nil {
+				prefix = entry.BeadsConfig.Prefix
+			}
+		}
+		repairs = append(repairs, struct {
+			desc   string
+			action func() error
+		}{
+			desc: fmt.Sprintf("Create .beads/config.yaml (prefix: %s)", prefix),
+			action: func() error {
+				content := fmt.Sprintf("prefix: %s\n", prefix)
+				return os.WriteFile(beadsConfig, []byte(content), 0644)
+			},
+		})
+	}
+
+	// Check .beads/issues.jsonl
+	issuesJsonl := filepath.Join(beadsDir, "issues.jsonl")
+	if !pathExists(issuesJsonl) && pathExists(beadsDir) {
+		repairs = append(repairs, struct {
+			desc   string
+			action func() error
+		}{
+			desc: "Create empty .beads/issues.jsonl",
+			action: func() error {
+				return os.WriteFile(issuesJsonl, []byte{}, 0644)
+			},
+		})
+	}
+
+	// Check crew/ directory
+	crewDir := filepath.Join(rigPath, "crew")
+	if _, err := os.Stat(crewDir); os.IsNotExist(err) {
+		repairs = append(repairs, struct {
+			desc   string
+			action func() error
+		}{
+			desc: "Create crew/ directory",
+			action: func() error {
+				return os.MkdirAll(crewDir, 0755)
+			},
+		})
+	}
+
+	if len(repairs) == 0 {
+		fmt.Printf("%s No repairs needed - rig structure is valid\n", style.Success.Render("✓"))
+		return nil
+	}
+
+	// Show what will be repaired
+	fmt.Printf("Found %d issue(s) to repair:\n\n", len(repairs))
+	for i, r := range repairs {
+		fmt.Printf("  %d. %s\n", i+1, r.desc)
+	}
+	fmt.Println()
+
+	if rigRepairDryRun {
+		fmt.Printf("%s Dry run - no changes made\n", style.Dim.Render("[dry-run]"))
+		return nil
+	}
+
+	// Confirm unless --force
+	if !rigRepairForce {
+		fmt.Printf("Proceed with repairs? [y/N] ")
+		var response string
+		fmt.Scanln(&response)
+		if strings.ToLower(response) != "y" && strings.ToLower(response) != "yes" {
+			fmt.Println("Aborted.")
+			return nil
+		}
+	}
+
+	// Execute repairs
+	var repaired, failed int
+	for _, r := range repairs {
+		if err := r.action(); err != nil {
+			fmt.Printf("  %s %s: %v\n", style.Error.Render("✗"), r.desc, err)
+			failed++
+		} else {
+			fmt.Printf("  %s %s\n", style.Success.Render("✓"), r.desc)
+			repaired++
+		}
+	}
+
+	fmt.Println()
+	if failed > 0 {
+		fmt.Printf("%s Repaired %d of %d issues (%d failed)\n",
+			style.Warning.Render("⚠"), repaired, len(repairs), failed)
+		return fmt.Errorf("some repairs failed")
+	}
+
+	fmt.Printf("%s Repaired %d issues\n", style.Success.Render("✓"), repaired)
+	return nil
 }
