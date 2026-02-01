@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "Incident Report",
+  "type": "object",
+  "required": [
+    "id", "timestamp", "severity", "category", "title",
+    "component", "blame_agent", "blame_reason",
+    "detection_method", "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^INC-\\d{4}-\\d{4}-\\d{3}$",
+      "description": "Unique ID: INC-{YYYY}-{MMDD}-{seq}"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the incident was detected"
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["critical", "warning", "info"],
+      "description": "critical=service down, warning=degraded, info=notable"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "convoy_stall", "cron_failure", "gateway_crash",
+        "resource_exhaustion", "agent_error", "config_drift",
+        "data_corruption"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable summary"
+    },
+    "component": {
+      "type": "string",
+      "description": "System component affected"
+    },
+    "blame_agent": {
+      "type": "string",
+      "description": "Agent/component responsible"
+    },
+    "blame_reason": {
+      "type": "string",
+      "description": "Why this agent is blamed"
+    },
+    "detection_method": {
+      "type": "string",
+      "description": "How detected: auto:<detector> or manual"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["open", "investigating", "mitigating", "resolved"]
+    },
+    "resolution": {
+      "type": ["string", "null"],
+      "description": "What fixed it"
+    },
+    "resolution_timestamp": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "mttr_minutes": {
+      "type": ["number", "null"],
+      "description": "Mean time to resolution in minutes"
+    },
+    "root_cause": {
+      "type": ["string", "null"]
+    },
+    "preventive_action": {
+      "type": ["string", "null"]
+    },
+    "related_incidents": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "fingerprint": {
+      "type": ["string", "null"],
+      "description": "Hash for deduplication"
+    }
+  },
+  "additionalProperties": false
+}
