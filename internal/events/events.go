@@ -50,6 +50,10 @@ const (
 	TypeSessionStart = "session_start"
 	TypeSessionEnd   = "session_end"
 
+	// Seance usage events (for handoff telemetry)
+	TypeSeanceList = "seance_list" // user listed discoverable sessions
+	TypeSeanceTalk = "seance_talk" // user talked to a predecessor session
+
 	// Session death events (for crash investigation)
 	TypeSessionDeath = "session_death" // Feed-visible session termination
 	TypeMassDeath    = "mass_death"    // Multiple sessions died in short window

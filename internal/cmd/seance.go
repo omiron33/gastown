@@ -93,6 +93,13 @@ func runSeance(cmd *cobra.Command, args []string) error {
 }
 
 func runSeanceList() error {
+	// Telemetry: seance listing invoked
+	_ = events.LogFeed(events.TypeSeanceList, "seance", map[string]interface{}{
+		"role":   seanceRole,
+		"rig":    seanceRig,
+		"recent": seanceRecent,
+	})
+
 	townRoot, err := workspace.FindFromCwd()
 	if err != nil || townRoot == "" {
 		return fmt.Errorf("not in a Gas Town workspace")
@@ -192,6 +199,12 @@ func runSeanceList() error {
 }
 
 func runSeanceTalk(sessionID, prompt string) error {
+	// Telemetry: seance talk invoked
+	_ = events.LogFeed(events.TypeSeanceTalk, "seance", map[string]interface{}{
+		"session_id": sessionID,
+		"prompted":   prompt != "",
+	})
+
 	// Expand short IDs if needed (user might provide partial)
 	// For now, require full ID or let claude --resume handle it
 
